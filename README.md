@@ -1,5 +1,8 @@
 # generalized star-height problem ワークショップ・ブートストラップ
 
+> **今の状態は [duaLab の Forum「generalized star height」](https://dualab.ryuyahora.jp/generalized+star+height/forum) にあります．**
+> このリポジトリは2026年9月までの記録です．下の「現在地」や [CLAIMS_LEDGER.md](CLAIMS_LEDGER.md) は当時のもので，その後の進展（X. Peng による上界2など）を含みません．
+
 このリポジトリは、**generalized star-height problem** に取り組む形式言語理論・群論/数論・Lean の混成チームのための作業基盤です。数学的成果の記録は [RESULTS.md](RESULTS.md)、主張のステータス管理は [CLAIMS_LEDGER.md](CLAIMS_LEDGER.md) が唯一の正です。
 
 ## このリポジトリが確立したこと
