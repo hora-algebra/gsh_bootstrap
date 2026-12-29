@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Chronology
+module
+
+public import GSH.Mixed.Geom.Chronology
+
+@[expose] public section
 
 /-!
 The representative gap in (12.5). An empty middle list models

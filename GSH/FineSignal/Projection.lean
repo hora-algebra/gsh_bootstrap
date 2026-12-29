@@ -1,4 +1,8 @@
-import GSH.FineSignal.Realize
+module
+
+public import GSH.FineSignal.Realize
+
+@[expose] public section
 
 /-!
 The auxiliary projection of an active primary stores a canonical

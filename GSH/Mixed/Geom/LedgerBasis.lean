@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LedgerChoice
-import GSH.Dispatch.Plans
+module
+
+public import GSH.Mixed.Geom.LedgerChoice
+public import GSH.Dispatch.Plans
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

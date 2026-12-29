@@ -1,5 +1,9 @@
-import GSH.Cove.Debit
-import GSH.Mixed.Records
+module
+
+public import GSH.Cove.Debit
+public import GSH.Mixed.Records
+
+@[expose] public section
 
 /-! A history beginning with a nonpassive frame is clean
 even at relative position zero, where there is neither an

@@ -1,4 +1,8 @@
-import GSH.Stages.Physical
+module
+
+public import GSH.Stages.Physical
+
+@[expose] public section
 
 /-!
 Synthesis of a local tag from the desired tuple. In particular, the

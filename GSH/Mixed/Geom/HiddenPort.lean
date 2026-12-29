@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.TwinPanel
-import GSH.Mixed.Geom.Guarded
+module
+
+public import GSH.Mixed.Geom.TwinPanel
+public import GSH.Mixed.Geom.Guarded
+
+@[expose] public section
 
 /-! An active panel whose first raw gap is invisible
 still gives an ordinary center. The raw guard also

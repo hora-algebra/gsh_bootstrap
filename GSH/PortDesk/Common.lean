@@ -1,5 +1,9 @@
-import GSH.PortDesk.Ground
-import GSH.Mixed.Geom.LabelSupplied
+module
+
+public import GSH.PortDesk.Ground
+public import GSH.Mixed.Geom.LabelSupplied
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

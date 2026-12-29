@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.After
+module
+
+public import GSH.Mixed.Geom.After
+
+@[expose] public section
 
 /-!
 A natural break is retained when the first support possibly

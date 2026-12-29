@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeFee
+module
+
+public import GSH.Mixed.Geom.RangeFee
+
+@[expose] public section
 
 /-! Budget a complete sweep of visits strictly inside a charged
 interval. The interval is measured on the unannotated line. -/

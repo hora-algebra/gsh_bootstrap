@@ -1,4 +1,8 @@
-import GSH.Late.Records
+module
+
+public import GSH.Late.Records
+
+@[expose] public section
 
 /-!
 The left test is universal over continuations with the nominated

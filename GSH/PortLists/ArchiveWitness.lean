@@ -1,5 +1,9 @@
-import GSH.PortIssue.Forced
-import GSH.Bidding.Admitted
+module
+
+public import GSH.PortIssue.Forced
+public import GSH.Bidding.Admitted
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

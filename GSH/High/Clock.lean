@@ -1,4 +1,8 @@
-import GSH.High.Move
+module
+
+public import GSH.High.Move
+
+@[expose] public section
 
 /-!
 The site and tile parameters are chosen before the exponent.

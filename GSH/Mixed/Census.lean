@@ -1,5 +1,9 @@
-import GSH.Mixed.Raw
-import GSH.Mixed.Cover
+module
+
+public import GSH.Mixed.Raw
+public import GSH.Mixed.Cover
+
+@[expose] public section
 
 /-!
 Enumeration by raw starting position, possible because two active

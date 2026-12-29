@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchDetected
+module
+
+public import GSH.Mixed.WatchDetected
+
+@[expose] public section
+
 /-! Any near general success on an admissible continuation would
 already have triggered the unilateral veto on the source spelling. -/
 set_option autoImplicit false

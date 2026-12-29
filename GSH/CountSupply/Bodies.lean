@@ -1,4 +1,8 @@
-import GSH.CountSupply.Closure
+module
+
+public import GSH.CountSupply.Closure
+
+@[expose] public section
 
 /-!
 From a pair of retained signed decompositions construct the

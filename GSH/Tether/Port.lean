@@ -1,4 +1,8 @@
-import GSH.Tether.Palette
+module
+
+public import GSH.Tether.Palette
+
+@[expose] public section
 
 /-!
 Build the whole control payload, including the external hard

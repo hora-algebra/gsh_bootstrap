@@ -1,4 +1,9 @@
-import GSH.Meetings.Future
+module
+
+public import GSH.Meetings.Future
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Meetings
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

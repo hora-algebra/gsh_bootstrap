@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftRoom
+module
+
+public import GSH.Mixed.Geom.SoftRoom
+
+@[expose] public section
 
 /-! Transport of every active declaration strictly beyond a
 physical single-U output into the high donor. -/

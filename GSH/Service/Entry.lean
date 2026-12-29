@@ -1,5 +1,9 @@
-import GSH.Service.Threshold
-import GSH.Mixed.Around
+module
+
+public import GSH.Service.Threshold
+public import GSH.Mixed.Around
+
+@[expose] public section
 
 /-!
 The first site has to be available by the ordinary visit.
@@ -79,7 +83,7 @@ theorem read_marked {J : Type} {v : Tape A M Y g.d → Nat → J} (h : Marked v)
       exact ⟨_,l,r,⟨ok,rfl⟩,Option.some.inj e⟩
     simp
   · rintro ⟨_,_,_,⟨ok,rfl⟩,e⟩
-    rw [if_pos ok];exact congrArg some e
+    rw [ite_eq_left ok];exact congrArg some e
 
 end Almanac
 end

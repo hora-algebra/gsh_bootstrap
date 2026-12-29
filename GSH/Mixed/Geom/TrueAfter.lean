@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SignedPorts
-import GSH.Mixed.Geom.TrialMirror
+module
+
+public import GSH.Mixed.Geom.SignedPorts
+public import GSH.Mixed.Geom.TrialMirror
+
+@[expose] public section
 
 /-! A frame strictly beyond the first visible output has its
 entire input code and input displacement visible, even if

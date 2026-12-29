@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Seals
+module
+
+public import GSH.Mixed.Geom.Seals
+
+@[expose] public section
 
 /-!
 Ordered disjoint-port syntax. A frame consists of a header,
@@ -98,7 +102,7 @@ theorem power_length (w : Word α) (n : Nat) : (power w n).length = n*w.length :
     show Tape.letters [a.closing]=[] from rfl,List.append_nil]
 
 @[simp] theorem seals_emit : Tape.seals a.emit = if a.kind.hard then 1 else 0 := by
-  simp [emit,closing,Symbol.isSeal]
+  simp [emit,closing,Symbol.isSeal] <;> rfl
 
 theorem through (hard : a.kind.hard) : Tape.Through a.emit :=
   ⟨a.interior,a.endTrim,a.kind,a.payload,rfl,a.seals_interior,hard⟩

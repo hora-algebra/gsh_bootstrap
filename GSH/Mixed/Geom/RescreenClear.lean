@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RescreenLists
+module
+
+public import GSH.Mixed.Geom.RescreenLists
+
+@[expose] public section
 
 /-! Preserve the successful pilot reads and failed exclusions at
 a physical cut, using the true next marker on the charged prefix. -/

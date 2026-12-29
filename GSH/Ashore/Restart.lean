@@ -1,4 +1,8 @@
-import GSH.Ashore.Restored
+module
+
+public import GSH.Ashore.Restored
+
+@[expose] public section
 
 /-!
 A hard closing reads the external control on the final output,

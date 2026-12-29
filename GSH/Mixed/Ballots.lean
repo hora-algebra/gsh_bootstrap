@@ -1,4 +1,9 @@
-import GSH.Mixed.Author
+module
+
+public import GSH.Mixed.Author
+
+@[expose] public section
+
 /-!
 Read the unique target and its numerical action, allowing
 missing and invalid awards. These observations have no hidden
@@ -39,11 +44,11 @@ theorem fresh_graph : Span (fun x i j => (S.request F w A m x (i+1)).pos=j) := b
     (fun k l => if k.1 then k.2 else ¬l)).iff
   intro t i j _ _
   by_cases e : 0<j
-  · rw [if_pos e]
+  · rw [ite_eq_left e]
     exact (destination (Nat.ne_of_gt e)).symm
   have k := Nat.eq_zero_of_le_zero (Nat.le_of_not_gt e)
   subst j
-  rw [if_neg e,no_later,Nat.add_sub_cancel]
+  rw [ite_eq_right e,no_later,Nat.add_sub_cancel]
 
 theorem installed_graph : Pos (fun x j => (S.request F w A m x 0).pos=j) := by
   have late := Pos.first_zero.right.two (S.old_test F w).right (fun b v => b ∧ v≠none)
@@ -53,11 +58,11 @@ theorem installed_graph : Pos (fun x j => (S.request F w A m x 0).pos=j) := by
     (fun k l => if k.1 then k.2 else ¬l)).iff
   intro t j _
   by_cases e : 0<j
-  · rw [if_pos e]
+  · rw [ite_eq_left e]
     exact (destination (Nat.ne_of_gt e)).symm
   have k := Nat.eq_zero_of_le_zero (Nat.le_of_not_gt e)
   subst j
-  rw [if_neg e,no_later]
+  rw [ite_eq_right e,no_later]
 
 def castAt (x : Tape α M D g.d) (i j : Nat) :=
   (S.submitted F w x i j).map (fun d => readReq (report F w A m x i j d))
@@ -85,7 +90,7 @@ theorem unique_submission (x : Tape α M D g.d) (i : Nat) (b : Decision K Y V) :
   obtain ⟨d,v,t⟩ := Option.map_eq_some_iff.mp k
   have a := exact.mp v
   have yes : ∃ r : Nat × Bid p M V, S.Submitted F w x i r.1 r.2 := ⟨(j,d),a⟩
-  rw [chooseAt,if_pos yes,a.writes]
+  rw [chooseAt,ite_eq_left yes,a.writes]
   exact congrArg some t
 
 theorem selected (x : Tape α M D g.d) (i : Nat) :
@@ -93,7 +98,7 @@ theorem selected (x : Tape α M D g.d) (i : Nat) :
   unfold chooseAt
   split
   · rfl
-  next e => rw [request,dif_neg e];rfl
+  next e => rw [request,dite_eq_right e];rfl
 
 theorem answers :
     Span (fun x i j => S.castAt F w A m x (i+1) j) := by
@@ -150,11 +155,11 @@ theorem issue : Issuance (S.request F w A m) := by
       apply k.pull
       intro x i a _
       by_cases e : i=0
-      · subst i;simp only [if_true,Nat.lt_irrefl,if_false]
+      · subst i;simp only [ite_true,Nat.lt_irrefl,ite_false]
         exact S.unique_submission F w A m x 0 a
       have l : 0<i := by omega
-      simp only [e,l,if_true,if_false,reduceCtorEq,and_false,exists_false]
-    simpa only [if_true] using g.left.initial
+      simp only [e,l,ite_true,ite_false,reduceCtorEq,and_false,exists_false]
+    simpa only [ite_true] using g.left.initial
   have b := c.raw.start []
   exact (b.map (fun a => a.getD (readReq A.blank))).by_equal
     (fun t x k => (S.selected F w A m t 0).symm.trans (k.trans (S.selected F w A m x 0)))

@@ -1,4 +1,8 @@
-import GSH.Ordinary.Requests
+module
+
+public import GSH.Ordinary.Requests
+
+@[expose] public section
 
 /-!
 The actual placement for the family alphabets. The vector address and
@@ -25,14 +29,14 @@ theorem codes (i j h : Nat) {x : Int} (v : Signed (a.w i) x) :
     cases j with
     | zero => exact a.codeA_first h x
     | succ j =>
-      rw [if_neg (Nat.succ_ne_zero _)]
+      rw [ite_eq_right (Nat.succ_ne_zero _)]
       exact a.codeA_later h j v
   | succ r =>
     by_cases e : j=r+1
     · subst j
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       exact a.codeP_same r x
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       exact a.codeP_other r j v e
 
 theorem band (i : Fin (n+1)) (h : Fin n) {x : Int} (v : Signed (a.w i.val) x) :
@@ -97,9 +101,9 @@ theorem valid {t : C.T} {x : C.X} (g : C.G.L t x) :
   have e := C.scale.codes t.1.val j.val (C.hint t).val (C.signed g)
   by_cases n : j=t.1
   · subst j
-    rw [if_pos rfl] at e
+    rw [ite_eq_left rfl] at e
     exact e
-  · rw [if_neg (fun h => n (Fin.ext h))] at e
+  · rw [ite_eq_right (fun h => n (Fin.ext h))] at e
     rw [val_zero (C.G.foreign g) n]
     exact e
 

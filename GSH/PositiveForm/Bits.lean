@@ -1,4 +1,8 @@
-import GSH.Solution
+module
+
+public import GSH.Solution
+
+@[expose] public section
 
 /-!
 # Binary readout of the affine graph
@@ -108,8 +112,8 @@ theorem bits (ha : Listed A) (hq : Listed Q) (C : Machine A Q) :
     rw [d,p i,b₀ b,e i b,read_graph S h.localLaws h.coverage]
     cases i
     · simp [x]
-    · simp only [x,if_true,output_difference C S hn he h.projection w,
-        read,dot_add,dot_basis f (C.run w) hn,he,if_true,Bool.true_and]
+    · simp only [x,ite_true,output_difference C S hn he h.projection w,
+        read,dot_add,dot_basis f (C.run w) hn,he,ite_true,Bool.true_and]
   · let E (i b : Bool) (f : Q → Bool) : List (Word A) :=
       if (i && f (C.run []))=b then [[]] else []
     refine ⟨[],fun _ => [],fun f => ⟨fun i b => E i b f,fun _ => [],fun _ => false,?_⟩⟩

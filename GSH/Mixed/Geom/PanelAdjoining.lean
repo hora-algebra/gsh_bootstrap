@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelPair
+module
+
+public import GSH.Mixed.Geom.PanelPair
+
+@[expose] public section
 
 /-! Unlike supports on a low-to-low splice form an actual
 matched pair. This holds whether or not a pad chain occurs

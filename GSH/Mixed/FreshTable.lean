@@ -1,4 +1,9 @@
-import GSH.Mixed.CommonFuture
+module
+
+public import GSH.Mixed.CommonFuture
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -35,7 +40,7 @@ variable {l l' r' q' i' j' : Nat}
 
 theorem span_pos (ok : Almanac.permitted L (S.script t))
     (le : S.first<S.position t j) : 0<S.span F t j := by
-  rw [span,capElapsed,if_pos ok]
+  rw [span,capElapsed,ite_eq_left ok]
   exact Nat.le_min.mpr ⟨Nat.lt_trans p.L.age p.L.window,elapsed_pos le⟩
 
 theorem single_step_table
@@ -48,7 +53,7 @@ theorem single_step_table
     rw [aperture,general_width _ gen,Pay.Tape.cut,Pay.Tape.cut]
     split
     · next lo =>
-      rw [uncut,Pay.Tape.advance,if_pos (by have := span_pos (F:=F) ok le;omega)]
+      rw [uncut,Pay.Tape.advance,ite_eq_left (by have := span_pos (F:=F) ok le;omega)]
     rfl
   have e := advance_full (S:=S) (F:=F) (t:=t) (j:=j) (z₀:=z₀)
   have new : Almanac.permitted L ((S.advance F t j z₀).script (t.drop j)) := by

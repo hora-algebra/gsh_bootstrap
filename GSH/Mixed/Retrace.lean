@@ -1,4 +1,9 @@
-import GSH.Mixed.Secured
+module
+
+public import GSH.Mixed.Secured
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall PacketSpec

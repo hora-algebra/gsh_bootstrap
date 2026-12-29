@@ -1,5 +1,10 @@
-import GSH.Mixed.Rolling
-import GSH.Mixed.Untagged
+module
+
+public import GSH.Mixed.Rolling
+public import GSH.Mixed.Untagged
+
+@[expose] public section
+
 /-!
 A proposed replacement writes administrative tags at both chart
 ranks and at the landing. The last two can coincide, and writing

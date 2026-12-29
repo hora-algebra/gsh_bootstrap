@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastHigh
+module
+
+public import GSH.Mixed.Geom.EastHigh
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

@@ -1,4 +1,9 @@
-import GSH.Mixed.MoveRows
+module
+
+public import GSH.Mixed.MoveRows
+
+@[expose] public section
+
 /-!
 Rows at a non-paying checkpoint. The old positive-age array and
 the newly observed rows occupy disjoint age ranges. The old
@@ -90,7 +95,7 @@ theorem prepare (fit : Fits B n) (h : Replacement p) (x y : Int) (ρ : Recent p)
     · have j0 : j=0 := by omega
       subst j
       have h0 := retained_zero.mp a
-      rw [if_pos (show n=0 by omega),h0.2]
+      rw [ite_eq_left (show n=0 by omega),h0.2]
       exact ⟨h0.1,rfl⟩
     exact (Nat.lt_irrefl _ (fit.proper br).1).elim
 

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.GenuineHarbor
+module
+
+public import GSH.Mixed.Geom.GenuineHarbor
+
+@[expose] public section
 
 /-! Every required prospective phase exists. In particular
 a literal match that was tested past the interior of the

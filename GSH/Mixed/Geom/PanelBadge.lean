@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelBearer
+module
+
+public import GSH.Mixed.Geom.PanelBearer
+
+@[expose] public section
 
 /-! Actual high service arms satisfy the mixed V certificate on the
 ordinary family, the backup family and the displaced family. -/

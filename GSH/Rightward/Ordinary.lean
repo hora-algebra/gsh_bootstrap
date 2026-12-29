@@ -1,4 +1,8 @@
-import GSH.Rightward.Reading
+module
+
+public import GSH.Rightward.Reading
+
+@[expose] public section
 
 /-! Ordinary receivers can exclude the same long powers, same small
 powers and same nearby right markers after translation. -/

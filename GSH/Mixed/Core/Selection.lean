@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Band
+module
+
+public import GSH.Mixed.Core.Band
+
+@[expose] public section
 
 /-!
 The interval selections of §§24.3 and 26.3. The variable born is on

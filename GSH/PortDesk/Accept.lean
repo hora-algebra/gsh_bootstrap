@@ -1,4 +1,8 @@
-import GSH.PortDesk.Payment
+module
+
+public import GSH.PortDesk.Payment
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

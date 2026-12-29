@@ -1,4 +1,8 @@
-import GSH.Dispatch.Checkpoint
+module
+
+public import GSH.Dispatch.Checkpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Lanes

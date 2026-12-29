@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FrameEast
+module
+
+public import GSH.Mixed.Geom.FrameEast
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

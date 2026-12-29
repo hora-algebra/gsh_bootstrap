@@ -1,5 +1,9 @@
-import GSH.Cinder.Reserve
-import GSH.Stitch.Phase
+module
+
+public import GSH.Cinder.Reserve
+public import GSH.Stitch.Phase
+
+@[expose] public section
 
 /-!
 Specialized local alphabet and scale conditions. All shape

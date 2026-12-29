@@ -1,4 +1,8 @@
-import GSH.FineSignal.Carry
+module
+
+public import GSH.FineSignal.Carry
+
+@[expose] public section
 
 /-!
 Realizations of prescribed phases and bands at a given scalar.
@@ -20,11 +24,15 @@ theorem cover {z : Int} (hz : Digit S.N z) (a : L) (j : Fin 8) (i : Fin m) :
     refine ⟨Int.ediv_nonneg hz.1 (Int.le_of_lt S.qp),?_⟩
     rw [Int.ediv_lt_iff_lt_mul S.qp,Int.mul_comm]
     exact hz.2
+  change S.T at t
+  change S.X at x y
   change S.A.G.aux t=(j,i) at d
   refine ⟨t,x,y,z%S.P-S.phase t,z/S.Q,la,congrArg Prod.fst d,
     congrArg (fun p => (p.2.val:Int)) d,⟨l,y,h⟩,⟨h,?_,top,x,l⟩,?_⟩
   · rw [Int.add_comm,Int.sub_add_cancel];exact rem S.pp z
-  · rw [sum,sum',Int.add_comm (S.phase t),Int.sub_add_cancel,S.rep]
+  · rw [sum]
+    erw [sum']
+    rw [Int.add_comm (S.phase t),Int.sub_add_cancel,S.rep]
 
 variable {S} {t t' : S.T} {x x' y y' : S.X} {u v u' v' z : Int}
 

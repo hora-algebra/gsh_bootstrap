@@ -1,4 +1,8 @@
-import GSH.Ledger.Choice
+module
+
+public import GSH.Ledger.Choice
+
+@[expose] public section
 
 /-!
 The shifted query tests the least digit of the auxiliary

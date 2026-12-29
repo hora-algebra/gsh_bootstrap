@@ -1,4 +1,8 @@
-import GSH.Lanes.Justify
+module
+
+public import GSH.Lanes.Justify
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Lanes

@@ -1,5 +1,9 @@
-import GSH.GuardScale.Copies
-import GSH.Orbit.Canonical
+module
+
+public import GSH.GuardScale.Copies
+public import GSH.Orbit.Canonical
+
+@[expose] public section
 
 /-!
 Finite necklace and phase names sharing one bound. The

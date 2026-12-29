@@ -1,4 +1,8 @@
-import GSH.Relocation.Anchors
+module
+
+public import GSH.Relocation.Anchors
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

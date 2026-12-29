@@ -1,4 +1,9 @@
-import GSH.Mixed.VAcross
+module
+
+public import GSH.Mixed.VAcross
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -70,7 +75,7 @@ theorem retain_table (ok : (S.advance F t h z₀).start.owner=some f)
     | inr v =>
       obtain ⟨a,b,c⟩ := v
       obtain ⟨_,_,_,_,_,rfl,_⟩ := installed_V y ok
-      rw [carry,Pay.Tape.cut,if_pos (show k<a.val+1 from by change m≤a.val at keep;omega)]
+      rw [carry,Pay.Tape.cut,ite_eq_left (show k<a.val+1 from by change m≤a.val at keep;omega)]
 
 theorem via_kept (rank : name.rank=none) :
     (S.advance F (y++t) y.length (relay name row f)).script t=S.script (y++t) := by
@@ -86,7 +91,7 @@ theorem via_table
       F.newer (S.script (y++t)) (S.position (y++t) y.length) k := by
   have low := (via_width name row f).2 rank
   have a : Adequate F S (y++t) r := fun e => (Nat.not_le_of_lt past e).elim
-  rw [aperture,Pay.Tape.cut,if_pos (by omega)]
+  rw [aperture,Pay.Tape.cut,ite_eq_left (by omega)]
   exact a.access way good size within
 
 

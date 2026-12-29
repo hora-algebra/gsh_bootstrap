@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftRecipient
+module
+
+public import GSH.Mixed.Geom.SoftRecipient
+
+@[expose] public section
 
 /-! Any visible high rank of the receipt forces a genuine late
 landing even on a changed wording. -/

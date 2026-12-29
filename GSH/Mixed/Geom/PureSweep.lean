@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Sweep
+module
+
+public import GSH.Mixed.Geom.Sweep
+
+@[expose] public section
 
 /-! In a positive sweep the only possible unresolved support
 is the named long phase itself. At a near extra placement its

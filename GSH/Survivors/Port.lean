@@ -1,4 +1,8 @@
-import GSH.Survivors.After
+module
+
+public import GSH.Survivors.After
+
+@[expose] public section
 
 /-! Payloads depend only on the period and its full copy count. -/
 set_option autoImplicit false

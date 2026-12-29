@@ -1,4 +1,8 @@
-import GSH.Terminal.Result
+module
+
+public import GSH.Terminal.Result
+
+@[expose] public section
 
 /-! A terminal chronicle over symbols fixed before the count clock.
 No view carries a raw digit or a count-clock tag, even as domain

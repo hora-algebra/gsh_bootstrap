@@ -1,4 +1,8 @@
-import GSH.Return.Related
+module
+
+public import GSH.Return.Related
+
+@[expose] public section
 
 /-! The physical trial on the right may be interpreted on its
 chosen continuation. Only the used prefixes of its answer table

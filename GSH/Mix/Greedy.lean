@@ -1,4 +1,8 @@
-import GSH.Mix.Independent
+module
+
+public import GSH.Mix.Independent
+
+@[expose] public section
 
 /-!
 Induced graphs of bounded outgoing degree. In the filter application

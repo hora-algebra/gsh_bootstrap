@@ -1,5 +1,10 @@
-import GSH.Mixed.PortSigns
-import GSH.Mixed.Search
+module
+
+public import GSH.Mixed.PortSigns
+public import GSH.Mixed.Search
+
+@[expose] public section
+
 /-!
 Reading the (possibly distant) partner of an opening.
 Every active declaration still has its own raw lookup.

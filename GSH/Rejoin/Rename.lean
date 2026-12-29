@@ -1,4 +1,8 @@
-import GSH.Rejoin.Source
+module
+
+public import GSH.Rejoin.Source
+
+@[expose] public section
 
 /-! Terminal names refer to the selected local sample. In a rejoin
 they are transported by replacing that sample, unchanged otherwise. -/

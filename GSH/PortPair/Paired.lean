@@ -1,4 +1,8 @@
-import GSH.PortPair.Sent
+module
+
+public import GSH.PortPair.Sent
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -67,13 +71,13 @@ theorem attached (relay : Relay f x f') (mid : History L x)
   have right : History L (u++f.emit++x) := historic (Frame_history past ok soft) mid
   have own : (Cove.name u f).Own (Cove.name (u++f.emit++x) f') L
       (u++f.emit++remaining f (x++f'.emit++v)) := by
-    rw [remaining,if_neg (Bool.not_eq_true _ |>.mpr soft),first_cut mid.2]
+    rw [remaining,ite_eq_right (Bool.not_eq_true _ |>.mpr soft),first_cut mid.2]
     simpa only [List.append_assoc] using relay.own ok next u (remaining f' v)
   obtain ⟨S,x₁,y₁,i,openAt⟩ := sent.opened g₀.test g₀.cover g₀.decode g₀.safe.laws
     entry relay.1 eq past ok (all.append wf) own
   refine ⟨_,right,Cove.name u f,(Cove.name u f).saved.left.claim,S,x₁,y₁,i,?_⟩
   have done := openAt.closing W relay.2.2.2.1
-  rw [remaining,if_neg (Bool.not_eq_true _ |>.mpr soft),first_cut mid.2] at done
+  rw [remaining,ite_eq_right (Bool.not_eq_true _ |>.mpr soft),first_cut mid.2] at done
   simpa only [List.append_assoc] using done
 
 theorem renewed (relay : Relay f x f') (mid : History L x)
@@ -86,7 +90,7 @@ theorem renewed (relay : Relay f x f') (mid : History L x)
   have own : (Cove.restart T L f).Own (Cove.name (base++x) f') L
       (play T L f (x++f'.emit++v)) := by
     rw [play,first_cut mid.2]
-    simpa only [List.nil_append,List.append_assoc] using
+    simpa only [List.nil_append,List.append_assoc] using!
       (relay.fresh T L).own ((template f).admissible T L (proper ok)) next [] (remaining f' v)
   obtain ⟨i,e⟩ := afresh J E l g₀.test g₀.cover g₀.safe.laws read ok
     ((mid.1.append (WellFormed.emit next)).append wf) own

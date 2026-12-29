@@ -1,4 +1,8 @@
-import GSH.Mooring.Cases
+module
+
+public import GSH.Mooring.Cases
+
+@[expose] public section
 
 /-!
 Reduction of all physical low-to-low contacts to the two

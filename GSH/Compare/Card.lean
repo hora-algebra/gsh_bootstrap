@@ -1,5 +1,9 @@
-import GSH.Compare.Read
-import GSH.LowPulse.Block
+module
+
+public import GSH.Compare.Read
+public import GSH.LowPulse.Block
+
+@[expose] public section
 
 /-!
 A bounded early card. It can specify the result, the exact

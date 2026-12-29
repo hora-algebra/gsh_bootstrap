@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerForward
+module
+
+public import GSH.Mixed.SpeakerForward
+
+@[expose] public section
+
 /-! A decomposition of wins into a prior verdict, a weak
 clearance and a future condition. No final time restriction
 is imposed separately on a past vote. -/

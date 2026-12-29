@@ -1,5 +1,10 @@
-import GSH.Bridging.Play
-import GSH.Mixed.HHInput
+module
+
+public import GSH.Bridging.Play
+public import GSH.Mixed.HHInput
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery
@@ -114,7 +119,7 @@ theorem retained (h : SmoothSite F₀ r₀ log log₁ i)
   obtain ⟨raw,forecast,queue⟩ := h.records op.law op.prompt op.voice op.tuned large visit start u
   have eq : Ink.currentCache F₀ log r₀ i c=Ink.currentCache F₀ log₁ r₀ i c := by
     unfold Ink.currentCache
-    rw [capElapsed,capElapsed,if_pos h.first,if_pos h.second,
+    rw [capElapsed,capElapsed,ite_eq_left h.first,ite_eq_left h.second,
       h.same_elapsed start (Nat.le_refl _),h.same_newer (Nat.le_refl _)]
   simp only [Ink.physical,raw,forecast,queue,eq]
 

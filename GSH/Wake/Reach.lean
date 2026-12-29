@@ -1,4 +1,8 @@
-import GSH.Wake.Gates
+module
+
+public import GSH.Wake.Gates
+
+@[expose] public section
 
 /-!
 A partial reading over complete frames always has a

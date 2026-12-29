@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Aimed
+module
+
+public import GSH.Mixed.Geom.Aimed
+
+@[expose] public section
 
 /-! The actual availability theorem with literal ownership
 of rejected ordinary phases. All spare choices presented to

@@ -1,4 +1,8 @@
-import GSH.Settling.Timely
+module
+
+public import GSH.Settling.Timely
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

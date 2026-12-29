@@ -1,8 +1,12 @@
-import GSH.Mixed.Geom.Fulfilled
-import GSH.Mixed.Geom.StripGuard
-import GSH.Startup.Desk
-import GSH.Mixed.Geom.TrialBare
-import GSH.Inscription.Results
+module
+
+public import GSH.Mixed.Geom.Fulfilled
+public import GSH.Mixed.Geom.StripGuard
+public import GSH.Startup.Desk
+public import GSH.Mixed.Geom.TrialBare
+public import GSH.Inscription.Results
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

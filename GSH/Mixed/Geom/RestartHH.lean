@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.MatchedLinks
+module
+
+public import GSH.Mixed.Geom.MatchedLinks
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Meetings
 open GSH.Delivery

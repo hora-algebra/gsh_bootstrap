@@ -1,4 +1,8 @@
-import GSH.Decision.Tables
+module
+
+public import GSH.Decision.Tables
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Decision

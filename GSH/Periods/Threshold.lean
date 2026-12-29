@@ -1,5 +1,9 @@
-import GSH.Periods.Complete
-import GSH.Dispatch.Interior
+module
+
+public import GSH.Periods.Complete
+public import GSH.Dispatch.Interior
+
+@[expose] public section
 
 /-! The small-period placement test refers only to the first
 non-small observation. Its index is independent of the scalar. -/

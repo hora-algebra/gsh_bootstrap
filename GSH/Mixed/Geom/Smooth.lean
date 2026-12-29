@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.BalanceEdges
-import GSH.Mixed.Geom.BoundaryPast
+module
+
+public import GSH.Mixed.Geom.BalanceEdges
+public import GSH.Mixed.Geom.BoundaryPast
+
+@[expose] public section
 
 /-! Agreement through the common completed segment and a
 possible unresolved header. Only that final region is allowed

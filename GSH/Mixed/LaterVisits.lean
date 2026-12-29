@@ -1,4 +1,9 @@
-import GSH.Mixed.SimpleHistory
+module
+
+public import GSH.Mixed.SimpleHistory
+
+@[expose] public section
+
 /-!
 Advancing a known operative history through unmodified visits
 cannot require a second exceptional edge.

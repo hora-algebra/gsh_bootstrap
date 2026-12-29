@@ -1,4 +1,8 @@
-import GSH.Shelter.Mode
+module
+
+public import GSH.Shelter.Mode
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

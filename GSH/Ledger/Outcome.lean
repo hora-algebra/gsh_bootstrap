@@ -1,4 +1,8 @@
-import GSH.Ledger.Movement
+module
+
+public import GSH.Ledger.Movement
+
+@[expose] public section
 
 /-!
 At a true support of a shifted offer, one relation in the

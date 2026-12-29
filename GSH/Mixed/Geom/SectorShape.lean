@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorBare
+module
+
+public import GSH.Mixed.Geom.SectorBare
+
+@[expose] public section
 
 /-! The restart at the midpoint reaches across the entire window. -/
 set_option autoImplicit false

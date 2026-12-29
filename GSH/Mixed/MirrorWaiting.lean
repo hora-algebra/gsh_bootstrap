@@ -1,4 +1,9 @@
-import GSH.Mixed.MirrorChain
+module
+
+public import GSH.Mixed.MirrorChain
+
+@[expose] public section
+
 /-! Spellings can differ at the retained cursor even though
 every earlier charge and effective register coincide. -/
 set_option autoImplicit false

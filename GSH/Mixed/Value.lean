@@ -1,4 +1,9 @@
-import GSH.Mixed.Registry
+module
+
+public import GSH.Mixed.Registry
+
+@[expose] public section
+
 /-!
 Numerical semantics on arbitrary entries.
 -/

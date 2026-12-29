@@ -1,4 +1,8 @@
-import GSH.Beacon.Ordinary
+module
+
+public import GSH.Beacon.Ordinary
+
+@[expose] public section
 
 /-!
 Unilateral observations in §§19.4 and 20.1. Only the three
@@ -142,7 +146,7 @@ theorem passedV {a : Back p} {d : Int} (r : Int) (v : Color p) (Z : Mask p)
   cases a with
   | single => trivial
   | right x y W =>
-    simp only [allV,Need.atCut,if_true,show -x+d=d-x by omega] at h
+    simp only [allV,Need.atCut,ite_true,show -x+d=d-x by omega] at h
     exact h
 
 end Tables

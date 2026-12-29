@@ -1,5 +1,9 @@
-import GSH.Service.Genuine
-import GSH.Incidence.Copies
+module
+
+public import GSH.Service.Genuine
+public import GSH.Incidence.Copies
+
+@[expose] public section
 
 /-!
 A left exposure encoded by an exact age or a residue.

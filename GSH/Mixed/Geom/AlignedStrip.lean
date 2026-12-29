@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Bridge
+module
+
+public import GSH.Mixed.Geom.Bridge
+
+@[expose] public section
 
 /-! Displacement on exterior portions of prefixes and suffixes.
 On the prefix side one must discount all earlier erasures,

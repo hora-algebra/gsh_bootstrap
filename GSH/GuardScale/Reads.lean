@@ -1,4 +1,8 @@
-import GSH.GuardBook.Choices
+module
+
+public import GSH.GuardBook.Choices
+
+@[expose] public section
 
 /-!
 If a physical quantity has a signed component strictly below F,
@@ -58,7 +62,6 @@ theorem Reads.bounded (p : 0<F) (u : Reads F Q x a) (v : Reads F Q y b)
   · have := (Int.ediv_lt_iff_lt_mul p).mpr hi
     omega
   · have zdiv := congrArg (fun w => w/F) de
-    dsimp only at zdiv
     rw [Int.add_mul_ediv_left _ _ (Int.ne_of_gt p)] at zdiv
     rw [zdiv,Int.add_comm (a+b),←Int.add_assoc _ (a+b) _,Int.add_mul_emod_self_left]
 

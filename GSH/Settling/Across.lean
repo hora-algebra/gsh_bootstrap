@@ -1,4 +1,8 @@
-import GSH.Settling.Address
+module
+
+public import GSH.Settling.Address
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

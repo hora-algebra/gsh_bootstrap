@@ -1,4 +1,8 @@
-import GSH.Positive.Action
+module
+
+public import GSH.Positive.Action
+
+@[expose] public section
 
 /-! A common low tag fixes the phase correction. In the plain
 case the phase is immaterial to the proposal. -/

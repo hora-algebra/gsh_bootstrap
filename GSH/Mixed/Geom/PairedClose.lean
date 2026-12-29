@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PairedPort
-import GSH.Mixed.Geom.RestartSuffix
+module
+
+public import GSH.Mixed.Geom.PairedPort
+public import GSH.Mixed.Geom.RestartSuffix
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

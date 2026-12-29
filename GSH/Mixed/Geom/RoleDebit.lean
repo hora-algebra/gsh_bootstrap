@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleNominal
+module
+
+public import GSH.Mixed.Geom.RoleNominal
+
+@[expose] public section
 
 /-! Every actual signed debit, including a nominal single-V
 reading ending at a hard closure, translates across the two

@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LabelRead
-import GSH.Joining.Early
+module
+
+public import GSH.Mixed.Geom.LabelRead
+public import GSH.Joining.Early
+
+@[expose] public section
 
 /-! The protected calculation is performed on the ordinary alphabet.
 The resulting common suffix is literal even before the parallel

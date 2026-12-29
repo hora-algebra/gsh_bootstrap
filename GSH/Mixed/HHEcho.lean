@@ -1,5 +1,10 @@
-import GSH.Mixed.HHHigh
-import GSH.Mixed.Geom.HorizonSignal
+module
+
+public import GSH.Mixed.HHHigh
+public import GSH.Mixed.Geom.HorizonSignal
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

@@ -1,4 +1,8 @@
-import GSH.Pinning.Batch
+module
+
+public import GSH.Pinning.Batch
+
+@[expose] public section
 
 /-!
 The stored phase for an inner tag uses the preassigned small
@@ -28,7 +32,7 @@ theorem Config.late {i : Index n} (g : Parts (n+4)) (h : n+2≤i.val) :
       else Seed.lengths g (position n j)
     rw [known,mem 1 (by omega),mem (position n j) (by unfold position;grind)]
   have same := (Ordinary.Scale.early eq).2
-  rw [modulus,if_pos h]
+  rw [modulus,ite_eq_left h]
   change (a.lev n).L ∣ P.Φ*(b.lev n).L
   rw [same]
   exact Int.dvd_mul_left ..

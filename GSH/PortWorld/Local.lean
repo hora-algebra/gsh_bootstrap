@@ -1,5 +1,9 @@
-import GSH.PortWorld.Security
-import GSH.Mixed.Geom.LedgerReady
+module
+
+public import GSH.PortWorld.Security
+public import GSH.Mixed.Geom.LedgerReady
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

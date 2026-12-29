@@ -1,4 +1,8 @@
-import GSH.PortRight.Rename
+module
+
+public import GSH.PortRight.Rename
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

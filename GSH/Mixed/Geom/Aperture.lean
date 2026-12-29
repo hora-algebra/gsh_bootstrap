@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FixedScreen
+module
+
+public import GSH.Mixed.Geom.FixedScreen
+
+@[expose] public section
 
 /-! One physical realization of a preselected list pair.
 The raw words and projections on which the individual

@@ -1,4 +1,9 @@
-import GSH.Mixed.VPrice
+module
+
+public import GSH.Mixed.VPrice
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -59,7 +64,7 @@ theorem via_accept {child : Pay.Owner (Content p M V)}
     decide_eq_true (show d.allowed (S.place t h) child from ⟨f,row,_,valid,rfl,height_budget f⟩)
   have take : S.install F t h (relay name row f)=some child := by
     unfold d at allow
-    simp only [install,Pay.Receipt.install,Mandate.command,may,if_true,found,allow]
+    simp only [install,Pay.Receipt.install,Mandate.command,may,ite_true,found,allow]
   change ((relay name row f).next _ (S.install F t h _)).owner=_
   rw [take,Mandate.next]
   simp [valid]
@@ -74,9 +79,9 @@ theorem via_high (name : VName p) (good : explicit.row.isH)
     cases name.rank <;> rfl
   · have ok' : packet.target.explicitOK p.L := ok
     change Pay.Order.prepare _ _ (.issueH packet)=_
-    rw [Pay.Order.prepare,if_pos ok']
+    rw [Pay.Order.prepare,ite_eq_left ok']
   · simp only [Mandate.propose,packet,Register.emit,Content.target]
-    rw [if_pos ⟨good,True.intro⟩]
+    rw [ite_eq_left ⟨good,True.intro⟩]
 
 
 end Dossier

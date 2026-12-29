@@ -1,5 +1,9 @@
-import GSH.Pulse.Seal
-import GSH.Pinning.Interface
+module
+
+public import GSH.Pulse.Seal
+public import GSH.Pinning.Interface
+
+@[expose] public section
 
 /-!
 A whole phase class of intended extra positions uses the same seal.

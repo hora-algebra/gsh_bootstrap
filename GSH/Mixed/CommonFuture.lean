@@ -1,4 +1,9 @@
-import GSH.Mixed.RailPatch
+module
+
+public import GSH.Mixed.RailPatch
+
+@[expose] public section
+
 /-! The inductive step for arbitrary later payments, including
 multiple subsequent failures of the embedded history check. -/
 set_option autoImplicit false

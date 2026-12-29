@@ -1,5 +1,9 @@
-import GSH.Inscription.Names
-import GSH.Wiring.Shifted
+module
+
+public import GSH.Inscription.Names
+public import GSH.Wiring.Shifted
+
+@[expose] public section
 
 /-! Fix the early label at the same time as the color tests,
 before any of the prescribed counter placements. -/

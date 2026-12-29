@@ -1,5 +1,9 @@
-import GSH.PortRight.Offer
-import GSH.Wake.Berth
+module
+
+public import GSH.PortRight.Offer
+public import GSH.Wake.Berth
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

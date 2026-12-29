@@ -1,5 +1,9 @@
-import GSH.Cove.Reissue
-import GSH.Mixed.Correction
+module
+
+public import GSH.Cove.Reissue
+public import GSH.Mixed.Correction
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

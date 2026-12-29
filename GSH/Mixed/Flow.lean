@@ -1,4 +1,9 @@
-import GSH.Mixed.HotBound
+module
+
+public import GSH.Mixed.HotBound
+
+@[expose] public section
+
 /-!
 Local two-sided test at a gap, entered with a bounded origin.
 A successful application ends the current episode. The next
@@ -90,7 +95,7 @@ theorem snoc {P : List A → Prop} (x : List A) (nil : P [])
 theorem Stable.all (h : D.Stable q x y) (ok : D.Opens p (x++y) q) :
     (D.scan (p++x) y).entry=q ∧ (D.scan (p++x) y).used=x := by
   induction x using snoc generalizing y with
-  | nil => simpa only [List.append_nil] using ok
+  | nil => simpa only [Opens,List.nil_append,List.append_nil] using ok
   | append_singleton x a ih =>
     have b : D.Opens p (x++(a::y)) q := by simpa only [List.append_assoc,List.singleton_append] using ok
     obtain ⟨l,r⟩ := ih h.before b

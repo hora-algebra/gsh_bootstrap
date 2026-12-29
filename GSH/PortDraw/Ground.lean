@@ -1,4 +1,8 @@
-import GSH.PortDraw.Markers
+module
+
+public import GSH.PortDraw.Markers
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

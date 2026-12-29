@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.FrameTouches
-import GSH.Mixed.Geom.Canonical
+module
+
+public import GSH.Mixed.Geom.FrameTouches
+public import GSH.Mixed.Geom.Canonical
+
+@[expose] public section
 
 /-! Every mark on an actual tape comes from an ordered panel.
 Rule 2 uses only a valid active output; all other marks are explicit. -/

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastGround
+module
+
+public import GSH.Mixed.Geom.EastGround
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture
@@ -86,7 +90,7 @@ theorem soft_anchor (text : Wire.bare w₀=t) (size : h₀≤80*g.base)
     omega
   have hist : History h₀ start :=
     ⟨history.1.append (.emit birth.old.valid),by
-      simp only [start,seals_append,history.2,Frame.seals_emit,soft,Bool.false_eq_true,if_false]⟩
+      simp only [start,seals_append,history.2,Frame.seals_emit,soft,Bool.false_eq_true,ite_false]⟩
   obtain ⟨v₀,e,anchor⟩ := Joining.wire_anchor A₀ text paid.ready.1 birth.old hist early
   refine ⟨v₀,e,anchor,?_,Cove.width_advance r₀ Z.frame,paid.display.near⟩
   rw [←e]

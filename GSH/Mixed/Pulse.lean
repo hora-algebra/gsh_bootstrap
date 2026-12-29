@@ -1,4 +1,9 @@
-import GSH.Mixed.HotValid
+module
+
+public import GSH.Mixed.HotValid
+
+@[expose] public section
+
 /-!
 Between two successive payments every explicit operation affects
 only the product. At the last symbol a correction can also be

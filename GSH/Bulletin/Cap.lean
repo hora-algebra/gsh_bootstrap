@@ -1,4 +1,8 @@
-import GSH.Bulletin.Channel
+module
+
+public import GSH.Bulletin.Channel
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

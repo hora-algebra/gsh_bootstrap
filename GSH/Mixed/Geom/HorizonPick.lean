@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HorizonOffset
+module
+
+public import GSH.Mixed.Geom.HorizonOffset
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

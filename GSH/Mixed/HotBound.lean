@@ -1,4 +1,9 @@
-import GSH.Mixed.Service
+module
+
+public import GSH.Mixed.Service
+
+@[expose] public section
+
 /-!
 Final reduction for one chronological service, with all
 remaining tasks exposed as inputs. No a priori closure of

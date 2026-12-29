@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelFlight
+module
+
+public import GSH.Mixed.Geom.PanelFlight
+
+@[expose] public section
 
 /-! The positive-mode fallback carries the measured remainder
 on the genuine maximal support, with either extra or short

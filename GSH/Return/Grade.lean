@@ -1,4 +1,8 @@
-import GSH.Return.Trial
+module
+
+public import GSH.Return.Trial
+
+@[expose] public section
 
 /-! For a short unshifted backup the tag fixes the period used in
 the west computation. The necklace records the exact small period. -/

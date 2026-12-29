@@ -1,4 +1,8 @@
-import GSH.Incidence.Record
+module
+
+public import GSH.Incidence.Record
+
+@[expose] public section
 
 /-!
 Endpoint test of §18.3. The comparison of the two exposed

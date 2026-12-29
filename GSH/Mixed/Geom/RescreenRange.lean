@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Rescreen
+module
+
+public import GSH.Mixed.Geom.Rescreen
+
+@[expose] public section
 
 /-! All members tested on either side and all pilot observations
 are already fixed by the selected prefix. -/

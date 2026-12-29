@@ -1,4 +1,8 @@
-import GSH.PowerTrials.Extra
+module
+
+public import GSH.PowerTrials.Extra
+
+@[expose] public section
 
 /-!
 A geometric motion specifies the intended physical position of

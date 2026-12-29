@@ -1,4 +1,8 @@
-import GSH.Lanes.Witness
+module
+
+public import GSH.Lanes.Witness
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Lanes

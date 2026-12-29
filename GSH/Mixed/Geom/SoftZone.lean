@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleSingle
-import GSH.Service.Closed
+module
+
+public import GSH.Mixed.Geom.RoleSingle
+public import GSH.Service.Closed
+
+@[expose] public section
 
 /-! The first hard declaration following a specified boundary
 cannot precede any protected soft interval. -/

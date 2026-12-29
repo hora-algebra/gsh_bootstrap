@@ -1,4 +1,9 @@
-import GSH.Mixed.FreeSeat
+module
+
+public import GSH.Mixed.FreeSeat
+
+@[expose] public section
+
 /-!
 All legal landings on the indicated free prescription use
 the same continuation value. They may disagree in their whole

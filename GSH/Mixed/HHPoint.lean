@@ -1,4 +1,8 @@
-import GSH.Mixed.HHRank
+module
+
+public import GSH.Mixed.HHRank
+
+@[expose] public section
 
 /-!
 After a high agreement the current visits need not have the

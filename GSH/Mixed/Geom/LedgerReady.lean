@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LedgerRates
+module
+
+public import GSH.Mixed.Geom.LedgerRates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

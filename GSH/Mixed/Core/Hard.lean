@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Orders
+module
+
+public import GSH.Mixed.Core.Orders
+
+@[expose] public section
 
 /-!
 The closing hard and the protected gap of a genuine unlike pair.

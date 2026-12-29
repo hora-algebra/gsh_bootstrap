@@ -1,4 +1,9 @@
-import GSH.Mixed.Debit
+module
+
+public import GSH.Mixed.Debit
+
+@[expose] public section
+
 /-!
 The first counting visit of a left-only declaration can be
 several visits beyond its slot. The wait is evaluated in the
@@ -112,7 +117,7 @@ theorem same_rank (h : CommonSite F r w v q) (le : j≤q) :
     F.uRank S (erase w) i j=F.uRank S (erase v) i j := by
   have x := e.shared h le
   unfold uRank requestedRank
-  rw [if_pos x.ok,if_pos x.ready,←x.first]
+  rw [ite_eq_left x.ok,ite_eq_left x.ready,←x.first]
   exact lineRank_stable p h.raw h.here.2 (Nat.le_trans e.bounds.2 le) le
 
 end uTimely

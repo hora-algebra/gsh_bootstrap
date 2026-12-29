@@ -1,7 +1,12 @@
-import GSH.HighGate.Adjust
-import GSH.Mixed.Geom.FirstPast
-import GSH.Mixed.Geom.ResetPast
-import GSH.Mixed.Geom.PersistentView
+module
+
+public import GSH.HighGate.Adjust
+public import GSH.Mixed.Geom.FirstPast
+public import GSH.Mixed.Geom.ResetPast
+public import GSH.Mixed.Geom.PersistentView
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

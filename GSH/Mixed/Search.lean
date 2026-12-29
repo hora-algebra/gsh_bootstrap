@@ -1,4 +1,9 @@
-import GSH.Mixed.Retro
+module
+
+public import GSH.Mixed.Retro
+
+@[expose] public section
+
 /-!
 Locating a partial value, including when the type of values is empty.
 -/

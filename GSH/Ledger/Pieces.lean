@@ -1,4 +1,8 @@
-import GSH.Ledger.Impose
+module
+
+public import GSH.Ledger.Impose
+
+@[expose] public section
 
 /-!
 A projection at an unshifted suffix can be inserted into

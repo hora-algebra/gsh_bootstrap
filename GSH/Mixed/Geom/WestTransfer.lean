@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestScreen
+module
+
+public import GSH.Mixed.Geom.WestScreen
+
+@[expose] public section
 
 /-! The left test recovers the whole set of old raw
 partners and every target tested against that set. -/

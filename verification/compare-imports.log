@@ -1,9 +1,0 @@
-Mathlib.Computability.DFA SHA-256 d10f9f4a6861662e66eed79ee75ac93ba2f9061879280a9345e201b256b2b0db
-Mathlib SHA-256 ec2ebae65e09998f9c4c34a5529c4e9b764e859b5db1277946bfe7b7fa99f36b
-Rows compared 13602190
-Byte-identical rows 13602187
-Row 72286, name 7470, lambda 63833, tail._@.Bridge.3577063738._hygCtx._hyg.{270,272}
-Row 72338, name 7471, lambda 63829, h._@.Bridge.3577063738._hygCtx._hyg.{277,279}
-Row 72517, name 7472, lambda 63817, h._@.Bridge.3577063738._hygCtx._hyg.{332,334}
-Only the numeric suffixes of three generated lambda binder names differ.
-The declaration, expression, and universe rows agree byte for byte.

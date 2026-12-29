@@ -1,6 +1,10 @@
-import GSH.Follow.Route
-import GSH.Follow.Piece
-import GSH.Later.Input
+module
+
+public import GSH.Follow.Route
+public import GSH.Follow.Piece
+public import GSH.Later.Input
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow
@@ -80,7 +84,7 @@ theorem report (delay : s.δ+200*s.R≤n) (ok : F.highOK S t (j+n)) (thin : rad�
     have k := h.item delay ok thin (r:=r-j) (by omega) b q cap₀ stride
     rw [show j+(r-j)=r by omega] at k
     rw [k]
-  rw [Survey.Reading.report,Survey.Reading.report,dif_neg a,dif_neg (h.absence late a)]
+  rw [Survey.Reading.report,Survey.Reading.report,dite_eq_right a,dite_eq_right (h.absence late a)]
 
 theorem scan (delay : s.δ+200*s.R≤n) (ok : F.highOK S t (j+n)) (E₀ : Terminal.Early γ C₀) :
     Startup.scan F E₀ t (j+n)=Startup.scan F E₀ u (j'+n) := by

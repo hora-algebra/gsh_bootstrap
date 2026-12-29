@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelLetters
+module
+
+public import GSH.Mixed.Geom.PanelLetters
+
+@[expose] public section
 
 /-!
 When the short exterior of an active raw support is unchanged,

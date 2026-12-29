@@ -1,4 +1,8 @@
-import GSH.Trials
+module
+
+public import GSH.Trials
+
+@[expose] public section
 
 /-!
 Chapter 4. The elementary observation behind the trial recursions is

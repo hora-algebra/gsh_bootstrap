@@ -1,4 +1,9 @@
-import GSH.Mixed.AlignedNext
+module
+
+public import GSH.Mixed.AlignedNext
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -47,11 +52,17 @@ inductive Accounted (J : Dispatching F) (E : Ledger F)
     RegisterState α M V D₀ b Aux g.d →
     Journal α M (Record D₀ M V b Aux) g.d →
     Incidence.Program α M V D₀ b Aux g.d → Prop where
-  | idle {S w t} : S.Quiet J E t (t.length+1) → v=attach w t → Accounted J E v S w t
-  | ending {S w t i j d₀} : S.Due J E t i j d₀ → d₀.plan.mode=Pay.Mode.terminalV →
+  | idle {S : RegisterState α M V D₀ b Aux g.d} {w : Journal α M (Record D₀ M V b Aux) g.d}
+      {t : Incidence.Program α M V D₀ b Aux g.d} :
+      S.Quiet J E t (t.length+1) → v=attach w t → Accounted J E v S w t
+  | ending {S : RegisterState α M V D₀ b Aux g.d} {w : Journal α M (Record D₀ M V b Aux) g.d}
+      {t : Incidence.Program α M V D₀ b Aux g.d} {i j : Nat} {d₀ : Bid p M V} :
+      S.Due J E t i j d₀ → d₀.plan.mode=Pay.Mode.terminalV →
       v=attach w t → Accounted J E v S w t
 
-  | step {S w t i j d₀} : S.Due J E t i j d₀ → d₀.plan.mode≠Pay.Mode.terminalV →
+  | step {S : RegisterState α M V D₀ b Aux g.d} {w : Journal α M (Record D₀ M V b Aux) g.d}
+      {t : Incidence.Program α M V D₀ b Aux g.d} {i j : Nat} {d₀ : Bid p M V} :
+      S.Due J E t i j d₀ → d₀.plan.mode≠Pay.Mode.terminalV →
       Accounted J E v (S.advance F t j d₀.plan) (actual w (t.take j) d₀.plan) (t.drop j) →
       Accounted J E v S w t
 

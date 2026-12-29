@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EastAim
-import GSH.Mixed.Geom.EastLow
+module
+
+public import GSH.Mixed.Geom.EastAim
+public import GSH.Mixed.Geom.EastLow
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

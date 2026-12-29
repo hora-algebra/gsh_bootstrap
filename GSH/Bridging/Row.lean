@@ -1,4 +1,8 @@
-import GSH.Bridging.Question
+module
+
+public import GSH.Bridging.Question
+
+@[expose] public section
 
 /-! A single row is prepared before the choice among possible cut
 positions. Every positive choice uses the same original maximal run. -/

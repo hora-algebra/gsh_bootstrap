@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EastUpper
-import GSH.Mixed.Geom.BroadFlight
+module
+
+public import GSH.Mixed.Geom.EastUpper
+public import GSH.Mixed.Geom.BroadFlight
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Bidding

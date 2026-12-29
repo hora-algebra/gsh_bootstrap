@@ -1,5 +1,9 @@
-import GSH.Intervals.Stable
-import GSH.Activity.Displacements
+module
+
+public import GSH.Intervals.Stable
+public import GSH.Activity.Displacements
+
+@[expose] public section
 
 /-! Bounded data for one possible source of an arithmetic
 test. The actual number of copies is absent. The two signed

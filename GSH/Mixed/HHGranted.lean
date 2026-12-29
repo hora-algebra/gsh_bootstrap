@@ -1,4 +1,8 @@
-import GSH.Mixed.HHInvoice
+module
+
+public import GSH.Mixed.HHInvoice
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

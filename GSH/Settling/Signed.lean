@@ -1,4 +1,8 @@
-import GSH.Settling.Weak
+module
+
+public import GSH.Settling.Weak
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

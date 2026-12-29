@@ -1,6 +1,10 @@
-import GSH.PortTarget.Slide
-import GSH.Mixed.Geom.EastMarker
-import GSH.EqualEnd.Suffix
+module
+
+public import GSH.PortTarget.Slide
+public import GSH.Mixed.Geom.EastMarker
+public import GSH.EqualEnd.Suffix
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Founding.Sample
+module
+
+public import GSH.Founding.Sample
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

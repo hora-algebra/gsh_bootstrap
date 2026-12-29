@@ -1,4 +1,8 @@
-import GSH.PortBasis.Stop
+module
+
+public import GSH.PortBasis.Stop
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -45,14 +49,14 @@ variable (e : Posting J E S x y i q j m₀ v₀ v₁)
 include e
 
 theorem terminal (laws : Laws T) (term : m₀.mode=Pay.Mode.terminalV) :
-    S.resume J E x y v₀=v₁ := by rw [e.event.entered laws e.after,if_pos term]
+    S.resume J E x y v₀=v₁ := by rw [e.event.entered laws e.after,ite_eq_left term]
 
 theorem ordinary (laws : Laws T) (ord : m₀.mode≠Pay.Mode.terminalV) :
     FirstGap (x++y) j ∧ Alive (F.changed (S.script (x++y))) q ∧
       Arrived J E (S.advance F (x++y) j m₀) ((x++y).drop j) ∧
       S.resume J E x y v₀=(S.advance F (x++y) j m₀).value J E ((x++y).drop j) v₁ := by
   have u := e.event.1.ordinary ord
-  exact ⟨u.1,e.place ▸ u.2.2,e.live.paid e.event ord,by rw [e.event.entered laws e.after,if_neg ord]⟩
+  exact ⟨u.1,e.place ▸ u.2.2,e.live.paid e.event ord,by rw [e.event.entered laws e.after,ite_eq_right ord]⟩
 
 end Posting
 

@@ -1,4 +1,9 @@
-import GSH.Mixed.HHStored
+module
+
+public import GSH.Mixed.HHStored
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -67,7 +72,7 @@ theorem Queue.trial.read (b : Frontier E w q)
       rwa [E.plain slot]
     refine ⟨_,past,early,.inr ⟨role,rfl,allow,use⟩,span,.inl lt,before,?_,m,seat,
       fun x => (f ((Dossier.slot_kind _).mp (role.trans x))).2,?_,sign⟩
-    · rwa [Notice.sender,if_neg knd]
+    · rwa [Notice.sender,ite_eq_right knd]
     intro vis a c p own first last yes
     have hi : block (F.changed w) i≤block (F.changed w) q :=
       (F.changed w).label_mono (Nat.le_of_lt time)
@@ -82,7 +87,7 @@ theorem Queue.trial.read (b : Frontier E w q)
   have pos : x₀≤q := before
   refine ⟨x₀,past,early,.inl ⟨old,rfl,rfl,rfl,d⟩,Nat.le_refl _,
     (Nat.lt_or_eq_of_le pos).imp id (fun z => ⟨z,old⟩),before,?_,?_,seat,?_,?_,sign⟩
-  · rwa [Notice.sender,if_pos old]
+  · rwa [Notice.sender,ite_eq_left old]
   · rw [←same];exact source.2.1
   · rw [old];simp
   · intro no;rw [old] at no;contradiction

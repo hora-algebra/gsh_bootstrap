@@ -1,4 +1,8 @@
-import GSH.Inscription.Calm
+module
+
+public import GSH.Inscription.Calm
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

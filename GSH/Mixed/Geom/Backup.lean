@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.AgeDrift
+module
+
+public import GSH.Mixed.Geom.AgeDrift
+
+@[expose] public section
 
 /-! Authorization of an entire unshifted replacement band.
 The age chosen in the ordinary veto is not the age used for

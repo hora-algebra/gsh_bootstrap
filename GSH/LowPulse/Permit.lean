@@ -1,4 +1,8 @@
-import GSH.LowPulse.Extremes
+module
+
+public import GSH.LowPulse.Extremes
+
+@[expose] public section
 
 /-!
 Side predicates for the supplementary panels. Their blocks

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestUnique
+module
+
+public import GSH.Mixed.Geom.WestUnique
+
+@[expose] public section
 
 /-! A single threshold and period for the arithmetic part of
 the old-site test. Neither depends on the age clock. -/

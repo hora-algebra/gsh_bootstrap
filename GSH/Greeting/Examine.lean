@@ -1,4 +1,8 @@
-import GSH.Greeting.Reach
+module
+
+public import GSH.Greeting.Reach
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,8 @@
-import GSH.CountSupply.Selection
+module
+
+public import GSH.CountSupply.Selection
+
+@[expose] public section
 
 /-!
 The independent post-core choices are issued on every

@@ -1,5 +1,9 @@
-import GSH.Realm.Quiet
-import GSH.Ages.Raw
+module
+
+public import GSH.Realm.Quiet
+public import GSH.Ages.Raw
+
+@[expose] public section
 
 /-!
 Low agreements use ordinary copies as physical ages. The

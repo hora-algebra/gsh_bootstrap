@@ -1,4 +1,8 @@
-import GSH.Service.Offset
+module
+
+public import GSH.Service.Offset
+
+@[expose] public section
 
 /-!
 Left-only exposures. The closing gap is the key, regardless

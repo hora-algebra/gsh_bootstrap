@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Presence
+module
+
+public import GSH.Mixed.Geom.Presence
+
+@[expose] public section
 
 /-! Forced breaks of nonempty supports. The tests are simultaneous.
 At a true end the formal marker alone is sufficient. -/
@@ -44,7 +48,7 @@ theorem Active.no_continuation (h : Active t x) (lo : 3*d ≤ n)
   have extra : bridge T a t x :=
     ⟨h,p,pos,small,raw.inside (by omega) (Nat.le_refl _)⟩
   have u := c.unmarked x (by omega) (by omega)
-  rw [signal,if_pos extra] at u
+  rw [signal,ite_eq_left extra] at u
   contradiction
 
 theorem Active.failure (h : Active t x) (ok : WellFormed L t)

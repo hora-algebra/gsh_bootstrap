@@ -1,4 +1,9 @@
-import GSH.Mixed.Shots
+module
+
+public import GSH.Mixed.Shots
+
+@[expose] public section
+
 /-!
 Construction of a page request. The action and its bounded
 history are obtained at the actual target. Maturity never
@@ -73,7 +78,7 @@ theorem requested (v : (S.request F w AA m x i).valid) :
   unfold request at v ⊢
   split at v
   · next yes =>
-    rw [dif_pos yes]
+    rw [dite_eq_left yes]
     exact ⟨_,yes.choose_spec,v⟩
   exact (AA.inert v).elim
 

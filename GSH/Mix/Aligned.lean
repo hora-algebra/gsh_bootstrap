@@ -1,5 +1,9 @@
-import GSH.Mix.Runs
-import GSH.Mix.Microscopic
+module
+
+public import GSH.Mix.Runs
+public import GSH.Mix.Microscopic
+
+@[expose] public section
 
 /-!
 The marked phase choices of §11.2. In the large-period case both

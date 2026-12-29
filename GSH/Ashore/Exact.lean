@@ -1,4 +1,8 @@
-import GSH.Stitch.Phase
+module
+
+public import GSH.Stitch.Phase
+
+@[expose] public section
 
 /-!
 A mathematical right report prescribes the physical copy
@@ -40,7 +44,7 @@ theorem retain (x : F.Ready K u p) (y : G.Ready K v q)
       K.trim (F.plan K u p).n≤(F.plan K u p).n-(F.plan K u p).w :=
     ⟨flag,trim.symm ▸ bound⟩
   apply Fin.ext
-  rw [displacement_eq x,Plan.v,if_pos check]
+  rw [displacement_eq x,Plan.v,ite_eq_left check]
   change F.count R-(F.count R-K.trim (F.count R))=_
   omega
 

@@ -1,4 +1,8 @@
-import GSH.High.Late
+module
+
+public import GSH.High.Late
+
+@[expose] public section
 
 /-!
 At an A trial, every matching origin gives a genuine replay in
@@ -33,7 +37,7 @@ theorem early_range (b₀ : Track Z h u b) (y₀ : F.band c y) (ce : c.late=fals
     y≤(b i).raw+q.C-q.rho ∧ y≤(b (i+1)).rep ∧ cap q u+61*q.d≤y+30*F.N := by
   have : y<(F.lev i).M+(F.lev (i+1)).T+F.a := by
     by_cases eq : c.h.val=i
-    · simp only [Frame.band,ce,Bool.false_eq_true,if_false,eq] at y₀
+    · simp only [Frame.band,ce,Bool.false_eq_true,ite_false,eq] at y₀
       have := F.level (i:=i) (by omega)
       omega
     have := F.band_width y₀
@@ -55,7 +59,7 @@ theorem early_run (b₀ : Track Z h u b)
     (caps : EqualCaps F c.h.val t u x y) (same : Aligned f h x y 0 (30*F.N)) :
     (process Z f t).Run (rebase b (x-y)) c.h.val n := by
   have margin : -F.a≤x-y ∧ x-y≤F.a := by
-    simp only [Frame.band,ce,Bool.false_eq_true,if_false] at x₀ y₀
+    simp only [Frame.band,ce,Bool.false_eq_true,ite_false] at x₀ y₀
     omega
   have all (i : Nat) (li : c.h.val≤i) (hi : i<n) :
       ((process Z f t).band i).Reads

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Displace
+module
+
+public import GSH.Mixed.Geom.Displace
+
+@[expose] public section
 
 /-! Surjectivity on the retained tape and exact coordinates at every
 real port and every gap in a deleted turn. -/

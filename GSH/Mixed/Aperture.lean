@@ -1,4 +1,9 @@
-import GSH.Mixed.Limited
+module
+
+public import GSH.Mixed.Limited
+
+@[expose] public section
+
 /-!
 Equal central apertures up to an actual elapsed bound. This uses
 all compulsory age entries, including age zero at a just-shortened
@@ -86,7 +91,7 @@ theorem elapsed_at (j : Nat) :
   exact h.pair.age (Nat.le_refl _) (bounds S₁.past t j).1
 
 theorem span_le (j : Nat) : S₁.span F t j≤S.span F (x++t) (x.length+j) := by
-  rw [span,span,capElapsed,capElapsed,if_pos h.valid,if_pos h.ok,←h.elapsed_at]
+  rw [span,span,capElapsed,capElapsed,ite_eq_left h.valid,ite_eq_left h.ok,←h.elapsed_at]
   have g : block (F.changed (S.script (x++t))) S.first≤
       block (F.changed (S.script (x++t))) S₁.first := (F.changed _).label_mono h.after
   unfold elapsed
@@ -96,8 +101,8 @@ theorem shared (j : Nat) : Pay.Tape.Shared (S₁.span F t j)
     (S.uncut F (x++t) (x.length+j)) (S₁.uncut F t j) := by
   intro m low
   have a := Nat.lt_of_lt_of_le low (h.span_le j)
-  rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,if_pos low,if_pos a,h.pos]
-  rw [span,capElapsed,if_pos h.valid] at low
+  rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,ite_eq_left low,ite_eq_left a,h.pos]
+  rw [span,capElapsed,ite_eq_left h.valid] at low
   apply h.pair.newAt (bounds _ _ _).1
   rw [h.pair.age (Nat.le_refl _) (bounds _ _ _).1]
   exact Nat.lt_of_lt_of_le low (Nat.min_le_right _ _)
@@ -113,7 +118,7 @@ theorem aperture_same (bound : z₀.mode.width p.L≤S₁.span F t j) :
 theorem span_pos (late : S₁.first<S₁.position t j) :
     0<S₁.span F t j ∧ 0<S.span F (x++t) (x.length+j) := by
   suffices e : 0<S₁.span F t j from ⟨e,Nat.lt_of_lt_of_le e (h.span_le j)⟩
-  rw [span,capElapsed,if_pos h.valid]
+  rw [span,capElapsed,ite_eq_left h.valid]
   exact Nat.le_min.mpr ⟨Nat.lt_trans p.L.age p.L.window,elapsed_pos late⟩
 
 end Passage

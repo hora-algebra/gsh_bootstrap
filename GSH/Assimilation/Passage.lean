@@ -1,5 +1,9 @@
-import GSH.Assimilation.Tail
-import GSH.Service.Signs
+module
+
+public import GSH.Assimilation.Tail
+public import GSH.Service.Signs
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Assimilation
@@ -83,7 +87,7 @@ def total (F : Almanac T R s C L Y) (t : Tape A M Y g.d) (i : Nat) :=
 theorem issued (ok : F.highOK S t i) (B₀ : Board K H Y g.d) :
     F.steady S B₀ t i=S.issued (B₀.calls t i) (fromGap R.letter t i) (F.zeta t i)
       (elapsed F t i) (total F t i) := by
-  rw [Almanac.steady,Almanac.highData,if_pos ok,Option.getD_some,Almanac.compute]
+  rw [Almanac.steady,Almanac.highData,ite_eq_left ok,Option.getD_some,Almanac.compute]
   exact S.inspect_real _ _ ok.2.2.1 (F.inside ok.1 ok.2.2.2.1)
 
 end

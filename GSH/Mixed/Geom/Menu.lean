@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Angular
+module
+
+public import GSH.Mixed.Geom.Angular
+
+@[expose] public section
 
 /-!
 An explicit finite enumeration of the sites and of the visible
@@ -75,7 +79,7 @@ theorem menu_prefix (P : Line) (δ a : Nat) (lo : n≤P.bound) :
 theorem Visible.item (h : P.Measured δ g) (initial : P.site a) (v : P.Visible δ a x) :
     (P.menu δ a)[P.slot δ a x-1]? = some x := by
   obtain ⟨r,e⟩ := P.menu_prefix δ a (show x+1≤P.bound from v.live)
-  rw [e,menu_step,if_pos v,List.append_assoc,slot,Nat.add_sub_cancel,
+  rw [e,menu_step,ite_eq_left v,List.append_assoc,slot,Nat.add_sub_cancel,
     ←v.count h initial (Nat.le_refl x),List.getElem?_append_right (Nat.le_refl _),
     Nat.sub_self]
   rfl

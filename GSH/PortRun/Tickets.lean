@@ -1,7 +1,11 @@
-import GSH.PortScale.Resolved
-import GSH.Founding.Bulletins
-import GSH.Mixed.VComplete
-import GSH.PortBridge.Price
+module
+
+public import GSH.PortScale.Resolved
+public import GSH.Founding.Bulletins
+public import GSH.Mixed.VComplete
+public import GSH.PortBridge.Price
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

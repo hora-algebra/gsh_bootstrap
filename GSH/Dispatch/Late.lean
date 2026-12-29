@@ -1,4 +1,8 @@
-import GSH.Dispatch.Real
+module
+
+public import GSH.Dispatch.Real
+
+@[expose] public section
 
 /-!
 The same conclusion in the late ordinary family. Offsets

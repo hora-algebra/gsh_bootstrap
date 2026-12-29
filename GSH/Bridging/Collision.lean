@@ -1,4 +1,8 @@
-import GSH.Bridging.Across
+module
+
+public import GSH.Bridging.Across
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Bridging

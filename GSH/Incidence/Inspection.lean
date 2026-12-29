@@ -1,4 +1,8 @@
-import GSH.Incidence.Extension
+module
+
+public import GSH.Incidence.Extension
+
+@[expose] public section
 
 /-!
 Regularity of the whole response table for all scalar inputs

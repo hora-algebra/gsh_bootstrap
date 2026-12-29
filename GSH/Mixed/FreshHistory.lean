@@ -1,5 +1,10 @@
-import GSH.Mixed.InsertPast
-import GSH.Mixed.References
+module
+
+public import GSH.Mixed.InsertPast
+public import GSH.Mixed.References
+
+@[expose] public section
+
 /-!
 After a true general payment the rewritten path has a known
 history. In the fallback case the old path is tag-free for at
@@ -42,7 +47,7 @@ theorem Granted.new_window (h : S.Granted J E t i j d₀)
     let l := (S.advance F t j d₀.plan).script (t.drop j)
     KnownWindow (F.line (erase l)) (F.changed l) p.hist (S.position t j) := by
   dsimp only
-  rw [advance_full,script,advance,Mandate.entered,if_pos gen]
+  rw [advance_full,script,advance,Mandate.entered,ite_eq_left gen]
   by_cases done : F.rewriteable S.past d₀.plan.history.recent (t.take j) (t.drop j)
   · obtain ⟨a,b,c,e,z⟩ := done
     have u := z.journey
@@ -51,7 +56,7 @@ theorem Granted.new_window (h : S.Granted J E t i j d₀)
   have ok := h.real_target gen
   have ext := h.extended ok (w:=S.past) ⟨rfl,.inl rfl⟩ gen
   rw [F.rebuild_no done,Almanac.changed]
-  rw [actual,if_pos gen] at ext
+  rw [actual,ite_eq_left gen] at ext
   dsimp only [script]
   rw [←ext.same]
   apply KnownWindow.at_insert (P:=F.line (erase (S.script t))) (r:=S.position t (i-1)) lower ext (h.ordinary ok).2.2

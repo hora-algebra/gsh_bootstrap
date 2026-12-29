@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SignedTests
+module
+
+public import GSH.Mixed.Geom.SignedTests
+
+@[expose] public section
 
 /-! An unresolved crossing input can change ordered steps near
 the seam, but cannot change a single literal past letter. -/

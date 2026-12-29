@@ -1,4 +1,8 @@
-import GSH.Stitch.Onset
+module
+
+public import GSH.Stitch.Onset
+
+@[expose] public section
 
 /-!
 A same-tag low contact is certified for any two independent

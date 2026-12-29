@@ -1,4 +1,8 @@
-import GSH.CountSupply.Bodies
+module
+
+public import GSH.CountSupply.Bodies
+
+@[expose] public section
 
 /-!
 Availability of low agreements with all prescribed data.
@@ -47,7 +51,7 @@ theorem capRule (s : M.Selected n v₀ r t α β) (wide : 200≤M.s.theta n)
   rw [s.data,s.plan.cap,upper]
   unfold Marks.farAt at h
   unfold Marks.first
-  rw [if_neg (by simp at h;exact Int.not_lt_of_ge h),Int.max_eq_right (by omega)]
+  rw [ite_eq_right (by simp at h;exact Int.not_lt_of_ge h),Int.max_eq_right (by omega)]
 
 theorem Issued.low (v : M.Issued n (.inl (d,e)) r t α β x₀ y₀)
     (wide : 200≤M.s.theta n) :

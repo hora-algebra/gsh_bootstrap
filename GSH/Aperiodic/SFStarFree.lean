@@ -1,6 +1,10 @@
-import GSH.Aperiodic.SFLocal
-import GSH.Aperiodic.Necessity
-import GSH.Reduction
+module
+
+public import GSH.Aperiodic.SFLocal
+public import GSH.Aperiodic.Necessity
+public import GSH.Reduction
+
+@[expose] public section
 
 /-!
 The syntactic monoid of a regular language is finite because equality
@@ -27,7 +31,7 @@ abbrev Syntactic := Quotient (context L)
 
 def point (u : Word A) : Syntactic L := Quotient.mk (context L) u
 
-private theorem respects {u v w t : Word A}
+theorem syntacticPairProductRespects {u v w t : Word A}
     (h : (context L).r u w) (k : (context L).r v t) :
     point L (u ++ v) = point L (w ++ t) := by
   apply Quotient.sound
@@ -38,7 +42,7 @@ private theorem respects {u v w t : Word A}
   exact a.trans b
 
 def product : Syntactic L → Syntactic L → Syntactic L :=
-  Quotient.lift₂ (fun u v => point L (u ++ v)) (fun _ _ _ _ => respects L)
+  Quotient.lift₂ (fun u v => point L (u ++ v)) (fun _ _ _ _ => syntacticPairProductRespects L)
 
 def syntacticMonoid : Monoid (Syntactic L) where
   one := point L []
@@ -97,7 +101,7 @@ theorem finite (h : Regular L) : Listed (Syntactic L) := by
   have representative (u : Word A) : effect C (repr (effect C u)) = effect C u := by
     have yes : ∃ w, effect C w = effect C u := ⟨u, rfl⟩
     dsimp only [repr]
-    rw [dif_pos yes]
+    rw [dite_eq_left yes]
     exact yes.choose_spec
   refine ⟨fs.map (fun f => point C.lang (repr f)), ?_⟩
   intro m

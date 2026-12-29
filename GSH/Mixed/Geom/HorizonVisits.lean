@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.HorizonSlots
+module
+
+public import GSH.Mixed.Geom.HorizonSlots
+
+@[expose] public section
+
 /-! Every prior visit used by a far open port is strictly past
 the two records under comparison. Its undisturbed arrival can
 be read directly from the unspent path. -/

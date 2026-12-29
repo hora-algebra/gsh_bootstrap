@@ -1,5 +1,9 @@
-import GSH.CountClock.Single
-import GSH.Ages.Single
+module
+
+public import GSH.CountClock.Single
+public import GSH.Ages.Single
+
+@[expose] public section
 
 /-!
 A short high edge is compatible with any ordinary, extra

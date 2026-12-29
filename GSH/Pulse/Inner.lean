@@ -1,4 +1,8 @@
-import GSH.Pulse.Arms
+module
+
+public import GSH.Pulse.Arms
+
+@[expose] public section
 
 /-!
 The small-period inner family of §15.1 is built before actual cap

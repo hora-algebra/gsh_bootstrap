@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReceiveView
+module
+
+public import GSH.Mixed.Geom.ReceiveView
+
+@[expose] public section
 
 /-! Replacing an earlier history, up to the first seal. If the
 new segment has any late observations then its remaining text

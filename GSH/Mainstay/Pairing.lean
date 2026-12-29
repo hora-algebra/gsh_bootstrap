@@ -1,4 +1,8 @@
-import GSH.Mainstay.Physical
+module
+
+public import GSH.Mainstay.Physical
+
+@[expose] public section
 
 /-!
 A paired observation at a physical low arm consists of its

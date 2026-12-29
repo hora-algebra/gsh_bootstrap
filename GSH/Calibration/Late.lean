@@ -1,4 +1,8 @@
-import GSH.Calibration.Order
+module
+
+public import GSH.Calibration.Order
+
+@[expose] public section
 
 /-!
 Dependent form of the observer calibration. All choices made

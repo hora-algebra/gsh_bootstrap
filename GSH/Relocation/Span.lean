@@ -1,6 +1,11 @@
-import GSH.Relocation.Carries
-import GSH.Relocation.LowAfter
-import GSH.Relocation.HighAfter
+module
+
+public import GSH.Relocation.Carries
+public import GSH.Relocation.LowAfter
+public import GSH.Relocation.HighAfter
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

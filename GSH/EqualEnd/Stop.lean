@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Addresses
+module
+
+public import GSH.EqualEnd.Addresses
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

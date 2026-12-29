@@ -1,4 +1,9 @@
-import GSH.Mixed.TraceRank
+module
+
+public import GSH.Mixed.TraceRank
+
+@[expose] public section
+
 /-!
 An interval of m visits with one possibly shortened edge. The
 hinge can be the last visit, which also covers an ordinary run.

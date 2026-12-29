@@ -1,4 +1,8 @@
-import GSH.Dispatch.Instructions
+module
+
+public import GSH.Dispatch.Instructions
+
+@[expose] public section
 
 /-!
 A selected sender can always complete the ordinary step. The

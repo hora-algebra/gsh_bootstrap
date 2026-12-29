@@ -1,5 +1,9 @@
-import GSH.Meetings.Clean
-import GSH.Inscription.Signal
+module
+
+public import GSH.Meetings.Clean
+public import GSH.Inscription.Signal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

@@ -1,4 +1,8 @@
-import GSH.Remains.Scope
+module
+
+public import GSH.Remains.Scope
+
+@[expose] public section
 
 /-! Simultaneous decision in the small-retained case. -/
 set_option autoImplicit false

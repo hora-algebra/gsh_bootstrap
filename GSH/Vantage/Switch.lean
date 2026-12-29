@@ -1,4 +1,8 @@
-import GSH.Vantage.Pairing
+module
+
+public import GSH.Vantage.Pairing
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

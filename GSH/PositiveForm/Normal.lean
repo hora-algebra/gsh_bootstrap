@@ -1,5 +1,9 @@
-import GSH.PositiveForm.Expressions
-import GSH.Whole.Reduction
+module
+
+public import GSH.PositiveForm.Expressions
+public import GSH.Whole.Reduction
+
+@[expose] public section
 
 /-!
 Every graph in one bounded system uses the same finite dictionary. Recovery

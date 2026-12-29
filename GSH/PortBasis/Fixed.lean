@@ -1,4 +1,8 @@
-import GSH.PortBasis.Moving
+module
+
+public import GSH.PortBasis.Moving
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

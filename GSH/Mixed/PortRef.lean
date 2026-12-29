@@ -1,5 +1,10 @@
-import GSH.Mixed.SpotRead
-import GSH.Incidence.Compare
+module
+
+public import GSH.Mixed.SpotRead
+public import GSH.Incidence.Compare
+
+@[expose] public section
+
 /-!
 One nonempty declaration in the actual record alphabet.
 Unlike declarations are paired across the full intervening

@@ -1,4 +1,8 @@
-import GSH.Departing.Prefix
+module
+
+public import GSH.Departing.Prefix
+
+@[expose] public section
 
 /-! All three physical right cases have one of two forms at
 the cut. A periodic right must advertise its exact small necklace

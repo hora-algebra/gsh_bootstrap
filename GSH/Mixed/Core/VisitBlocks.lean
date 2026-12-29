@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.SharedRanks
+module
+
+public import GSH.Mixed.Core.SharedRanks
+
+@[expose] public section
 
 /-!
 Block labels of the actual uninterrupted orbit in §18.1.

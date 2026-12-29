@@ -1,5 +1,9 @@
-import GSH.Delivery.Permit
-import GSH.Correspond.Fast
+module
+
+public import GSH.Delivery.Permit
+public import GSH.Correspond.Fast
+
+@[expose] public section
 
 /-! Data attached to one particular positive offer, including its
 two clock arms. The command and the code are fixed before either

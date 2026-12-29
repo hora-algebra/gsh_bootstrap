@@ -1,4 +1,9 @@
-import GSH.Mixed.Inspection
+module
+
+public import GSH.Mixed.Inspection
+
+@[expose] public section
+
 /-!
 The challenge tests involve no election simulation, even in
 the presence of weak comparisons against a paired port.

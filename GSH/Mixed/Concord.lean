@@ -1,4 +1,9 @@
-import GSH.Mixed.Review
+module
+
+public import GSH.Mixed.Review
+
+@[expose] public section
+
 /-!
 The old owner has no incoming column that needs to be transported.
 -/

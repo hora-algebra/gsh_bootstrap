@@ -1,4 +1,8 @@
-import GSH.Service.Exposure
+module
+
+public import GSH.Service.Exposure
+
+@[expose] public section
 
 /-! The data at a low output use a finite number of displacements.
 The letter gap of the output itself can be arbitrarily large. -/
@@ -28,6 +32,8 @@ theorem u_marked : Marked (F.uData S) := by
     if ∃ a, x=some a ∧ PortData.allowed a then (r x).bind (East.read S) else none)).congr
   intro t i
   simp only [uData,uTest,read,uDisplacement]
+  by_cases allowed : ∃ a, closedAt (L:=L) t i=some a ∧ PortData.allowed a <;>
+    simp only [allowed,ite_true,ite_false]
 
 theorem closed_known (h : m.Known L t) (l : 0<L) :
     closedAt (L:=L) t m.output=some m.data := by
@@ -41,8 +47,8 @@ theorem data_known (h : m.Known L t) (ok : PortData.allowed m.data)
     (lo : 0≤m.saved.atU m.right) (hi : m.saved.atU m.right≤headAt t) :
     F.uData S t m.output=East.read S (F.seam t (m.saved.atU m.right).toNat) := by
   have l : uTest (L:=L) t m.output := ⟨_,closed_known h F.length_pos,ok⟩
-  rw [uData,if_pos l,displace_known h F.length_pos,Marked.relative,
-    ←m.representative,if_pos ⟨lo,hi⟩]
+  rw [uData,ite_eq_left l,displace_known h F.length_pos,Marked.relative,
+    ←m.representative,ite_eq_left ⟨lo,hi⟩]
   rfl
 
 theorem data_possible (h : F.uData S t i≠none) :

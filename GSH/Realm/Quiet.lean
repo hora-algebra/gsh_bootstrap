@@ -1,4 +1,8 @@
-import GSH.Realm.Chart
+module
+
+public import GSH.Realm.Chart
+
+@[expose] public section
 
 /-!
 Every high right receiver tests all possible signed short

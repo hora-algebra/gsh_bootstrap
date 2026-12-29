@@ -1,5 +1,9 @@
-import GSH.Wake.Berth
-import GSH.Incidence.Record
+module
+
+public import GSH.Wake.Berth
+public import GSH.Incidence.Record
+
+@[expose] public section
 
 /-! Abstract bilateral tickets for the count controller. Neither
 field tests the completion of the actual padded word. -/

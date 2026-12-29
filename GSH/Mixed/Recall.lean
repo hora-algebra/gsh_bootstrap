@@ -1,4 +1,8 @@
-import GSH.Mixed.Free
+module
+
+public import GSH.Mixed.Free
+
+@[expose] public section
 
 /-!
 Recreating a paying issue at a proposed arrival. The new issue

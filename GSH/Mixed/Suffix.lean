@@ -1,4 +1,9 @@
-import GSH.Mixed.Positions
+module
+
+public import GSH.Mixed.Positions
+
+@[expose] public section
+
 /-!
 Any marked test of the symbolic history can be lifted to a
 symbol cut of the unused suffix. The read is uniform in past

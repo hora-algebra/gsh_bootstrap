@@ -1,4 +1,9 @@
-import GSH.Mixed.Archive
+module
+
+public import GSH.Mixed.Archive
+
+@[expose] public section
+
 /-!
 Proof of the causal simulation by the first possible arrival
 on two competing continuations. When the words themselves
@@ -86,7 +91,7 @@ theorem some (share : G.Shared) (test : G.Proof A) {l : I} {r : GSH.Pay.Answer K
   obtain ⟨v,f⟩ := newStart pair.right good regular (Desk.index other) pair.second
   rw [test pair.left x y pair.first pair.positive,test pair.right x z pair.second pair.positive,
     Desk.site,Desk.site,hit,other]
-  simp only [Desk.event,ordinary,regular,if_false]
+  simp only [Desk.event,ordinary,regular,ite_false]
   exact ⟨amount,.inr ⟨_,_,rfl,rfl,.inr ⟨_,_,_,pair.diff,u,v,e,f,B.begin _,B.begin _⟩⟩⟩
 
 end Both

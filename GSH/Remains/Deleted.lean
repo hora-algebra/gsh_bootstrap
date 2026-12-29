@@ -1,5 +1,9 @@
-import GSH.Remains.Consistent
-import GSH.Mixed.Geom.Spelling
+module
+
+public import GSH.Remains.Consistent
+public import GSH.Mixed.Geom.Spelling
+
+@[expose] public section
 
 /-! When the two copies of the frame include product stamps,
 their deleted powers both exceed the transient and consist

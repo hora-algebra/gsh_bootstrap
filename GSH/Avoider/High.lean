@@ -1,5 +1,9 @@
-import GSH.Avoider.Offers
-import GSH.High.Thin
+module
+
+public import GSH.Avoider.Offers
+public import GSH.High.Thin
+
+@[expose] public section
 
 /-! A literal low-period interval of length d*m contains m
 consecutive copies of one of the forbidden nonempty words. -/

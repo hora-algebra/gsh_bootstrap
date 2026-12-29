@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Cost
+module
+
+public import GSH.Mixed.Core.Cost
+
+@[expose] public section
 
 /-!
 Actual count/rank naming and residuals for Section 21,

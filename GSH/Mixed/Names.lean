@@ -1,5 +1,10 @@
-import GSH.Mixed.Recount
-import GSH.Mixed.CountOnly
+module
+
+public import GSH.Mixed.Recount
+public import GSH.Mixed.CountOnly
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

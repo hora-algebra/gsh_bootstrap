@@ -1,4 +1,8 @@
-import GSH.PortLists.ArchiveWitness
+module
+
+public import GSH.PortLists.ArchiveWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

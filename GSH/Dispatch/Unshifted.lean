@@ -1,4 +1,8 @@
-import GSH.Dispatch.Width
+module
+
+public import GSH.Dispatch.Width
+
+@[expose] public section
 
 /-!
 Small unshifted extras. One extra field can be filled after

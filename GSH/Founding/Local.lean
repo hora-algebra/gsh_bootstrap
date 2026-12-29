@@ -1,5 +1,10 @@
-import GSH.Founding.Staged
-import GSH.Mixed.HHInput
+module
+
+public import GSH.Founding.Staged
+public import GSH.Mixed.HHInput
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

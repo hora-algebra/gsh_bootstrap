@@ -1,4 +1,9 @@
-import GSH.Mixed.Forecasts
+module
+
+public import GSH.Mixed.Forecasts
+
+@[expose] public section
+
 /-!
 Chapter 25, pending orders. The five observations of an
 earlier candidate consist of its data at issuance, its

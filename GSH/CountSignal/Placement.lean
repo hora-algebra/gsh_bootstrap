@@ -1,4 +1,8 @@
-import GSH.CountSignal.Agreement
+module
+
+public import GSH.CountSignal.Agreement
+
+@[expose] public section
 
 /-!
 Writing the actual placement as a nominal position plus its

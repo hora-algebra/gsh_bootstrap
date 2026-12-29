@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.Chapter
+module
+
+public import GSH.Mixed.Geom.Chapter
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold
@@ -80,7 +85,6 @@ theorem episode (pos : 0<L) (early : n<i) (known : a₁.Known L t₀)
     exact h
   have spell : Z++(cutSeal Q).1=Z++d.pre++d.frame.emit++PortFront.remaining d.frame v₀ := by
     refine (congrArg (fun w => Z++(cutSeal w).1) d.eq).trans ?_
-    dsimp only
     rw [List.append_assoc d.pre,Tape.clear none]
     change Z++(d.pre++(cutSeal (d.frame.emit++v₀)).1)=_
     rw [PortFront.first_seal]

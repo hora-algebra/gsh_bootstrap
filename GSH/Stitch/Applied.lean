@@ -1,4 +1,8 @@
-import GSH.Stitch.Reach
+module
+
+public import GSH.Stitch.Reach
+
+@[expose] public section
 
 /-!
 A genuine receipt sees the continuation of the projection

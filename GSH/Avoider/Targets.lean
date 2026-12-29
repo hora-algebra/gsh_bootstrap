@@ -1,4 +1,8 @@
-import GSH.Avoider.Default
+module
+
+public import GSH.Avoider.Default
+
+@[expose] public section
 
 /-!
 Choosing a packet. The rank is zero-based. All naming tests below

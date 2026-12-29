@@ -1,4 +1,8 @@
-import GSH.Mixed.HHBooks
+module
+
+public import GSH.Mixed.HHBooks
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

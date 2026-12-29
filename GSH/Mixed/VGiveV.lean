@@ -1,4 +1,9 @@
-import GSH.Mixed.VGiveH
+module
+
+public import GSH.Mixed.VGiveH
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -59,7 +64,7 @@ theorem via_low (rank : name.rank=none)
   let packet := Register.emit Content.target (.inl (place,letter))
   have read : Pay.Tape.lookup p.L (S.aperture F t h (relay name row (Parent p age letter price)))
       age.val=some packet := by
-    rw [Pay.Tape.lookup,if_pos ⟨visible,age.isLt⟩];exact seen
+    rw [Pay.Tape.lookup,ite_eq_left ⟨visible,age.isLt⟩];exact seen
   apply via_accept (child:=.v packet age.val goal)
   · simp only [relay,VName.goal,rank]
     rfl
@@ -70,7 +75,7 @@ theorem via_low (rank : name.rank=none)
   · subst row
     simp only [Mandate.propose,packet,Register.emit,Content.target,relay,via,
       Parent,requested,Mandate.installation,paid]
-    rw [if_pos (by simp)]
+    rw [ite_eq_left (by simp)]
     
 
 end Dossier

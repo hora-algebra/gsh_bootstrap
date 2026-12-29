@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Sparse
+module
+
+public import GSH.Mixed.Geom.Sparse
+
+@[expose] public section
 
 /-! The 400Q₀ suffix restriction applies to literal overlaps,
 even if the larger period has not yet been aligned on one arm. -/

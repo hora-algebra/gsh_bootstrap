@@ -1,4 +1,8 @@
-import GSH.Mixed.PacketListed
+module
+
+public import GSH.Mixed.PacketListed
+
+@[expose] public section
 
 /-!
 A finite right scan, along with the complete transformation made

@@ -1,5 +1,9 @@
-import GSH.Mix.Digits
-import GSH.Mix.Patterns
+module
+
+public import GSH.Mix.Digits
+public import GSH.Mix.Patterns
+
+@[expose] public section
 
 /-!
 Constructive filtering coordinates for §2.6. Each coordinate stores at
@@ -81,8 +85,8 @@ theorem support {l : List (Row F B C)} {x : A} (h : q.lookup x l≠.blank) :
   | nil => exact False.elim (h rfl)
   | cons t ts ih =>
     by_cases test : q.matchesRow t x
-    · exact ⟨t,by simp,test,by rw [lookup,if_pos test]⟩
-    rw [lookup,if_neg test] at h ⊢
+    · exact ⟨t,by simp,test,by rw [lookup,ite_eq_left test]⟩
+    rw [lookup,ite_eq_right test] at h ⊢
     obtain ⟨a,ha,u,v⟩ := ih h
     exact ⟨a,by simp [ha],u,v⟩
 
@@ -137,19 +141,19 @@ theorem build {pool : List A} {W : List Λ}
     · intro y yp hy
       rcases List.mem_cons.mp hy with eq | mem
       · subst y
-        rw [lookup,if_pos match_x]
+        rw [lookup,ite_eq_left match_x]
       · have no : ¬q.matchesRow t y := fun h => fresh ((match_only y yp h) ▸ mem)
-        rw [lookup,if_neg no]
+        rw [lookup,ite_eq_right no]
         exact assigned y yp mem
     · intro y yp no
       have miss : ¬q.matchesRow t y := fun h => no (List.mem_cons.mpr
         (Or.inl (match_only y yp h)))
-      rw [lookup,if_neg miss]
+      rw [lookup,ite_eq_right miss]
       exact blank y yp (fun h => no (List.mem_cons.mpr (Or.inr h)))
     · intro y h
       have miss : ¬q.matchesRow t y := fun a => h.2 x (by simp)
         (bo _ h.1 a.2.2) a.2.1
-      rw [lookup,if_neg miss]
+      rw [lookup,ite_eq_right miss]
       exact beyond y ⟨h.1,fun z hz => h.2 z (by simp [hz])⟩
 
 /-- Simultaneously prescribe a mask on at most fourteen tags, reserve

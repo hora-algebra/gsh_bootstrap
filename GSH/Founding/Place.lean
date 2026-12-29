@@ -1,6 +1,11 @@
-import GSH.Founding.Delay
-import GSH.PortScale.Sizes
-import GSH.Cinder.Refinement
+module
+
+public import GSH.Founding.Delay
+public import GSH.PortScale.Sizes
+public import GSH.Cinder.Refinement
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

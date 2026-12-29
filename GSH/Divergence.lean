@@ -1,4 +1,8 @@
-import GSH.Scan
+module
+
+public import GSH.Scan
+
+@[expose] public section
 
 /-!
 The set of stopping indices is fixed *before* choosing any trial.

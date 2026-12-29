@@ -1,4 +1,8 @@
-import GSH.PortBridge.Manifest
+module
+
+public import GSH.PortBridge.Manifest
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,6 +1,10 @@
-import GSH.Meetings.Roles
-import GSH.Mixed.Geom.WestSame
-import GSH.Mixed.Geom.SmoothSpot
+module
+
+public import GSH.Meetings.Roles
+public import GSH.Mixed.Geom.WestSame
+public import GSH.Mixed.Geom.SmoothSpot
+
+@[expose] public section
 
 /-! At a high site a split pair must terminate at the very first subsequent
 active declaration. All data for the earlier member are on the original

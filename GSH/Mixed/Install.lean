@@ -1,4 +1,9 @@
-import GSH.Mixed.After
+module
+
+public import GSH.Mixed.After
+
+@[expose] public section
+
 /-!
 External assignments can reinstate a prefix within an episode.
 This version of the argument requires local one-step tests only on

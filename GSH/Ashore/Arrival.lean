@@ -1,5 +1,9 @@
-import GSH.Ashore.Restored
-import GSH.Ashore.Restart
+module
+
+public import GSH.Ashore.Restored
+public import GSH.Ashore.Restart
+
+@[expose] public section
 
 /-!
 The external state has the exact semantics of a low receiver.

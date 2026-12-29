@@ -1,4 +1,8 @@
-import GSH.Avoider.Resolve
+module
+
+public import GSH.Avoider.Resolve
+
+@[expose] public section
 
 /-!
 Two separated bands suffice for an outgoing probe. The second

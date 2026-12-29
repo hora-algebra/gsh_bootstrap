@@ -1,4 +1,9 @@
-import GSH.Mixed.BookletShared
+module
+
+public import GSH.Mixed.BookletShared
+
+@[expose] public section
+
 /-!
 The cache alphabet at the start of an episode. Its finite
 code stores the actual early packet at each readable age.
@@ -45,14 +50,14 @@ theorem writes (r : Register L K) : Faithful f L (reveal f r) := by
 theorem clear (L : Limits) : Faithful f L (fun _ => none) := by
   intro _ _ k;contradiction
 
-theorem recall (h : Faithful f L B) : reveal f (capture L B)=B := by
+theorem «recall» (h : Faithful f L B) : reveal f (capture L B)=B := by
   funext a
   unfold reveal capture
   cases e : B a with
   | none => split <;> simp [e]
   | some packet =>
     obtain ⟨eq,lo⟩ := h e
-    rw [dif_pos lo]
+    rw [dite_eq_left lo]
     cases packet
     simp_all only [Option.map_some,emit]
 

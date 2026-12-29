@@ -1,4 +1,8 @@
-import GSH.Ages.Opposite
+module
+
+public import GSH.Ages.Opposite
+
+@[expose] public section
 
 /-!
 The exposed ages in a genuine single incidence never make

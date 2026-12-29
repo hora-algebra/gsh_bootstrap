@@ -1,4 +1,8 @@
-import GSH.Bidding.RawSlot
+module
+
+public import GSH.Bidding.RawSlot
+
+@[expose] public section
 
 /-! Fix the entire collection of raw alternatives on the
 protected part before selecting any high position. A zone may
@@ -45,7 +49,7 @@ theorem Filed.real (e : J.Filed a c) : J.book.actual (index a c) := ⟨(a,c),e,r
 
 theorem Filed.read (e : J.Filed a c) : J.book.goal (index a c)=(a.item c).goal := by
   have k : J.has (index a c) := e.real
-  simp only [book,dif_pos k]
+  simp only [book,dite_eq_left k]
   obtain ⟨f,y⟩ := k.choose_spec
   obtain ⟨l,r⟩ := f.1.unique e.1 J.large y
   rw [l,r]

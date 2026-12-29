@@ -1,5 +1,9 @@
-import GSH.Voucher.Physical
-import GSH.Mixed.Geom.Relabel
+module
+
+public import GSH.Voucher.Physical
+public import GSH.Mixed.Geom.Relabel
+
+@[expose] public section
 
 /-!
 Deleting the external state leaves the original projected

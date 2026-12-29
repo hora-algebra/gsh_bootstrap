@@ -1,4 +1,8 @@
-import GSH.CountClock.Offer
+module
+
+public import GSH.CountClock.Offer
+
+@[expose] public section
 
 /-!
 Arithmetic of an actual encounter. There is no positivity

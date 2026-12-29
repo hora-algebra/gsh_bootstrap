@@ -1,5 +1,9 @@
-import GSH.Ordinary.Order
-import GSH.Multiple.Dispatch
+module
+
+public import GSH.Ordinary.Order
+public import GSH.Multiple.Dispatch
+
+@[expose] public section
 
 /-!
 Uniform carry estimates for signed variable left contributions.

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HeadTrace
+module
+
+public import GSH.Mixed.Geom.HeadTrace
+
+@[expose] public section
 
 /-! Apparent same-phase continuation (12.6). All pads then
 belong to the left support, and there are no pads at all for

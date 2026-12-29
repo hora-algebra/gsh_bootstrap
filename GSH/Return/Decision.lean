@@ -1,4 +1,8 @@
-import GSH.Return.Confirm
+module
+
+public import GSH.Return.Confirm
+
+@[expose] public section
 
 /-! Numerical decision on a clean, unmarked physical high agreement. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Vantage.Frames
+module
+
+public import GSH.Vantage.Frames
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -68,6 +72,7 @@ theorem two_differences (grid : Valid period span screen) (p : 0<d)
 theorem allowance (C₀ : Equipment S D L.Q) :
     300*G.D≤300*(C₀.guard.W S.B).stride := by
   have s : G.D≤(C₀.guard.W S.B).stride := by
+    change G.D ≤ G.D*G.Φ
     simpa only [Int.mul_one] using Int.mul_le_mul_of_nonneg_left
       (show 1≤G.Φ by have := G.fp;omega) (Int.le_of_lt G.pos)
   omega

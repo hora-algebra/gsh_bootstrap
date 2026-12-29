@@ -1,4 +1,8 @@
-import GSH.Assimilation.Letters
+module
+
+public import GSH.Assimilation.Letters
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Assimilation

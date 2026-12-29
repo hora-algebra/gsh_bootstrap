@@ -1,5 +1,9 @@
-import GSH.Later.Route
-import GSH.Later.Frame
+module
+
+public import GSH.Later.Route
+public import GSH.Later.Frame
+
+@[expose] public section
 
 /-! Translation of all terminal calls on a common late suffix. -/
 set_option autoImplicit false
@@ -68,7 +72,7 @@ theorem report (delay : 12*s.δ≤n) (thin : rad≤50000000*s.R)
     have k := h.item delay thin (r:=r-j) (by omega) b q cap₀ stride
     rw [show j+(r-j)=r by omega] at k
     rw [k]
-  rw [Survey.Reading.report,Survey.Reading.report,dif_neg a,dif_neg (h.absence late a)]
+  rw [Survey.Reading.report,Survey.Reading.report,dite_eq_right a,dite_eq_right (h.absence late a)]
 
 theorem scan (delay : 12*s.δ≤n) (E₀ : Terminal.Early γ C₀) :
     Startup.scan F E₀ t (j+n)=Startup.scan F E₀ u (j'+n) := by

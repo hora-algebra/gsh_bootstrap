@@ -1,4 +1,8 @@
-import GSH.Stages.Assembly
+module
+
+public import GSH.Stages.Assembly
+
+@[expose] public section
 
 /-!
 Expose an unfiltered local reading and the ordered bits of

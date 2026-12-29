@@ -1,5 +1,9 @@
-import GSH.Follow.Trim
-import GSH.Later.After
+module
+
+public import GSH.Follow.Trim
+public import GSH.Later.After
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

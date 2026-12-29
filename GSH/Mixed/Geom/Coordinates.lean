@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Projection
+module
+
+public import GSH.Mixed.Geom.Projection
+
+@[expose] public section
 
 /-! Exact retained positions and displacements by deleted turns. -/
 set_option autoImplicit false

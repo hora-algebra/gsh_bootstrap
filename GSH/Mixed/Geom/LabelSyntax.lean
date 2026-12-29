@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelChart
+module
+
+public import GSH.Mixed.Geom.LabelChart
+
+@[expose] public section
 
 /-! A true cut can be recovered on every assigned wire whose
 unassigned projection has the cut. The recovery uses ordered

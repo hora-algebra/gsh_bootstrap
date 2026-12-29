@@ -1,5 +1,9 @@
-import GSH.Panes.Base
-import GSH.Counter.Install
+module
+
+public import GSH.Panes.Base
+public import GSH.Counter.Install
+
+@[expose] public section
 
 /-! Integer signs, reserve budget, and the associated predicates. -/
 set_option autoImplicit false
@@ -40,7 +44,7 @@ theorem dec_sum (l : p.book.L i x) (w : p.book.Q i y) :
   exact p.cells.read (p.ok l w)
 
 theorem zero : p.enc (fun _ => 0)=0 := by
-  simpa [Block.side] using p.cells.endpoints false
+  exact p.cells.endpoints false
 
 theorem zeros : p.dec 0=(fun _ => 0) := by
   conv => lhs;rw [←p.zero]

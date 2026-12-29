@@ -1,6 +1,11 @@
-import GSH.Relocation.Translated
-import GSH.Settling.Span
-import GSH.Later.Agreement
+module
+
+public import GSH.Relocation.Translated
+public import GSH.Settling.Span
+public import GSH.Later.Agreement
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

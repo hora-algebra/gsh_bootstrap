@@ -1,4 +1,8 @@
-import GSH.CountClock.Arms
+module
+
+public import GSH.CountClock.Arms
+
+@[expose] public section
 
 /-!
 Matching the two unilateral witnesses over every genuine

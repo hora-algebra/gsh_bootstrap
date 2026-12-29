@@ -1,4 +1,8 @@
-import GSH.BitPattern
+module
+
+public import GSH.BitPattern
+
+@[expose] public section
 
 /-!
 Tag data before constructing any layer. A single ternary form of the

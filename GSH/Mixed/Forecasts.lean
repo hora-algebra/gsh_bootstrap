@@ -1,4 +1,9 @@
-import GSH.Mixed.HorizonHH
+module
+
+public import GSH.Mixed.HorizonHH
+
+@[expose] public section
+
 /-!
 Transfer the ordinary questions addressed to the past. An
 artificially provided row participates under exactly the same

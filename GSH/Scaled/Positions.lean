@@ -1,4 +1,8 @@
-import GSH.Scaled.Codes
+module
+
+public import GSH.Scaled.Codes
+
+@[expose] public section
 
 /-!
 Bounds for the physical letter index, including an arbitrary signed
@@ -53,7 +57,7 @@ theorem in_A (h : Nat) (d : Signed (R.width 0) x) (gg : Signed R.Q g)
   have e : Signed (R.a.w 0) (R.D*R.Q*x+R.offset g α) := by
     unfold Signed at *
     omega
-  rw [cut_eq,virtual,Ordinary.Scale.unit,Int.one_mul,Int.add_assoc]
+  rw [cut_eq,virtual,Ordinary.Scale.unit,Int.one_mul,Int.add_assoc,Ordinary.Scale.bias]
   simpa only [Ordinary.Scale.moveA,Ordinary.Scale.unit,Int.one_mul] using R.a.bandA h e
 
 theorem in_P (j h : Nat) (d : Signed (R.width (j+1)) x) (_gg : Signed R.Q g)

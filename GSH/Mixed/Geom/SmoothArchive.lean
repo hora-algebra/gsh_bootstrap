@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothMessages
+module
+
+public import GSH.Mixed.Geom.SmoothMessages
+
+@[expose] public section
+
 /-! The archive table uses high forecasts and every raw port.
 A still provisional low opening can therefore be included. -/
 set_option autoImplicit false

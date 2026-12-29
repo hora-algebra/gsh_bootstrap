@@ -1,7 +1,11 @@
-import GSH.Mixed.HHPurse
-import GSH.Mixed.HHInput
-import GSH.Mixed.VMargin
-import GSH.Mixed.VComplete
+module
+
+public import GSH.Mixed.HHPurse
+public import GSH.Mixed.HHInput
+public import GSH.Mixed.VMargin
+public import GSH.Mixed.VComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

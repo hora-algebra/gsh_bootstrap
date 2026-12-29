@@ -1,4 +1,8 @@
-import GSH.PortLists.Subsequent
+module
+
+public import GSH.PortLists.Subsequent
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -35,14 +39,14 @@ include e
 theorem elapsed_at_target (ord : d.plan.mode≠Pay.Mode.terminalV) : 0<S.span F t j := by
   have y : S.first<S.position t j := Nat.lt_of_le_of_lt
     (bounds S.past t k).1 (e.reach.ord (e.plan ▸ ord)).2.2.1
-  rw [span,capElapsed,if_pos e.toPortIssue.valid]
+  rw [span,capElapsed,ite_eq_left e.toPortIssue.valid]
   exact Nat.lt_min.mpr ⟨Nat.lt_trans p.L.age p.L.window,elapsed_pos y⟩
 
 theorem low_plan (right : c.kind.right) :
     d.plan=.low c.saved.right.packet.plan 0 c.saved.right.packet.plan.goal := by
   rw [e.plan]
   have x := e.low
-  rw [J.low_own e.opening,if_pos right] at x
+  rw [J.low_own e.opening,ite_eq_left right] at x
   split at x
   · contradiction
   rw [Almanac.askV,billV] at x

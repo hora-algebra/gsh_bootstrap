@@ -1,5 +1,10 @@
-import GSH.Mixed.OrbitPaid
-import GSH.Mixed.RealChoice
+module
+
+public import GSH.Mixed.OrbitPaid
+public import GSH.Mixed.RealChoice
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

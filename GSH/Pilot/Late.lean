@@ -1,4 +1,8 @@
-import GSH.Pilot.Active
+module
+
+public import GSH.Pilot.Active
+
+@[expose] public section
 
 /-!
 After the coarse guard has been frozen, choose a single fine

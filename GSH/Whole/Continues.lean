@@ -1,4 +1,8 @@
-import GSH.Whole.Switch
+module
+
+public import GSH.Whole.Switch
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Whole

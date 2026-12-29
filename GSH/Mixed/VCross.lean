@@ -1,4 +1,9 @@
-import GSH.Mixed.VScalars
+module
+
+public import GSH.Mixed.VScalars
+
+@[expose] public section
+
 /-! A receipt through a different history. Only the common post
 and appointment are fixed before the actual recipient is known. -/
 set_option autoImplicit false

@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerWeak
+module
+
+public import GSH.Mixed.SpeakerWeak
+
+@[expose] public section
+
 /-! Passage of the ordinary forward vote to letter coordinates,
 including the exempted high in the final comparison block. -/
 set_option autoImplicit false

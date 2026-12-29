@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Orders
-import GSH.Mixed.Core.Count
+module
+
+public import GSH.Mixed.Core.Orders
+public import GSH.Mixed.Core.Count
+
+@[expose] public section
 
 /-!
 Survival charges and the physical veto in §22.4. Indices are actual
@@ -185,12 +189,15 @@ theorem loss_bound (a n : Nat) :
   intro x y l o r p q
   exact B.thin p q o (by omega)
 
+set_option maxHeartbeats 2000000 in
 theorem veto_sparse (a n : Nat) (long : width B.limit ≤ n) :
     50 * cnt B.Lost a n ≤ n := by
   have spare := B.limit.slack
   have mul : (2*B.limit.a+B.limit.c+3)*100 ≤ width B.limit := by
-    unfold width; omega
-  have pos : 0 < width B.limit := by unfold width; omega
+    unfold width
+    apply (Nat.le_div_iff_mul_le (by decide : 0 < 4)).2
+    omega
+  have pos : 0 < width B.limit := by omega
   apply Nat.le_of_mul_le_mul_left _ pos
   calc
     _ = width B.limit * cnt B.Lost a n * 50 := by

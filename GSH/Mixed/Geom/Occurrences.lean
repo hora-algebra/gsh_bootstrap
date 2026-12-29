@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Outputs
+module
+
+public import GSH.Mixed.Geom.Outputs
+
+@[expose] public section
 
 /-! Output spacing and exact positions, including the suffix
 against which the next-delimiter truncation is performed. -/

@@ -1,4 +1,8 @@
-import GSH.Across.Turning
+module
+
+public import GSH.Across.Turning
+
+@[expose] public section
 
 /-! The full positive instance, including the right age and the
 actual amount of padding between its two arms. -/

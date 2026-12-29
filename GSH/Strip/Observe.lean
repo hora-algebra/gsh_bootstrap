@@ -1,4 +1,8 @@
-import GSH.Strip.Locate
+module
+
+public import GSH.Strip.Locate
+
+@[expose] public section
 
 /-! Interpreting a near reading in the literal coordinates,
 including the arrival-side convention for stamps. -/
@@ -31,7 +35,7 @@ theorem MarkedAt.unique (a : MarkedAt T R t i r)
   omega
 
 theorem seen_at (bound : k≤n) : (pocket F n t i).seen k=Tape.observed T R t (i+k) := by
-  simp only [pocket,rawWindow,restrict,if_pos (show -(n:Int)≤k ∧ (k:Int)≤n by omega),
+  simp only [pocket,rawWindow,restrict,ite_eq_left (show -(n:Int)≤k ∧ (k:Int)≤n by omega),
     ←Int.natCast_add,Int.toNat_natCast]
 
 theorem near_iff {l : Fin (len+1)} (wide : len≤n) :
@@ -56,7 +60,7 @@ theorem near_no (wide : len≤n) (off : Geom.Unmarked (Tape.observed T R t) i (i
 theorem bare_at (wide : k≤n) (live : i+k≤headAt t) :
     (pocket F n t i).bare k=F.seam t (i+k) := by
   rw [pocket_bare _ (by omega) (by omega),←Int.natCast_add,bare,
-    if_pos (Int.ofNat_le.mpr live)]
+    ite_eq_left (Int.ofNat_le.mpr live)]
   rfl
 
 end

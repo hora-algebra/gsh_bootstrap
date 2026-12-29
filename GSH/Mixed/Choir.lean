@@ -1,4 +1,9 @@
-import GSH.Mixed.BoundSigns
+module
+
+public import GSH.Mixed.BoundSigns
+
+@[expose] public section
+
 /-!
 The additional controls are phrased using actual raw low rows.
 The active column determines whether a discharged arm can

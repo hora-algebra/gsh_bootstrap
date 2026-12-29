@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastCost
+module
+
+public import GSH.Mixed.Geom.EastCost
+
+@[expose] public section
 
 /-! The first-site anchor and all visible-site probes translate
 as physical readings even if the cut histories disagree. -/

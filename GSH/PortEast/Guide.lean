@@ -1,5 +1,9 @@
-import GSH.PortWest.Upstream
-import GSH.Mixed.Equipped
+module
+
+public import GSH.PortWest.Upstream
+public import GSH.Mixed.Equipped
+
+@[expose] public section
 
 /-! Transfer of future tests after the output. The common suffix
 anchor may start slightly later, or earlier by a long pure interval. -/

@@ -1,4 +1,9 @@
-import GSH.Mixed.ReadPost
+module
+
+public import GSH.Mixed.ReadPost
+
+@[expose] public section
+
 /-!
 Recall of a real visit, including age zero at the current
 arrival. Strict positivity of elapsed time prevents a tie at
@@ -84,7 +89,7 @@ theorem Progression.at_age {δ : Nat}
       (fun g z => (¬g ∧ m=0) ∨ (g ∧ z.1 ∧ z.2=m))) And).iff
   intro t i j l _
   by_cases g : good t
-  · simp only [AtAge,capElapsed,g,if_true,true_and,
+  · simp only [AtAge,capElapsed,g,ite_true,true_and,
       show ¬i<j ↔ i=j by omega,show ∀ k, min (m+1) k=m ↔ k=m by intros;omega]
   simp only [g,false_and]
 

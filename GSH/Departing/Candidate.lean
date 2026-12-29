@@ -1,4 +1,8 @@
-import GSH.Departing.Contrast
+module
+
+public import GSH.Departing.Contrast
+
+@[expose] public section
 
 /-! The actual position of a large-period terminal is on the
 bounded candidate list, including a change to another large period. -/

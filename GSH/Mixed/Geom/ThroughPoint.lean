@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.DayData
-import GSH.Mixed.Geom.RenewWinner
+module
+
+public import GSH.Mixed.Geom.DayData
+public import GSH.Mixed.Geom.RenewWinner
+
+@[expose] public section
 
 /-! Disclose every subsequent high response through the receipt.
 There is no last-block restriction here. The extra charged margin
@@ -122,7 +126,7 @@ theorem steady (prompt : F.Prompt S G)
     Alive (F.line t) i ∧ F.steady S G t i=F.steady S G u i := by
   rcases e.alive (S:=S) early yes with ⟨live,ready⟩|⟨live,x,y⟩
   · exact ⟨live,ready.same_steady prompt⟩
-  exact ⟨live,by simp only [Almanac.steady,Almanac.highData,x,y,if_false]⟩
+  exact ⟨live,by simp only [Almanac.steady,Almanac.highData,x,y,ite_false]⟩
 
 end ThroughPoint
 end

@@ -1,5 +1,9 @@
-import GSH.Ashore.Policy
-import GSH.Ashore.Actual
+module
+
+public import GSH.Ashore.Policy
+public import GSH.Ashore.Actual
+
+@[expose] public section
 
 /-!
 At every low trial an offer can carry its actual entering

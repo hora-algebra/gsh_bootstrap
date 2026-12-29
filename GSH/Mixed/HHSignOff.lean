@@ -1,4 +1,8 @@
-import GSH.Mixed.HHFinalSign
+module
+
+public import GSH.Mixed.HHFinalSign
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

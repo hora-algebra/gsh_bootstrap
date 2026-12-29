@@ -1,5 +1,10 @@
-import GSH.Mixed.FreeLate
-import GSH.Mixed.CurrentCache
+module
+
+public import GSH.Mixed.FreeLate
+public import GSH.Mixed.CurrentCache
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -60,7 +65,7 @@ theorem Enrolled.clean (h : Enrolled J E S w t)
       exact Nat.not_le_of_gt after (Nat.le_trans a lim)
 
     have same : (S.advance F t j d.plan).script (t.drop j)=S.script t := by
-      simp only [script,advance,Mandate.entered,if_neg gen,attach,
+      simp only [script,advance,Mandate.entered,ite_eq_right gen,attach,
         List.append_assoc,←plain_add,List.take_append_drop]
     rw [same]
     exact ih (fun i e h => past _ e ((k _).mpr (.inl h)))

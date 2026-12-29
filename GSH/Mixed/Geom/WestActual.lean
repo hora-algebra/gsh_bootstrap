@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WestPeriod
-import GSH.Mixed.Geom.ReceivingRamp
+module
+
+public import GSH.Mixed.Geom.WestPeriod
+public import GSH.Mixed.Geom.ReceivingRamp
+
+@[expose] public section
 
 /-! Recovery of a physical short-source claim, including a
 positive displacement on a different preceding template. Only

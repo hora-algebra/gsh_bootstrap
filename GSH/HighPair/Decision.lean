@@ -1,4 +1,8 @@
-import GSH.Departing.Direct
+module
+
+public import GSH.Departing.Direct
+
+@[expose] public section
 
 /-! A direct answer specifies the effect and points to the
 site chosen on the right side. -/

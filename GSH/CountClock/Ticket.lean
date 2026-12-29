@@ -1,4 +1,8 @@
-import GSH.CountClock.Plan
+module
+
+public import GSH.CountClock.Plan
+
+@[expose] public section
 
 /-!
 All information in Ticket is finite before either reporting

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.Firm
-import GSH.Mixed.Geom.ReviewLow
-import GSH.Remains.Assembly
+module
+
+public import GSH.Mixed.Geom.Firm
+public import GSH.Mixed.Geom.ReviewLow
+public import GSH.Remains.Assembly
+
+@[expose] public section
 
 /-!
 Two physical low right readings have the same suffix at

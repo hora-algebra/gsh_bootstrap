@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Contacts
+module
+
+public import GSH.Mixed.Geom.Contacts
+
+@[expose] public section
 
 /-! Literal protected strips: any sufficiently long absence
 of the microscopic marker would force a forbidden raw power.

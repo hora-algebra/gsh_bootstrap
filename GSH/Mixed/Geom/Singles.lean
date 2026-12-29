@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HighSpelling
+module
+
+public import GSH.Mixed.Geom.HighSpelling
+
+@[expose] public section
 
 /-! Single-incidence endpoints. An exposed age prevents the
 entering port from passing the physical seam, even with no pad

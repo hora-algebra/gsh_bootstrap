@@ -1,5 +1,9 @@
-import GSH.Dispatch.Checkpoint
-import GSH.Mixed.Geom.Angular
+module
+
+public import GSH.Dispatch.Checkpoint
+public import GSH.Mixed.Geom.Angular
+
+@[expose] public section
 
 /-!
 A single clearance bit for a whole set of possible positions.

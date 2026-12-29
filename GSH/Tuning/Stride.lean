@@ -1,4 +1,8 @@
-import GSH.Tuning.Coarse
+module
+
+public import GSH.Tuning.Coarse
+
+@[expose] public section
 
 /-! The physical stride is tuned before the guard and the upper stages. -/
 set_option autoImplicit false

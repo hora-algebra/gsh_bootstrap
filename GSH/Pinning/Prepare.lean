@@ -1,4 +1,8 @@
-import GSH.Pinning.Calibration
+module
+
+public import GSH.Pinning.Calibration
+
+@[expose] public section
 
 /-!
 All fields which can affect a late ordinary offset are available
@@ -44,9 +48,9 @@ theorem prepare (z : Int) (r : Role n) (j : P.J) (b : P.B) (u : Int) :
     refine ⟨⟨w,0,⟨Int.le_refl _,P.seed.qp B.first⟩,?_⟩⟩
     rintro t ⟨a,h,d,u0,s,_⟩
     have i := (B.is_inner t).mpr a
-    rw [guard,if_pos i,below]
+    rw [guard,ite_eq_left i,below]
     apply guardCover _ _ _ ok
-    rw [protection,dif_pos i,h,d,s]
+    rw [protection,dite_eq_left i,h,d,s]
     exact live _
   · let A := P.policy.ordinary B.first r j b
     let X := guarded A P.fp B.pos (u%P.Φ)
@@ -57,15 +61,15 @@ theorem prepare (z : Int) (r : Role n) (j : P.J) (b : P.B) (u : Int) :
     rintro t ⟨a,k,l,d,_,p⟩
     have i : t.1≠inner n := fun h => e (a.symm.trans ((B.is_inner t).mp h))
     have eq : B.below t=X := by
-      rw [below,protection,dif_neg i,a,k,l,d]
-    rw [guard,if_neg i,eq,p e]
+      rw [below,protection,dite_eq_right i,a,k,l,d]
+    rw [guard,ite_eq_right i,eq,p e]
     exact ⟨g,h,⟨lo,rfl⟩,hi,sum⟩
 
 namespace Draft
 variable {B} {z : Int} {r : Role n} {j : P.J} {b : P.B} {u : Int}
     (D : B.Draft z r j b u)
 
-def guardSlot : Config.slice (P.seed.orderAt (stage r) (past B.G.part (stage r))) :=
+noncomputable def guardSlot : Config.slice (P.seed.orderAt (stage r) (past B.G.part (stage r))) :=
   if h : 0<(stage r).val then
     Config.ofDigit (x:=D.value)
       (q:=P.seed.orderAt (stage r) (past B.G.part (stage r))) (by
@@ -82,7 +86,7 @@ theorem data_eq (e : r≠.inner) : (D.data.1.val:Int)=D.value := by
     | inner => contradiction
     | ordinary q => cases q with | mk q l => cases l <;> simp [stage,early,late]
     | _ => simp [stage,outer,positive]
-  rw [data,guardSlot,dif_pos p,Config.ofDigit_val]
+  rw [data,guardSlot,dite_eq_left p,Config.ofDigit_val]
 
 def form (e : E) (plan : P.Y.Plan P.d) (tail : Bool) (spare : Fin (P.K+1)) : P.Form :=
   ⟨e,plan,tail,P.residue u,b,D.summary,spare⟩

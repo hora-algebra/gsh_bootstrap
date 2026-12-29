@@ -1,4 +1,8 @@
-import GSH.PortDraw.Net
+module
+
+public import GSH.PortDraw.Net
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

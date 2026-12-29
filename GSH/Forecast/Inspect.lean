@@ -1,4 +1,8 @@
-import GSH.Forecast.Warnings
+module
+
+public import GSH.Forecast.Warnings
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

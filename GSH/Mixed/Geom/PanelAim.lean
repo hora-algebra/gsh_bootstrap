@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.PanelV
-import GSH.Boundary.Right
-import GSH.Vantage.Receiver
-import GSH.Startup.Sweep
+module
+
+public import GSH.Mixed.Geom.PanelV
+public import GSH.Boundary.Right
+public import GSH.Vantage.Receiver
+public import GSH.Startup.Sweep
+
+@[expose] public section
 
 /-! Right-hand designation on the common suffix. The grid reading is
 taken exactly at the seam, although the receiver may have used an angular

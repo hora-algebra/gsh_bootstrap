@@ -1,5 +1,9 @@
-import GSH.PortProbe.Slots
-import GSH.PortProbe.AtEnd
+module
+
+public import GSH.PortProbe.Slots
+public import GSH.PortProbe.AtEnd
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

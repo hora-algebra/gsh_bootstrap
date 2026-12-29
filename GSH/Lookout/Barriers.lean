@@ -1,4 +1,8 @@
-import GSH.Lookout.Bands
+module
+
+public import GSH.Lookout.Bands
+
+@[expose] public section
 
 /-!
 The two further ordinary-right exclusions use literal letters.

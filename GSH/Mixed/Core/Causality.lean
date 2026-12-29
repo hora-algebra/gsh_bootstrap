@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Instant
-import GSH.Mixed.Core.Veto
+module
+
+public import GSH.Mixed.Core.Instant
+public import GSH.Mixed.Core.Veto
+
+@[expose] public section
 
 /-!
 Arbitrary histories. A scan asks the local payment question at each

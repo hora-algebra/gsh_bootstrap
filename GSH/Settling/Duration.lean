@@ -1,4 +1,8 @@
-import GSH.Settling.Span
+module
+
+public import GSH.Settling.Span
+
+@[expose] public section
 
 /-! A high request enters its orbit on the very next visit. A general
 address stops at its orbit reference before the final bounded search. -/

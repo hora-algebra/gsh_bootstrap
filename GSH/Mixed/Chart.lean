@@ -1,4 +1,9 @@
-import GSH.Mixed.Axes
+module
+
+public import GSH.Mixed.Axes
+
+@[expose] public section
+
 /-!
 Symbol-step chronology. An old reminder challenges the present
 episode only through its prescribed remaining lifetime. At all
@@ -50,7 +55,7 @@ def notice (old : Message.Old p) : Nat → Hot.Opening p
 end
 
 theorem beat_ok (ok : permitted L (attach w t)) (i : Nat) :
-    E.beat w t i=block (F.changed (attach w t)) (point w t i) := if_pos ok
+    E.beat w t i=block (F.changed (attach w t)) (point w t i) := ite_eq_left ok
 
 theorem steady (w : Journal α M (Record D₀ M V b Aux) g.d)
     (t : Incidence.Program α M V D₀ b Aux g.d) (h : i≤j) :
@@ -63,7 +68,7 @@ theorem steady (w : Journal α M (Record D₀ M V b Aux) g.d)
 theorem isGap (h : (E.signal w t i).isSlot) : FirstGap t i := by
   by_cases e : FirstGap t i
   · exact e
-  rw [signal,if_neg e] at h
+  rw [signal,ite_eq_right e] at h
   exact False.elim h
 
 theorem settles (k : FirstGap t i) :
@@ -71,7 +76,7 @@ theorem settles (k : FirstGap t i) :
     point w t (E.untilAt w t i)=E.closeAt (attach w t) (point w t i) := by
   obtain ⟨l,b⟩ := bounds w t i
   obtain ⟨m,n⟩ := E.range b
-  rw [untilAt,if_pos k]
+  rw [untilAt,ite_eq_left k]
   exact receives (Nat.le_trans l m) n
 
 theorem reached (w : Journal α M (Record D₀ M V b Aux) g.d)
@@ -89,23 +94,23 @@ theorem straight (h : ¬(E.signal w t i).isSlot) :
   unfold untilAt
   split
   · next k =>
-    rw [signal,if_pos k] at h
+    rw [signal,ite_eq_left k] at h
     rw [E.plain h,local_point _ k]
   rfl
 
 theorem announced (h : (E.signal w t i).isSlot) :
     (E.signal w t i).present := by
   have k := E.isGap h
-  rw [signal,if_pos k] at h ⊢
+  rw [signal,ite_eq_left k] at h ⊢
   exact E.nonempty h
 
 theorem spaced (l : i<j) (a : (E.signal w t i).isSlot)
     (b : (E.signal w t j).isSlot) : E.untilAt w t i<j := by
   have k := E.isGap a
   have h := E.isGap b
-  rw [signal,if_pos k] at a
-  rw [signal,if_pos h] at b
-  rw [untilAt,if_pos k]
+  rw [signal,ite_eq_left k] at a
+  rw [signal,ite_eq_left h] at b
+  rw [untilAt,ite_eq_left k]
   exact local_lt h (E.apart (point_strict w h l) a b)
     (Nat.le_trans (bounds w t i).1 (E.range (bounds w t i).2).1)
 

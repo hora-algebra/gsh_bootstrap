@@ -1,4 +1,8 @@
-import GSH.Incidence.Ordinary
+module
+
+public import GSH.Incidence.Ordinary
+
+@[expose] public section
 
 /-! Weak tests under the same change of origin as ordinary ones. -/
 set_option autoImplicit false
@@ -17,12 +21,12 @@ open Mix.Residues
 variable {δ : Int}
 
 inductive WAt (U : Tables p) (δ : Int) : Back p → Back p → Prop where
-  | single {x y} (a : EqAt U δ x y) : WAt U δ (.single x) (.single y)
-  | right {x y} (a : EqAt U δ x y) (v Z) : WAt U δ (.right x v Z) (.right y v Z)
+  | single {x y : Int} (a : EqAt U δ x y) : WAt U δ (.single x) (.single y)
+  | right {x y : Int} (a : EqAt U δ x y) (v Z) : WAt U δ (.right x v Z) (.right y v Z)
 
 inductive EAt (U : Tables p) (δ : Int) : Ahead p → Ahead p → Prop where
-  | single {x y} (a : EqAt U δ x y) : EAt U δ (.single x) (.single y)
-  | left {x y} (a : EqAt U δ x y) (u) : EAt U δ (.left x u) (.left y u)
+  | single {x y : Int} (a : EqAt U δ x y) : EAt U δ (.single x) (.single y)
+  | left {x y : Int} (a : EqAt U δ x y) (u) : EAt U δ (.left x u) (.left y u)
 
 inductive ItemAt (U : Tables p) (δ : Int) : Target p → Target p → Prop where
   | first {l m x y} (a : EqAt U δ l m) (c : EqAt U δ x y) (u) :

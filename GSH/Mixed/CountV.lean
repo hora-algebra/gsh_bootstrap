@@ -1,4 +1,9 @@
-import GSH.Mixed.USource
+module
+
+public import GSH.Mixed.USource
+
+@[expose] public section
+
 /-!
 The right low order counts from its first actual post, even
 for an unlike pair opening earlier. The dummy at the output
@@ -49,8 +54,8 @@ theorem v_site : Arc F.vSite := by
   simp only [vSite,Nat.add_zero]
   constructor
   · rintro (⟨g,b,rfl⟩|⟨absent,g,rfl⟩)
-    · exact ⟨g,if_pos b⟩
-    refine ⟨g,if_neg (fun bad => ?_)⟩
+    · exact ⟨g,ite_eq_left b⟩
+    refine ⟨g,ite_eq_right (fun bad => ?_)⟩
     apply absent
     have lo : min i (F.line t).bound ≤ (F.line t).pick i := (search _ _ _).lower
     exact ⟨_,by omega,F.inside g bad,g,bad,rfl⟩
@@ -91,8 +96,8 @@ theorem same_post (h : CommonSite F r w v q) (e : i≤q) :
   change (F.line (erase w)).pick i≤q at l
   have a := (h.raw.pick i).eq l
   unfold portPost
-  rw [if_pos (Nat.lt_of_le_of_lt l (show q<(F.line (erase w)).bound from h.here.1)),
-    ←a,if_pos (Nat.lt_of_le_of_lt l (show q<(F.line (erase v)).bound from h.later))]
+  rw [ite_eq_left (Nat.lt_of_le_of_lt l (show q<(F.line (erase w)).bound from h.here.1)),
+    ←a,ite_eq_left (Nat.lt_of_le_of_lt l (show q<(F.line (erase v)).bound from h.later))]
 
 theorem same_arrival (h : CommonSite F r w v q) (x : a.Own c L (erase w))
     (after : r≤a.output)

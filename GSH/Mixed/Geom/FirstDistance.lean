@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Availability
+module
+
+public import GSH.Mixed.Geom.Availability
+
+@[expose] public section
 
 /-! The angular left arm, including a base-band one, has
 ample room before its outer seam. -/

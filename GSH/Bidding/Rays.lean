@@ -1,4 +1,8 @@
-import GSH.Bidding.Range
+module
+
+public import GSH.Bidding.Range
+
+@[expose] public section
 
 /-! Every intervening ordinary visit is visible on the arm
 starting from the physical anchor. Every earlier output is

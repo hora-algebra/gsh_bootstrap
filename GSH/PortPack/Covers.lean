@@ -1,4 +1,8 @@
-import GSH.PortPack.Readings
+module
+
+public import GSH.PortPack.Readings
+
+@[expose] public section
 
 /-! The charged requests suffice for both ordinary and weak tests. -/
 set_option autoImplicit false

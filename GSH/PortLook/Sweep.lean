@@ -1,6 +1,10 @@
-import GSH.PortLook.Posting
-import GSH.PortProbe.Survey
-import GSH.Bulletin.Agreement
+module
+
+public import GSH.PortLook.Posting
+public import GSH.PortProbe.Survey
+public import GSH.Bulletin.Agreement
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

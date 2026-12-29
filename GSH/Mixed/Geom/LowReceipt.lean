@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LowGuard
-import GSH.Voucher.Physical
+module
+
+public import GSH.Mixed.Geom.LowGuard
+public import GSH.Voucher.Physical
+
+@[expose] public section
 
 /-! At a genuine physical low placement the exact selected panel,
 not merely an existential panel at the same coordinate, has the same

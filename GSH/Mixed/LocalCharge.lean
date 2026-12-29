@@ -1,4 +1,9 @@
-import GSH.Mixed.Real
+module
+
+public import GSH.Mixed.Real
+
+@[expose] public section
+
 /-!
 Comparing a single payment opportunity on a restored entry
 without assuming the old trajectory could have chosen the
@@ -15,7 +20,7 @@ theorem Register.exact {L : Limits} (f : K → Goal) (r : Register L K) :
     Register.capture L (Register.reveal f r)=r := by
   funext i
   unfold capture reveal
-  simp only [dif_pos i.isLt,Fin.eta]
+  simp only [dite_eq_left i.isLt,Fin.eta]
   cases r i <;> rfl
 
 namespace Agenda

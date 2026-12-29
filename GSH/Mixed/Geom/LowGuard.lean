@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowProtected
+module
+
+public import GSH.Mixed.Geom.LowProtected
+
+@[expose] public section
 
 /-! Guarded small physical placements have a common whole prefix
 through the displayed output and a long stretch of exposed letters
@@ -54,7 +58,7 @@ theorem protected_low (yes : U.Actual y) (offer : (R.layout w).Offers (.low S))
       Z.Actual y' ∧ U.SamePrefix Z ∧ Protected R U.rest Z.rest 0 (Trial.reach g) := by
   have space : U.run.hi+g.G≤(Trial.low offer placed).front := by
     change U.run.hi+g.G≤Region.need g w.length (.low S)
-    simp only [Region.need,narrow,Bool.false_eq_true,if_false]
+    simp only [Region.need,narrow,Bool.false_eq_true,ite_false]
     omega
   have zone : NoBulky R w U.run.lo (U.run.hi+g.G) := by
     rw [lo,hi]

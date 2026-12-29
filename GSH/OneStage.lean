@@ -1,4 +1,8 @@
-import GSH.Fields
+module
+
+public import GSH.Fields
+
+@[expose] public section
 
 /-!
 The one-stage report on tuples. The only dependencies between components
@@ -23,13 +27,13 @@ theorem combine_unique {S : C → Prop} {a : C} (h : S a) (u : ∀ b, S b → b=
   split
   next e =>
     have eq := u _ e.choose_spec
-    rw [if_pos (fun b k => (u b k).trans eq.symm),eq]
+    rw [ite_eq_left (fun b k => (u b k).trans eq.symm),eq]
   next e => exact False.elim (e ⟨a,h⟩)
 
 theorem combine_empty {S : C → Prop} (h : ∀ a, ¬ S a) (f : Answer C) :
     combine S f = f := by
   unfold combine
-  rw [dif_neg (show ¬ ∃ a, S a from fun ⟨i,e⟩ => h i e)]
+  rw [dite_eq_right (show ¬ ∃ a, S a from fun ⟨i,e⟩ => h i e)]
 
 structure Layout (C D : Type) (δ : Int) (k : Nat) where
   hc : Listed C

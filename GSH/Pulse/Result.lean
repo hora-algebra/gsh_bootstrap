@@ -1,4 +1,8 @@
-import GSH.Pulse.Choose
+module
+
+public import GSH.Pulse.Choose
+
+@[expose] public section
 
 /-!
 The two parts of (17.1c). A result can be used to evaluate a later

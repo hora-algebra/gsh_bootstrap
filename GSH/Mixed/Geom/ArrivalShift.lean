@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalCue
+module
+
+public import GSH.Mixed.Geom.ArrivalCue
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

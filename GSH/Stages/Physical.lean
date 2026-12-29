@@ -1,5 +1,9 @@
-import GSH.Stages.Module
-import GSH.Stages.Select
+module
+
+public import GSH.Stages.Module
+public import GSH.Stages.Select
+
+@[expose] public section
 
 /-!
 The physical coordinates of a single stage. A single reserved digit for

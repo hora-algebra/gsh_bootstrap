@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Revised
+module
+
+public import GSH.Mixed.Geom.Revised
+
+@[expose] public section
 
 /-! A short span reaching identical late data unless an episode
 has already terminated. The two prefixes can have different

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.ArriveLate
-import GSH.Mixed.Geom.ArriveCharge
-import GSH.Joining.Early
+module
+
+public import GSH.Mixed.Geom.ArriveLate
+public import GSH.Mixed.Geom.ArriveCharge
+public import GSH.Joining.Early
+
+@[expose] public section
 
 /-! Landing geometry of a high receipt in a successor segment.
 The receiver may have an unrelated history or several symbols

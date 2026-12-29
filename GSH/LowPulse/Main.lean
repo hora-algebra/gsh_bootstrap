@@ -1,4 +1,8 @@
-import GSH.LowPulse.Watch
+module
+
+public import GSH.LowPulse.Watch
+
+@[expose] public section
 
 /-!
 The exposed two-stage tuple system. The active stage sees

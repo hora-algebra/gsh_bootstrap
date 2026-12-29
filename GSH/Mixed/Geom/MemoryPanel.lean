@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MemoryHigh
+module
+
+public import GSH.Mixed.Geom.MemoryHigh
+
+@[expose] public section
 
 /-! If a guarded completion preserves the low preview, the entire
 ordered calculus through that output is identical, including both

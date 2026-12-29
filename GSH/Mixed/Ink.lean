@@ -1,4 +1,9 @@
-import GSH.Mixed.Taken
+module
+
+public import GSH.Mixed.Taken
+
+@[expose] public section
+
 /-!
 The extra heading of §25, chosen before the late geometric
 parameters. A short raw list is represented by a function giving

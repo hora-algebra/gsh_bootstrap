@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Punctuate
+module
+
+public import GSH.Mixed.Geom.Punctuate
+
+@[expose] public section
 
 /-! A witness, selected on a single tape, of an accessible full
 tail after the initial readout range. -/

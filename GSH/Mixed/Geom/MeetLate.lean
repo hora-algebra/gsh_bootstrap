@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Meet
+module
+
+public import GSH.Mixed.Geom.Meet
+
+@[expose] public section
 
 /-! The end tests needed for a high comparison. One sufficiently
 late payment suffices under equal stop offsets. Without equal stop

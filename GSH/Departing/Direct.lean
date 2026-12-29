@@ -1,4 +1,8 @@
-import GSH.Departing.Candidate
+module
+
+public import GSH.Departing.Candidate
+
+@[expose] public section
 
 /-! At a terminal the command contains the pair of physical
 messages. The location used to find its first site remains within

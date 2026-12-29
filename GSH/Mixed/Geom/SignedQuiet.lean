@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Exposure
+module
+
+public import GSH.Mixed.Geom.Exposure
+
+@[expose] public section
 
 /-! Numerical obligations of an extra right, on exactly the
 long checked phase, against signed short left extensions. -/

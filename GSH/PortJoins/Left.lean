@@ -1,4 +1,8 @@
-import GSH.PortJoins.Measure
+module
+
+public import GSH.PortJoins.Measure
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture
@@ -125,7 +129,7 @@ theorem oneLH (pads : Iter (R₂).pad z₁) (view : Trial.East R₂ ticket.trial
   have reveal := h.toHigh s f b ticket.offer.winner.arms (HighGate.badge ticket).2 view span link
   have quay := mount.quay A₀.space span reveal
   rw [measure strong ready mature mount.length_ok laws x₀, observer]
-  rw [mount.west (φ.correct N' reserve letter ready mature).tests laws span
+  erw [mount.west (φ.correct N' reserve letter ready mature).tests laws span
     (initialized strong mount.length_ok _)]
   exact trade.left quay (recover strong N' reserve letter f (place K₂ span.west.good.1).ready) paid
 

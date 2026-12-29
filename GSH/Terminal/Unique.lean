@@ -1,4 +1,8 @@
-import GSH.Terminal.Display
+module
+
+public import GSH.Terminal.Display
+
+@[expose] public section
 
 /-! Identification without a fixed opposition or a rigid tag shift. -/
 set_option autoImplicit false

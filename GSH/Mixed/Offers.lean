@@ -1,4 +1,9 @@
-import GSH.Mixed.Gates
+module
+
+public import GSH.Mixed.Gates
+
+@[expose] public section
+
 /-!
 From actual regular marks to all five observations of a finite
 agenda. An unavailable or malformed offer never reads the
@@ -49,20 +54,22 @@ theorem accepts (q : Hot.Entry p.L K Y) (e : Payment p K Y V)
   change _ ↔ (B.notice i).present ∧ _ ∧ _
   by_cases hit : (B.request i).pos=j
   · have hp := eq.trans hit
-    rw [hp,submitted,if_pos hit]
+    rw [hp,submitted,ite_eq_left hit]
     have l : j≤B.size := len.symm ▸ b
     have hi : (P.notice i).last≤j ↔ (B.notice i).last<j+1 := Nat.lt_succ_iff.symm
     have c : (P.request i).valid ↔ (B.request i).valid ∧ Cleared t j (B.request i).order ∧
       Register.Immutable G.target (B.request i).order := by
       rw [←hit]
       simp only [P,B,Agenda.poll,Page.legal,Page.ends,Booklet.page,Booklet.board,Cleared]
+      by_cases terminal : ((G.build q.1 t).request i).order.command.mode=Pay.Mode.terminalV <;>
+        simp only [terminal,ite_true,ite_false]
     rw [hi,c,(P.slot (i:=i)),sz]
     constructor
     · rintro ⟨⟨⟨p,⟨v,b,m⟩,l,_,a,o⟩,_⟩,w,k⟩
       exact ⟨p,⟨l,a⟩,b,o,w,v,m,k⟩
     · rintro ⟨p,⟨l',a⟩,b,o,w,v,m,k⟩
       exact ⟨⟨⟨p,⟨v,b,m⟩,l',l,a,o⟩,rfl⟩,w,k⟩
-  · rw [eq,submitted,if_neg hit]
+  · rw [eq,submitted,ite_eq_right hit]
     simp only [hit,and_false,Decision.receivable,false_and]
 
 theorem prepare (q : Hot.Entry p.L K Y) (w : Bool) (e : Payment p K Y V)
@@ -92,7 +99,7 @@ theorem idle_value (q : Hot.Entry p.L K Y)
     (Bilateral.joined v) (Bilateral.left (Observable.fixed T.zero))).by_equal
   intro x y t u e
   by_cases a : seals (x++y)=0 <;> by_cases b : seals (t++u)=0 <;>
-    simpa only [Agenda.idle,Agenda.poll,a,b,if_true,if_false] using e
+    simpa only [Agenda.idle,Agenda.poll,a,b,ite_true,ite_false] using e
 
 theorem observableAgenda
     (queries : ∀ q, Bilateral (G.query q))

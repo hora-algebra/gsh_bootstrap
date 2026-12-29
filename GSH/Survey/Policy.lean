@@ -1,5 +1,9 @@
-import GSH.Survey.Route
-import GSH.Mixed.Geom.SmoothPrompt
+module
+
+public import GSH.Survey.Route
+public import GSH.Mixed.Geom.SmoothPrompt
+
+@[expose] public section
 
 /-! Any total arithmetic lookup on these readings gives a
 regular board whose calls and directed points meet the

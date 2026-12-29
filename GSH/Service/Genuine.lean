@@ -1,4 +1,8 @@
-import GSH.Service.Representative
+module
+
+public import GSH.Service.Representative
+
+@[expose] public section
 
 /-! Genuine left-only uses. Even a closing mark at the
 representative itself does not invalidate the tile test. -/

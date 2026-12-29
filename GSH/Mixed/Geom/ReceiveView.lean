@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Viewport
+module
+
+public import GSH.Mixed.Geom.Viewport
+
+@[expose] public section
 
 /-! Every completion paired to the donor captures the same
 unrestricted suffix from the single donor's chosen coordinate.

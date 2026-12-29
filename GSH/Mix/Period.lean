@@ -1,4 +1,8 @@
-import GSH.Mix.Residues
+module
+
+public import GSH.Mix.Residues
+
+@[expose] public section
 
 /-!
 Two-sided periodic strings. An elementary orbit argument proves

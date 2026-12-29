@@ -1,4 +1,9 @@
-import GSH.Mixed.Dependent
+module
+
+public import GSH.Mixed.Dependent
+
+@[expose] public section
+
 /-!
 Composition of two ordered marks through a uniquely answering
 intermediate mark, with finite information flowing in either
@@ -22,7 +27,7 @@ theorem Quad.bind {f : List A → List A → List A → List A → I}
   let decode (i : C.State) := if u : ∃ t, C.read t=i then u.choose else []
   have back (x : List A) : C.read (decode (C.read x))=C.read x := by
     have yes : ∃ t, C.read t=C.read x := ⟨_,rfl⟩
-    rw [show decode _=yes.choose from dif_pos yes]
+    rw [show decode _=yes.choose from dite_eq_left yes]
     exact yes.choose_spec
   let D := C.State × C.State × C.State × C.State
   have small : Listed D := C.small.prod (C.small.prod (C.small.prod C.small))

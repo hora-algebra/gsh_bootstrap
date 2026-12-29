@@ -1,4 +1,8 @@
-import GSH.Stages.Produce
+module
+
+public import GSH.Stages.Produce
+
+@[expose] public section
 
 /-!
 Sequential choice of all stages. Reading and checking clauses are not

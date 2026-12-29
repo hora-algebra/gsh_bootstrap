@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CarryLanding
+module
+
+public import GSH.Mixed.Geom.CarryLanding
+
+@[expose] public section
 
 /-! Transfer of an actual positive receipt, including the
 onset inequality for an arbitrary other east and the exact

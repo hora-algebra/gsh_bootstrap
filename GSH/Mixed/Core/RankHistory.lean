@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.PastCosts
+module
+
+public import GSH.Mixed.Core.PastCosts
+
+@[expose] public section
 
 /-!
 Absolute clocks can change behind a handover. Ordinals in the
@@ -152,19 +156,19 @@ theorem report (m : A.Measured δ g) (m' : B.Measured δ g) :
   funext i
   unfold encode
   by_cases age : i ≤ w
-  · rw [if_pos age, if_pos age]
+  · rw [ite_eq_left age, ite_eq_left age]
     cases h : r i with
     | none => rfl
     | some y =>
       have e := wide.ordinal common m m' (real.sites _ age _ h).1
       simp [e]
-  · rw [if_neg age,if_neg age]
+  · rw [ite_eq_right age,ite_eq_right age]
 
 theorem recover (m : A.Measured δ g) (m' : B.Measured δ g)
     (offer : LegalRow B δ w q l) (same : encode A δ w q r=encode B δ w q l)
     (age : i ≤ w) : r i=l i := by
   have c := congrFun same i
-  simp only [encode,if_pos age] at c
+  simp only [encode,ite_eq_left age] at c
   cases p : r i <;> cases u : l i <;> simp [p,u] at c ⊢
   have a := real.sites _ age _ p
   have b := offer.sites _ age _ u

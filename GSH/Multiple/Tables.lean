@@ -1,4 +1,8 @@
-import GSH.Stages.Finite
+module
+
+public import GSH.Stages.Finite
+
+@[expose] public section
 
 /-!
 Several tables on the same bit word. A single use of GSH.Count.codebook

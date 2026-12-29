@@ -1,4 +1,8 @@
-import GSH.Vetting.History
+module
+
+public import GSH.Vetting.History
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

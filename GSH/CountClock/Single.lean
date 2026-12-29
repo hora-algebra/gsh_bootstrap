@@ -1,4 +1,8 @@
-import GSH.CountClock.Kept
+module
+
+public import GSH.CountClock.Kept
+
+@[expose] public section
 
 /-!
 Separate readings of the opposite exposed ages when there

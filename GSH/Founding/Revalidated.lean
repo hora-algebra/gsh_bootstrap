@@ -1,4 +1,8 @@
-import GSH.Founding.Marks
+module
+
+public import GSH.Founding.Marks
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

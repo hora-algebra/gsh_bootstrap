@@ -1,4 +1,9 @@
-import GSH.Mixed.CursorRight
+module
+
+public import GSH.Mixed.CursorRight
+
+@[expose] public section
+
 /-! Replay every finite observer on paired histories through
 the latest issued payment. -/
 set_option autoImplicit false
@@ -92,7 +97,6 @@ theorem discharge (op : Operative J E) (g : SameRead J E (erase S.past) (erase S
   have u₀ := (a.1.ordinary normal).1
   obtain ⟨base,start,cache,smooth⟩ := z₁.same.advance z₁.base z₁.cache u₀ e' eq le d₀.plan
   refine ⟨⟨z₁.source.paid a normal,z₁.target.paid z normal,base,start,cache,smooth⟩,?_⟩
-  dsimp only
   rw [advance_erase,advance_erase]
   intro cap Y field read cover test
   exact (z₁.borders u₀ e' eq le).replay test op.law (g read cover test)

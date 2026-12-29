@@ -1,5 +1,10 @@
-import GSH.Mixed.HHNew
-import GSH.Mixed.VMargin
+module
+
+public import GSH.Mixed.HHNew
+public import GSH.Mixed.VMargin
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

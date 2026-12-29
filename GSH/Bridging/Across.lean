@@ -1,5 +1,10 @@
-import GSH.Bridging.Enabled
-import GSH.Inscription.Buried
+module
+
+public import GSH.Bridging.Enabled
+public import GSH.Inscription.Buried
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

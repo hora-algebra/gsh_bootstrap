@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SignedEntries
+module
+
+public import GSH.Mixed.Geom.SignedEntries
+
+@[expose] public section
 
 /-! Translation of the records seen at two completed cuts.
 The input trim of the first visible support need not agree. -/
@@ -78,7 +82,7 @@ theorem item : a'.item c'=(a.item c).shift x := by
   unfold PortRef.item
   rw [e.kind,e.saved,f.saved,e.left,e.right,f.right]
   by_cases j : a.output=c.output
-  · rw [if_pos ((e.compare f).2.mp j),if_pos j]
+  · rw [ite_eq_left ((e.compare f).2.mp j),ite_eq_left j]
     have shift₁ (l z : Int) :
         a.saved.singleU (l+x) (z+x)=(a.saved.singleU l z).shift x := by
       simp [Record.singleU,Record.atU,Ports.Item.shift,Target.shift]
@@ -93,7 +97,7 @@ theorem item : a'.item c'=(a.item c).shift x := by
       · rfl
       exact shift₁ ..
     exact shift₂ ..
-  rw [if_neg (mt (e.compare f).2.mpr j),if_neg j]
+  rw [ite_eq_right (mt (e.compare f).2.mpr j),ite_eq_right j]
   rfl
 
 end Moved

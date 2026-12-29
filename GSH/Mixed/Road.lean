@@ -1,5 +1,10 @@
-import GSH.Mixed.Entries
-import GSH.Mixed.Geom.RoleRank
+module
+
+public import GSH.Mixed.Entries
+public import GSH.Mixed.Geom.RoleRank
+
+@[expose] public section
+
 /-! Corresponding suffixes of occupied time lines need only agree
 strictly beyond a common arrival for payment tags. Counts then
 differ by a constant and ages are literally the same. -/

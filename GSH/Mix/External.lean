@@ -1,4 +1,8 @@
-import GSH.Mix.Filters
+module
+
+public import GSH.Mix.Filters
+
+@[expose] public section
 
 /-!
 Polynomial address digits. Each nonblank passive identifier is present
@@ -202,7 +206,7 @@ theorem nonzero (p : 0≤δ) (x : A) :
     exact n i
   have h := coordinate p (b.digit_range i (some x)) (b.digit_range i none)
     (b.digit_range i none) (b.digit_range i none) k
-  rcases h with h | h <;> exact Option.noConfusion (b.recover h.1)
+  rcases h with h | h <;> exact Option.some_ne_none _ (b.recover h.1)
 
 end Book
 end GSH.Mix.External

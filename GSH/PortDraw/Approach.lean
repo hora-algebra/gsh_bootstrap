@@ -1,6 +1,10 @@
-import GSH.PortLamps.Witness
-import GSH.Whole.Wire
-import GSH.Mixed.Geom.WirePayment
+module
+
+public import GSH.PortLamps.Witness
+public import GSH.Whole.Wire
+public import GSH.Mixed.Geom.WirePayment
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.PortRun.Tickets
+module
+
+public import GSH.PortRun.Tickets
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

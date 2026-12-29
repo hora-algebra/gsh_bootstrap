@@ -1,4 +1,8 @@
-import GSH.Early.Device
+module
+
+public import GSH.Early.Device
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

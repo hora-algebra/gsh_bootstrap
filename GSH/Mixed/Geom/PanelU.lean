@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelAim
+module
+
+public import GSH.Mixed.Geom.PanelAim
+
+@[expose] public section
 
 /-! A single U together with an arbitrary launched high receipt.
 The public destination and the visible position are recovered at

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastReading
+module
+
+public import GSH.Mixed.Geom.EastReading
+
+@[expose] public section
 
 /-! Comparing arbitrary true receiver completions. The list
 and the entire class of apparent targets both translate.

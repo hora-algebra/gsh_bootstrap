@@ -1,4 +1,8 @@
-import GSH.Setup.After
+module
+
+public import GSH.Setup.After
+
+@[expose] public section
 
 /-!
 Early fields of §17.4. The exposure group and color and

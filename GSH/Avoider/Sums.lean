@@ -1,4 +1,8 @@
-import GSH.Avoider.Local
+module
+
+public import GSH.Avoider.Local
+
+@[expose] public section
 
 /-! Integer lengths, finite counts on half-open intervals, and first points. -/
 set_option autoImplicit false
@@ -35,8 +39,8 @@ end Scale
 
 def sign (p : Prop) : Nat := if p then 1 else 0
 
-theorem sign_true {p : Prop} (h : p) : sign p=1 := if_pos h
-theorem sign_false {p : Prop} (h : ¬p) : sign p=0 := if_neg h
+theorem sign_true {p : Prop} (h : p) : sign p=1 := ite_eq_left h
+theorem sign_false {p : Prop} (h : ¬p) : sign p=0 := ite_eq_right h
 theorem sign_cap (p : Prop) : sign p ≤ 1 := by unfold sign; split <;> omega
 
 def tally (P : Nat → Prop) (a : Nat) : Nat → Nat
@@ -184,7 +188,7 @@ theorem least_exists (found : ∃ i, P i) :
 def first (P : Nat → Prop) := if h : ∃ i, P i then Classical.choose (least_exists h) else 0
 
 theorem first_ok (found : ∃ i, P i) : P (first P) ∧ ∀ j, P j → first P≤j := by
-  rw [first,dif_pos found]
+  rw [first,dite_eq_left found]
   exact Classical.choose_spec (least_exists found)
 
 theorem first_le (h : P i) : first P≤i := (first_ok ⟨i,h⟩).2 _ h

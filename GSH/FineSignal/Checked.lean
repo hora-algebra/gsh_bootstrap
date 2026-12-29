@@ -1,4 +1,8 @@
-import GSH.FineSignal.Forbidden
+module
+
+public import GSH.FineSignal.Forbidden
+
+@[expose] public section
 
 /-!
 Agreement verifies the fine signal itself, without needing

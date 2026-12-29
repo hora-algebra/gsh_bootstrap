@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Review
-import GSH.Mixed.Geom.SignedQuiet
+module
+
+public import GSH.Mixed.Geom.Review
+public import GSH.Mixed.Geom.SignedQuiet
+
+@[expose] public section
 
 /-! The actual western and eastern tests at a marker are
 portable over short literal windows. Extrapolation on the

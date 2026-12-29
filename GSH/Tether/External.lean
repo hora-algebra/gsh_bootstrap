@@ -1,4 +1,8 @@
-import GSH.Calibration.Phase
+module
+
+public import GSH.Calibration.Phase
+
+@[expose] public section
 
 /-!
 The late external hard-right slot is separate from the data

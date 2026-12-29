@@ -1,5 +1,9 @@
-import GSH.High.Layout
-import GSH.Ordinary.Packing
+module
+
+public import GSH.High.Layout
+public import GSH.Ordinary.Packing
+
+@[expose] public section
 
 /-!
 A tier can be completed at any given positive width of its reporting

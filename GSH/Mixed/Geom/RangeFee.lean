@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeNames
+module
+
+public import GSH.Mixed.Geom.RangeNames
+
+@[expose] public section
 
 /-! Bracket a cost in any marked continuation before the cap.
 Every step is no longer than the corresponding ordinary step,

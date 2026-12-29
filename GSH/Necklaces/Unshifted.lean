@@ -1,4 +1,8 @@
-import GSH.Necklaces.Deployment
+module
+
+public import GSH.Necklaces.Deployment
+
+@[expose] public section
 
 /-!
 The unshifted reservation required by Dispatch.Station. Each

@@ -1,4 +1,9 @@
-import GSH.Mixed.VAccess
+module
+
+public import GSH.Mixed.VAccess
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -82,9 +87,9 @@ theorem Phase.wholeAt (h₀ : Phase J E v S w t) (all : Entire J E v)
   refine ⟨_,step,fun _ => ⟨owner,?_⟩⟩
   intro k size within
   rw [step.time] at within
-  have old := u.shared (m:=m) (by rw [elapsed,if_pos live];omega)
+  have old := u.shared (m:=m) (by rw [elapsed,ite_eq_left live];omega)
   have same : F.newer v S.first k=F.newer (S.script t) S.first k := by
-    simpa only [Pay.Tape.cut,if_pos (Nat.lt_succ_of_le within)] using congrFun old k
+    simpa only [Pay.Tape.cut,ite_eq_left (Nat.lt_succ_of_le within)] using congrFun old k
   rw [←same]
   apply option_eq
   intro item

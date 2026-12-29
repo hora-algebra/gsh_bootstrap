@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Delivery
+module
+
+public import GSH.Mixed.Geom.Delivery
+
+@[expose] public section
 
 /-! A fully allocated physical response on one known raw corridor.
 The angular supply may be chosen after seeing the job, bit and

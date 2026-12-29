@@ -1,4 +1,8 @@
-import GSH.FineSignal.Remainder
+module
+
+public import GSH.FineSignal.Remainder
+
+@[expose] public section
 
 /-!
 A fixed choice of the upper remainder digit supports every

@@ -1,4 +1,8 @@
-import GSH.Return.Cross
+module
+
+public import GSH.Return.Cross
+
+@[expose] public section
 
 /-! Matching a common high tag and transferring the reference answer. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Pinning.Slots
+module
+
+public import GSH.Pinning.Slots
+
+@[expose] public section
 
 /-!
 Unilateral recovery of the high tile component and of the

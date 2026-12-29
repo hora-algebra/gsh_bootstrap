@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothCenter
+module
+
+public import GSH.Mixed.Geom.SmoothCenter
+
+@[expose] public section
 
 /-!
 At a genuine site, equality of projected prefixes through its

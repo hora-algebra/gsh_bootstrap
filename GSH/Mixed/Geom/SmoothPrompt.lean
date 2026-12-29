@@ -1,5 +1,9 @@
-import GSH.Service.Continuity
-import GSH.Mixed.Geom.SmoothCommon
+module
+
+public import GSH.Service.Continuity
+public import GSH.Mixed.Geom.SmoothCommon
+
+@[expose] public section
 
 /-!
 Only the selected branch must disclose its directed point by the

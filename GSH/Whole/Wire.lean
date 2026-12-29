@@ -1,5 +1,10 @@
-import GSH.Whole.Continues
-import GSH.Mixed.Geom.WireMeet
+module
+
+public import GSH.Whole.Continues
+public import GSH.Mixed.Geom.WireMeet
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Whole
 open GSH.Avoider GSH.Pay GSH.Mixed GSH.Mixed.Trial

@@ -1,5 +1,9 @@
-import GSH.Mix.LargeList
-import GSH.Mix.Registered
+module
+
+public import GSH.Mix.LargeList
+public import GSH.Mix.Registered
+
+@[expose] public section
 
 /-!
 Unilateral projected report vetoes. The response at each candidate gap

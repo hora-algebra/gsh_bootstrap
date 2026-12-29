@@ -1,4 +1,8 @@
-import GSH.Shelter.Motion
+module
+
+public import GSH.Shelter.Motion
+
+@[expose] public section
 
 /-!
 If every ordinary spare is usable keep the whole family. If any

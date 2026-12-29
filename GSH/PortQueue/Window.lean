@@ -1,4 +1,8 @@
-import GSH.PortQueue.Expect
+module
+
+public import GSH.PortQueue.Expect
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

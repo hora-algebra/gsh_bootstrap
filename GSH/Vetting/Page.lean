@@ -1,4 +1,8 @@
-import GSH.Vetting.Partners
+module
+
+public import GSH.Vetting.Partners
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

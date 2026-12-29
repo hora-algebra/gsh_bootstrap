@@ -1,5 +1,9 @@
-import GSH.Cinder.Actual
-import GSH.Ashore.Restart
+module
+
+public import GSH.Cinder.Actual
+public import GSH.Ashore.Restart
+
+@[expose] public section
 
 /-!
 Literal identification of the reset in the real hot agenda.

@@ -1,4 +1,9 @@
-import GSH.Mixed.Ink
+module
+
+public import GSH.Mixed.Ink
+
+@[expose] public section
+
 /-!
 All entered episodes, including those at a donor or after
 a receipt, use the same absolute settlement semantics. No
@@ -58,9 +63,9 @@ theorem Arrived.total {S : RegisterState α M V D₀ b Aux g.d}
     · have eq := (due.1.end_eq endAt).1
       have a : Arrived J E S (t++[]) := by simpa
       have b : S.Due J E (t++[]) i t.length d := by simpa [eq] using due
-      rw [if_pos endAt,eq,List.take_length]
+      rw [ite_eq_left endAt,eq,List.take_length]
       exact read.total test laws (a.payment cover b) z
-    rw [if_neg endAt]
+    rw [ite_eq_right endAt]
 
     have f : Arrived J E S (t.take j++t.drop j) := by rw [List.take_append_drop];exact h
     have p : S.Due J E (t.take j++t.drop j) i (t.take j).length d := by

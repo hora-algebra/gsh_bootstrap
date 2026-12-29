@@ -1,4 +1,8 @@
-import GSH.Fixture.Initial
+module
+
+public import GSH.Fixture.Initial
+
+@[expose] public section
 
 /-!
 A low count need only be projected to the left and right names,

@@ -1,4 +1,9 @@
-import GSH.Mixed.VAccrual
+module
+
+public import GSH.Mixed.VAccrual
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -54,7 +59,7 @@ theorem attended_age {P : Line} (left : Attend P r) (right : Attend P q) (pos : 
     (eq : block P r+m=block P q) : AtAge P r q m := by
   rcases Nat.eq_or_lt_of_le pos with rfl|u
   · exact .inl ⟨rfl,by omega⟩
-  exact .inr ⟨u,left,by rw [elapsed,if_pos right];omega⟩
+  exact .inr ⟨u,left,by rw [elapsed,ite_eq_left right];omega⟩
 
 namespace VPath
 variable (way : VPath F w r q m)
@@ -78,11 +83,11 @@ theorem back (ok : Almanac.permitted L w) (size : k<p.L.d) (within : k≤m)
     (over : elapsed (F.changed w) j q≤k) :
     F.newer w q k=F.newer w j (k-elapsed (F.changed w) j q) := by
   obtain ⟨i,_,u,v₀,ticks⟩ := way.younger within
-  rw [elapsed,if_pos way.endpoint] at over ⊢
+  rw [elapsed,ite_eq_left way.endpoint] at over ⊢
   have lag : block (F.changed w) j≤block (F.changed w) q := Line.label_mono _ hi
   have before : i≤j := Nat.le_of_not_gt (fun bad => by
     have d := AtAge.strict bad v₀ u
-    rw [elapsed,if_pos way.endpoint,elapsed,if_pos way.endpoint] at d;omega)
+    rw [elapsed,ite_eq_left way.endpoint,elapsed,ite_eq_left way.endpoint] at d;omega)
   have a := attended_age v₀ way.endpoint u ticks
   rw [Almanac.newer_visit ok u a size,Almanac.newer_visit ok before
     (attended_age v₀ now before (by omega)) (by omega)]

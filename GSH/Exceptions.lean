@@ -1,4 +1,8 @@
-import GSH.Replay
+module
+
+public import GSH.Replay
+
+@[expose] public section
 
 /-!
 A prescribed center sacrifices at most two candidate indices.

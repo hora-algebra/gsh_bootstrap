@@ -1,6 +1,10 @@
-import GSH.Survivors.Port
-import GSH.Mixed.Geom.ReadFront
-import GSH.Mixed.Geom.TrialLow
+module
+
+public import GSH.Survivors.Port
+public import GSH.Mixed.Geom.ReadFront
+public import GSH.Mixed.Geom.TrialLow
+
+@[expose] public section
 
 /-! A support-dependent split of the actual raw projection. -/
 set_option autoImplicit false

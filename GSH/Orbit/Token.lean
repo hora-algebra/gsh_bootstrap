@@ -1,4 +1,8 @@
-import GSH.Orbit.Cohort
+module
+
+public import GSH.Orbit.Cohort
+
+@[expose] public section
 
 /-!
 Ordinary late token choices. The physical word may differ from

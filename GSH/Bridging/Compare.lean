@@ -1,4 +1,8 @@
-import GSH.Bridging.Direct
+module
+
+public import GSH.Bridging.Direct
+
+@[expose] public section
 
 /-! The complete dichotomy on the two actual high contacts.
 In the agreement case the western row is used only to read the split flag. -/

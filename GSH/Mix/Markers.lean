@@ -1,4 +1,8 @@
-import GSH.Mix.Keys
+module
+
+public import GSH.Mix.Keys
+
+@[expose] public section
 
 /-!
 Consequences of the one-sided 61g literal-key markers. The

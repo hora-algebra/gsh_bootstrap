@@ -1,4 +1,8 @@
-import GSH.Activity.Future
+module
+
+public import GSH.Activity.Future
+
+@[expose] public section
 
 /-! On the actual opposite low incidences, each direct pilot
 or predicted list gives its part of the qualification. -/
@@ -31,13 +35,13 @@ theorem start_pilot (e : ExposedV W m c₀ y q₀ v₀ brief)
     (addr : D.W.hitY (c₀-j:Int) o)
     (past : F.UsesWest h c₀ o.1 w m.output) : F.OpenOK h w m := by
   have eq : m.origin%D.W.order=(c₀:Int)%D.W.order := by
-    rw [PortRef.origin,if_neg (by rw [e.angle.1];decide),Record.atV,e.stored,e.actual]
+    rw [PortRef.origin,ite_eq_right (by rw [e.angle.1];decide),Record.atV,e.stored,e.actual]
     apply Eq.symm
     apply Mix.Residues.congr_add rfl
     exact Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr
       (Int.emod_eq_zero_of_dvd (Int.dvd_trans l.left_order (e.known.period e.positive e.short l.wide)))
   apply (F.west_congr m.west m.saved.x.isSome eq).mpr
-  rw [PortRef.west,if_neg (by rw [e.angle.1];decide),e.stored]
+  rw [PortRef.west,ite_eq_right (by rw [e.angle.1];decide),e.stored]
   exact ⟨ok,rfl,o,⟨_,prev,addr⟩,past⟩
 
 end ExposedV
@@ -45,17 +49,17 @@ end ExposedV
 theorem direct_start (ok : permitted L w) (has : m.kind.left)
     (past : F.UsesWest h m.left m.saved.left.pilot w m.output) : F.OpenOK h w m := by
   unfold OpenOK PortRef.origin PortRef.west
-  rw [if_pos has,if_pos has]
+  rw [ite_eq_left has,ite_eq_left has]
   exact ⟨ok,past⟩
 
 theorem direct_finish (Z : D.E.Coarse B.k) (ok : permitted L w) (has : m.kind.right)
     (future : F.UsesEast h m.right m.saved.right.pilot w m.output) :
     F.EndOK (B:=B) Z h w m := by
   have eq := m.right_bias
-  rw [PortRef.dest,if_pos has] at eq
+  rw [PortRef.dest,ite_eq_left has] at eq
   rw [eq] at future
   unfold EndOK PortRef.east
-  rw [if_pos has]
+  rw [ite_eq_left has]
   exact ⟨ok,future⟩
 
 end Almanac

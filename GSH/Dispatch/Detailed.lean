@@ -1,4 +1,8 @@
-import GSH.Dispatch.Pool
+module
+
+public import GSH.Dispatch.Pool
+
+@[expose] public section
 
 /-! Retain the fine interval as well as the masks in Pilot.hit. -/
 set_option autoImplicit false

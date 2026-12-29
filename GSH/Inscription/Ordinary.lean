@@ -1,5 +1,9 @@
-import GSH.Inscription.Reserve
-import GSH.Lookout.Stock
+module
+
+public import GSH.Inscription.Reserve
+public import GSH.Lookout.Stock
+
+@[expose] public section
 
 /-! The ordinary angular call with its prescribed label. -/
 set_option autoImplicit false

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.SoftRenew
-import GSH.Mixed.Geom.ParallelOrbit
-import GSH.Mixed.Core.SharedRanks
+module
+
+public import GSH.Mixed.Geom.SoftRenew
+public import GSH.Mixed.Geom.ParallelOrbit
+public import GSH.Mixed.Core.SharedRanks
+
+@[expose] public section
 
 /-! Uniform low addresses. The origin in the donor can be a
 hypothetical post, with no site and no post on the donor line. -/

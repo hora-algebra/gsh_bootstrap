@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.OpenLane
+module
+
+public import GSH.Mixed.Geom.OpenLane
+
+@[expose] public section
 
 /-! Pulling the signed clock conditions of the spare through
 the linear interval, in both the ordinary and shifted families. -/

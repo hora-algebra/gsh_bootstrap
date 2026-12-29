@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothPayment
+module
+
+public import GSH.Mixed.Geom.SmoothPayment
+
+@[expose] public section
+
 /-! Synchronizing the entire state after a common nonterminal
 award. Its initial cache and position are the only earlier
 components required here. -/

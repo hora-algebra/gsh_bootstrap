@@ -1,4 +1,8 @@
-import GSH.Meetings.Verdict
+module
+
+public import GSH.Meetings.Verdict
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

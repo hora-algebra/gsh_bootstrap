@@ -1,5 +1,9 @@
-import GSH.Beacon.Shift
-import GSH.Mixed.PacketRows
+module
+
+public import GSH.Beacon.Shift
+public import GSH.Mixed.PacketRows
+
+@[expose] public section
 
 /-!
 Choice of the ordinary and weak channels before selecting the

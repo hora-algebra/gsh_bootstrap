@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.PaymentTrace
-import GSH.Mixed.Core.Opportunity
+module
+
+public import GSH.Mixed.Core.PaymentTrace
+public import GSH.Mixed.Core.Opportunity
+
+@[expose] public section
 
 /-!
 Bridge the two uses of a checkpoint. A genuine free instant of
@@ -72,21 +76,21 @@ theorem Counted.elapsed (data : H.Counted L x) (time : H.time x ≤ q)
   have soon : q-H.time x ≤ e.span ∧
       (q-H.time x < e.span ∨ e.command.mode=.terminalV) := by
     by_cases t : e.command.mode=.terminalV
-    · rw [if_pos t] at paid
+    · rw [ite_eq_left t] at paid
       exact ⟨by omega,Or.inr t⟩
-    · rw [if_neg t] at paid
+    · rw [ite_eq_right t] at paid
       exact ⟨by omega,Or.inl (by omega)⟩
   refine ⟨soon.1,soon.2,?_⟩
   unfold Offer.Fresh Offer.shorten
   cases kind : e.command.mode with
   | orbitH a =>
     have := data.high i e a mem keep.1 kind
-    simp only [kind,reduceCtorEq,if_false] at paid
+    simp only [kind,reduceCtorEq,ite_false] at paid
     simp only
     omega
   | orbitV b =>
     have := data.low i e b mem keep.1 kind
-    simp only [kind,reduceCtorEq,if_false] at paid
+    simp only [kind,reduceCtorEq,ite_false] at paid
     simp only
     omega
   | generalH | generalV | terminalV => trivial

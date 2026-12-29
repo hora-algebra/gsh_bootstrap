@@ -1,4 +1,8 @@
-import GSH.Avoider.Run
+module
+
+public import GSH.Avoider.Run
+
+@[expose] public section
 
 /-!
 Expansion by prefix tests. First checks earlier applications only
@@ -23,10 +27,10 @@ def opens (P : Probe V) (n q : Nat) :=
   C.jump (C.walk T P n) q ∧
     ∀ a, a<n → ∀ t, t≤q → ¬C.jump (C.walk T P a) t
 
-inductive Reset : Probe V → Probe V → Prop
-  | home (P) : Reset P P
-  | take {P n q F} : C.opens T P n q →
-      Reset (C.pay T (C.walk T P n) q) F → Reset P F
+inductive Reset (C : Chart d M V) (T : Action α M V) : Probe V → Probe V → Prop
+  | home (P : Probe V) : Reset C T P P
+  | take {P : Probe V} {n q : Nat} {F : Probe V} : C.opens T P n q →
+      Reset C T (C.pay T (C.walk T P n) q) F → Reset C T P F
 
 structure Track (S B : Probe V) (n : Nat) : Prop where
   start : C.Reset T S B

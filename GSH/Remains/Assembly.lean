@@ -1,4 +1,8 @@
-import GSH.Remains.Slots
+module
+
+public import GSH.Remains.Slots
+
+@[expose] public section
 
 /-!
 The real clock observation supplies all required arithmetic

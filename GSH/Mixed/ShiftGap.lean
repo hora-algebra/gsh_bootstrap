@@ -1,4 +1,9 @@
-import GSH.Mixed.Third
+module
+
+public import GSH.Mixed.Third
+
+@[expose] public section
+
 /-!
 From a marked integer gap, quantify a tape cut at a prescribed
 letter offset. All choices at the same gap are admitted.

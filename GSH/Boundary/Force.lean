@@ -1,4 +1,8 @@
-import GSH.Boundary.Hidden
+module
+
+public import GSH.Boundary.Hidden
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Boundary

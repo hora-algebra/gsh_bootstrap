@@ -1,4 +1,8 @@
-import GSH.PowerTrials.Matching
+module
+
+public import GSH.PowerTrials.Matching
+
+@[expose] public section
 
 /-!
 Uniform projections for all choices of the early command.

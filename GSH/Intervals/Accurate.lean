@@ -1,4 +1,8 @@
-import GSH.Intervals.Erase
+module
+
+public import GSH.Intervals.Erase
+
+@[expose] public section
 
 /-! Correctness of the single-source arithmetic readings
 on every marked query on an actual tape. -/

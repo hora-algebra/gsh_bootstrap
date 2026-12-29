@@ -1,5 +1,9 @@
-import GSH.Physical.Late
-import GSH.Late.Assembly
+module
+
+public import GSH.Physical.Late
+public import GSH.Late.Assembly
+
+@[expose] public section
 
 /-!
 The left checks its terminal offset against the same sleeve as

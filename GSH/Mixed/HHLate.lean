@@ -1,4 +1,8 @@
-import GSH.Mixed.HHLimits
+module
+
+public import GSH.Mixed.HHLimits
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

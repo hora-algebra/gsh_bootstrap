@@ -1,4 +1,9 @@
-import GSH.Mixed.Route
+module
+
+public import GSH.Mixed.Route
+
+@[expose] public section
+
 /-!
 The set of all default visits is a regular marked language,
 uniformly over unbounded numbers of steps. The kernel operation

@@ -1,4 +1,8 @@
-import GSH.Scaled.Geometry
+module
+
+public import GSH.Scaled.Geometry
+
+@[expose] public section
 
 /-!
 Construction order differs from digit order. The inner stage
@@ -101,7 +105,7 @@ theorem ordinary_bound {i : Index n} {h : Fin n} {f : Family n}
 
 theorem late_at {i : Index n} {h : Fin n} {f : Family n}
     (e : role i h=.ordinary f) (b : f.late=true) : index i=f.h.val+1 := by
-  rw [←recover i h,e,ordinary,b,if_pos rfl]
+  rw [←recover i h,e,ordinary,b,ite_eq_left rfl]
 
 end GSH.Scaled
 

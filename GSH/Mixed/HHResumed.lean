@@ -1,4 +1,8 @@
-import GSH.Mixed.HHFinished
+module
+
+public import GSH.Mixed.HHFinished
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -74,7 +78,7 @@ theorem agree (op : Operating J E)
       (S₁.advance F (x'++t') h₁ d₀.plan).value J E ((x'++t').drop h₁) z)
     (z : V) : S.resume J E x t z=S₁.resume J E x' t' z := by
   rw [d.resumed op.laws (Nat.le_of_lt (a₁.left.later d.1)),
-    e.resumed op.laws (Nat.le_of_lt (a₁.right.later e.1)),if_neg a.ordinary,if_neg a.ordinary,
+    e.resumed op.laws (Nat.le_of_lt (a₁.right.later e.1)),ite_eq_right a.ordinary,ite_eq_right a.ordinary,
     levy,levy,a₁.price op a,next]
 
 theorem value (setup : HHSetup J E Θ) (z : V) :

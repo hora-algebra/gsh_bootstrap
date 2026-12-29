@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PairedClose
-import GSH.Mixed.LateRoad
+module
+
+public import GSH.Mixed.Geom.PairedClose
+public import GSH.Mixed.LateRoad
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

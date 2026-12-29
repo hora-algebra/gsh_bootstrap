@@ -1,4 +1,8 @@
-import GSH.Mixed.Activation
+module
+
+public import GSH.Mixed.Activation
+
+@[expose] public section
 
 /-!
 Free checkpoints, including those strictly inside a segment

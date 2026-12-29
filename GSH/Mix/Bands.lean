@@ -1,5 +1,9 @@
-import GSH.Mix.Phases
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Phases
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 The sparse position choices in §7.8, also used for P-token offsets

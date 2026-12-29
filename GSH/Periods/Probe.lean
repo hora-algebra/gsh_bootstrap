@@ -1,5 +1,9 @@
-import GSH.Periods.Genuine
-import GSH.Survey.Route
+module
+
+public import GSH.Periods.Genuine
+public import GSH.Survey.Route
+
+@[expose] public section
 
 /-! An arithmetic probe selects its short period from the
 finite record of breaks. -/

@@ -1,4 +1,8 @@
-import GSH.Pulse.Observe
+module
+
+public import GSH.Pulse.Observe
+
+@[expose] public section
 
 /-!
 Actual local instructions on a high visit. The prescribed instruction
@@ -125,7 +129,7 @@ theorem ask_bounded (q : Query M n) (d : Directed C V H) :
       intro v z h
       by_cases e : q.fire v z
       · exact e
-      · exact (h (if_neg e)).elim)
+      · exact (h (ite_eq_right e)).elim)
 
 end
 end GSH.Pulse

@@ -1,5 +1,9 @@
-import GSH.PortBridge.Delivered
-import GSH.PortBridge.Dock
+module
+
+public import GSH.PortBridge.Delivered
+public import GSH.PortBridge.Dock
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

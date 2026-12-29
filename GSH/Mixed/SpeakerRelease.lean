@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerTest
+module
+
+public import GSH.Mixed.SpeakerTest
+
+@[expose] public section
+
 /-! Soundness and completeness of the coordinate description
 for a positive payment. -/
 set_option autoImplicit false

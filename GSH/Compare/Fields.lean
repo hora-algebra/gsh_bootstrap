@@ -1,4 +1,8 @@
-import GSH.Compare.Book
+module
+
+public import GSH.Compare.Book
+
+@[expose] public section
 
 /-! Projection of ordinary and additional summands. -/
 set_option autoImplicit false

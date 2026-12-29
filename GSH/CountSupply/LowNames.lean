@@ -1,4 +1,8 @@
-import GSH.CountSupply.Low
+module
+
+public import GSH.CountSupply.Low
+
+@[expose] public section
 
 /-! An arbitrary right primary with the required residual field. -/
 set_option autoImplicit false

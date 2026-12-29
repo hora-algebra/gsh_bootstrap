@@ -1,4 +1,8 @@
-import GSH.Survivors.Reach
+module
+
+public import GSH.Survivors.Reach
+
+@[expose] public section
 
 /-! The displacement and period claimed by the physical right
 are retained at every genuine same-tag crossing. -/

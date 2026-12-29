@@ -1,5 +1,9 @@
-import GSH.Activity.Pilots
-import GSH.Mixed.Geom.PanelLetters
+module
+
+public import GSH.Activity.Pilots
+public import GSH.Mixed.Geom.PanelLetters
+
+@[expose] public section
 
 /-! On a single left, the true and recorded positions can
 differ by an arbitrary number of periods. The first forward

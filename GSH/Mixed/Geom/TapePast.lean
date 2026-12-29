@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Tiles
+module
+
+public import GSH.Mixed.Geom.Tiles
+
+@[expose] public section
 
 /-! Causal windows before a pending gap. Equality of tape
 prefixes suffices; no position or count in the two suffixes

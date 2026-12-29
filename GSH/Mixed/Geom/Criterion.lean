@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FirstBreak
+module
+
+public import GSH.Mixed.Geom.FirstBreak
+
+@[expose] public section
 
 /-! Single-support test (13.9). The positional hypotheses use
 only the scalar and actual tape observations. In particular the

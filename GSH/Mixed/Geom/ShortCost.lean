@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HighOrigin
+module
+
+public import GSH.Mixed.Geom.HighOrigin
+
+@[expose] public section
 
 /-! Cost margins used to transfer detector ranges across the
 contact. The exact first site may be absent. The bound then

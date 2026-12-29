@@ -1,4 +1,8 @@
-import GSH.Mix.Phases
+module
+
+public import GSH.Mix.Phases
+
+@[expose] public section
 
 /-!
 Transferring a literal shifted position requirement to a residue of

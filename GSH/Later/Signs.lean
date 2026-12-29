@@ -1,4 +1,8 @@
-import GSH.Later.Retain
+module
+
+public import GSH.Later.Retain
+
+@[expose] public section
 
 /-! Translation of the actual row and column keys. The high endpoint
 uses its own letter position as a fallback when no anchor is available. -/

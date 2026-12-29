@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BroadSeam
+module
+
+public import GSH.Mixed.Geom.BroadSeam
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Bidding

@@ -1,4 +1,8 @@
-import GSH.Mixed.Supply
+module
+
+public import GSH.Mixed.Supply
+
+@[expose] public section
 
 /-!
 Progress from local supply. Every intermediate demand arises

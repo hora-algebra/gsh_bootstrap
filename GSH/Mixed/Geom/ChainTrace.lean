@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Stamped
+module
+
+public import GSH.Mixed.Geom.Stamped
+
+@[expose] public section
 
 /-! Transport the same joined argument through any number of
 intervening groups. A terminal low right gives the same preview

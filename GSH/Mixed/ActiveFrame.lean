@@ -1,4 +1,9 @@
-import GSH.Mixed.EarlyBound
+module
+
+public import GSH.Mixed.EarlyBound
+
+@[expose] public section
+
 /-!
 Active support declarations retain the full pair of delimiters.
 On these declarations the frame spells a literal power with no

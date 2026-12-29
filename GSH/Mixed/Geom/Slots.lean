@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Installed
+module
+
+public import GSH.Mixed.Geom.Installed
+
+@[expose] public section
 
 /-! Slots, hard stops, compulsory posts, and clock separation
 of successive nonempty outputs. -/

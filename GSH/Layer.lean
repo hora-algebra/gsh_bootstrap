@@ -1,4 +1,8 @@
-import GSH.Cyclic
+module
+
+public import GSH.Cyclic
+
+@[expose] public section
 
 /-!
 Signed ordinary digit sumsets and the unilateral tests of §2.3.

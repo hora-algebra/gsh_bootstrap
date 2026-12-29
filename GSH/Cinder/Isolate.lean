@@ -1,4 +1,8 @@
-import GSH.Tether.Palette
+module
+
+public import GSH.Tether.Palette
+
+@[expose] public section
 
 /-!
 A finite family of restart histories can be made rigid

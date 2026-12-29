@@ -1,4 +1,8 @@
-import GSH.Inscription.Idle
+module
+
+public import GSH.Inscription.Idle
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

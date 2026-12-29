@@ -1,4 +1,8 @@
-import GSH.PortProbe.Visible
+module
+
+public import GSH.PortProbe.Visible
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

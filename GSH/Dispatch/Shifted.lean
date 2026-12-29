@@ -1,4 +1,8 @@
-import GSH.Dispatch.Lifts
+module
+
+public import GSH.Dispatch.Lifts
+
+@[expose] public section
 
 /-!
 Choice in the positive family. The low calculation can make

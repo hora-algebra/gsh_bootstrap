@@ -1,4 +1,8 @@
-import GSH.Service.Origin
+module
+
+public import GSH.Service.Origin
+
+@[expose] public section
 
 /-!
 Locate the entrance and its halt via one active declaration.

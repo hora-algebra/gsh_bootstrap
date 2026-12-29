@@ -1,5 +1,9 @@
-import GSH.Settling.Authorize
-import GSH.Mixed.RoadAim
+module
+
+public import GSH.Settling.Authorize
+public import GSH.Mixed.RoadAim
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling
@@ -92,7 +96,7 @@ theorem request (visit : Attend (F₀.changed (σ.script t₀)) i) :
   refine ⟨visit,ok.next,k,rank,?_⟩
   unfold highResult highTicket ticket
   rw [ok.desk]
-  simp only [Dispatch.pair,eq,if_pos ok.route.1]
+  simp only [Dispatch.pair,eq,ite_eq_left ok.route.1]
 
 theorem attend (visit : Attend (F₀.changed (σ.script t₀)) i) (late : σ.first≤i) :
     Attend (F₀.changed (σ.script t₀)) x₀ := by

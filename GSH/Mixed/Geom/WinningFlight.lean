@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SpareLift
+module
+
+public import GSH.Mixed.Geom.SpareLift
+
+@[expose] public section
 
 /-! The selected physical point comes with its original word,
 both true arm tests, and the simultaneous response needed only

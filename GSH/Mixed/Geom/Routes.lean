@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Route
+module
+
+public import GSH.Mixed.Geom.Route
+
+@[expose] public section
 
 /-! Chronological routes from and into a genuine single
 incidence, after merging any pads on its own support. -/

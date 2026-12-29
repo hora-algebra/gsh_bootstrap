@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Calendar
+module
+
+public import GSH.Mixed.Core.Calendar
+
+@[expose] public section
 
 /-!
 The slot and terminal bounds through a possible mate, including

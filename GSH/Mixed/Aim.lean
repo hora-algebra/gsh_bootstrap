@@ -1,5 +1,10 @@
-import GSH.Mixed.Issuance
-import GSH.Mixed.PacketPrefix
+module
+
+public import GSH.Mixed.Issuance
+public import GSH.Mixed.PacketPrefix
+
+@[expose] public section
+
 /-!
 An ordinary appointment can be read from its first counting
 site. For a recalled low plan the optional cap is its remaining

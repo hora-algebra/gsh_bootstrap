@@ -1,4 +1,8 @@
-import GSH.Fixture.Bottom
+module
+
+public import GSH.Fixture.Bottom
+
+@[expose] public section
 
 /-!
 Low primaries for the actual incidence records. Only the

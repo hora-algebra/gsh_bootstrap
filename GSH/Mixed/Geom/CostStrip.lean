@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CostPower
+module
+
+public import GSH.Mixed.Geom.CostPower
+
+@[expose] public section
 
 /-! Cost bounds on any unshortened guarded strip. They apply
 also on subintervals specified by projected letter positions. -/

@@ -1,4 +1,9 @@
-import GSH.Mixed.Stroke
+module
+
+public import GSH.Mixed.Stroke
+
+@[expose] public section
+
 /-!
 Removing an ordinary payment prefix does not change which
 seal closes the current segment. The external assignment need

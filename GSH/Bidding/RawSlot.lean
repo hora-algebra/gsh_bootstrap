@@ -1,4 +1,8 @@
-import GSH.Bidding.Admitted
+module
+
+public import GSH.Bidding.Admitted
+
+@[expose] public section
 
 /-! The immutable comparison catalogue includes each nonempty
 declaration separately, even a mated one. It also includes
@@ -43,14 +47,14 @@ theorem ends : a.Known L t ∧ c.Known L t ∧ a.output≤c.output := by
 theorem partners (pos : 0<L) :
     (a.item c).goal.back=c.back ∧ (a.item c).goal.ahead=a.ahead := by
   rcases e with ⟨k,rfl⟩|m
-  · rw [PortRef.item,if_pos rfl]
+  · rw [PortRef.item,ite_eq_left rfl]
     exact a.saved.partners k.long.2.2 _ _
   exact PortRef.Own.partners (.inr m) pos
 
 theorem paired (_pos : 0<L) (sign : (a.item c).goal.sign=2) :
     a.Own c L t := by
   rcases e with ⟨k,rfl⟩|m
-  · rw [PortRef.item,if_pos rfl] at sign
+  · rw [PortRef.item,ite_eq_left rfl] at sign
     obtain ⟨x,y⟩ : a.kind.left ∧ a.kind.right := by
       cases g : a.kind <;> rw [g] at sign <;> first
       | exact ⟨rfl,rfl⟩
@@ -68,7 +72,7 @@ theorem paired (_pos : 0<L) (sign : (a.item c).goal.sign=2) :
 theorem same_one (pos : 0<L) (sign : (a.item c).goal.sign≠2) : a=c := by
   rcases e with ⟨_,rfl⟩|m
   · rfl
-  rw [PortRef.item,if_neg (Nat.ne_of_lt (m.order pos))] at sign
+  rw [PortRef.item,ite_eq_right (Nat.ne_of_lt (m.order pos))] at sign
   exact (sign rfl).elim
 
 include f

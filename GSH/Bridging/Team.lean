@@ -1,6 +1,11 @@
-import GSH.Bridging.Votes
-import GSH.Settling.Result
-import GSH.Settling.Duration
+module
+
+public import GSH.Bridging.Votes
+public import GSH.Settling.Result
+public import GSH.Settling.Duration
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

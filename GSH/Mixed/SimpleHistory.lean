@@ -1,4 +1,9 @@
-import GSH.Mixed.TaggedJourney
+module
+
+public import GSH.Mixed.TaggedJourney
+
+@[expose] public section
+
 /-!
 A late endpoint after any clean advance admits a window, including
 an endpoint reached by insertion of a shortening tag.

@@ -1,4 +1,8 @@
-import GSH.PortStop.Closing
+module
+
+public import GSH.PortStop.Closing
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -46,7 +50,7 @@ theorem closes :
   exact lit
 
 theorem held : J.low (S.script t) a.output r=none := by
-  rw [J.low_own e.opening,if_pos hard]
+  rw [J.low_own e.opening,ite_eq_left hard]
 
 theorem cutoff (enough : 22≤E.times.terminal) :
     (S.poll J E t).block (S.poll J E t).stop≤

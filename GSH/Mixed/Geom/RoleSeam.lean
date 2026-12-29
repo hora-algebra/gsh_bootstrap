@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleCentral
+module
+
+public import GSH.Mixed.Geom.RoleCentral
+
+@[expose] public section
 
 /-! Physical high agreement admits two cases. A central port
 can still be the rear half of an unlike pair. In either case

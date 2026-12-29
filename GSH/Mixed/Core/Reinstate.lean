@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Transport
+module
+
+public import GSH.Mixed.Core.Transport
+
+@[expose] public section
 
 /-!
 Sections 26.4–5. P is an actual historical trajectory of the

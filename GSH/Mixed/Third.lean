@@ -1,4 +1,9 @@
-import GSH.Mixed.BaseProbe
+module
+
+public import GSH.Mixed.BaseProbe
+
+@[expose] public section
+
 /-!
 Inserting an extra split on either side of a queried gap.
 The order of the cases is important for a stamp, a run

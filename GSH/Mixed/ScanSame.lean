@@ -1,4 +1,9 @@
-import GSH.Mixed.ResidueRow
+module
+
+public import GSH.Mixed.ResidueRow
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -41,9 +46,9 @@ theorem closed (t : Incidence.Program α M V D₀ b Aux g.d) (i : Nat) :
   · have u := E.isGap l
     obtain ⟨u',k⟩ := E.settles (w:=w) u
     have edge := h.get.2.2.2.2.1.atCuts t (E.reached w t i)
-    rw [Ledger.signal,if_pos u] at l
+    rw [Ledger.signal,ite_eq_left u] at l
     have m := ((iff_of_eq edge).mp ⟨l,k.symm⟩).2
-    conv => rhs;rw [Ledger.untilAt,if_pos u,m,local_point v u']
+    conv => rhs;rw [Ledger.untilAt,ite_eq_left u,m,local_point v u']
   rw [E.straight l, E.straight (w:=v) (i:=i)]
   rwa [←h.signal]
 

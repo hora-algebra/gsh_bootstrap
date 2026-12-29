@@ -1,4 +1,8 @@
-import GSH.Ledger.Pieces
+module
+
+public import GSH.Ledger.Pieces
+
+@[expose] public section
 
 /-!
 The two list radii are intentionally separated. A radius

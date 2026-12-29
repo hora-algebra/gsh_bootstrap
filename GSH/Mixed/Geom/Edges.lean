@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Gather
+module
+
+public import GSH.Mixed.Geom.Gather
+
+@[expose] public section
 
 /-!
 All internal ages in a grouped pad sequence are tiny. Outer

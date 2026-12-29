@@ -1,4 +1,9 @@
-import GSH.Mixed.Actual
+module
+
+public import GSH.Mixed.Actual
+
+@[expose] public section
+
 /-!
 A finite index for the whole interval action. All values on
 the input side are bounded by the phase threshold, and all
@@ -83,7 +88,7 @@ theorem reports (a : p.Good K) (b : r.Good K) (e : Y.code p=Y.code r) :
     simpa only [sign,clamp_ok (atmost a),clamp_ok (atmost b)] using t
   · intro k
     have t := congrArg Stamp.offset z
-    simp only [sign,←state,k,if_true,Option.some.injEq] at t
+    simp only [sign,←state,k,ite_true,Option.some.injEq] at t
     simpa only [clamp,Nat.min_comm] using congrArg Fin.val t
   · exact state
   · exact congrArg (fun x => x.2.1.val) e

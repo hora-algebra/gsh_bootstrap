@@ -1,4 +1,8 @@
-import GSH.CountSignal.Receiver
+module
+
+public import GSH.CountSignal.Receiver
+
+@[expose] public section
 
 /-! Elementary error margins for physical projections. -/
 set_option autoImplicit false

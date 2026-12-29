@@ -1,4 +1,9 @@
-import GSH.Mixed.ClockMatch
+module
+
+public import GSH.Mixed.ClockMatch
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Hot.Booklet
 open GSH.Pay GSH.Control GSH.Beacon PacketSpec GSH.Avoider

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.Decorated
-import GSH.Mixed.Geom.Occurrences
-import GSH.Mixed.Core.Key
+module
+
+public import GSH.Mixed.Geom.Decorated
+public import GSH.Mixed.Geom.Occurrences
+public import GSH.Mixed.Core.Key
+
+@[expose] public section
 
 /-!
 The geometry alphabet is observed at ordinary letters. At the
@@ -37,7 +41,7 @@ theorem Admissible.literal (h : f.Admissible L) :
     · rw [block_length,cut_len]; omega
     intro i l _
     unfold Frame.block
-    rw [List.getElem_take,List.getElem_ofFn,cut_get,Int.zero_add]
+    erw [List.getElem_take,List.getElem_ofFn,cut_get,Int.zero_add]
     exact (eq _).symm
   refine ⟨z,least,?_⟩
   rw [writing_length,Int.natCast_mul]

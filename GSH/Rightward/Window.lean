@@ -1,6 +1,10 @@
-import GSH.HighPair.Flat
-import GSH.HighPair.Positive
-import GSH.Mixed.Geom.SightSides
+module
+
+public import GSH.HighPair.Flat
+public import GSH.HighPair.Positive
+public import GSH.Mixed.Geom.SightSides
+
+@[expose] public section
 
 /-! Every read used by the physical right fits in one finite window.
 The estimate is independent of the eventual high-search radius. -/

@@ -1,4 +1,8 @@
-import GSH.PowerTrials.Supply
+module
+
+public import GSH.PowerTrials.Supply
+
+@[expose] public section
 
 /-!
 Universal replay and angular disagreement on the moving extra
@@ -64,7 +68,7 @@ theorem West.cross {t' : B.F.Tag}
     (core X B).recorded act (B.F.read z) (tape (block T f) (track (core X B).Z f z) K.n)
       (flags B.F.toFrame z (track (core X B).Z f z)) =
       some (act (B.F.info t) (B.F.info t')) := by
-  rw [B.F.cross ne west.1 east near,Core.recorded,Pulse.filter,if_pos]
+  rw [B.F.cross ne west.1 east near,Core.recorded,Pulse.filter,ite_eq_left]
   have f₀ := west.fire z
   have neq := west.2.1
   generalize e : (B.F.info t).1=r₀ at *

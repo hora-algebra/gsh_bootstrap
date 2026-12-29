@@ -1,4 +1,8 @@
-import GSH.Reservoir.Segment
+module
+
+public import GSH.Reservoir.Segment
+
+@[expose] public section
 
 /-!
 The separate-bank reading on an active agreement. For a

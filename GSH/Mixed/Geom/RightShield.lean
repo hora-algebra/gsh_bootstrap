@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MicroView
+module
+
+public import GSH.Mixed.Geom.MicroView
+
+@[expose] public section
 
 /-! A common protected right hypothesis for the high-high
 and single-U contacts.  The last possible marker query lies

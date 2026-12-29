@@ -1,4 +1,9 @@
-import GSH.Mixed.Engine
+module
+
+public import GSH.Mixed.Engine
+
+@[expose] public section
+
 /-!
 A board may be evaluated on a single segment and then lifted to
 the whole continuation. Caching, transactions and failed child
@@ -34,9 +39,10 @@ theorem Receipt.rename_act (r : Receipt K S) (f : S → U) (n : Nat) :
   unfold act
   rw [r.rename_install]
   simp only [rename,Function.comp_apply]
-  split
-  · split <;> rfl
-  · rfl
+  by_cases ready : Mode.ready L n a r.mode = true
+  · by_cases terminal : r.mode = Mode.terminalV <;>
+      simp only [ready, terminal, ite_true, ite_false] <;> rfl
+  · simp only [ready, Bool.false_eq_true, ite_false, Option.map_none]
 
 theorem Offer.rename_run (e : Offer K S) (f : S → U) :
     (e.rename f).run L a=(e.run L a).map (Answer.rename f) :=
@@ -54,12 +60,12 @@ theorem Board.rename_pending (B : Board I K S) (f : I → S → U) (l : List I) 
       show (B.rename f).valid=B.valid from rfl]
     by_cases h : B.E.Wins i ∧ B.valid i
 
-    · rw [if_pos h,if_pos h,first,first,show (B.rename f).action i=(B.action i).rename (f i) from rfl,
+    · rw [ite_eq_left h,ite_eq_left h,first,first,show (B.rename f).action i=(B.action i).rename (f i) from rfl,
         Offer.rename_run]
       cases (B.action i).run L a with
       | none => exact ih
       | some x => rfl
-    · rw [if_neg h,if_neg h]
+    · rw [ite_eq_right h,ite_eq_right h]
       exact ih
 
 theorem Board.rename_first (B : Board I K S) (f : I → S → U) :

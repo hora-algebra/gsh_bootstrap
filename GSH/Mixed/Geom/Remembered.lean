@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LongGuard
-import GSH.Service.Tile
+module
+
+public import GSH.Mixed.Geom.LongGuard
+public import GSH.Service.Tile
+
+@[expose] public section
 
 /-! A continued aperture preserves the whole history through
 the actual next service, both scalar coordinates, and the

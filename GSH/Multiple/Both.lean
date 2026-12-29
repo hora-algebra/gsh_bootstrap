@@ -1,5 +1,9 @@
-import GSH.Multiple.Width
-import GSH.Stages.Select
+module
+
+public import GSH.Multiple.Width
+public import GSH.Stages.Select
+
+@[expose] public section
 
 /-!
 Ordinary reader equipped with a second simultaneously prescribed

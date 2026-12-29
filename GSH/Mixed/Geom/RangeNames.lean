@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeOffer
+module
+
+public import GSH.Mixed.Geom.RangeOffer
+
+@[expose] public section
 
 /-! General and on-orbit V names from the same checkpoint.
 The old line is used even when it starts off the default orbit. -/

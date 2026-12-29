@@ -1,4 +1,8 @@
-import GSH.PortDesk.Seal
+module
+
+public import GSH.PortDesk.Seal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

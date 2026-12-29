@@ -1,5 +1,9 @@
-import GSH.Remains.Long
-import GSH.Mix.Residues
+module
+
+public import GSH.Remains.Long
+public import GSH.Mix.Residues
+
+@[expose] public section
 
 /-!
 The output displacement is exact. Kept powers and deleted

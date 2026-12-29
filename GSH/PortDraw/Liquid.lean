@@ -1,4 +1,8 @@
-import GSH.PortDraw.Coming
+module
+
+public import GSH.PortDraw.Coming
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -84,14 +88,14 @@ theorem liquid (limits : Limits J E B)
   obtain ⟨_,_,sent,entry⟩ := west.ticket
   have soft : (f₀).kind.hard=false := Bool.eq_false_iff.mpr hard
   have shift := a.normal soft u₀ hist
-  have ord : remaining (f₀) ρ.bare=(cutSeal ρ.bare).1 := if_neg hard
+  have ord : remaining (f₀) ρ.bare=(cutSeal ρ.bare).1 := ite_eq_right hard
   have own : (Cove.name u₀ (f₀)).Own (Cove.name u₀ (f₀)) L
       (u₀++(f₀).emit++remaining (f₀) ρ.bare) := by
     rw [ord];exact Or.inl ⟨shift.alone,rfl⟩
   obtain ⟨_,_,_,_,opened⟩ := Emitted.opened (read:=read) (get:=get) (state:=z₁) (f:=(f₀)) sent g₀.test g₀.cover g₀.decode g₀.safe.laws
     entry west.status eq hist (west.valid.map Prod.fst) west.clean own
   rw [first_seal,ord,read.pass_append] at opened
-  rw [(door).plain (t:=f.emit) T z₁ (by rw [Frame.seals_emit,if_neg hard]),projected]
+  rw [(door).plain (t:=f.emit) T z₁ (by rw [Frame.seals_emit,ite_eq_right hard]),projected]
   exact a.claim g₀.toConditions limits soft hist.1 rfl
     ⟨a.old,⟨rfl,a.old.active,a.old.valid⟩,west.clean,rfl,rfl,Iff.rfl⟩
     ⟨rfl,rfl,rfl,rfl⟩ shift opened

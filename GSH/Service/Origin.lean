@@ -1,4 +1,8 @@
-import GSH.Service.Halt
+module
+
+public import GSH.Service.Halt
+
+@[expose] public section
 
 /-!
 Two ways of reading a right-only numerical claim, both
@@ -59,15 +63,15 @@ theorem vAt_marked (ready : West.Ready S s step) (x : Record D M V b Aux) :
   | some a =>
     simp only
     by_cases ok : a.exact ∧ a.span.val≤L
-    · simp only [if_pos ok]; exact F.short_marked S reg step ready _
-    simp only [if_neg ok]
+    · simp only [ite_eq_left ok]; exact F.short_marked S reg step ready _
+    simp only [ite_eq_right ok]
     cases x.source
     · exact blank
     next y =>
       by_cases near : -(s.δ:Int)≤y.offset
-      · simp only [Option.bind_some,if_pos near]
+      · simp only [Option.bind_some,ite_eq_left near]
         exact F.transfer_marked _ _
-      simp only [Option.bind_some,if_neg near]
+      simp only [Option.bind_some,ite_eq_right near]
       exact blank
 
 end Almanac

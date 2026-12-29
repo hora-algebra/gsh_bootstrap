@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Parallel
+module
+
+public import GSH.Mixed.Geom.Parallel
+
+@[expose] public section
 
 /-!
 A possibly unreported designated center is harmless in the right

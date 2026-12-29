@@ -1,5 +1,10 @@
-import GSH.Mixed.EqualBook
-import GSH.Mixed.CurrentCache
+module
+
+public import GSH.Mixed.EqualBook
+public import GSH.Mixed.CurrentCache
+
+@[expose] public section
+
 /-!
 Simultaneously translating the two positions in a signed pilot,
 also when the older record is a pure replacement field.

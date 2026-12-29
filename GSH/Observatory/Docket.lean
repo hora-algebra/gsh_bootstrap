@@ -1,4 +1,8 @@
-import GSH.Observatory.Width
+module
+
+public import GSH.Observatory.Width
+
+@[expose] public section
 
 /-!
 A single physical low receiver determines the interval docket

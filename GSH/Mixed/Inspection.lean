@@ -1,5 +1,10 @@
-import GSH.Mixed.Dependent
-import GSH.Mixed.Vote
+module
+
+public import GSH.Mixed.Dependent
+public import GSH.Mixed.Vote
+
+@[expose] public section
+
 /-!
 A finite description of the comparisons common to all editions
 of a booklet. A fresh key i+1 is represented by cut i. The
@@ -66,7 +71,7 @@ theorem upTo (m : Nat) (w : Bool) :
   · exact h.advance m
   apply (h.advance m).initial.right.iff
   intro t _ _ _ _
-  simp only [key,if_true,Nat.zero_add,h.zero]
+  simp only [key,ite_true,Nat.zero_add,h.zero]
 
 theorem passed (w : Bool) :
     Span (fun t i j => ((B t).notice (key w i)).last<j+1) := by

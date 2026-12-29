@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Ports
-import GSH.Mixed.Geom.Frames
+module
+
+public import GSH.Mixed.Geom.Ports
+public import GSH.Mixed.Geom.Frames
+
+@[expose] public section
 
 /-! Literal powers and the effect of erasing complete turns. -/
 set_option autoImplicit false
@@ -72,8 +76,7 @@ theorem Yes.block (a : A.Yes R w L) :
   intro i _ _
   rw [List.getElem_take,List.getElem_ofFn]
   unfold template Raw.template
-  rw [cut_get]
-  rfl
+  erw [cut_get] <;> rfl
 
 theorem Yes.cut (a : A.Yes R w L) (x m : Nat) :
     GSH.High.cut A.f (A.pos R x) (A.pos R (x+m)) = power (A.template R) m := by

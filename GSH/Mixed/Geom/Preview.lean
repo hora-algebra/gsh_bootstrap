@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Layout
+module
+
+public import GSH.Mixed.Geom.Layout
+
+@[expose] public section
 
 /-!
 The short preview is selected by raw overlap. Its longer bit is

@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerSuccess
+module
+
+public import GSH.Mixed.SpeakerSuccess
+
+@[expose] public section
+
 /-! Moving the price to an endpoint on the full journal. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

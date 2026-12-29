@@ -1,6 +1,10 @@
-import GSH.PortPier.Coverage
-import GSH.Mixed.Geom.ArrivalVReady
-import GSH.PortPair.Office
+module
+
+public import GSH.PortPier.Coverage
+public import GSH.Mixed.Geom.ArrivalVReady
+public import GSH.PortPair.Office
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

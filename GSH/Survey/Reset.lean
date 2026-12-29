@@ -1,4 +1,8 @@
-import GSH.Survey.Signed
+module
+
+public import GSH.Survey.Signed
+
+@[expose] public section
 
 /-! Prefix determination even when the queried provisional
 position is negative. A single later reset suffices. -/
@@ -56,7 +60,7 @@ theorem stable (v : Lit F t r ((F.line t).next i)) (near : x≤r+100000000*(s.R:
     settled (X:=F.P) (o:=F.o t) (o':=F.o u)
       (W:=F.actual t h.ok.1) (W':=F.actual u h.wf) chosen
       (fun j lo => h.history.signal j (by omega)) (by omega)
-  rw [bare,bare,if_pos (by unfold headAt;omega),if_pos (by unfold headAt;omega),top,top,same]
+  rw [bare,bare,ite_eq_left (by unfold headAt;omega),ite_eq_left (by unfold headAt;omega),top,top,same]
 
 theorem here : Lit F t i ((F.line t).next i) := by
   let W := F.actual t h.ok.1

@@ -1,4 +1,8 @@
-import GSH.Necklaces.Unshifted
+module
+
+public import GSH.Necklaces.Unshifted
+
+@[expose] public section
 
 /-!
 Public label projections of a calibrated station. The finite

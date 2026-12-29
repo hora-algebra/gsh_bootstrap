@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ArrivalVReady
-import GSH.PortFront.Receive
+module
+
+public import GSH.Mixed.Geom.ArrivalVReady
+public import GSH.PortFront.Receive
+
+@[expose] public section
 
 /-! A short V-episode includes the whole physical V-frame, with no
 earlier seal in the part remaining after the chosen restart. -/

@@ -1,4 +1,8 @@
-import GSH.High.Layout
+module
+
+public import GSH.High.Layout
+
+@[expose] public section
 
 /-! Linear consequences of the growth assumptions. -/
 set_option autoImplicit false

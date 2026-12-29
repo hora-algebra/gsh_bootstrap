@@ -1,5 +1,9 @@
-import GSH.Fixture.Line
-import GSH.Incidence.Copies
+module
+
+public import GSH.Fixture.Line
+public import GSH.Incidence.Copies
+
+@[expose] public section
 
 /-!
 The bottom digit is chosen after the lift orders and before the

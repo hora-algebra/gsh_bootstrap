@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Reservation
+module
+
+public import GSH.Mixed.Geom.Reservation
+
+@[expose] public section
 
 /-! Each new job is chosen after fixing the actual unexposed set. -/
 set_option autoImplicit false

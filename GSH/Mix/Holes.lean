@@ -1,4 +1,8 @@
-import GSH.Mix.Guards
+module
+
+public import GSH.Mix.Guards
+
+@[expose] public section
 
 /-!
 Explicit holes for the three-point masks used in §16.2. The larger

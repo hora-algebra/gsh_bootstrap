@@ -1,5 +1,9 @@
-import GSH.Mix.Cyclic
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Cyclic
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 A single loss calculation for three uses of separated address sums:

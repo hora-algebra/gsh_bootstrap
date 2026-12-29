@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EntryGuard
+module
+
+public import GSH.Mixed.Geom.EntryGuard
+
+@[expose] public section
 
 /-!
 The raw sending exposure at a high contact. A short unshifted

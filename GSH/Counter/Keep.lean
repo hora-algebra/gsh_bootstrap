@@ -1,4 +1,8 @@
-import GSH.Counter.Short
+module
+
+public import GSH.Counter.Short
+
+@[expose] public section
 
 /-!
 The top erasure cannot affect a real unequal low input.

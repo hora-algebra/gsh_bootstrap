@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Tiles
+module
+
+public import GSH.Mixed.Geom.Tiles
+
+@[expose] public section
 
 /-! Equivariance of the actual grid, with arbitrary origin and
 marker translations. The translation need not be a multiple of S
@@ -38,9 +42,9 @@ theorem periodic_eq (h P l e : Int) :
   unfold periodic
   simp only [first_eq,last_eq]
   split
-  · rw [if_pos (by omega)]
+  · rw [ite_eq_left (by omega)]
     exact plain_eq _ _ _ _
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     rfl
 
 theorem join_eq (a : By e v w) (b : By e v' w') (u : Int) :
@@ -48,8 +52,8 @@ theorem join_eq (a : By e v w) (b : By e v' w') (u : Int) :
   intro x
   unfold GSH.Mix.Tiles.join
   by_cases t : x<u
-  · rw [if_pos (by omega),if_pos t,a x]
-  · rw [if_neg (by omega),if_neg t,b x]
+  · rw [ite_eq_left (by omega),ite_eq_left t,a x]
+  · rw [ite_eq_right (by omega),ite_eq_right t,b x]
 
 theorem filled_eq (P h W l u e : Int) :
     By e (filled P h W l u) (filled P h W (l+e) (u+e)) := by

@@ -1,5 +1,9 @@
-import GSH.Activity.East
-import GSH.Activity.OpenList
+module
+
+public import GSH.Activity.East
+public import GSH.Activity.OpenList
+
+@[expose] public section
 
 /-! Link the two physical tests to the effective coordinates
 of the mathematical target. -/

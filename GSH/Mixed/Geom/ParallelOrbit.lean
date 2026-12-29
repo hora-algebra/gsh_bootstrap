@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LowParallel
-import GSH.Mixed.Geom.LowOrbit
+module
+
+public import GSH.Mixed.Geom.LowParallel
+public import GSH.Mixed.Geom.LowOrbit
+
+@[expose] public section
 
 /-! The geometric post comparison at a small low receipt, including
 the case in which the old post belongs to the inherited history. -/

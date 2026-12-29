@@ -1,4 +1,8 @@
-import GSH.PortDesk.Renew
+module
+
+public import GSH.PortDesk.Renew
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

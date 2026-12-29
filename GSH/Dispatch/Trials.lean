@@ -1,4 +1,8 @@
-import GSH.Dispatch.Stretch
+module
+
+public import GSH.Dispatch.Stretch
+
+@[expose] public section
 
 /-!
 Complete ordinary choice on a real arc for any admitted

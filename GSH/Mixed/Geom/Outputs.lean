@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Syntax
+module
+
+public import GSH.Mixed.Geom.Syntax
+
+@[expose] public section
 
 /-! Exact output occurrences remember the ordered suffix,
 including when two delimiters share a letter coordinate. -/

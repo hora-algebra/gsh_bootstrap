@@ -1,4 +1,9 @@
-import GSH.Mixed.NoRepeat
+module
+
+public import GSH.Mixed.NoRepeat
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -43,7 +48,7 @@ theorem barrier_early {f : Nat → Bool} (k : ∀ i,m<i → i≤q → f i=false)
   | zero => exact Nat.zero_le _
   | succ q ih =>
     by_cases h : m<q+1
-    · rw [barrier,k _ h (Nat.le_refl _),if_neg (by decide)]
+    · rw [barrier,k _ h (Nat.le_refl _),ite_eq_right (by decide)]
       exact ih (fun i a b => k i a (Nat.le_succ_of_le b))
     exact Nat.le_trans barrier_le (Nat.le_of_not_gt h)
 

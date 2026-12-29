@@ -1,4 +1,8 @@
-import GSH.CodeBounds
+module
+
+public import GSH.CodeBounds
+
+@[expose] public section
 
 /-!
 For each assignment of the fields of a tag we obtain a finite set
@@ -36,7 +40,7 @@ theorem wt_formula (x y : Bits l) : wt x y * 7^(diff x y) = 7^l * 6^(diff x y) :
       product s (fun i => weight (x i) (y i)) *
       7^(mass s (fun i => ind (x i = false ∧ y i = true))) =
         7^s.length * 6^(mass s (fun i => ind (x i = false ∧ y i = true))) by
-    simpa only [List.length_finRange] using h (List.finRange l)
+    simpa only [wt, diff, List.length_finRange] using h (List.finRange l)
   intro s
   induction s with
   | nil => simp [product,mass]

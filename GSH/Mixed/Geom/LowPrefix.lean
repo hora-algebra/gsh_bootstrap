@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MixedReceipt
+module
+
+public import GSH.Mixed.Geom.MixedReceipt
+
+@[expose] public section
 
 /-! A low receiver leaves a literal representative all the
 way from its entering prior to the projected receiving gap,

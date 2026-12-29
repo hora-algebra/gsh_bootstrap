@@ -1,4 +1,8 @@
-import GSH.Compare.Checks
+module
+
+public import GSH.Compare.Checks
+
+@[expose] public section
 
 /-!
 Losses in all post-core comparisons together. The tested

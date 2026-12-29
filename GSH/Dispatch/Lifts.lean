@@ -1,4 +1,8 @@
-import GSH.Dispatch.Runway
+module
+
+public import GSH.Dispatch.Runway
+
+@[expose] public section
 
 /-!
 Allow one independent, additional finite index per tag.

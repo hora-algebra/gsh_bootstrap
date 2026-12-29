@@ -1,4 +1,8 @@
-import GSH.CountSupply.High
+module
+
+public import GSH.CountSupply.High
+
+@[expose] public section
 
 /-!
 One of the two exposure colors works uniformly for all

@@ -1,4 +1,8 @@
-import GSH.Settling.Ruling
+module
+
+public import GSH.Settling.Ruling
+
+@[expose] public section
 
 /-! A reset is valid from the payer's boundary. It may traverse
 arbitrarily many intervening letter and bookkeeping symbols. -/

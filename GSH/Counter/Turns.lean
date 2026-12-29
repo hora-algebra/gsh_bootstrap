@@ -1,4 +1,8 @@
-import GSH.Counter.Marks
+module
+
+public import GSH.Counter.Marks
+
+@[expose] public section
 
 /-!
 The numerical top split and pad count for a desired low offer.
@@ -74,7 +78,7 @@ theorem folded (n : Int) (h : 200≤s.theta n) :
 
 theorem folded_sum (n μ : Int) (h : 200≤s.theta n) :
     μ+(s.fold n-μ)+s.pads n*s.Z=s.quota n := by
-  rw [quota,if_pos ((s.ordinary n).mpr (by omega)),fold]
+  rw [quota,ite_eq_left ((s.ordinary n).mpr (by omega)),fold]
   omega
 
 end Scale

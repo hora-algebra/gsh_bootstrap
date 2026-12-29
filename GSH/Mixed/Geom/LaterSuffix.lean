@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ParallelOrbit
-import GSH.Mixed.Geom.QuietInterval
+module
+
+public import GSH.Mixed.Geom.ParallelOrbit
+public import GSH.Mixed.Geom.QuietInterval
+
+@[expose] public section
 
 /-! A common literal suffix, with independent open histories
 of arbitrary lengths. Its bases are ordinary letter coordinates. -/

@@ -1,4 +1,8 @@
-import GSH.WideRows.Sweep
+module
+
+public import GSH.WideRows.Sweep
+
+@[expose] public section
 
 /-!
 Reduction of the extra targets to an ordinary A sweep. The

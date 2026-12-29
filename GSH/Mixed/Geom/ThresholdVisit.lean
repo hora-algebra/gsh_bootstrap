@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WireSlot
-import GSH.Mixed.BlockLoad
+module
+
+public import GSH.Mixed.Geom.WireSlot
+public import GSH.Mixed.BlockLoad
+
+@[expose] public section
 
 /-! A visit following a given gap costs at most one step, even
 on a shortened route. This bound also holds when the next full

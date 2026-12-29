@@ -1,4 +1,8 @@
-import GSH.HighGate.Shift
+module
+
+public import GSH.HighGate.Shift
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate
@@ -135,7 +139,9 @@ theorem stays (orig : Origin L (Wire.bare wa)) (time : headAt (Wire.bare wa)<i)
   cases c <;> simp only [Geom.Symbol.mapPayload,reduceCtorEq,Geom.Symbol.output.injEq] at e
   rename_i endTrim kind val
   have act : kind≠.passive := e.2.1.symm ▸ Geom.Kind.active h.hard
-  have lt : headAt l<i := by simpa [headAt] using time
+  have lt : headAt l<i := by
+    simp only [headAt,Wire.bare_letters,letters_append,List.length_append] at time ⊢
+    omega
   obtain ⟨w₁,a₁⟩ := smooth.earlier (p:=l) (r:=wb) (trim:=endTrim) (z₀:=val)
     (by simp only [List.append_assoc,List.singleton_append]) act lt
   exact ⟨w₁,by simp only [List.append_assoc,List.singleton_append];exact a₁⟩

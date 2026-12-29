@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorChoice
+module
+
+public import GSH.Mixed.Geom.SectorChoice
+
+@[expose] public section
 
 /-! Reach an interior site via the extended line, using the actual
 terminal convention only once a site is known. -/

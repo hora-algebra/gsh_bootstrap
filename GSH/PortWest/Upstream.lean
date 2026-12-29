@@ -1,4 +1,9 @@
-import GSH.PortWest.Edge
+module
+
+public import GSH.PortWest.Edge
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall GSH.Incidence GSH.Mixed.PacketSpec

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SeatSpans
+module
+
+public import GSH.Mixed.Geom.SeatSpans
+
+@[expose] public section
 
 /-! Apply the angular separation and screening tests on the
 literal high window. The pitch is fixed by the count scale. -/

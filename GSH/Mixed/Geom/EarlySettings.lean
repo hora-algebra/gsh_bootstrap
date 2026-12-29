@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyCrew
-import GSH.Founding.Setup
+module
+
+public import GSH.Mixed.Geom.EarlyCrew
+public import GSH.Founding.Setup
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

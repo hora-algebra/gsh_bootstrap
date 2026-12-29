@@ -1,7 +1,11 @@
-import GSH.Mixed.Core.BlockClock
-import GSH.Mixed.Core.Disclosure
-import GSH.Mixed.Core.Veto
-import GSH.Mixed.Core.Hard
+module
+
+public import GSH.Mixed.Core.BlockClock
+public import GSH.Mixed.Core.Disclosure
+public import GSH.Mixed.Core.Veto
+public import GSH.Mixed.Core.Hard
+
+@[expose] public section
 
 /-!
 Deriving the time input for opposition, prefix tests and vetoes

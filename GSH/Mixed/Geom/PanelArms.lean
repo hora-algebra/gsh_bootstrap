@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelRead
+module
+
+public import GSH.Mixed.Geom.PanelRead
+
+@[expose] public section
 
 /-! The one-sided missing arm has a bounded top even in
 positive mode. Consequently no exposed pair in a single

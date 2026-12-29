@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WirePair
+module
+
+public import GSH.Mixed.Geom.WirePair
+
+@[expose] public section
 
 /-! A restart may be based after the contact, for instance at the
 output of its straddling hard. Its price, rather than its physical

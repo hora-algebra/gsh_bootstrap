@@ -1,4 +1,8 @@
-import GSH.FineSignal.Layers
+module
+
+public import GSH.FineSignal.Layers
+
+@[expose] public section
 
 /-!
 In every group at most four labels are indicated in either layer,

@@ -1,4 +1,8 @@
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 Nearest-integer lift tests at a long period (§§14–16). The definitions

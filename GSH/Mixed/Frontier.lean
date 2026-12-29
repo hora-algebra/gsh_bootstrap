@@ -1,4 +1,9 @@
-import GSH.Mixed.EchoSame
+module
+
+public import GSH.Mixed.EchoSame
+
+@[expose] public section
+
 /-!
 At the admission under review, every earlier low that can still
 matter is far enough back that its exact orientation is known.

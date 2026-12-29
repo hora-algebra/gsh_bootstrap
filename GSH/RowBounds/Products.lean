@@ -1,4 +1,8 @@
-import GSH.RowBounds.Agreement
+module
+
+public import GSH.RowBounds.Agreement
+
+@[expose] public section
 
 /-!
 The products are carried along translated representatives. Only the

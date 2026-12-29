@@ -1,4 +1,9 @@
-import GSH.Mixed.CloseAt
+module
+
+public import GSH.Mixed.CloseAt
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -82,7 +87,7 @@ theorem initial (bound : m<p.L.d) (live : Attend (F.changed w) r)
 
   obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le before
   rw [show q'=r'+n by omega]
-  have size : elapsed (F.changed w) r (r+n)=m := by rw [elapsed,if_pos now];omega
+  have size : elapsed (F.changed w) r (r+n)=m := by rw [elapsed,ite_eq_left now];omega
   have edge : AtAge (F.changed w) (r+0) (r+n) m := by
     rw [Nat.add_zero]
     rcases Nat.eq_or_lt_of_le (Nat.zero_le n) with e|e

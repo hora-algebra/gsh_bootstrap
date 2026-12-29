@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ExteriorBounds
+module
+
+public import GSH.Mixed.Geom.ExteriorBounds
+
+@[expose] public section
 
 /-! Unilateral tests really depend on the given raw letters
 alone. Their congruence when the origin moves is the phase

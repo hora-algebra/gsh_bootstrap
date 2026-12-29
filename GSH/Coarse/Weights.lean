@@ -1,4 +1,8 @@
-import GSH.Coarse.Carries
+module
+
+public import GSH.Coarse.Carries
+
+@[expose] public section
 
 /-!
 Packing across a sequence of nonoverlapping blocks, with arbitrary

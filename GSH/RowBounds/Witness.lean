@@ -1,4 +1,8 @@
-import GSH.RowBounds.Windows
+module
+
+public import GSH.RowBounds.Windows
+
+@[expose] public section
 
 /-!
 A witness records a hypothetical origin and arbitrary past. Moving

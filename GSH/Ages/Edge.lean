@@ -1,4 +1,8 @@
-import GSH.Ages.Point
+module
+
+public import GSH.Ages.Point
+
+@[expose] public section
 
 /-!
 Both extremes of the signed core suffice to detect every

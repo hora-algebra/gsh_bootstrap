@@ -1,4 +1,8 @@
-import GSH.Stages.Exposure
+module
+
+public import GSH.Stages.Exposure
+
+@[expose] public section
 
 /-!
 Priority and the sum of common digits. This part involves no properties

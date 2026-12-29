@@ -1,4 +1,8 @@
-import GSH.PortRight.Capped
+module
+
+public import GSH.PortRight.Capped
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

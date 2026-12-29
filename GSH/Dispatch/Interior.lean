@@ -1,4 +1,8 @@
-import GSH.Dispatch.Unshifted
+module
+
+public import GSH.Dispatch.Unshifted
+
+@[expose] public section
 
 /-!
 Criterion I in §15.1. On the additional interval starting

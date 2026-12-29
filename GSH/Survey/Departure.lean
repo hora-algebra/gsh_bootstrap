@@ -1,4 +1,8 @@
-import GSH.Survey.Reset
+module
+
+public import GSH.Survey.Reset
+
+@[expose] public section
 
 /-! Detect the first gap at which a clean periodic spelling
 fails. A marked letter at this gap causes the same failure.

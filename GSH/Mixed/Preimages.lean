@@ -1,4 +1,9 @@
-import GSH.Mixed.Journal
+module
+
+public import GSH.Mixed.Journal
+
+@[expose] public section
+
 /-!
 Algebra of substitutions on independently marked sections.
 The same geometric probes are available on paid histories

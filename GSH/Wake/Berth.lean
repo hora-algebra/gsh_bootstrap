@@ -1,4 +1,8 @@
-import GSH.Wake.Reach
+module
+
+public import GSH.Wake.Reach
+
+@[expose] public section
 
 /-!
 Assign the post at an actual receiver by restoring the

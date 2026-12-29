@@ -1,4 +1,8 @@
-import GSH.Pulse.Result
+module
+
+public import GSH.Pulse.Result
+
+@[expose] public section
 
 /-!
 A left tag is checked on a prefix alone. The possible local readings
@@ -86,7 +90,7 @@ theorem crossed
     K.recorded act (K.J.read t) (tape (block T f) (track K.Z f t) n)
         (flags K.J.toFrame t (track K.Z f t)) =
       some (act (K.J.info j) (K.J.info j')) := by
-  rw [K.J.cross ne west.1 east.1 near,recorded,filter,if_pos]
+  rw [K.J.cross ne west.1 east.1 near,recorded,filter,ite_eq_left]
   exact real_gate west.2 (K.J.left west.1).1 (K.J.left west.1).2.2
     (spec K.Z f t) east.2 same near
 

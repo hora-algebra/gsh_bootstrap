@@ -1,5 +1,9 @@
-import GSH.Bidding.Observe
-import GSH.Mixed.SlotGap
+module
+
+public import GSH.Bidding.Observe
+public import GSH.Mixed.SlotGap
+
+@[expose] public section
 
 /-! Uniform cardinal bounds for two kinds of observations in a
 cost interval. The bounds precede the choice of the fine mesh. -/
@@ -83,7 +87,6 @@ theorem slotSize (F : Almanac T R s C L (Record D M V b Aux))
     Mix.Small (fun a => liveSlot F t a ∧ distance i (bill F t a.output) (r*s.δ)) (2*r+1) := by
   refine packing (fun a => bill F t a.output) (F.measured t ok).pos (fun _ h => h.2) ?_
   rintro a c ⟨x,_⟩ ⟨y,_⟩ ne
-  dsimp only
   rcases Nat.lt_trichotomy a.output c.output with lt|eq|lt
   · exact .inl (by have := apart ok x y lt;omega)
   · exact (ne (x.1.same y.1 large eq)).elim

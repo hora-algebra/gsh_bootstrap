@@ -1,4 +1,8 @@
-import GSH.Avoider.Transmit
+module
+
+public import GSH.Avoider.Transmit
+
+@[expose] public section
 
 /-!
 The two uses of clearance. A changed tuple supersedes an alleged

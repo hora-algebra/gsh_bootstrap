@@ -1,4 +1,8 @@
-import GSH.Rightward.Cover
+module
+
+public import GSH.Rightward.Cover
+
+@[expose] public section
 
 /-! Data preserved by a lifted positive right. Even if there was
 a deletion strictly before it the count from the right is unchanged. -/

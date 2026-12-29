@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchCurrent
+module
+
+public import GSH.Mixed.WatchCurrent
+
+@[expose] public section
+
 /-! The forecast cutoff deliberately avoids the unknown final high column. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

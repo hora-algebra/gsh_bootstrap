@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PartialScreen
+module
+
+public import GSH.Mixed.Geom.PartialScreen
+
+@[expose] public section
 
 /-! Each right-field test can be run in coordinates from the
 reference half of the contact. Its actual use needs no label

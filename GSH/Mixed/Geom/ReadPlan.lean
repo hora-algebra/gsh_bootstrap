@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LongSight
+module
+
+public import GSH.Mixed.Geom.LongSight
+
+@[expose] public section
 
 /-! The entire plan, including unshortened cases, is stable
 under any change beyond the advertised preview. -/

@@ -1,4 +1,8 @@
-import GSH.Avoider.Path
+module
+
+public import GSH.Avoider.Path
+
+@[expose] public section
 
 /-!
 Strict causality of the outgoing record. The top site z itself

@@ -1,4 +1,8 @@
-import GSH.Tuning.Stride
+module
+
+public import GSH.Tuning.Stride
+
+@[expose] public section
 
 /-! Interface to the pinning assembly with arbitrary late guards and copy budgets. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleMatched
+module
+
+public import GSH.Mixed.Geom.RoleMatched
+
+@[expose] public section
 
 /-! High contacts with no active support in the middle. This
 includes all contacts with ordinary raw keys. The unknown input

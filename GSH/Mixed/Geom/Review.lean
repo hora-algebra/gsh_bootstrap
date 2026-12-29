@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Rim
-import GSH.Mixed.Geom.TrialLink
+module
+
+public import GSH.Mixed.Geom.Rim
+public import GSH.Mixed.Geom.TrialLink
+
+@[expose] public section
 
 /-! A literal one-sided comparison, independent of any
 phase or contact assertions. No extension beyond the

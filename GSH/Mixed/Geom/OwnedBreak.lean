@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Prospects
+module
+
+public import GSH.Mixed.Geom.Prospects
+
+@[expose] public section
 
 /-! The interruption at a refused ordinary candidate, with
 the actual run carried through the selection of the family. -/

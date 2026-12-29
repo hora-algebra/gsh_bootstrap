@@ -1,4 +1,8 @@
-import GSH.Vetting.Questions
+module
+
+public import GSH.Vetting.Questions
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

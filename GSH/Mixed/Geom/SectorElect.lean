@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorLane
+module
+
+public import GSH.Mixed.Geom.SectorLane
+
+@[expose] public section
 
 /-! High windows on the raw word. First cut at the hard ends, then
 choose a pair in the actual episode for the requested catalog. -/

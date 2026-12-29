@@ -1,4 +1,8 @@
-import GSH.Rightward.Window
+module
+
+public import GSH.Rightward.Window
+
+@[expose] public section
 
 /-! Translation of all points actually read by an observer on the right. -/
 set_option autoImplicit false

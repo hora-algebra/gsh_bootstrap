@@ -1,4 +1,9 @@
-import GSH.Mixed.VPathSeek
+module
+
+public import GSH.Mixed.VPathSeek
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -58,7 +63,7 @@ theorem Adequate.access (enough : Adequate F S t r)
   let P := F.changed (S.script t)
   let z := S.position t j
   have hi : S.first≤z := (bounds _ _ _).1
-  rw [uncut,Pay.Tape.advance,span,capElapsed,if_pos ok]
+  rw [uncut,Pay.Tape.advance,span,capElapsed,ite_eq_left ok]
   split
   · rfl
   next late =>
@@ -75,7 +80,7 @@ theorem Adequate.access (enough : Adequate F S t r)
     have x : block (F.changed (S.script t)) S.first≤
       block (F.changed (S.script t)) (S.position t j) := Line.label_mono _ hi
     have := way.ticks
-    simp only [elapsed,P,z,if_pos att,if_pos way.endpoint];omega
+    simp only [elapsed,P,z,ite_eq_left att,ite_eq_left way.endpoint];omega
 
 end Dossier
 end

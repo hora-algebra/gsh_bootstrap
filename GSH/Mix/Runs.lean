@@ -1,4 +1,8 @@
-import GSH.Mix.Period
+module
+
+public import GSH.Mix.Period
+
+@[expose] public section
 
 /-!
 Low-period windows, their continuations, and the past trigger needed

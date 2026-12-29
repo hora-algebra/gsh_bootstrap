@@ -1,5 +1,9 @@
-import GSH.High.Late
-import GSH.Report
+module
+
+public import GSH.High.Late
+public import GSH.Report
+
+@[expose] public section
 
 /-!
 The mixed physical interface for trial recursions. Every length

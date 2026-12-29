@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeLow
+module
+
+public import GSH.Mixed.Geom.RangeLow
+
+@[expose] public section
 
 /-! Service on small low receipts uses a target chosen only on
 the virtual continuation. The eligibility of each actual history

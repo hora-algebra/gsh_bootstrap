@@ -1,4 +1,8 @@
-import GSH.Mixed.HHRetag
+module
+
+public import GSH.Mixed.HHRetag
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

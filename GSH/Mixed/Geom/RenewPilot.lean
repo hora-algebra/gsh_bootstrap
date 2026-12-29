@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RescreenClear
+module
+
+public import GSH.Mixed.Geom.RescreenClear
+
+@[expose] public section
 
 /-! The actual first microscopic marker lies inside the literal
 guard, whose prefix suffices also for all past marker tests. -/

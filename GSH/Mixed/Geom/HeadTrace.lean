@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NearWitness
+module
+
+public import GSH.Mixed.Geom.NearWitness
+
+@[expose] public section
 
 /-! The first and, if present, second actual groups in a high
 meeting. They have a common projected gap even when the first

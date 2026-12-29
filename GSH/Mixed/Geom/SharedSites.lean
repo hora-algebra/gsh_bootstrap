@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CommonEnds
+module
+
+public import GSH.Mixed.Geom.CommonEnds
+
+@[expose] public section
 
 /-!
 Recover the right list, in coordinates relative to two distinct

@@ -1,6 +1,10 @@
-import GSH.PortScale.Sizes
-import GSH.PortJoins.Assembly
-import GSH.HighJoins.Joins
+module
+
+public import GSH.PortScale.Sizes
+public import GSH.PortJoins.Assembly
+public import GSH.HighJoins.Joins
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

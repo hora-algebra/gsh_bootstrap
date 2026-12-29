@@ -1,4 +1,8 @@
-import GSH.Bidding.Seam
+module
+
+public import GSH.Bidding.Seam
+
+@[expose] public section
 
 /-! The near part of the qualification test. The journal can
 be arbitrary before its unchanged aperture. The maintained

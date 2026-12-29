@@ -1,5 +1,9 @@
-import GSH.EqualEnd.Birth
-import GSH.Mixed.Geom.PanelU
+module
+
+public import GSH.EqualEnd.Birth
+public import GSH.Mixed.Geom.PanelU
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

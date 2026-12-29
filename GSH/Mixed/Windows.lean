@@ -1,4 +1,9 @@
-import GSH.Mixed.Predecessor
+module
+
+public import GSH.Mixed.Predecessor
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

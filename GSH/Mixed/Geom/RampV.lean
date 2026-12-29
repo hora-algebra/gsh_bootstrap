@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.PanelV
-import GSH.Mixed.Geom.ReceivingRamp
+module
+
+public import GSH.Mixed.Geom.PanelV
+public import GSH.Mixed.Geom.ReceivingRamp
+
+@[expose] public section
+
 /-! A registered high origin reaching a physical V by any number
 of pads has an unobstructed default step through the deep slot. -/
 set_option autoImplicit false

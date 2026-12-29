@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReadPlan
+module
+
+public import GSH.Mixed.Geom.ReadPlan
+
+@[expose] public section
 
 /-! Run lists in an inspected strip. Ordering by the raw
 left endpoint recovers the exact enumeration. -/

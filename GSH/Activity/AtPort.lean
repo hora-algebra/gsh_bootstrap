@@ -1,4 +1,8 @@
-import GSH.Activity.Aperture
+module
+
+public import GSH.Activity.Aperture
+
+@[expose] public section
 
 /-! Quantification over a declared origin with an unbounded
 start displacement needs just one finite input residue. -/

@@ -1,5 +1,9 @@
-import GSH.Ordinary.Displacements
-import GSH.Stages.Assembly
+module
+
+public import GSH.Ordinary.Displacements
+public import GSH.Stages.Assembly
+
+@[expose] public section
 
 /-!
 The concrete chronology for a unit-scale trial. At the A module no

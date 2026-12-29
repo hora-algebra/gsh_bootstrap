@@ -1,4 +1,8 @@
-import GSH.Pulse.Select
+module
+
+public import GSH.Pulse.Select
+
+@[expose] public section
 
 /-!
 The table is fixed before the placement and inspection parameters,

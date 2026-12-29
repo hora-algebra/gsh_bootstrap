@@ -1,4 +1,8 @@
-import GSH.Mooring.Low
+module
+
+public import GSH.Mooring.Low
+
+@[expose] public section
 
 /-!
 Application on the actual nested alphabets, where the clock

@@ -1,4 +1,8 @@
-import GSH.Bidding.Positioned
+module
+
+public import GSH.Bidding.Positioned
+
+@[expose] public section
 
 /-! Fix one pair of time references. The only missing
 comparison is a possible central support, necessarily later

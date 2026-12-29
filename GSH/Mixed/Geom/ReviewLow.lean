@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ReviewWest
-import GSH.Mixed.Geom.MergeBoth
+module
+
+public import GSH.Mixed.Geom.ReviewWest
+public import GSH.Mixed.Geom.MergeBoth
+
+@[expose] public section
 
 /-! Reconstitute each of the two low halves separately,
 allowing the other endpoint to move under replacement of

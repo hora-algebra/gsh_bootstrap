@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleClock
+module
+
+public import GSH.Mixed.Geom.RoleClock
+
+@[expose] public section
 
 /-! Both raw and owned slots. A late single cannot acquire an
 earlier mate after changing the history. A late finished pair

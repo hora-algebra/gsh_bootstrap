@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WinningFlight
-import GSH.Periods.Probe
+module
+
+public import GSH.Mixed.Geom.WinningFlight
+public import GSH.Periods.Probe
+
+@[expose] public section
 
 /-! Physical size bounds and literal synchronization in the
 central band, including every first break from a short probe. -/

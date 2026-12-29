@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SmoothTrans
-import GSH.Mixed.Geom.SmoothEnd
+module
+
+public import GSH.Mixed.Geom.SmoothTrans
+public import GSH.Mixed.Geom.SmoothEnd
+
+@[expose] public section
 
 /-! Exact synchronization through every prior hard stop.
 Only the current episode can have an unresolved final header. -/

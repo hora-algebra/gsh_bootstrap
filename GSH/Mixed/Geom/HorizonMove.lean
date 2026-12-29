@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.HorizonStep
-import GSH.Boundary.Right
+module
+
+public import GSH.Mixed.Geom.HorizonStep
+public import GSH.Boundary.Right
+
+@[expose] public section
 
 /-! Translate an aim across two high histories. The target visit or
 the reference of a general target must be strictly after the seam. -/

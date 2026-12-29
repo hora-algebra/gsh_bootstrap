@@ -1,5 +1,9 @@
-import GSH.Mix.KeyCert
-import GSH.Mix.Sectors
+module
+
+public import GSH.Mix.KeyCert
+public import GSH.Mix.Sectors
+
+@[expose] public section
 
 /-!
 Uniformly bounding the suffix lists in §4.5. In a fixed sector the

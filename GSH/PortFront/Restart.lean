@@ -1,5 +1,9 @@
-import GSH.PortFront.Install
-import GSH.EqualEnd.Birth
+module
+
+public import GSH.PortFront.Install
+public import GSH.EqualEnd.Birth
+
+@[expose] public section
 
 /-! A discharged hard single U is a fresh low opening at an
 empty prior history. Its new script has no West witnesses. -/

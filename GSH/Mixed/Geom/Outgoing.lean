@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Incoming
+module
+
+public import GSH.Mixed.Geom.Incoming
+
+@[expose] public section
 
 /-!
 The receiving exposure at a high contact. The short arm sees

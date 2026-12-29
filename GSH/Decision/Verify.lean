@@ -1,5 +1,10 @@
-import GSH.Decision.Test
-import GSH.Aperiodic.Necessity
+module
+
+public import GSH.Decision.Test
+public import GSH.Aperiodic.Necessity
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Decision
 variable {A Q : Type} {states : List Q} {alphabet : List A}

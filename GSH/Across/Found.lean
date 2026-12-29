@@ -1,4 +1,8 @@
-import GSH.Across.Last
+module
+
+public import GSH.Across.Last
+
+@[expose] public section
 
 /-! Reconstruction of the unique actual support associated with
 a positive onset and a long common continuation. -/

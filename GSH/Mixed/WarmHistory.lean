@@ -1,5 +1,10 @@
-import GSH.Mixed.LaterVisits
-import GSH.Mixed.Warm
+module
+
+public import GSH.Mixed.LaterVisits
+public import GSH.Mixed.Warm
+
+@[expose] public section
+
 /-!
 An exact recovered short path fixes every weak pilot in scope,
 even though it need not agree with the old path before its start.

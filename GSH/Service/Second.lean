@@ -1,4 +1,8 @@
-import GSH.Service.OldSite
+module
+
+public import GSH.Service.OldSite
+
+@[expose] public section
 
 /-! A signed displacement of the later argument of an interval
 test, with the queried gap required to be inside the tape. -/

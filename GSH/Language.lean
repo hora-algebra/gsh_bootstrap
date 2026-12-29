@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 An explicit grammar for expressions with complement over a fixed alphabet.

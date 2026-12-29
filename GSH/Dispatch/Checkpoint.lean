@@ -1,4 +1,8 @@
-import GSH.Dispatch.Address
+module
+
+public import GSH.Dispatch.Address
+
+@[expose] public section
 
 /-!
 Choose the common receiving visit and the high sender with the

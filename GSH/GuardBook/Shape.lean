@@ -1,6 +1,10 @@
-import GSH.Addresses.Loss
-import GSH.Pinning.Config
-import GSH.LowPulse.Block
+module
+
+public import GSH.Addresses.Loss
+public import GSH.Pinning.Config
+public import GSH.LowPulse.Block
+
+@[expose] public section
 
 /-!
 One uniform large radix for the complete block. Every active

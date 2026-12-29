@@ -1,5 +1,9 @@
-import GSH.Multiple.Choose
-import GSH.Stages.Assembly
+module
+
+public import GSH.Multiple.Choose
+public import GSH.Stages.Assembly
+
+@[expose] public section
 
 /-! The two tests survive the strengthening of the left side. -/
 set_option autoImplicit false

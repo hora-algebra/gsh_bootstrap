@@ -1,4 +1,8 @@
-import GSH.CountGate.Acceptance
+module
+
+public import GSH.CountGate.Acceptance
+
+@[expose] public section
 
 /-!
 The test on a hypothetical small terminal can be evaluated

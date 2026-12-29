@@ -1,4 +1,8 @@
-import GSH.High.Signals
+module
+
+public import GSH.High.Signals
+
+@[expose] public section
 
 /-!
 Pick a primary, including one common collection of rows over a

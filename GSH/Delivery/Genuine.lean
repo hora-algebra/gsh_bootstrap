@@ -1,4 +1,8 @@
-import GSH.Delivery.Outlet
+module
+
+public import GSH.Delivery.Outlet
+
+@[expose] public section
 
 /-! The genuine positive receipt is attached to the donor tape,
 with the same tag as its sender in the original projected word. -/

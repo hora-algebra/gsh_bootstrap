@@ -1,4 +1,8 @@
-import GSH.Activity.Horizon
+module
+
+public import GSH.Activity.Horizon
+
+@[expose] public section
 
 /-! The demands on each low incidence concern only one
 aligned position and the colors, masks and raw predictions.

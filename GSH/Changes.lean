@@ -1,4 +1,8 @@
-import GSH.Weights
+module
+
+public import GSH.Weights
+
+@[expose] public section
 
 /-!
 The trial lemma uses zero-based indices. k = n encodes no further

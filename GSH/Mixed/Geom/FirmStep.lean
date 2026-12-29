@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Firm
+module
+
+public import GSH.Mixed.Geom.Firm
+
+@[expose] public section
 
 /-! From corresponding earlier outputs every strict future
 frame agrees literally. For the first visible input we only
@@ -76,8 +80,8 @@ theorem close (bounded : F.count R<g.period) (p p' : Prior) :
   have small : (G.plan K w' p').n<g.period := (h.count ▸ bounded : G.count R<g.period)
   have low : (F.plan K w p).n<g.period := bounded
   apply h.past_of_count
-  simp only [Plan.v,Plan.chosen,Plan.del_lt low,Plan.del_lt small,if_true]
-  simp only [Run.plan,h.count,h.short]
+  simp only [Plan.v,Plan.chosen,Plan.del_lt low,Plan.del_lt small,ite_true]
+  simp only [Run.plan,h.count,h.short] <;> rfl
 
 theorem step (past : Previous a b p p') (lo : a≤p.out) (ready : F.Ready K w p)
     (agree : y F p=y' G p') (T : Action α M V) :

@@ -1,4 +1,8 @@
-import GSH.Shelter.Balance
+module
+
+public import GSH.Shelter.Balance
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DayLook
+module
+
+public import GSH.Mixed.Geom.DayLook
+
+@[expose] public section
 
 /-! The actual low interval is already strict on both tapes at this later high visit. -/
 set_option autoImplicit false
@@ -89,7 +93,11 @@ theorem source (delay : s.δ+200*s.R≤n) (ok : F.highOK S t (j+n)) {z : Y × In
     have := F.space.facts;have := F.space.align
     have e : (F.actual u h.hb).ruler.scalar (W.coord w' a'+n)<W.coord w' a'+n+s.g :=
       (F.P.range _ _ _).2
-    have := Panel.start_bound (A:=F.actual u h.hb) (B:=Z) ok'.2.1.2 ok'.2.1.1 (by omega)
+    have nearEnd : (F.actual u h.hb).ruler.scalar (W.coord w' a'+n) ≤ Z.stop+10*g.d := by
+      omega
+    have start : ((F.actual u h.hb).ruler.scalar (W.coord w' a'+n) : Int) ≤
+        Z.nominalStart+2*s.δ :=
+      Panel.start_bound (A:=F.actual u h.hb) (B:=Z) ok'.2.1.2 ok'.2.1.1 nearEnd
     have := Z.geometry
     unfold Intervals.zone
     omega

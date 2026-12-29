@@ -1,4 +1,8 @@
-import GSH.High.Layout
+module
+
+public import GSH.High.Layout
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.High

@@ -1,4 +1,8 @@
-import GSH.LowPulse.Block
+module
+
+public import GSH.LowPulse.Block
+
+@[expose] public section
 
 /-!
 Unilateral verification of extrema. The left test checks
@@ -52,10 +56,10 @@ theorem edgesR (l : L x) (f : b.stable L x (valSum x y)) :
     apply decide_eq_true
     funext j
     by_cases h : ∃ i, valSum x y i≠b.side t i
-    · have u : b.pin (valSum x y) t=some h.choose := by simp only [pin,dif_pos h]
+    · have u : b.pin (valSum x y) t=some h.choose := by simp only [pin,dite_eq_left h]
       have k := congrFun e h.choose
       unfold valSum at k
-      rw [f t h.choose u x' l'] at k
+      erw [f t h.choose u x' l'] at k
       exact False.elim (h.choose_spec k)
     · exact Classical.byContradiction fun d => h ⟨j,d⟩
 

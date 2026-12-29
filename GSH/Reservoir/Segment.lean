@@ -1,4 +1,8 @@
-import GSH.Reservoir.Travel
+module
+
+public import GSH.Reservoir.Travel
+
+@[expose] public section
 
 /-!
 Only the supplementary and active coordinates are used at an

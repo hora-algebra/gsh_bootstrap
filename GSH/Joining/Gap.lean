@@ -1,4 +1,8 @@
-import GSH.Joining.Cap
+module
+
+public import GSH.Joining.Cap
+
+@[expose] public section
 
 /-! If the next support lies outside the short range of the last
 output and alignment, the first input sees neither of them. -/

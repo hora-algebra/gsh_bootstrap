@@ -1,5 +1,10 @@
-import GSH.Mixed.Inquiry
-import GSH.Avoider.Offers
+module
+
+public import GSH.Mixed.Inquiry
+public import GSH.Avoider.Offers
+
+@[expose] public section
+
 /-!
 One common transient and period for every block on a given
 state space.  This includes all numerical outputs and all

@@ -1,5 +1,10 @@
-import GSH.Mixed.Translated
-import GSH.Mixed.Dossier
+module
+
+public import GSH.Mixed.Translated
+public import GSH.Mixed.Dossier
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open GSH.Mixed.PacketSpec GSH.Incidence Hot

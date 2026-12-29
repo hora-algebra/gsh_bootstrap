@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestTransfer
+module
+
+public import GSH.Mixed.Geom.WestTransfer
+
+@[expose] public section
 
 /-! A receiver admits precisely the strict future declarations
 for comparisons, with distance based at the physical offer.

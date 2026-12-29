@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelSplice
+module
+
+public import GSH.Mixed.Geom.PanelSplice
+
+@[expose] public section
 
 /-! Complete classification of numerical cases on an actual
 low-low splice. Only the last alternative requires the

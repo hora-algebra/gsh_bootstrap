@@ -1,5 +1,9 @@
-import GSH.Rejoin.Flag
-import GSH.Mixed.Geom.Portage
+module
+
+public import GSH.Rejoin.Flag
+public import GSH.Mixed.Geom.Portage
+
+@[expose] public section
 
 /-! The sender can keep the exact eligibility bit through
 the cut. In particular no changed short period can spuriously

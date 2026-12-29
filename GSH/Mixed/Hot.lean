@@ -1,5 +1,10 @@
-import GSH.Mixed.Entry
-import GSH.Mixed.Relabel
+module
+
+public import GSH.Mixed.Entry
+public import GSH.Mixed.Relabel
+
+@[expose] public section
+
 /-!
 The concrete chronological engine. Only the segment up to and
 including its first hard closing is read by the ordinary board.

@@ -1,4 +1,8 @@
-import GSH.Bulletin.Agreement
+module
+
+public import GSH.Bulletin.Agreement
+
+@[expose] public section
 
 /-! Transfer the last letter of a prefix to the head of the
 residual word inside a two-sided finite-state answer. -/

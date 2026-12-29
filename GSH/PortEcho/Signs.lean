@@ -1,5 +1,9 @@
-import GSH.PortProbe.Slots
-import GSH.Mixed.Forecasts
+module
+
+public import GSH.PortProbe.Slots
+public import GSH.Mixed.Forecasts
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

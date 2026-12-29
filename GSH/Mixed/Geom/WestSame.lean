@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestOverlap
+module
+
+public import GSH.Mixed.Geom.WestOverlap
+
+@[expose] public section
 
 /-! Even if the central status changes, all left syntax before
 the new header, the incoming trim, and the initial raw coordinate

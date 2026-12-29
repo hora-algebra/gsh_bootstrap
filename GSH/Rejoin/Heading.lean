@@ -1,4 +1,8 @@
-import GSH.Rejoin.Discharge
+module
+
+public import GSH.Rejoin.Discharge
+
+@[expose] public section
 
 /-! Recover the physical scalar at a left occurrence using
 only the right receiver and the local grid. -/

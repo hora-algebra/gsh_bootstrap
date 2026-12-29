@@ -1,4 +1,9 @@
-import GSH.Mixed.Vote
+module
+
+public import GSH.Mixed.Vote
+
+@[expose] public section
+
 /-!
 The finite test compilation of a chronological step is given
 by separate queries about individual launches, their readings and
@@ -48,7 +53,7 @@ theorem equivalent : G.ballot.round G.seat=G.round := by
         obtain ⟨_,_,p,_⟩ := G.present.mp h
         rw [hit] at p
         contradiction
-      rw [dif_neg empty]
+      rw [dite_eq_right empty]
       rfl
     | some pair =>
       obtain ⟨i,v⟩ := pair
@@ -57,7 +62,7 @@ theorem equivalent : G.ballot.round G.seat=G.round := by
       obtain ⟨j,w,b,c⟩ := G.present.mp available.choose_spec
       rw [hit] at b
       cases b
-      rw [dif_pos available,←c]
+      rw [dite_eq_left available,←c]
       rfl
   exact congrArg (Round.mk G.seat) eq
 

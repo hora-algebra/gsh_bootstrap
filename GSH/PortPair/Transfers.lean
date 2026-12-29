@@ -1,4 +1,8 @@
-import GSH.PortPair.Connection
+module
+
+public import GSH.PortPair.Connection
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

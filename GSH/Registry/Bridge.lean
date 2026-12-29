@@ -1,5 +1,9 @@
-import OAI.Computability.StarHeight.Model
-import GSH.Unary
+module
+
+public import GSH.Registry.Model
+public import GSH.Unary
+
+@[expose] public section
 
 /-!
 # Comparison with the Mathlib and OpenAI formulations
@@ -15,7 +19,7 @@ open scoped Computability
 open OAI.GeneralizedStarHeight
 universe u
 
-namespace Comparison
+namespace GSH.Registry.Comparison
 variable {A : Type u} {B : Type} (k : B ≃ A)
 
 /-- Pull a language back along a renaming of letters. -/
@@ -200,4 +204,4 @@ theorem unary_sharp : ∃ L : Language Unit, L.IsRegular ∧
   rw [regular_iff f, height_iff f, height_iff f, eq]
   exact ⟨GSH.regular_pairs, GSH.sharp ()⟩
 
-end Comparison
+end GSH.Registry.Comparison

@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.DeepMemory
-import GSH.Observatory.Tick
-import GSH.Service.Incoming
-import GSH.Ages.Single
+module
+
+public import GSH.Mixed.Geom.DeepMemory
+public import GSH.Observatory.Tick
+public import GSH.Service.Incoming
+public import GSH.Ages.Single
+
+@[expose] public section
 
 /-! Reading a true indexed low label on a concrete geometric
 panel. The auxiliary data may contain further recurrence

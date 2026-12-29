@@ -1,4 +1,8 @@
-import GSH.Startup.Docket
+module
+
+public import GSH.Startup.Docket
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup
@@ -75,7 +79,7 @@ theorem live (yes : (reply F B t i r c).later=true) :
     c.file.suffix=some (pocket F (radius s) t r) := by
   rw [a₁.file]
   change Survey.allowed F (radius s) t r=_
-  rw [Survey.allowed,if_neg (a₁.later.mp yes).1]
+  rw [Survey.allowed,ite_eq_right (a₁.later.mp yes).1]
 
 theorem timed (eq : (q:Int)=ρ.q) :
     (reply F B t i r c).represent N ρ (r-((i:Int)+F.zeta t i)) := by

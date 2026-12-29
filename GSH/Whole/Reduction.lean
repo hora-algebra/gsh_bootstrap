@@ -1,5 +1,10 @@
-import GSH.Whole.Menu
-import GSH.Mixed.Target
+module
+
+public import GSH.Whole.Menu
+public import GSH.Mixed.Target
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Whole
 open GSH.Avoider GSH.Pay GSH.Mixed GSH.Mixed.Trial

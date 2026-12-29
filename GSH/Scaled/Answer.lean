@@ -1,5 +1,9 @@
-import GSH.FineSignal.Create
-import GSH.Physical.Frame
+module
+
+public import GSH.FineSignal.Create
+public import GSH.Physical.Frame
+
+@[expose] public section
 
 /-!
 Project the two different kinds of collision into the common
@@ -70,11 +74,11 @@ theorem cross (h : P.Lhs x) (g : P.Rhs y) (ok : B.valid x.t) (diff : ¬P.Togethe
   · have f : x.e≠y.e := fun u => diff ⟨e,u⟩
     obtain ⟨l,k,i,eq,w⟩ := Coupling.fineMismatch h.1 g.1 e f nn
     have some : ∃ l, P.picked (z/P.D) (z%P.D) l := ⟨_,w⟩
-    rw [read,combine,dif_pos some,P.unique some.choose_spec w,ok _ _ _ eq,←e]
+    rw [read,combine,dite_eq_left some,P.unique some.choose_spec w,ok _ _ _ eq,←e]
     rfl
   · obtain ⟨orig,re⟩ := Coupling.coarseMismatch h.1 g.1 e nn okz
     have none : ¬∃ l, P.picked (z/P.D) (z%P.D) l := fun ⟨l,a⟩ => orig l a
-    rw [read,combine,dif_neg none,re]
+    rw [read,combine,dite_eq_right none,re]
     rfl
 
 end Reading

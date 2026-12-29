@@ -1,4 +1,9 @@
-import GSH.Mixed.PulseTail
+module
+
+public import GSH.Mixed.PulseTail
+
+@[expose] public section
+
 /-! Comparison after every common literal prefix. The register values
 are compared. The finite reader may occupy different states. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.StripFree
+module
+
+public import GSH.Mixed.Geom.StripFree
+
+@[expose] public section
 
 /-! A marked gap on the translated shift still gives a
 real first failed letter of the sending periodic word. -/

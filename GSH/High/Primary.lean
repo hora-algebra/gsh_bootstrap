@@ -1,7 +1,11 @@
-import GSH.High.Early
-import GSH.High.Scalar
-import GSH.Stages.Finite
-import GSH.LocalChoice
+module
+
+public import GSH.High.Early
+public import GSH.High.Scalar
+public import GSH.Stages.Finite
+public import GSH.LocalChoice
+
+@[expose] public section
 
 /-!
 All primary alphabets are finite before the integer layout starts.

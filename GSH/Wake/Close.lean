@@ -1,4 +1,8 @@
-import GSH.Wake.Piece
+module
+
+public import GSH.Wake.Piece
+
+@[expose] public section
 
 /-!
 A verified display on the left of a frame produces a genuine

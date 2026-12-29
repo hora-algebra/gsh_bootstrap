@@ -1,5 +1,10 @@
-import GSH.Mixed.SampledGrid
-import GSH.Mixed.Geom.FiniteSchedule
+module
+
+public import GSH.Mixed.SampledGrid
+public import GSH.Mixed.Geom.FiniteSchedule
+
+@[expose] public section
+
 /-!
 Regular timeline calculations on the actual syntax. There
 is no bound on the distance to the right origin or to the

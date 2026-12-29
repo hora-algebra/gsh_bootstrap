@@ -1,4 +1,8 @@
-import GSH.Dispatch.Interior
+module
+
+public import GSH.Dispatch.Interior
+
+@[expose] public section
 
 /-!
 The joint spare construction on either unshifted interval.

@@ -1,5 +1,9 @@
-import GSH.Dispatch.Settlement
-import GSH.PowerTrials.Packed
+module
+
+public import GSH.Dispatch.Settlement
+public import GSH.PowerTrials.Packed
+
+@[expose] public section
 
 /-! 
 The command in each high primary is read through a projection

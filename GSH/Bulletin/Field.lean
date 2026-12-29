@@ -1,4 +1,8 @@
-import GSH.Bulletin.Cap
+module
+
+public import GSH.Bulletin.Cap
+
+@[expose] public section
 
 /-! The question is answered before the possible new order at the mark.
 It applies even when the step being queried makes an immediate payment. -/

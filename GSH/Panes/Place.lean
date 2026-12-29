@@ -1,4 +1,8 @@
-import GSH.Compare.Charge
+module
+
+public import GSH.Compare.Charge
+
+@[expose] public section
 
 /-!
 An ordered list for the comparison places, general prefix facts

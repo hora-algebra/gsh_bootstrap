@@ -1,4 +1,9 @@
-import GSH.Mixed.Screening
+module
+
+public import GSH.Mixed.Screening
+
+@[expose] public section
+
 /-!
 Number of visited gaps in (r,i], capped at a fixed bound.
 One extra arrival is added at the end of a shortened step.
@@ -55,7 +60,7 @@ theorem Progression.elapsed_arc (h : Progression good P δ) (n : Nat) :
   have a : block (P t) i≤block (P t) j := (P t).label_mono l
   unfold capElapsed elapsed capBlocks
   by_cases y : good t
-  · simp only [y,if_true,true_and]
+  · simp only [y,ite_true,true_and]
     split <;> omega
   simp [y]
 end

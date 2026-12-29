@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MergeLeft
+module
+
+public import GSH.Mixed.Geom.MergeLeft
+
+@[expose] public section
 
 /-! The corresponding grouping at a receiving low. The right
 age is unchanged even if only part of the pad list merges. -/

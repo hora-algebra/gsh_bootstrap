@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DayHigh
+module
+
+public import GSH.Mixed.Geom.DayHigh
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

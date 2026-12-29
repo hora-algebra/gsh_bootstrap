@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TouchSource
+module
+
+public import GSH.Mixed.Geom.TouchSource
+
+@[expose] public section
 
 /-! An unmarked phased interval on the structural line. At any
 deletion well inside a small-period interval, sufficient retained

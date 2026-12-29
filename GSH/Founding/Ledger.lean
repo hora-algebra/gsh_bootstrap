@@ -1,5 +1,10 @@
-import GSH.Founding.Proofs
-import GSH.Founding.Revalidated
+module
+
+public import GSH.Founding.Proofs
+public import GSH.Founding.Revalidated
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

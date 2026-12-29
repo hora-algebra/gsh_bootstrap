@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WindowSeal
+module
+
+public import GSH.Mixed.Geom.WindowSeal
+
+@[expose] public section
 
 /-! Complete U settlement window on the first episode after a
 synthetic hard. This interface includes the original physical

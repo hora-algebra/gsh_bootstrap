@@ -1,5 +1,9 @@
-import GSH.Ledger.Forecast
-import GSH.Ages.Single
+module
+
+public import GSH.Ledger.Forecast
+public import GSH.Ages.Single
+
+@[expose] public section
 
 /-!
 The platform joins a physical count scale to the payload

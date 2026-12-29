@@ -1,4 +1,9 @@
-import GSH.Lookout.Sight
+module
+
+public import GSH.Lookout.Sight
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Terminal
 noncomputable section

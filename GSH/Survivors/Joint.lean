@@ -1,4 +1,8 @@
-import GSH.Survivors.Sequel
+module
+
+public import GSH.Survivors.Sequel
+
+@[expose] public section
 
 /-!
 A local chronological check on each original low cut now

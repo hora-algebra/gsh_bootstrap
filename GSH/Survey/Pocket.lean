@@ -1,4 +1,8 @@
-import GSH.Survey.Hold
+module
+
+public import GSH.Survey.Hold
+
+@[expose] public section
 
 /-! Bounded signed data on both sides of a designated point.
 The same observation serves the primary and a displaced
@@ -67,7 +71,7 @@ theorem pocket_marked (n : Nat) : Marked (pocket F n) :=
 
 theorem pocket_bare (lo : -(n:Int)≤x) (hi : x≤n) :
     (pocket F n t i).bare x=bare F t (i+x) := by
-  simp only [pocket,restrict,if_pos (And.intro lo hi)]
+  simp only [pocket,restrict,ite_eq_left (And.intro lo hi)]
 
 theorem pocket_letter (lo : -(n:Int)≤x) (hi : x≤n) :
     (pocket F n t i).line x=High.line R.letter (letters t) (i+x) := by
@@ -76,7 +80,7 @@ theorem pocket_letter (lo : -(n:Int)≤x) (hi : x≤n) :
       unfold Tape.observed Tape.signal;split <;> rfl
     rw [e,Tape.base,High.line,Int.toNat_natCast,←decorated_letters T t,List.getElem?_map]
     cases (decorated T t)[j]? <;> rfl
-  simp only [Pocket.line,pocket,rawWindow,restrict,if_pos (And.intro lo hi)]
+  simp only [Pocket.line,pocket,rawWindow,restrict,ite_eq_left (And.intro lo hi)]
   exact (same _).trans (by rw [High.line,High.line,Int.toNat_natCast])
 
 end

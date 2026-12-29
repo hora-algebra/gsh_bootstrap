@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Frames
+module
+
+public import GSH.Mixed.Geom.Frames
+
+@[expose] public section
 
 /-! Well-formed tapes split at hard outputs into complete frames. -/
 set_option autoImplicit false
@@ -53,7 +57,7 @@ theorem split (a : WellFormed L u) :
     by_cases hard : f.kind.hard
     · rw [(f.through hard).split]
       exact ⟨emit h,b⟩
-    · rw [clear (show seals f.emit = 0 by rw [Frame.seals_emit,if_neg hard])]
+    · rw [clear (show seals f.emit = 0 by rw [Frame.seals_emit,ite_eq_right hard])]
       exact ⟨.frame h ih.1,ih.2⟩
 
 theorem through_prefix (a : WellFormed L (u++v)) (h : Through u) :

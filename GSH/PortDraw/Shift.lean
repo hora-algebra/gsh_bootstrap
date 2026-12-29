@@ -1,4 +1,8 @@
-import GSH.PortDraw.Budget
+module
+
+public import GSH.PortDraw.Budget
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

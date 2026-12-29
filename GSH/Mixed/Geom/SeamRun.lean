@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TracePhase
+module
+
+public import GSH.Mixed.Geom.TracePhase
+
+@[expose] public section
 
 /-! An unmarked small-period comparison forces the phase of any
 nearby deleting group. For a large comparison the sparse one-copy

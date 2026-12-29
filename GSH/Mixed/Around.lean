@@ -1,4 +1,9 @@
-import GSH.Mixed.Almanac
+module
+
+public import GSH.Mixed.Almanac
+
+@[expose] public section
+
 /-!
 All earlier and later single endpoints may be quantified.
 Probe extends such point tests by false off the live tape.

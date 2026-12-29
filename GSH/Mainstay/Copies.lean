@@ -1,4 +1,8 @@
-import GSH.Mainstay.Ends
+module
+
+public import GSH.Mainstay.Ends
+
+@[expose] public section
 
 /-!
 The literal frames agree except for an eventually periodic

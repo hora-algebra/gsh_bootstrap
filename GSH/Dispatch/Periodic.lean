@@ -1,4 +1,8 @@
-import GSH.Dispatch.Calibrated
+module
+
+public import GSH.Dispatch.Calibrated
+
+@[expose] public section
 
 /-!
 Rich periodic intervals supply a past marker with all of its
@@ -54,7 +58,7 @@ theorem periodic (S : Stretch L f g q d l r) (space : 3*(L.k+q)≤δ)
   obtain ⟨w,u,b,z,t,read⟩ := S.seen h
   refine Or.inl ⟨t,fun s => ?_⟩
   have ok := hit s
-  rw [limit,if_pos h] at ok
+  rw [limit,ite_eq_left h] at ok
   apply C.interior _ ok
   exact (blank S.least h S.pure).same read u b (by have := left s;have := S.least.1;omega)
     (by have := right s;omega)
@@ -65,7 +69,7 @@ theorem thin (S : Stretch L f g q d l r) (wide : d≤trigger δ) (w : D.Request)
   · exact S.unmarked h _ _
   apply S.marked (by omega)
   change d≤limit L q δ
-  rwa [limit,if_neg h]
+  rwa [limit,ite_eq_right h]
 
 end Clock
 end

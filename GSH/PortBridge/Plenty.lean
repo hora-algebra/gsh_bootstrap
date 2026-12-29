@@ -1,5 +1,9 @@
-import GSH.PortBridge.Forms
-import GSH.PortBridge.Opening
+module
+
+public import GSH.PortBridge.Forms
+public import GSH.PortBridge.Opening
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

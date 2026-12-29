@@ -1,4 +1,8 @@
-import GSH.Mixed.Regions
+module
+
+public import GSH.Mixed.Regions
+
+@[expose] public section
 
 /-!
 Fill a gap by high bands. This argument allows negative separation

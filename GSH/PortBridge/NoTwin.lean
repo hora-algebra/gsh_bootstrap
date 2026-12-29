@@ -1,5 +1,9 @@
-import GSH.PortBridge.NoHigh
-import GSH.Mooring.Ports
+module
+
+public import GSH.PortBridge.NoHigh
+public import GSH.Mooring.Ports
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

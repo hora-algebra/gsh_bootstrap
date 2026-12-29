@@ -1,4 +1,9 @@
-import GSH.Mixed.Command
+module
+
+public import GSH.Mixed.Command
+
+@[expose] public section
+
 /-!
 The relative coordinates of forecasts and the ages of post
 claims remain unchanged when an entire continuation translates.

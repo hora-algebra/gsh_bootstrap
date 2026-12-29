@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothQueue
+module
+
+public import GSH.Mixed.Geom.SmoothQueue
+
+@[expose] public section
+
 /-! Transfer of prior signed orders with arbitrary future answers.
 A high ticket issued exactly at the current reference is retained. -/
 set_option autoImplicit false

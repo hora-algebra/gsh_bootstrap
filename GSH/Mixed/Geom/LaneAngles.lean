@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaneFlight
+module
+
+public import GSH.Mixed.Geom.LaneFlight
+
+@[expose] public section
 
 /-! A directed gap is read from the terminal phase of the
 actual run. The displacement equation suffices even when the

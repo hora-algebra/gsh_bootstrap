@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PureSweep
+module
+
+public import GSH.Mixed.Geom.PureSweep
+
+@[expose] public section
 
 /-! Ordered visible lists can be fixed before choosing the
 candidate. Additional tests may be arbitrary fixed predicates

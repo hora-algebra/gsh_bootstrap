@@ -1,4 +1,8 @@
-import GSH.Boundary.Marks
+module
+
+public import GSH.Boundary.Marks
+
+@[expose] public section
 
 /-! Only the count-table outputs can influence the obligatory
 right visit, even in case of a short last copy. -/
@@ -35,7 +39,10 @@ theorem trimOf (right : U.frame.kind.right=true) :
   rw [U.bits.1] at right
   rw [Panel.frame,U.ok.frame_trims.2,U.ok.good.right_trim right]
   simp only [Run.plan]
-  split <;> congr 1 <;> omega
+  by_cases cut : W.trim (U.run.count R) ≤ U.run.count R - U.run.short R w
+  · simp only [cut,ite_true,Nat.min_eq_left cut]
+    congr 1 <;> omega
+  · simp only [cut,ite_false,Nat.min_eq_right (Nat.le_of_not_ge cut)]
 
 theorem same_stop (h : Slide R w w' b bb) (left : Crossing P₀ U a b)
     (right : Crossing P₀ U' aa bb) (d : Due U) (d' : Due U')

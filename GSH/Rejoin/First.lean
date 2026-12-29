@@ -1,4 +1,8 @@
-import GSH.Rejoin.Ground
+module
+
+public import GSH.Rejoin.Ground
+
+@[expose] public section
 
 /-! Agreement at the first site. This includes cases where a
 request lies beyond the last site. -/
@@ -76,7 +80,7 @@ structure Retains (F : Almanac T R s C L Y) (S : Station K P) (G : Board K H Y g
 
 theorem Retains.anchor (a₁ : Retains F S G t u i i' j j') (ok : F.okHigh S G t i) :
     F.anchor S G t i+j'=F.anchor S G u i'+j := by
-  rw [Almanac.anchor,Almanac.anchor,if_pos ok,if_pos (a₁.both.mp ok)]
+  rw [Almanac.anchor,Almanac.anchor,ite_eq_left ok,ite_eq_left (a₁.both.mp ok)]
   exact a₁.first
 
 def Settled (F : Almanac T R s C L Y) (S : Station K P) (G : Board K H Y g.d)

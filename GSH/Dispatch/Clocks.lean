@@ -1,5 +1,9 @@
-import GSH.Dispatch.Instructions
-import GSH.Tuning.Sound
+module
+
+public import GSH.Dispatch.Instructions
+public import GSH.Tuning.Sound
+
+@[expose] public section
 
 /-!
 Specialize the three exact and two coarse channels. Only the

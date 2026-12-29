@@ -1,5 +1,9 @@
-import GSH.Later.Signs
-import GSH.Mixed.Geom.LaterSites
+module
+
+public import GSH.Later.Signs
+public import GSH.Mixed.Geom.LaterSites
+
+@[expose] public section
 
 /-! A common projected continuation determines the full high
 response at each visit twelve lengths or more into the tail. -/

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.Location
-import GSH.Mixed.Core.Window
-import GSH.Mixed.Core.VisibleList
+module
+
+public import GSH.Mixed.Geom.Location
+public import GSH.Mixed.Core.Window
+public import GSH.Mixed.Core.VisibleList
+
+@[expose] public section
 
 /-!
 The actual structural site chart. Absolute times and integer

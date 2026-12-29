@@ -1,4 +1,9 @@
-import GSH.Mixed.FreeValue
+module
+
+public import GSH.Mixed.FreeValue
+
+@[expose] public section
+
 /-!
 Access can remove an old suffix of the age tape. It cannot
 remove a younger entry while preserving an older one.
@@ -47,13 +52,13 @@ theorem keep_lower {X : Type} {p : Pay.Tape X} {child : Option (Pay.Owner X)}
     (le : k≤m) (entry : p k=some u) : carry p child k=some u := by
   cases child with
   | none =>
-    rw [carry,Pay.Tape.cut,if_pos (Nat.lt_of_le_of_lt le (after_cut a).1)]
+    rw [carry,Pay.Tape.cut,ite_eq_left (Nat.lt_of_le_of_lt le (after_cut a).1)]
     exact entry
   | some c =>
     cases c with
     | h => exact entry
     | v =>
-      rw [carry,Pay.Tape.cut,if_pos (Nat.lt_of_le_of_lt le (after_cut a).1)]
+      rw [carry,Pay.Tape.cut,ite_eq_left (Nat.lt_of_le_of_lt le (after_cut a).1)]
       exact entry
 
 namespace Phase
@@ -74,15 +79,15 @@ theorem younger (l : k<S.span F t j)
     · exact .inl ⟨rfl,by omega⟩
     have p := (h.prior_site a o d lt).mpr u
     exact .inr ⟨lt,p,Nat.add_left_cancel ((h.prior_age a o p d lt).trans num.symm)⟩
-  rw [uncut,Pay.Tape.advance,if_pos l,Almanac.newer_visit a.1.valid b v₀ (by omega),←h.word,post]
+  rw [uncut,Pay.Tape.advance,ite_eq_left l,Almanac.newer_visit a.1.valid b v₀ (by omega),←h.word,post]
   rfl
 
 theorem retained (l : k≤m)
     (r : S.uncut F t j m=some packet)
     (size : m<p.L.d) (hold : S.span F t j≤k) (full : Filled F v S)
     (origin : Origin F v (S.position t j) k item) : S.uncut F t j k=some item := by
-  rw [uncut,Pay.Tape.advance,if_neg (Nat.not_lt.mpr (Nat.le_trans hold l))] at r
-  rw [uncut,Pay.Tape.advance,if_neg (Nat.not_lt.mpr hold)]
+  rw [uncut,Pay.Tape.advance,ite_eq_right (Nat.not_lt.mpr (Nat.le_trans hold l))] at r
+  rw [uncut,Pay.Tape.advance,ite_eq_right (Nat.not_lt.mpr hold)]
   refine full r (Nat.sub_le_sub_right l _) ?_
   obtain ⟨u,z,time,low,num,post,rfl,fresh⟩ := origin
   have e := h.span_edge a o
@@ -105,7 +110,7 @@ theorem keeps (full : Filled F v S) : Filled F v (S.advance F t j d₀.plan) := 
   obtain ⟨pos,r⟩ := after_cut right
   rw [installed_table] at e ⊢
   apply keep_lower e l
-  rw [aperture,Pay.Tape.cut,if_pos (Nat.lt_of_le_of_lt l pos)]
+  rw [aperture,Pay.Tape.cut,ite_eq_left (Nat.lt_of_le_of_lt l pos)]
   rw [advance_first] at g
   rcases Nat.lt_or_ge k (S.span F t j) with lt|ge
   · exact h.younger a o lt g

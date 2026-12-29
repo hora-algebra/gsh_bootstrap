@@ -1,4 +1,8 @@
-import GSH.Counter.Tiny
+module
+
+public import GSH.Counter.Tiny
+
+@[expose] public section
 
 /-!
 Short literal codes, long-record codes and the two central
@@ -44,8 +48,11 @@ theorem bottom (h : Listed I) (pb : 0<B) (py : 0≤Y) (px : 0≤X) :
   refine ⟨⟨T,M,fun i => X+1+f i,pb,py,px,room,?_,?_,c,?_,?_,by omega⟩⟩
   · unfold T;omega
   · exact Int.dvd_trans (Int.dvd_mul_left ..) (Int.dvd_mul_left ..)
-  · intro i; dsimp;have := g i (e i); omega
-  · intro i j a; dsimp at a; exact k i j (e i) (e j) (by omega)
+  · intro i
+    have := g i (e i)
+    omega
+  · intro i j a
+    exact k i j (e i) (e j) (by omega)
 
 namespace Bottom
 variable (r₀ : Bottom I B Y X)

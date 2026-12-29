@@ -1,4 +1,8 @@
-import GSH.Founding.Readings
+module
+
+public import GSH.Founding.Readings
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding
@@ -42,7 +46,7 @@ theorem receive_selected {v : Input A M X s g} {x}
 
 theorem select_picks {v : Input A M X s g} {x : Periods.Sample A M X s g}
     (h : Eligible v b len x) : ∃ y, Periods.select v b len=some y := by
-  rw [Periods.select, dif_pos (show ∃ d, Eligible v b len d from ⟨_,h⟩)]
+  rw [Periods.select, dite_eq_left (show ∃ d, Eligible v b len d from ⟨_,h⟩)]
   exact ⟨_,rfl⟩
 
 theorem agree_samples {J : Reading F X} {x y}

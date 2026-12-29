@@ -1,4 +1,8 @@
-import GSH.Rejoin.Message
+module
+
+public import GSH.Rejoin.Message
+
+@[expose] public section
 
 /-! Uniform reduction of the translated effect to a shared
 terminal decision, including the absence of a detection. -/

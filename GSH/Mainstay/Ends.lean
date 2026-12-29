@@ -1,4 +1,8 @@
-import GSH.Mainstay.Anchor
+module
+
+public import GSH.Mainstay.Anchor
+
+@[expose] public section
 
 /-!
 Both positions in the common suffix are relative readings.

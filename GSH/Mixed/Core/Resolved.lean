@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.ClockPast
-import GSH.Mixed.Core.Naming
+module
+
+public import GSH.Mixed.Core.ClockPast
+public import GSH.Mixed.Core.Naming
+
+@[expose] public section
 
 /-!
 Testing target and first-rank designations through a real site.

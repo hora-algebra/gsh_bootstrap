@@ -1,4 +1,9 @@
-import GSH.Mixed.Preimage
+module
+
+public import GSH.Mixed.Preimage
+
+@[expose] public section
+
 /-!
 Deterministic transitions at ordinary and terminal ports.
 All numerical corrections are combined on the ordered symbol

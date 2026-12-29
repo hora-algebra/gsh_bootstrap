@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Offers
-import GSH.Mixed.Geom.TrialHigh
+module
+
+public import GSH.Mixed.Geom.Offers
+public import GSH.Mixed.Geom.TrialHigh
+
+@[expose] public section
 
 /-! A high offered window is retained linearly, including
 the parts occupied by active soft frames. There is no hard

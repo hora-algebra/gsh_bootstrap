@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DeepPort
+module
+
+public import GSH.Mixed.Geom.DeepPort
+
+@[expose] public section
 
 /-! For a genuine positive arm the original and actual
 receiver use the very same aligned support and phase, through

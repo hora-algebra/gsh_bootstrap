@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelSyntax
+module
+
+public import GSH.Mixed.Geom.LabelSyntax
+
+@[expose] public section
 
 /-! Cutting on bare geometry and then restoring any external
 assignment. The cut retains its position and its price on the

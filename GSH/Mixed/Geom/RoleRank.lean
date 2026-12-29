@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleEast
+module
+
+public import GSH.Mixed.Geom.RoleEast
+
+@[expose] public section
 
 /-! Transfer of the true ordinal at the U counting visit.
 The receiving lists may be empty, and an arbitrary claimed
@@ -70,10 +74,10 @@ theorem uRank (S : Station K P) (size : b≤L) (old : a.Known L t) (new : a'.Kno
     F.uRank S t a.output j=F.uRank S u a'.output j' := by
   unfold Almanac.uRank requestedRank Almanac.uFirst
   by_cases yes : F.uReady S t a.output
-  · rw [if_pos yes,if_pos ((h.uReady S size old new e pos).mp yes)]
+  · rw [ite_eq_left yes,ite_eq_left ((h.uReady S size old new e pos).mp yes)]
     exact h.lineRank (h.uThreshold S size old new e pos) eq
       (by have := h.start old pos;have := old.long;have := F.space.long;omega)
-  rw [if_neg yes,if_neg (mt (h.uReady S size old new e pos).mpr yes)]
+  rw [ite_eq_right yes,ite_eq_right (mt (h.uReady S size old new e pos).mpr yes)]
 
 end Late
 end

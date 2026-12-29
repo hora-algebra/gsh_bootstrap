@@ -1,4 +1,8 @@
-import GSH.PortStop.Blocked
+module
+
+public import GSH.PortStop.Blocked
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

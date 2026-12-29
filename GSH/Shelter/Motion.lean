@@ -1,4 +1,8 @@
-import GSH.Shelter.Displace
+module
+
+public import GSH.Shelter.Displace
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

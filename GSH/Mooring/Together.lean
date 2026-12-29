@@ -1,4 +1,8 @@
-import GSH.Mooring.Sides
+module
+
+public import GSH.Mooring.Sides
+
+@[expose] public section
 
 /-!
 Exact raw labels at physical low splices. In particular these

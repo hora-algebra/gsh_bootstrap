@@ -1,4 +1,8 @@
-import GSH.Assimilation.Repeat
+module
+
+public import GSH.Assimilation.Repeat
+
+@[expose] public section
 
 /-! We use the ordered product including stamps to pay a
 direct instruction. In the agreement case, equality of this

@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothQualified
+module
+
+public import GSH.Mixed.Geom.SmoothQualified
+
+@[expose] public section
+
 /-! Agreement of columns and all previously disclosed messages,
 including the hypothetical completion of an open port. -/
 set_option autoImplicit false

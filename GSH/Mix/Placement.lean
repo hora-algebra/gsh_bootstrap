@@ -1,4 +1,8 @@
-import GSH.Mix.GuardSweep
+module
+
+public import GSH.Mix.GuardSweep
+
+@[expose] public section
 
 /-!
 True candidates with arbitrary nominal displacements and right witnesses.

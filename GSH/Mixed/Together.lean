@@ -1,4 +1,9 @@
-import GSH.Mixed.WarmPatch
+module
+
+public import GSH.Mixed.WarmPatch
+
+@[expose] public section
+
 /-!
 Two residuals can use different counts and different starting
 ages and still issue exactly the same command at their common
@@ -62,7 +67,12 @@ theorem proposes (x : Int) (c : Pay.Owner (Content p M V)) :
 theorem command (x : Int) : z₀.command x=z₁.command x := by
   have e : z₀.admit x=z₁.admit x := by
     funext child
-    simp only [Mandate.admit,Mandate.allowed,h.proposes,h.history]
+    have same : z₀.allowed x child ↔ z₁.allowed x child := by
+      simp only [Mandate.allowed,h.proposes,h.history]
+    by_cases q : z₁.allowed x child
+    · simp [Mandate.admit,q,same.mpr q]
+    · have no : ¬z₀.allowed x child := fun a => q (same.mp a)
+      simp [Mandate.admit,q,no]
   have k : z₀.next x=z₁.next x := by
     funext child
     simp only [Mandate.next,h.history,h.proposes]

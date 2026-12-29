@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Edges
+module
+
+public import GSH.Mixed.Geom.Edges
+
+@[expose] public section
 
 /-!
 The first entering bound from §12.4. Any preceding support
@@ -96,7 +100,7 @@ theorem shifted (pos : K.runs w=l++B.run::r) {G : Run α}
   have endAt : F.output K w prior=F.pos R (F.short R w) := by
     rw [Run.output,ready.good.v_default free]
     unfold Plan.chosen
-    rw [if_pos clear]
+    rw [ite_eq_left clear]
     rfl
   have bound := ready.short_le h.1 before
   change B.first R<F.output K w prior at over

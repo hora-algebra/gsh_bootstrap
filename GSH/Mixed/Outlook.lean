@@ -1,4 +1,9 @@
-import GSH.Mixed.NoEarlierWeak
+module
+
+public import GSH.Mixed.NoEarlierWeak
+
+@[expose] public section
+
 /-!
 A transfer preserving admissions of every later fresh candidate.
 The before predicate includes the compulsory comparison rows

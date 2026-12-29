@@ -1,5 +1,9 @@
-import GSH.PortQueue.Read
-import GSH.PortLook.Sweep
+module
+
+public import GSH.PortQueue.Read
+public import GSH.PortLook.Sweep
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.LowPulse.Vote
+module
+
+public import GSH.LowPulse.Vote
+
+@[expose] public section
 
 /-!
 Ordinary blocks used on both sides of the unique truncated

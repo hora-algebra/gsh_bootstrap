@@ -1,4 +1,8 @@
-import GSH.Compete.Review
+module
+
+public import GSH.Compete.Review
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

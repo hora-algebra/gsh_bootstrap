@@ -1,4 +1,8 @@
-import GSH.GuardScale.Tests
+module
+
+public import GSH.GuardScale.Tests
+
+@[expose] public section
 
 /-!
 An inner agreement need only compare the guard on one native

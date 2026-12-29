@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArmReadings
+module
+
+public import GSH.Mixed.Geom.ArmReadings
+
+@[expose] public section
 
 /-! The actual exclusion theorem on a physical high pair.
 Each side tests its own reference spelling. The only

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Reposition
+module
+
+public import GSH.Mixed.Geom.Reposition
+
+@[expose] public section
 
 /-!
 Entire chains of groups without a low endpoint. Smallness is

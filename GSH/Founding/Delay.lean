@@ -1,4 +1,8 @@
-import GSH.Founding.Club
+module
+
+public import GSH.Founding.Club
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

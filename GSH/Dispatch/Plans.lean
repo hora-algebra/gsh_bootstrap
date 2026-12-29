@@ -1,7 +1,11 @@
-import GSH.Beacon.Sender
-import GSH.Pulse.Priority
-import GSH.Mixed.PacketNames
-import GSH.Mixed.Target
+module
+
+public import GSH.Beacon.Sender
+public import GSH.Pulse.Priority
+public import GSH.Mixed.PacketNames
+public import GSH.Mixed.Target
+
+@[expose] public section
 
 /-!
 Acyclic choice of the high command, comparison and pilot alphabets.

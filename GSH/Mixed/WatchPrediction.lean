@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchChecks
+module
+
+public import GSH.Mixed.WatchChecks
+
+@[expose] public section
+
 /-! The cutoff compares every actual challenge without consulting
 the putative target itself. -/
 set_option autoImplicit false

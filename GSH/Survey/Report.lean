@@ -1,4 +1,8 @@
-import GSH.Survey.Reading
+module
+
+public import GSH.Survey.Reading
+
+@[expose] public section
 
 /-! Finite readings indexed by the onset and the period.
 An additional regular test may inspect both ends of the

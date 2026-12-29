@@ -1,4 +1,8 @@
-import GSH.Dispatch.Shifted
+module
+
+public import GSH.Dispatch.Shifted
+
+@[expose] public section
 
 /-!
 Preliminary choices through the microscopic tests. The

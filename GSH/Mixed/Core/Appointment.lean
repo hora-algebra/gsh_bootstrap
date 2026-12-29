@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.HighOffer
-import GSH.Mixed.Core.Causality
+module
+
+public import GSH.Mixed.Core.HighOffer
+public import GSH.Mixed.Core.Causality
+
+@[expose] public section
 
 /-!
 Recovering calendar time from the actual incoming trajectory. The

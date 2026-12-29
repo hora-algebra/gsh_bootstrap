@@ -1,5 +1,9 @@
-import GSH.Mixed.Graph
-import GSH.Mixed.LocalTrace
+module
+
+public import GSH.Mixed.Graph
+public import GSH.Mixed.LocalTrace
+
+@[expose] public section
 
 /-!
 Three chronological justifications for a physical contact.

@@ -1,4 +1,8 @@
-import GSH.Mix.Aligned
+module
+
+public import GSH.Mix.Aligned
+
+@[expose] public section
 
 /-!
 The long prefixes tested at nearby high cuts have a common phased

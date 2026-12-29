@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.HorizonOffset
-import GSH.Mixed.Geom.RoleAcross
-import GSH.Mixed.Geom.RoleMatched
+module
+
+public import GSH.Mixed.Geom.HorizonOffset
+public import GSH.Mixed.Geom.RoleAcross
+public import GSH.Mixed.Geom.RoleMatched
+
+@[expose] public section
 
 /-! Recovering owners of low slots just after a high visit. For
 the first slot, an incoming mate may begin before the high visit.

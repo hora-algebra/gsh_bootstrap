@@ -1,4 +1,8 @@
-import GSH.Mixed.HHTerminal
+module
+
+public import GSH.Mixed.HHTerminal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -76,7 +80,7 @@ theorem end_value (op : Operating J E) (d : S.Due J E (x++t) i h₀ d₀)
     S.resume J E x t z=S₁.resume J E x' t' z := by
   obtain ⟨key,e⟩ := a₁.end_due op d done
   rw [d.resumed op.laws (Nat.le_of_lt (a₁.left.later d.1)),
-    e.resumed op.laws (Nat.le_of_lt (a₁.right.later e.1)),if_pos done,if_pos done,
+    e.resumed op.laws (Nat.le_of_lt (a₁.right.later e.1)),ite_eq_left done,ite_eq_left done,
     (d.1.end_eq done).1,List.length_append,List.length_append,Nat.add_sub_cancel_left,
     Nat.add_sub_cancel_left,List.take_length,List.take_length,levy,levy,a₁.prod_eq op]
 

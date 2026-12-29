@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Collar
+module
+
+public import GSH.Mixed.Geom.Collar
+
+@[expose] public section
 
 /-! If no visible support is near the cut then a full
 common tape starts at the end of the cutoff window. -/

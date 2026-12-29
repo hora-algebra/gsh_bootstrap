@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Receipt
+module
+
+public import GSH.Mixed.Core.Receipt
+
+@[expose] public section
 
 /-!
 Checkpoint deletion and resumption through arbitrary finite

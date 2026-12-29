@@ -1,4 +1,8 @@
-import GSH.Compare.Values
+module
+
+public import GSH.Compare.Values
+
+@[expose] public section
 
 /-! All separations are cyclic, with a common surplus of 1000. -/
 set_option autoImplicit false

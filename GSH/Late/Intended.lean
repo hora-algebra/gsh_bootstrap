@@ -1,4 +1,8 @@
-import GSH.Late.Front
+module
+
+public import GSH.Late.Front
+
+@[expose] public section
 
 /-!
 A late trial on a long answer passes every universal left test

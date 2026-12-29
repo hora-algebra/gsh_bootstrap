@@ -1,4 +1,9 @@
-import GSH.Mixed.RewriteRead
+module
+
+public import GSH.Mixed.RewriteRead
+
+@[expose] public section
+
 /-!
 Choose a specimenesentative of a finite summary of the earlier
 script. Any requested regular fields may be included without
@@ -29,7 +34,7 @@ def specimen (v : Q.State) : List A :=
 
 @[simp] theorem read_specimen (w : List A) : Q.read (Q.specimen (Q.read w))=Q.read w := by
   have k : ∃ u, Q.read u=Q.read w := ⟨w,rfl⟩
-  rw [specimen,dif_pos k]
+  rw [specimen,dite_eq_left k]
   exact k.choose_spec
 
 end Capsule

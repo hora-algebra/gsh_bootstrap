@@ -1,4 +1,8 @@
-import GSH.Multiple.Local
+module
+
+public import GSH.Multiple.Local
+
+@[expose] public section
 
 /-!
 Short lists of ordered pairs at two resolutions. The right arm
@@ -67,7 +71,7 @@ theorem caught (neq : t≠u) (l : a.tower.L t x) (r : a.tower.R u y)
     a.lists z false (a.tower.label t,a.tower.label u) := by
   by_cases diff : a.tower.label t≠a.tower.label u
   · have hit := sum_near (a:=a) (x:=valSum x y) (z:=z) e
-    rw [Tower.total_add,Tower.total_left l] at hit
+    erw [Tower.total_add,Tower.total_left l] at hit
     exact Or.inl ⟨diff,_,_,l.2.1,r.2.1,hit⟩
   have hs : a.tower.label t=a.tower.label u := Classical.byContradiction diff
   right
@@ -82,10 +86,11 @@ theorem caught (neq : t≠u) (l : a.tower.L t x) (r : a.tower.R u y)
 theorem invariant (l : a.tower.L t x) (l' : a.tower.L t x') (r : a.tower.R t y) :
     a.lists (valSum x y)=a.lists (valSum x' y) := by
   have ht : a.tower.total (valSum x y)=a.tower.total (valSum x' y) := by
-    rw [Tower.total_add,Tower.total_add,Tower.total_left l,Tower.total_left l']
+    erw [Tower.total_add,Tower.total_add,Tower.total_left l,Tower.total_left l']
   have mixedEq (w : Bool) (p : Pair E k) :
       a.mixed (valSum x y) w p=a.mixed (valSum x' y) w p := by
-    unfold mixed; rw [ht]
+    unfold mixed
+    erw [ht] <;> rfl
   funext w p
   unfold lists
   rw [mixedEq]
@@ -96,7 +101,7 @@ theorem invariant (l : a.tower.L t x) (l' : a.tower.L t x') (r : a.tower.R t y) 
       by_cases b : i=t.1
       · subst i
         exact (a.stage t.1).same l.1 l'.1 r.1 w
-      · rw [Tower.passive l y b,Tower.passive l' y b]
+      · erw [Tower.passive l y b,Tower.passive l' y b]
     funext q
     unfold equal; rw [equalTrace]
   simp only [selfEq]

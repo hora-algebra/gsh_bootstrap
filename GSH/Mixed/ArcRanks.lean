@@ -1,4 +1,9 @@
-import GSH.Mixed.Timing
+module
+
+public import GSH.Mixed.Timing
+
+@[expose] public section
+
 /-!
 Only bounded rank tests are required. Earlier sites at
 strictly lower coordinates have strictly smaller cost, even
@@ -28,7 +33,7 @@ theorem earlier_rank (live : i≤P.bound) (early : j≤i) :
       rintro ⟨f,h⟩
       have := lower_clock (δ:=δ) (show j<P.bound by omega) f early
       omega
-    rw [Line.rank_succ,ih (by omega),if_neg e]
+    rw [Line.rank_succ,ih (by omega),ite_eq_right e]
 
 theorem prior_site (live : j≤P.bound) (threshold : Nat)
     (n : Nat) (enough : n<P.rank δ threshold j) :

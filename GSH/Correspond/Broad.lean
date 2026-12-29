@@ -1,4 +1,8 @@
-import GSH.Correspond.Projections
+module
+
+public import GSH.Correspond.Projections
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

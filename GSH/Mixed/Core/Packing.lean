@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Count
+module
+
+public import GSH.Mixed.Core.Count
+
+@[expose] public section
 
 /-!
 The directed omission and representative argument of Section 20.6.

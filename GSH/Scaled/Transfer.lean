@@ -1,5 +1,9 @@
-import GSH.Scaled.Stages
-import GSH.Coarse.Unique
+module
+
+public import GSH.Scaled.Stages
+public import GSH.Coarse.Unique
+
+@[expose] public section
 
 /-!
 The order is unconstrained by the code hierarchy. In particular
@@ -97,9 +101,9 @@ noncomputable def place (hint : Tag G.part → Fin n)
     have e := B.R.codes (index t.1) (index j) (hint t).val (B.signed left)
     by_cases same : j=t.1
     · subst j
-      rw [if_pos rfl] at e
+      rw [ite_eq_left rfl] at e
       exact e
-    · rw [if_neg (fun h => same (injective h))] at e
+    · rw [ite_eq_right (fun h => same (injective h))] at e
       rw [val_zero (G.foreign left) same]
       exact e
   guard := guard

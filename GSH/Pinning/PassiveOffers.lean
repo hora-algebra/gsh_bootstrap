@@ -1,4 +1,8 @@
-import GSH.Pinning.Reserve
+module
+
+public import GSH.Pinning.Reserve
+
+@[expose] public section
 
 /-!
 Passive offers. First choose a calibrated guard and all
@@ -61,7 +65,7 @@ theorem passive {α : Int} (d : Digit P.D α) (i : Fin P.copies) :
     intro f a lf
     have ne : r≠.inner := by simp [a]
     rw [offset,q.fields.1.trans a,h,q.fields.2.2.1 ne]
-    simp only [p,lf,if_true,P.Y.indexed d]
+    simp only [p,lf,ite_true,P.Y.indexed d]
   have pos : B.W.Positioned x := by
     intro f e
     have eq : B.typeOf q.t=.ordinary f := e
@@ -70,7 +74,7 @@ theorem passive {α : Int} (d : Digit P.D α) (i : Fin P.copies) :
     · intro lf
       change B.offset q.t=0
       rw [offset,eq,h]
-      simp only [p,lf,Bool.false_eq_true,if_false]
+      simp only [p,lf,Bool.false_eq_true,ite_false]
     · intro lf
       have g := (guardLeft (B.lowL q.left.1)).1
       have ne : r≠.inner := by simp [rr]

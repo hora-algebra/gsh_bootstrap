@@ -1,4 +1,8 @@
-import GSH.Lifted.Arms
+module
+
+public import GSH.Lifted.Arms
+
+@[expose] public section
 
 /-!
 Read the informed candidate at a matched angular tag.

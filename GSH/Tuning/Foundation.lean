@@ -1,4 +1,8 @@
-import GSH.Pilot.Positive
+module
+
+public import GSH.Pilot.Positive
+
+@[expose] public section
 
 /-!
 Ordering of the parameters. The microscopic order can be

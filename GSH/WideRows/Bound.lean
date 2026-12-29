@@ -1,4 +1,8 @@
-import GSH.WideRows.Products
+module
+
+public import GSH.WideRows.Products
+
+@[expose] public section
 
 /-!
 The extension-bit ambiguity only introduces three displacements.

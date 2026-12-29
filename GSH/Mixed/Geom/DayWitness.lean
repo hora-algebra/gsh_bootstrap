@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.DayLow
+module
+
+public import GSH.Mixed.Geom.DayLow
+
+@[expose] public section
+
 /-! Assemble the three spellings from an assessed receiver and
 a winning donor with a common raw continuation. -/
 set_option autoImplicit false

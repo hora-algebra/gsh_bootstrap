@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.SectorCost
-import GSH.Mixed.Geom.FramePanel
-import GSH.Mixed.Geom.RestartSuffix
-import GSH.Mixed.RealChoice
+module
+
+public import GSH.Mixed.Geom.SectorCost
+public import GSH.Mixed.Geom.FramePanel
+public import GSH.Mixed.Geom.RestartSuffix
+public import GSH.Mixed.RealChoice
+
+@[expose] public section
 
 /-! Uniform numerical hypotheses for a high window. The history,
 prior raw words, and the location of the window may vary. -/

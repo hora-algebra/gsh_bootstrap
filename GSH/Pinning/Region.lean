@@ -1,4 +1,8 @@
-import GSH.Pinning.Arithmetic
+module
+
+public import GSH.Pinning.Arithmetic
+
+@[expose] public section
 
 /-!
 The numerical domain of an entire intended extra sweep. These

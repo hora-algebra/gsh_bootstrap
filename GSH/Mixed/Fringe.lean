@@ -1,4 +1,8 @@
-import GSH.Mixed.Maximal
+module
+
+public import GSH.Mixed.Maximal
+
+@[expose] public section
 
 /-!
 After removing the two fringes of a gap, none of the remaining

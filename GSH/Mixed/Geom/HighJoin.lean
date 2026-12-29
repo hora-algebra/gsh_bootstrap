@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Outgoing
+module
+
+public import GSH.Mixed.Geom.Outgoing
+
+@[expose] public section
 
 /-! High-to-high contacts with an arbitrary physical pad list.
 The high-left hypotheses imply the initial port bound. The two

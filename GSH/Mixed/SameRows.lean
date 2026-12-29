@@ -1,4 +1,9 @@
-import GSH.Mixed.Passage
+module
+
+public import GSH.Mixed.Passage
+
+@[expose] public section
+
 /-!
 Separating the comparison against already completed issues from
 tests on the suffix. Weak challenges can straddle the cut. These
@@ -56,7 +61,7 @@ variable (a : Match B C x)
 include a
 
 theorem front (h : 0<i) : B.kind (x+i)=C.kind i := by
-  rw [kind,if_neg (by omega),kind,if_neg (Nat.ne_of_gt h),a.notice i h]
+  rw [kind,ite_eq_right (by omega),kind,ite_eq_right (Nat.ne_of_gt h),a.notice i h]
 
 theorem last_entry (h : 0<i) :
     (B.notice (x+i)).last=x+(C.notice i).last := by rw [a.notice _ h]

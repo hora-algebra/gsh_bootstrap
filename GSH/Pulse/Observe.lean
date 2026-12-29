@@ -1,5 +1,9 @@
-import GSH.High.Choose
-import GSH.Physical.Rows
+module
+
+public import GSH.High.Choose
+public import GSH.Physical.Rows
+
+@[expose] public section
 
 /-!
 Additional measurements for a selector beyond the last ordinary

@@ -1,4 +1,8 @@
-import GSH.Pulse.Primary
+module
+
+public import GSH.Pulse.Primary
+
+@[expose] public section
 
 /-!
 One family is chosen before fixing any movement phase or its

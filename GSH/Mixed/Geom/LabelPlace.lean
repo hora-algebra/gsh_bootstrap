@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelEnd
+module
+
+public import GSH.Mixed.Geom.LabelEnd
+
+@[expose] public section
 
 /-! Actual center coordinates and their compulsory flags are
 invariant when the auxiliary assignment is forgotten. -/
@@ -28,7 +32,7 @@ theorem adjust_eq (T : Action α M V) (R : Raw α g) (h : D → D')
     rw [r.adjust_eq (wf.map h) space.facts.2.2.2.1,p.adjust_eq wf space.facts.2.2.2.1,eq]
   have empty : ¬ Nonempty (Port (mapPayload h t) b) :=
     fun ⟨p⟩ => live ⟨(prior p).choose⟩
-  rw [adjust,dif_neg empty,adjust,dif_neg live,sight]
+  rw [adjust,dite_eq_right empty,adjust,dite_eq_right live,sight]
 
 theorem center_eq (T : Action α M V) (R : Raw α g) (h : D → D')
     (space : Wide s g.d L) (wf : WellFormed L t) :

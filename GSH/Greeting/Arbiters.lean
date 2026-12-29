@@ -1,4 +1,8 @@
-import GSH.Greeting.Examine
+module
+
+public import GSH.Greeting.Examine
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

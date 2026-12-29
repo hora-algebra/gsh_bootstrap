@@ -1,4 +1,8 @@
-import GSH.Ashore.Side
+module
+
+public import GSH.Ashore.Side
+
+@[expose] public section
 
 /-!
 The true occurrence has the same physical output coordinate

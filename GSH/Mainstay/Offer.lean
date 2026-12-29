@@ -1,4 +1,8 @@
-import GSH.Mainstay.Agreed
+module
+
+public import GSH.Mainstay.Agreed
+
+@[expose] public section
 
 /-!
 The right primary for an agreement carries the actual

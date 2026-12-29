@@ -1,4 +1,8 @@
-import GSH.Inscription.Uniform
+module
+
+public import GSH.Inscription.Uniform
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

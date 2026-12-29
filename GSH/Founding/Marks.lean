@@ -1,4 +1,8 @@
-import GSH.Founding.CloneBase
+module
+
+public import GSH.Founding.CloneBase
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding
@@ -25,9 +29,9 @@ theorem cloned_announce :
     ((clone J ready).ledgerAt L Z near).announce = (J.ledgerAt L Z near).announce := by
   funext w i
   unfold Ledger.announce
-  cases PortRef.folded length (Journal.erase w) i with
-  | none => rfl
-  | some x => cases x; rfl
+  cases h : PortRef.folded length (Journal.erase w) i with
+  | none => erw [h] <;> rfl
+  | some x => erw [h] <;> cases x <;> rfl
 
 theorem cloned_close :
     ((clone J ready).ledgerAt L Z near).closeAt = (J.ledgerAt L Z near).closeAt := by rfl
@@ -50,6 +54,7 @@ theorem cloned_fallback :
   funext t j
   unfold Dispatching.fallback
   rw [cloned_adjustment,cloned_closing]
+  rfl
 
 theorem cloned_reissue :
     Reissue (reset F) = Reissue F := by rfl
@@ -59,6 +64,7 @@ theorem cloned_balance :
   funext w t
   unfold Dispatching.balance
   rw [cloned_fallback]
+  rfl
 
 end
 end GSH.Founding

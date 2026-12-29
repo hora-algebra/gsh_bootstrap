@@ -1,4 +1,8 @@
-import GSH.Incidence.Residue
+module
+
+public import GSH.Incidence.Residue
+
+@[expose] public section
 
 /-! Ordinary signs under simultaneous change of origin. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Bidding.Sides
+module
+
+public import GSH.Bidding.Sides
+
+@[expose] public section
 
 /-! An exposed age uses the true opposing cut in every
 signed test, including the ordinary comparisons. -/
@@ -33,14 +37,14 @@ include ex wide offered
 theorem loses {t : Past p} (old : S.Old U δ t) : ¬Beacon.Signed U t a.column := by
   obtain ⟨f,e,k⟩ := old
   have r := advance (ex.same_column wide) δ
-  rw [PortRef.column,Record.column,if_neg (by rw [ex.angle.1];decide)]
+  rw [PortRef.column,Record.column,ite_eq_right (by rw [ex.angle.1];decide)]
   exact fun b => offered.1 _ e ((same_signed k (r.column _)).mpr b)
 
 include w0 in
 theorem passes (seen : S.Before F δ h m w a) : F.Previous m w a a := by
   intro z t p n
   obtain ⟨s,r,l⟩ := seen.covers _ t p n
-  rw [w0.blend F.outset,PortRef.blend,if_neg (by rw [ex.angle.1];decide)]
+  rw [w0.blend F.outset,PortRef.blend,ite_eq_right (by rw [ex.angle.1];decide)]
   exact (ItemAt.past (.last (fix U δ _) (advance (ex.same_column wide) δ) _ _) l).mp
     (offered.2 _ r _ _ _)
 
@@ -54,14 +58,14 @@ include ex wide offered
 theorem wins {t : Future p} (later : S.New U δ t) : Beacon.Signed U a.row t := by
   obtain ⟨f,e,k⟩ := later
   have r := advance (ex.same_row wide) δ
-  rw [PortRef.row,Record.row,if_neg (by rw [ex.angle.2];decide)]
+  rw [PortRef.row,Record.row,ite_eq_right (by rw [ex.angle.2];decide)]
   exact (same_signed (r.row _) k).mp (offered.1 _ e)
 
 include w0 in
 theorem passes (seen : S.After F δ h m w a) : F.Following m w a a := by
   intro z t p n
   obtain ⟨s,r,l⟩ := seen.covers _ t p n
-  rw [w0.blend F.outset,PortRef.blend,if_pos ex.angle.1,if_neg (by rw [ex.angle.2];decide)]
+  rw [w0.blend F.outset,PortRef.blend,ite_eq_left ex.angle.1,ite_eq_right (by rw [ex.angle.2];decide)]
   exact (ItemAt.tests (.first (fix U δ _) (advance (ex.same_row wide) δ) _) l).mp
     (offered.2 _ r _ _)
 

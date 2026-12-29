@@ -1,4 +1,8 @@
-import GSH.Bidding.Register
+module
+
+public import GSH.Bidding.Register
+
+@[expose] public section
 
 /-! Omissions count positions of raw incidences. A fixed
 orientation uses any one position at most once, even when

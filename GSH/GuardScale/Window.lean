@@ -1,4 +1,8 @@
-import GSH.GuardScale.Reads
+module
+
+public import GSH.GuardScale.Reads
+
+@[expose] public section
 
 /-!
 The actual digit map for a projected block. The physical

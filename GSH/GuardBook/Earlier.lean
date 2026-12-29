@@ -1,4 +1,8 @@
-import GSH.GuardBook.Orientation
+module
+
+public import GSH.GuardBook.Orientation
+
+@[expose] public section
 
 /-!
 At an earlier extra right the shift vector v₀ can change by a

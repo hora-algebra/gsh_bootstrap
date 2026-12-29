@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReceiverFields
+module
+
+public import GSH.Mixed.Geom.ReceiverFields
+
+@[expose] public section
 
 /-! A final hard seal is necessarily on a visible, strictly
 future support, if the word has a genuine high right arm. -/

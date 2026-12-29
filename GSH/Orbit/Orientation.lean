@@ -1,4 +1,8 @@
-import GSH.Orbit.Lantern
+module
+
+public import GSH.Orbit.Lantern
+
+@[expose] public section
 
 /-!
 On a large circle, the aligned gap is blocked in both

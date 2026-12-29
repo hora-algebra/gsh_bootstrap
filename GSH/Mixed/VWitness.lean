@@ -1,4 +1,9 @@
-import GSH.Mixed.VFundsOld
+module
+
+public import GSH.Mixed.VFundsOld
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -60,7 +65,7 @@ theorem Phase.witness (h₀ : Phase J E v S w t) (all : Entire J E v)
   have valid := h₀.reached.valid
   have start : S.first≤z := (bounds S.past t j).1
   have bounds₀ : block P S.first≤block P z := Line.label_mono _ start
-  rw [uncut,Pay.Tape.advance,span,capElapsed,if_pos valid] at touched
+  rw [uncut,Pay.Tape.advance,span,capElapsed,ite_eq_left valid] at touched
   split at touched
   · next quick =>
     obtain ⟨r,c,_,_,low,now,post,_⟩ := Almanac.witnessed touched
@@ -68,13 +73,13 @@ theorem Phase.witness (h₀ : Phase J E v S w t) (all : Entire J E v)
       have step : block P r≤block P z := Line.label_mono _ low
       rcases now with ⟨eq,a⟩|⟨_,_,eq⟩
       · rw [eq,a];rfl
-      rw [elapsed,if_pos endpoint] at eq
+      rw [elapsed,ite_eq_left endpoint] at eq
       unfold P z at step ⊢;omega
     have early : S.first<r := by
       apply Nat.lt_of_not_ge
       intro bad
       have e₀ : block P r≤block P S.first := Line.label_mono _ bad
-      rw [elapsed,if_pos endpoint] at quick
+      rw [elapsed,ite_eq_left endpoint] at quick
       unfold P at e₀;unfold P z at ticks;omega
     have no : Cold.Pending (S.script t) r :=
       fun k lo => Cold.Pending.clear S.past t k (by unfold first at early;omega)
@@ -84,7 +89,7 @@ theorem Phase.witness (h₀ : Phase J E v S w t) (all : Entire J E v)
     obtain ⟨r,path,enough⟩ := h₀.wholeAt all touched
     have eq : block P r+m=block P z := by
       have z₀ := path.ticks
-      rw [elapsed,if_pos endpoint] at z₀ later
+      rw [elapsed,ite_eq_left endpoint] at z₀ later
       unfold P z at bounds₀ ⊢
       omega
     obtain ⟨c,read₀⟩ := path.read

@@ -1,4 +1,8 @@
-import GSH.FineSignal.Projection
+module
+
+public import GSH.FineSignal.Projection
+
+@[expose] public section
 
 /-!
 The two narrow indications at the true residual scalar force a

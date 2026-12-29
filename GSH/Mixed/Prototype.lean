@@ -1,4 +1,9 @@
-import GSH.Mixed.Dockets
+module
+
+public import GSH.Mixed.Dockets
+
+@[expose] public section
+
 /-!
 The order of construction is explicit. The proto-reader has
 only a unit external assignment. Its transition period is

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Broad
+module
+
+public import GSH.Mixed.Geom.Broad
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Bidding

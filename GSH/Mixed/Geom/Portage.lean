@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SeamPrefix
+module
+
+public import GSH.Mixed.Geom.SeamPrefix
+
+@[expose] public section
 
 /-! Transfer the west of a successful physical choice to
 the spliced word. This proof works whether the east end is

@@ -1,4 +1,8 @@
-import GSH.High.Tracks
+module
+
+public import GSH.High.Tracks
+
+@[expose] public section
 
 /-!
 A single path chosen by the recursion with the actual origin.
@@ -81,7 +85,7 @@ def process (Z : Markers A F) (f : Line A) (t : Int) : Process where
   next := fun i x => x+(F.lev (i+1)).C
 
 theorem band_at (Z : Markers A F) (f : Line A) (t : Int) (b : i<n) :
-    (process Z f t).band i = zone Z f t i b := dif_pos b
+    (process Z f t).band i = zone Z f t i b := dite_eq_left b
 
 
 theorem get_read (B : Band) (d : B.Reads x s) :
@@ -153,7 +157,7 @@ theorem read_bounds {m : Int → Prop} (pr : 0≤r) (b : Moving.Reads m u u r x 
   | false =>
     have eq := b.repEq e
     simp only [reading] at eq
-    have v : s.rep=s.raw := by split at eq <;> omega
+    have v : s.rep=s.raw := by omega
     refine ⟨?_,by omega,lo,hi,fun _ => v,by simp⟩
     omega
 
@@ -179,7 +183,7 @@ theorem has_track (Z : Markers A F) (f : Line A) (t : Int) :
     have v := reference (x:=(w i).raw) Z f t b (by omega) (by omega)
     change (zone Z f t i b).Reads _ (c i (w i))
     unfold c
-    rw [dif_pos b,dif_pos v]
+    rw [dite_eq_left b,dite_eq_left v]
     exact (Band.reads_exists v).choose_spec
   have inv (i : Nat) (b : i≤n) : 0≤(w i).rep ∧ (w i).rep≤(w i).raw ∧ (w i).raw≤(F.lev i).M := by
     induction i with

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelClaim
+module
+
+public import GSH.Mixed.Geom.PanelClaim
+
+@[expose] public section
 
 /-! Numerical high-to-low recovery for the exact unilateral labels,
 including every legal substitution of the physical right suffix. -/

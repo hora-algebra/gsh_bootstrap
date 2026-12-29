@@ -1,4 +1,8 @@
-import GSH.Mix.ReadVeto
+module
+
+public import GSH.Mix.ReadVeto
+
+@[expose] public section
 
 /-!
 The guard block of §§16.1–16.7. An entire small necklace with a

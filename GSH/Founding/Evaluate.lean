@@ -1,5 +1,10 @@
-import GSH.Founding.Local
-import GSH.PortWorld.Complete
+module
+
+public import GSH.Founding.Local
+public import GSH.PortWorld.Complete
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

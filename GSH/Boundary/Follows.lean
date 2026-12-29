@@ -1,5 +1,9 @@
-import GSH.Boundary.Force
-import GSH.Assimilation.Replay
+module
+
+public import GSH.Boundary.Force
+public import GSH.Assimilation.Replay
+
+@[expose] public section
 
 /-! The clearance bit is not used to calculate the default
 successor. Its actual threshold is recovered from the same right

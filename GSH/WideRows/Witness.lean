@@ -1,4 +1,8 @@
-import GSH.WideRows.Bands
+module
+
+public import GSH.WideRows.Bands
+
+@[expose] public section
 
 /-!
 A witness records a hypothetical origin and arbitrary past. Moving

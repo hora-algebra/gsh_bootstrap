@@ -1,4 +1,8 @@
-import GSH.Pilot.Moduli
+module
+
+public import GSH.Pilot.Moduli
+
+@[expose] public section
 
 /-!
 Packing one sum address and a private register for every
@@ -55,7 +59,7 @@ theorem pin (x : I) (nom : Digit N y) :
       (mulAll.factor (R.all i))).trans (q _ (R.all i))
   refine ⟨⟨Carry.Close.of_eq_mod ((down h (Int.dvd_mul_right ..)).trans e),?_⟩,?_⟩
   · rw [read]
-    simp only [rule,if_true]
+    simp only [rule,ite_true]
     exact Int.emod_eq_of_lt nom.1 (Int.lt_trans nom.2 (R.large _))
   intro j ne
   rw [read]

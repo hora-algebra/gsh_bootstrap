@@ -1,4 +1,8 @@
-import GSH.Ashore.Restored
+module
+
+public import GSH.Ashore.Restored
+
+@[expose] public section
 
 /-!
 Hard left-only births can use any fixed initial request.
@@ -91,7 +95,8 @@ theorem honest {l w : N'.Arm} {state : φ.step.read.Display}
   unfold LowSite.Issued.Honest LowSite.Issued.output
   rw [h.toDelivered.right_title]
   exact ⟨target,fun i kind payload rh => by
-    rw [policy,if_pos rh]
+    unfold policy
+    erw [ite_eq_left rh]
     exact φ.saved _⟩
 
 end Calibration.Phase

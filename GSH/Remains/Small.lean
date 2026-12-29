@@ -1,4 +1,8 @@
-import GSH.Remains.Two
+module
+
+public import GSH.Remains.Two
+
+@[expose] public section
 
 /-! In the short-retained case the two stamped records and
 the exact retained powers are forced, letter for letter. -/
@@ -24,14 +28,16 @@ theorem cap (u : remain K p=remain K q) :
   unfold Geom.Plan.m
   unfold Geom.Plan.cap
   simp only [Geom.Plan.e] at *
-  split <;> split <;> omega
+  by_cases left : p.b < p.i + p.del K <;>
+    by_cases right : q.b < q.i + q.del K <;>
+    simp only [left, right, ite_true, ite_false] <;> omega
 
 theorem small (z : 0<p.del K) (v : 0<q.del K) (u : remain K p=remain K q) :
     p.n-p.chosen K=q.n-q.chosen K ∧
     p.stamp K=q.stamp K ∧ p.extra K=q.extra K := by
   obtain ⟨a,b⟩ := h.cap u
   refine ⟨?_,?_,?_⟩
-  · rw [Geom.Plan.chosen,Geom.Plan.chosen,if_neg (Nat.ne_of_gt z),if_neg (Nat.ne_of_gt v),b]
+  · rw [Geom.Plan.chosen,Geom.Plan.chosen,ite_eq_right (Nat.ne_of_gt z),ite_eq_right (Nat.ne_of_gt v),b]
     have := h.end₁
     have := h.left
     have := h.a.del_ends

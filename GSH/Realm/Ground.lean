@@ -1,4 +1,8 @@
-import GSH.Realm.Range
+module
+
+public import GSH.Realm.Range
+
+@[expose] public section
 
 /-!
 Realization of RawScale with fixed d. The field G can be

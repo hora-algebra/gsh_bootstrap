@@ -1,4 +1,8 @@
-import GSH.PortCall.Aim
+module
+
+public import GSH.PortCall.Aim
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.PortRight.Proof
+module
+
+public import GSH.PortRight.Proof
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -66,7 +70,7 @@ theorem forward {H Y : Type} {K : Dispatch.Service T p}
     rw [same] at ample
     have no₂ : ¬ F.highOK S v j := fun e => ample e.2.2.1
     simp only [Almanac.steady,Almanac.highData,Almanac.anchor,
-      Almanac.okHigh,no₁,no₂,false_and,if_false,and_self]
+      Almanac.okHigh,no₁,no₂,false_and,ite_false,and_self]
   rw [issued]
   simp only [Almanac.voices,Almanac.highColumnAt,eq.1]
 

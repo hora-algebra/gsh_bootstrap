@@ -1,4 +1,8 @@
-import GSH.Stitch.Fed
+module
+
+public import GSH.Stitch.Fed
+
+@[expose] public section
 
 /-!
 The sender's input history is evaluated before the first

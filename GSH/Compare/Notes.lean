@@ -1,4 +1,8 @@
-import GSH.Compare.Fields
+module
+
+public import GSH.Compare.Fields
+
+@[expose] public section
 
 /-!
 Only a finite record of additional predicate values is needed.
@@ -53,6 +57,7 @@ theorem left (l : a.L i x) (m : a.tag i=.inl (d,e)) (u : a.passes y 100) (r : Re
     rw [fst] at q
     rw [p] at c
     refine ⟨i,Multiple.loosen (by decide : (100:Int)+2≤110) ?_⟩
+    change Close (a.radix .home) _ _ _
     simpa only [Int.add_zero] using (add_left c).trans q
 
 theorem right (l : ∀ s, x s=0) (w : a.Q j y) (m : a.tag j=.inl (d,e)) (r : Report D E G) :

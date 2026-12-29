@@ -1,4 +1,8 @@
-import GSH.Compete.Ordinary
+module
+
+public import GSH.Compete.Ordinary
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -82,7 +86,7 @@ theorem open_lane (C₁ : Harness C₀ π) (send : TPoint W.Ys → B) (ne : i≠
     | some o => exact W.no_message C₁ B (a.look o rfl).1 a.left a.right ne a.angle
   have end_ : W.selected u₀ z=none := by
     cases u₀ with
-    | none => apply dif_neg; rintro ⟨_,_,e,_⟩;contradiction
+    | none => apply dite_eq_right; rintro ⟨_,_,e,_⟩;contradiction
     | some o =>
       cases m : o.later
       · exact W.vacantBallot m

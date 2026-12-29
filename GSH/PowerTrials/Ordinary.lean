@@ -1,4 +1,8 @@
-import GSH.PowerTrials.Input
+module
+
+public import GSH.PowerTrials.Input
+
+@[expose] public section
 
 /-!
 The arithmetic trial fits the chosen row of the mixed pulse.

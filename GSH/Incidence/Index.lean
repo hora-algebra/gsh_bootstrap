@@ -1,4 +1,8 @@
-import GSH.Mixed.Arc
+module
+
+public import GSH.Mixed.Arc
+
+@[expose] public section
 
 /-!
 Ordered symbol index of a retained letter gap. A payment,

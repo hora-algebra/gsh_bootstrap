@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleShift
+module
+
+public import GSH.Mixed.Geom.RoleShift
+
+@[expose] public section
 
 /-! A nonempty declaration strictly beyond the history
 belongs wholly to the well-formed common suffix. -/

@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SightScope
-import GSH.Boundary.Right
+module
+
+public import GSH.Mixed.Geom.SightScope
+public import GSH.Boundary.Right
+
+@[expose] public section
 
 /-! One-sided inspection transfers across a true suffix at
 every positive distance. Literal words can additionally use

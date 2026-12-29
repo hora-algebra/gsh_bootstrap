@@ -1,5 +1,9 @@
-import GSH.Departing.Report
-import GSH.Arrivals.Small
+module
+
+public import GSH.Departing.Report
+public import GSH.Arrivals.Small
+
+@[expose] public section
 
 /-! The displacement read by the shifted gate falls inside the
 genuine count window even when the two periods already disagree. -/

@@ -1,4 +1,9 @@
-import GSH.Mixed.Eligible
+module
+
+public import GSH.Mixed.Eligible
+
+@[expose] public section
+
 /-!
 Fresh successful proposals before testing the accessible aperture.
 These tests on the episode are reproduced exactly, even for a

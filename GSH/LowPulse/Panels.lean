@@ -1,4 +1,8 @@
-import GSH.LowPulse.Pick
+module
+
+public import GSH.LowPulse.Pick
+
+@[expose] public section
 
 /-!
 The supplementary mask is repeated in sixteen panels.

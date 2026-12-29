@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelEast
+module
+
+public import GSH.Mixed.Geom.PanelEast
+
+@[expose] public section
 
 /-! If the aligned mixed seam does not use a short
 reading, the high supplied physical arm is necessarily the

@@ -1,7 +1,12 @@
-import GSH.Founding.Forms
-import GSH.Mixed.Geom.EarlyReserve
-import GSH.Vetting.Page
-import GSH.Dispatch.Plans
+module
+
+public import GSH.Founding.Forms
+public import GSH.Mixed.Geom.EarlyReserve
+public import GSH.Vetting.Page
+public import GSH.Dispatch.Plans
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

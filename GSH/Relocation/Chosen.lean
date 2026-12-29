@@ -1,4 +1,8 @@
-import GSH.Relocation.Path
+module
+
+public import GSH.Relocation.Path
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

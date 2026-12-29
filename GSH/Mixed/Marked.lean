@@ -1,4 +1,9 @@
-import GSH.Mixed.MarkedName
+module
+
+public import GSH.Mixed.MarkedName
+
+@[expose] public section
+
 /-!
 A mark at one specific letter coordinate and tests of a
 possibly distant configuration determined by that mark.

@@ -1,4 +1,8 @@
-import GSH.PortLamps.Rebase
+module
+
+public import GSH.PortLamps.Rebase
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

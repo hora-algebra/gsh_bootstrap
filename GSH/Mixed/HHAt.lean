@@ -1,4 +1,9 @@
-import GSH.Mixed.HHFirst
+module
+
+public import GSH.Mixed.HHFirst
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Meetings
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

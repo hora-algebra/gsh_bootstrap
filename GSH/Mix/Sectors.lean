@@ -1,4 +1,8 @@
-import GSH.Mix.Carry
+module
+
+public import GSH.Mix.Carry
+
+@[expose] public section
 
 /-!
 Nested remainders, common breakpoints and the simultaneous four-part

@@ -1,4 +1,8 @@
-import GSH.Rejoin.Static
+module
+
+public import GSH.Rejoin.Static
+
+@[expose] public section
 
 /-! A nondefault start in the absence of a seam mark can only
 come from the selected terminal occurrence. -/

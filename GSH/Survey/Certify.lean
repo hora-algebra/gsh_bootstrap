@@ -1,4 +1,8 @@
-import GSH.Survey.Index
+module
+
+public import GSH.Survey.Index
+
+@[expose] public section
 
 /-! Every input to the arithmetic lookup is determined by
 the available prefix including the activated bridges. -/
@@ -42,7 +46,7 @@ theorem report_eq (near : b≤s.R) (pos : 0<q) (small : q≤g.d) :
   have no : ¬∃ r, Departure T R u i b q r := by
     rintro ⟨r,v⟩
     exact yes ⟨r,v.transfer h.symm near pos small⟩
-  rw [report,report,dif_neg yes,dif_neg no]
+  rw [report,report,dite_eq_right yes,dite_eq_right no]
 
 theorem input_eq : J.input n cap m t i=J.input n cap m u i := by
   simp only [input,initial h thin]

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RunMove
+module
+
+public import GSH.Mixed.Geom.RunMove
+
+@[expose] public section
 
 /-! Exact raw suffix agreement at different absolute cuts.
 No data from an unknown prefix is needed for the strict
@@ -50,7 +54,6 @@ theorem raw {i j x z : Nat} (lo : a≤i) (_hi : a≤j)
 theorem letter {i j : Int} (lo : a≤i) (place : i+b=j+a) :
     line R.letter w i=line R.letter w' j := by
   have q := congrArg (fun v => v[i.toNat-a]?) u.same
-  dsimp only at q
   rw [List.getElem?_drop,List.getElem?_drop,Nat.add_sub_of_le (by omega),
     show b+(i.toNat-a)=j.toNat by omega] at q
   unfold line

@@ -1,4 +1,8 @@
-import GSH.Compare.Conflict
+module
+
+public import GSH.Compare.Conflict
+
+@[expose] public section
 
 /-!
 Each primary determines one letter. Its concrete copy can now

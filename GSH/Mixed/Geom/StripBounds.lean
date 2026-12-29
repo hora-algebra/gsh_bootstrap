@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.StripExact
+module
+
+public import GSH.Mixed.Geom.StripExact
+
+@[expose] public section
 
 /-! Convenience implications for ordinary positions and
 positive displacements under the high time scales. -/

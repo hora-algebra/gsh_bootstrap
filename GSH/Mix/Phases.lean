@@ -1,4 +1,8 @@
-import GSH.Mix.Residues
+module
+
+public import GSH.Mix.Residues
+
+@[expose] public section
 
 /-!
 The order of phase choices in §§2.8, 4.7, 7.1 and 11.

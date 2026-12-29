@@ -1,5 +1,9 @@
-import GSH.Mix.Holes
-import GSH.Mix.Greedy
+module
+
+public import GSH.Mix.Holes
+public import GSH.Mix.Greedy
+
+@[expose] public section
 
 /-!
 One-digit masks for the constructive per-module filters. A single
@@ -45,8 +49,8 @@ theorem count (d : Int) :
   have shifts : Small (fun x => -3*d≤x ∧ x<4*d) (7*d).toNat := by
     have nums : Small (fun i : Nat => i < (7*d).toNat) (7*d).toNat :=
       ⟨List.range _,by simp,fun _ h => List.mem_range.mpr h⟩
-    exact nums.inverse (fun x => (x+3*d).toNat) (fun _ h => by dsimp; omega)
-      (fun _ _ a b eq => by dsimp at eq; omega)
+    exact nums.inverse (fun x => (x+3*d).toNat) (fun _ h => by omega)
+      (fun _ _ a b eq => by omega)
   apply (plain.or (shifts.image mask)).implies
   intro r hr
   cases r with

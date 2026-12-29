@@ -1,4 +1,8 @@
-import GSH.Mix.AgeWindows
+module
+
+public import GSH.Mix.AgeWindows
+
+@[expose] public section
 
 /-!
 Full count tests (15.1), (15.4), (15.5) across shifts by any number

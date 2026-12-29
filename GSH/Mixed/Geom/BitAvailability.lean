@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.DeepSeat
-import GSH.Rejoin.Standby
+module
+
+public import GSH.Mixed.Geom.DeepSeat
+public import GSH.Rejoin.Standby
+
+@[expose] public section
 
 /-! Armed visible replacements also carry the requested onset bit. -/
 set_option autoImplicit false

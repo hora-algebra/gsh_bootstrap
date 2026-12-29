@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Canonical
+module
+
+public import GSH.Mixed.Geom.Canonical
+
+@[expose] public section
 
 /-!
 The first possible disruptive deletion has to start on or before
@@ -65,7 +69,7 @@ theorem clear_count (small : F.count R<g.period) :
     have left : 1≤F.count R/g.period := h.1
     rw [Nat.div_eq_of_lt small] at left
     contradiction
-  exact if_neg (fun h => n h.1)
+  exact ite_eq_right (fun h => n h.1)
 
 theorem Safe.local_clear (safe : Safe K w B.run) : B.Undisturbed := by
   intro G before tested near

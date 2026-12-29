@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WireMeet
-import GSH.Mixed.Geom.ArriveHigh
+module
+
+public import GSH.Mixed.Geom.WireMeet
+public import GSH.Mixed.Geom.ArriveHigh
+
+@[expose] public section
 
 /-! From the common assigned suffix to a canonical receiver
 gap and the exact external control through the cut. -/

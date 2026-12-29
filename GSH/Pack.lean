@@ -1,5 +1,9 @@
-import GSH.Layer
-import GSH.Counting
+module
+
+public import GSH.Layer
+public import GSH.Counting
+
+@[expose] public section
 
 /-!
 Pack signed ordinary digits into integers, retaining the tolerance of the

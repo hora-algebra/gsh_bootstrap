@@ -1,4 +1,9 @@
-import GSH.Mixed.Orbit
+module
+
+public import GSH.Mixed.Orbit
+
+@[expose] public section
+
 /-!
 The actual block count is the number of visits weakly
 preceding the queried point. It includes a visit right at that
@@ -55,12 +60,12 @@ def block (P : Line) (x : Nat) := P.label (P.pick 0) x
 theorem duration_step (P : Line) (i : Nat) :
     duration P (i+1)=duration P i + if Attend P i then 1 else 0 := by
   by_cases h : Attend P i
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     obtain ⟨b,j,e⟩ := h
     unfold duration
     rw [Nat.min_eq_left (Nat.le_of_lt b),P.exact_visit e]
     exact P.visit e b
-  rw [if_neg h,Nat.add_zero]
+  rw [ite_eq_right h,Nat.add_zero]
   unfold duration
   apply Nat.le_antisymm _ (P.earlier_mono (by omega))
   apply P.earlier_le.mpr

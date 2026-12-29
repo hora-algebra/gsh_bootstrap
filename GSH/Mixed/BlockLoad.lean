@@ -1,5 +1,10 @@
-import GSH.Mixed.MovedArchive
-import GSH.Bidding.Size
+module
+
+public import GSH.Mixed.MovedArchive
+public import GSH.Bidding.Size
+
+@[expose] public section
+
 /-!
 There are at most seven earlier unfiltered low closings in
 one ledger block before a true visit. Truncating a step at a
@@ -43,7 +48,7 @@ theorem step_cost (ok : Almanac.permitted L w)
   let A := F.changed w
   have metric := F.measured _ ok
   have ord : A.next i ≤ A.ordinary i := by
-    rw [Line.next,if_pos live]; exact Nat.min_le_left _ _
+    rw [Line.next,ite_eq_left live]; exact Nat.min_le_left _ _
   have a := A.ordered s.δ ord
   have b : A.clock s.δ (A.ordinary i) ≤ A.clock s.δ (A.probe i+A.delay)+40*s.δ :=
     A.wait_cost s.δ _

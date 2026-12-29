@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BroadFind
+module
+
+public import GSH.Mixed.Geom.BroadFind
+
+@[expose] public section
 
 /-! Attach the external assignment to a chosen retained tape base.
 The marker is allowed to be anywhere in the retained suffix. -/

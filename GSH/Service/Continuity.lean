@@ -1,4 +1,8 @@
-import GSH.Service.Common
+module
+
+public import GSH.Service.Common
+
+@[expose] public section
 
 /-!
 Only the selected branch must disclose its directed point by the

@@ -1,4 +1,9 @@
-import GSH.Mixed.Synthetic
+module
+
+public import GSH.Mixed.Synthetic
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open scoped Classical

@@ -1,4 +1,9 @@
-import GSH.Mixed.Batch
+module
+
+public import GSH.Mixed.Batch
+
+@[expose] public section
+
 /-!
 The complete earlier ordinary comparison at a fresh launch.
 A history transferred at a visit splits these comparisons

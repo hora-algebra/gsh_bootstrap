@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NearbyAge
+module
+
+public import GSH.Mixed.Geom.NearbyAge
+
+@[expose] public section
 
 /-! Bound the drift from the veto age at one ordinary gap
 to every unshifted extra of this phase, independently of

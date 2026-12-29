@@ -1,7 +1,11 @@
-import GSH.Pilot.Launch
-import GSH.Mix.LongLift
-import GSH.Mix.Powers
-import GSH.Mix.Guards
+module
+
+public import GSH.Pilot.Launch
+public import GSH.Mix.LongLift
+public import GSH.Mix.Powers
+public import GSH.Mix.Guards
+
+@[expose] public section
 
 /-!
 Independent moduli for the private displacement registers.
@@ -51,7 +55,7 @@ theorem privateOrders (u : 0<U) (d : Int) (l : List I) (h : l.Nodup) :
     let a := fun i => if i=x then w else m i
     have atX : a x=w := by simp [a]
     have old (i : I) (hi : i∈t) : a i=m i :=
-      if_neg (show i≠x from fun h => e (h ▸ hi))
+      ite_eq_right (show i≠x from fun h => e (h ▸ hi))
     refine ⟨a,?_,List.pairwise_cons.mpr ⟨?_,?_⟩⟩
     · intro i h
       rcases List.mem_cons.mp h with eq|mem

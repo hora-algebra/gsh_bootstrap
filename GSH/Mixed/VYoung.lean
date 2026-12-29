@@ -1,4 +1,9 @@
-import GSH.Mixed.VGeneral
+module
+
+public import GSH.Mixed.VGeneral
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -78,7 +83,7 @@ theorem young
     have early : m<S.span F (x++t) (x.length+h) :=
       Nat.lt_of_lt_of_le size (span_pos flow.rel.ok (Nat.lt_of_le_of_lt (Nat.le_add_right ..) n₀))
     have later : m<S₁.span F t h := Nat.lt_of_lt_of_le size (span_pos flow.rel.valid fresh)
-    rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,if_pos later,if_pos early,l,r]
+    rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,ite_eq_left later,ite_eq_left early,l,r]
     apply flow.rel.entries.internal
     rw [l] at n₀
     rw [position,Journal.cut] at n₀

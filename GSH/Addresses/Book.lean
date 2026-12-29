@@ -1,4 +1,8 @@
-import GSH.Addresses.Mask
+module
+
+public import GSH.Addresses.Mask
+
+@[expose] public section
 
 /-!
 Use one coordinate for each assignment of 14 equally spaced
@@ -41,12 +45,12 @@ def choice : Place I := fun x =>
 
 theorem localize (i) : d.choice (d.vertex i)=i := by
   unfold choice
-  rw [dif_pos (show ∃ j, d.vertex j=d.vertex i from ⟨i,rfl⟩)]
+  rw [dite_eq_left (show ∃ j, d.vertex j=d.vertex i from ⟨i,rfl⟩)]
   exact d.distinct _ _ (choose_spec (show ∃ j, d.vertex j=d.vertex i from ⟨i,rfl⟩))
 
 theorem external (j : Fin 14) (a : arc (d.vertex j) x) : d.choice x=0 := by
   unfold choice
-  refine dif_neg ?_
+  refine dite_eq_right ?_
   rintro ⟨k,rfl⟩
   exact d.separate _ _ a
 

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.OriginSlots
+module
+
+public import GSH.Mixed.Geom.OriginSlots
+
+@[expose] public section
 
 /-! Unlike mates cannot be fully witnessed on opposite sides.
 If a physical nominal visit lies between their slots the second

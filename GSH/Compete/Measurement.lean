@@ -1,4 +1,8 @@
-import GSH.Compete.Sides
+module
+
+public import GSH.Compete.Sides
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

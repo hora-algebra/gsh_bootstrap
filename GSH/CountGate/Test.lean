@@ -1,4 +1,8 @@
-import GSH.CountSignal.Priority
+module
+
+public import GSH.CountSignal.Priority
+
+@[expose] public section
 
 /-!
 Unilateral count tests in sect. 15. Tests use the count alone

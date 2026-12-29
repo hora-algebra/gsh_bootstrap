@@ -1,4 +1,9 @@
-import GSH.Mixed.Copy
+module
+
+public import GSH.Mixed.Copy
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -83,9 +88,9 @@ theorem beat (t : Incidence.Program α M V D₀ b Aux g.d) (i : Nat) :
     E.beat w t i+E.beat v t 0=E.beat v t i+E.beat w t 0 := by
   unfold Ledger.beat
   by_cases k : permitted L (attach w t)
-  · simp only [k,h.ok.mp k,if_true,start]
+  · simp only [k,h.ok.mp k,ite_true,start]
     exact h.cumulative k (gap.valid t i)
-  simp only [k,mt h.ok.mpr k,if_false]
+  simp only [k,mt h.ok.mpr k,ite_false]
 
 theorem elapsed_read (k : permitted L (attach w t)) (i : Nat) :
     elapsed (F.changed (attach w t)) (headAt w) (point w t i)=

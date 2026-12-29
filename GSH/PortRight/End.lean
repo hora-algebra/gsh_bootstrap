@@ -1,4 +1,8 @@
-import GSH.PortRight.Cut
+module
+
+public import GSH.PortRight.Cut
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

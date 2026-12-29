@@ -1,4 +1,9 @@
-import GSH.Mixed.PastSign
+module
+
+public import GSH.Mixed.PastSign
+
+@[expose] public section
+
 /-!
 All earlier ordinary tests of an occupied fresh application
 factor through the archive. No separate exception for an
@@ -80,7 +85,7 @@ theorem earlier_high (ok : Almanac.permitted L (S.script t)) (h : FirstGap t i)
       (.high (E.voice.row (erase (S.script t)) k) (E.voice.column (erase (S.script t)) k))
         (j+1) := by
     have d : ¬(E.signal S.past t j).isSlot := by
-      rw [Ledger.signal,if_pos r,z,E.high_at (w:=S.past.attach t) ok hi]
+      rw [Ledger.signal,ite_eq_left r,z,E.high_at (w:=S.past.attach t) ok hi]
       exact id
 
     rw [query r,E.straight d,atK,E.high_at ok hi]

@@ -1,4 +1,9 @@
-import GSH.Mixed.Snip
+module
+
+public import GSH.Mixed.Snip
+
+@[expose] public section
+
 /-!
 The two structural ranks and the raw geometry determine the
 entire window, including the incoming edge and the block labels.
@@ -27,7 +32,6 @@ theorem track : Q.chart.step i m=q := by
   have eq := h.right.endAt
   rw [P.exact_visit h.tail] at eq
   have visit := congrArg (fun r => Q.chart.step r (m-P.earlier i j)) h.left.endAt
-  dsimp only at visit
   rw [←Q.chart.step_add,Nat.add_sub_of_le h.enough,eq] at visit
   exact visit
 

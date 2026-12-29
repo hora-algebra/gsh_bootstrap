@@ -1,4 +1,8 @@
-import GSH.Mixed.HHResumed
+module
+
+public import GSH.Mixed.HHResumed
+
+@[expose] public section
 
 /-!
 Agreement of the two unilateral high actions in an arbitrary held

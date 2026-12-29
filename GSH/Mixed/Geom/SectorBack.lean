@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorShape
+module
+
+public import GSH.Mixed.Geom.SectorShape
+
+@[expose] public section
 
 /-! Move the charged interval forward into the new history. Then
 move every later site of the interval back to the full word. -/

@@ -1,4 +1,9 @@
-import GSH.Mixed.RoadAim
+module
+
+public import GSH.Mixed.RoadAim
+
+@[expose] public section
+
 /-! Reconciliation at the receiving entries. Independently
 permitted scripts may have unrelated histories before a common
 visit in the shared tail, with one initial collar of at most 1000

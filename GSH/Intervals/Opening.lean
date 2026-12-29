@@ -1,4 +1,8 @@
-import GSH.Intervals.Piece
+module
+
+public import GSH.Intervals.Piece
+
+@[expose] public section
 
 /-! The literal input is the last header before its output,
 even if several delimiters occupy the same letter gap. -/

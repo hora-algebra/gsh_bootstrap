@@ -1,4 +1,8 @@
-import GSH.Intervals.Opening
+module
+
+public import GSH.Intervals.Opening
+
+@[expose] public section
 
 /-! Two matching positive intervals sharing an interior
 letter must be the same occurrence. This uses syntax only. -/

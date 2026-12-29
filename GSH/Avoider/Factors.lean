@@ -1,5 +1,9 @@
-import GSH.Avoider.Finish
-import GSH.Factors
+module
+
+public import GSH.Avoider.Finish
+public import GSH.Factors
+
+@[expose] public section
 
 /-!
 The literal finite-factor predicates. Every noninitial factor

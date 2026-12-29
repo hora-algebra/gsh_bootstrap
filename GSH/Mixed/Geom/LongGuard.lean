@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.GuardCompare
-import GSH.Mixed.Geom.SmoothCommon
+module
+
+public import GSH.Mixed.Geom.GuardCompare
+public import GSH.Mixed.Geom.SmoothCommon
+
+@[expose] public section
 
 /-! A source in the interior of a high corridor sees a
 literal prefix through the entire retained half-guard at

@@ -1,4 +1,8 @@
-import GSH.Mixed.Split
+module
+
+public import GSH.Mixed.Split
+
+@[expose] public section
 
 /-!
 Finite evaluation of arbitrarily many jumps over the marked word.

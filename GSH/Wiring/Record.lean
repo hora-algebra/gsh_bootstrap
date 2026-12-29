@@ -1,6 +1,10 @@
-import GSH.CountGate.Views
-import GSH.Necklaces.Extras
-import GSH.Dispatch.Shifted
+module
+
+public import GSH.CountGate.Views
+public import GSH.Necklaces.Extras
+public import GSH.Dispatch.Shifted
+
+@[expose] public section
 
 /-!
 Bridging count and physical tags. Four bounded numerical

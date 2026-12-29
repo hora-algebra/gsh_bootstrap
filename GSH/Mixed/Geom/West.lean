@@ -1,6 +1,10 @@
-import GSH.Dispatch.Station
-import GSH.Pilot.Registry
-import GSH.Mixed.Geom.Timeline
+module
+
+public import GSH.Dispatch.Station
+public import GSH.Pilot.Registry
+public import GSH.Mixed.Geom.Timeline
+
+@[expose] public section
 
 /-! Short nominal claims use only an arithmetic reading, the
 site list, and a vacancy check. The clean terminal interval

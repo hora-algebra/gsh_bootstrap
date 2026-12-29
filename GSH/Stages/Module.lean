@@ -1,4 +1,8 @@
-import GSH.Stages.Cases
+module
+
+public import GSH.Stages.Cases
+
+@[expose] public section
 
 /-!
 The contract used at a stage. The designated external digits of preceding

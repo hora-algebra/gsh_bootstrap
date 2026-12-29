@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.HorizonOpening
+module
+
+public import GSH.Mixed.Geom.HorizonOpening
+
+@[expose] public section
+
 /-! Transfer of weak qualification for every low slot following
 the high visit. Barren slots near the agreement need neither
 opening reports nor literal identity of their left packet. -/

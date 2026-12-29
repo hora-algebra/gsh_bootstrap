@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BreakMove
+module
+
+public import GSH.Mixed.Geom.BreakMove
+
+@[expose] public section
 
 /-! Prefix locality of the actual center policy, including
 the next-delimiter truncation and the long-period deletion case. -/

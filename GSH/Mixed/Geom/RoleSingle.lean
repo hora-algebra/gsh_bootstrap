@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleSigns
-import GSH.Mixed.Geom.PanelU
+module
+
+public import GSH.Mixed.Geom.RoleSigns
+public import GSH.Mixed.Geom.PanelU
+
+@[expose] public section
 
 /-! On a physical single U receipt, every nonempty declaration
 after the chosen output is strictly exposed on the high side.

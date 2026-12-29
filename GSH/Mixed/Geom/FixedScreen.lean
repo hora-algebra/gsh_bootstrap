@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.Assessed
-import GSH.Mixed.Geom.VisibleRuns
-import GSH.Dispatch.Sites
+module
+
+public import GSH.Mixed.Geom.Assessed
+public import GSH.Mixed.Geom.VisibleRuns
+public import GSH.Dispatch.Sites
+
+@[expose] public section
 
 /-! The mask of unresolved outputs is fixed before requesting
 the physical spares. A valid placement identifies it exactly,

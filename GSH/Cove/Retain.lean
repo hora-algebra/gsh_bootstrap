@@ -1,4 +1,8 @@
-import GSH.Cove.Margins
+module
+
+public import GSH.Cove.Margins
+
+@[expose] public section
 
 /-!
 A receiving frame of a pair appears before the next new
@@ -41,7 +45,7 @@ theorem slice_frame (f : Frame A M (Record D M V b Aux) d)
     ∃ r, (cutSeal (f.emit++y)).1=f.emit++r := by
   by_cases hard : f.kind.hard
   · exact ⟨[],by rw [(f.through hard).split,List.append_nil]⟩
-  have ok : seals f.emit=0 := by rw [Frame.seals_emit,if_neg hard]
+  have ok : seals f.emit=0 := by rw [Frame.seals_emit,ite_eq_right hard]
   exact ⟨_,by rw [clear ok]⟩
 
 theorem kept (large : 3*d<L) (wf : WellFormed L v)

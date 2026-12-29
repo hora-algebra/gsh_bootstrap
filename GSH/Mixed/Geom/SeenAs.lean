@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrueAfter
+module
+
+public import GSH.Mixed.Geom.TrueAfter
+
+@[expose] public section
 
 /-! Mates and visible weak comparisons are preserved, without
 asking the first exposed support to report its input trim. -/

@@ -1,4 +1,8 @@
-import GSH.Settling.Dates
+module
+
+public import GSH.Settling.Dates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

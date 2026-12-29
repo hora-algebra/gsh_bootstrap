@@ -1,5 +1,9 @@
-import GSH.Mixed.Fringe
-import GSH.Mixed.Gap
+module
+
+public import GSH.Mixed.Fringe
+public import GSH.Mixed.Gap
+
+@[expose] public section
 
 /-!
 Joining arbitrary authorized low placements through the high
@@ -21,7 +25,7 @@ theorem next_demand (givenA : a.Sized g N) (givenB : b.Sized g N)
   have := givenA.thick
   simp only [Ahead,Region.Access,Region.Fits,Region.need] at placed ⊢
   rcases space with ⟨ha,hb⟩ | apart
-  · rw [if_pos ha,if_pos hb]
+  · rw [ite_eq_left ha,ite_eq_left hb]
     unfold Ordered at ordered
     exact ⟨Or.inr (by omega),fun l r span => by omega⟩
   · have := apart.forward givenA givenB ordered

@@ -1,5 +1,9 @@
-import GSH.PortProbe.Survey
-import GSH.Mixed.Surplus
+module
+
+public import GSH.PortProbe.Survey
+public import GSH.Mixed.Surplus
+
+@[expose] public section
 
 /-! The current short answer is checked universally, on every valid
 completion on which no new payment has just begun. -/
@@ -70,10 +74,12 @@ theorem used {X Q Y : Type} {D : Round X Q Y V} {u y : List X}
   | nil => cases a
   | append_singleton x f _ =>
     rw [Round.answer,Round.scan_one,Round.tick] at a
+    dsimp only at a
     split at a
     · obtain rfl := Option.some.inj a
-      rw [Round.scan_one,Round.tick,g]
-      simp
+      rw [Round.scan_one,Round.tick]
+      dsimp only
+      simp [g]
     obtain rfl := Option.some.inj a
     grind
 

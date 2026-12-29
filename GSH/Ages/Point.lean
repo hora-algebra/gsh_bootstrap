@@ -1,4 +1,8 @@
-import GSH.Ages.Raw
+module
+
+public import GSH.Ages.Raw
+
+@[expose] public section
 
 /-!
 A complete residue modulo the pad is determined by the

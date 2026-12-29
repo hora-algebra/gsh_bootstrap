@@ -1,4 +1,8 @@
-import GSH.Compare.Card
+module
+
+public import GSH.Compare.Card
+
+@[expose] public section
 
 /-!
 Unilateral tests by quantification over the opposite mask.

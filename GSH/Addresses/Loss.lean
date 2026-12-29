@@ -1,4 +1,8 @@
-import GSH.Addresses.Book
+module
+
+public import GSH.Addresses.Book
+
+@[expose] public section
 
 /-!
 The right tests exactly the three clauses of (16.8).

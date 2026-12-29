@@ -1,5 +1,9 @@
-import GSH.Survey.Policy
-import GSH.Pinning.Separation
+module
+
+public import GSH.Survey.Policy
+public import GSH.Pinning.Separation
+
+@[expose] public section
 
 /-! Recovering the left and right commands at a short strip
 of possible marked contacts. A single residue of the distance

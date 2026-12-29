@@ -1,4 +1,8 @@
-import GSH.Strip.Observe
+module
+
+public import GSH.Strip.Observe
+
+@[expose] public section
 
 /-! Distant readings in the literal coordinates. Positive
 movement need not be known to the mathematical rule. -/
@@ -41,12 +45,12 @@ theorem far_found (large : step≤2*(cap:Int)) (b₁ : y₀.1.val=b)
   subst b
   have known := v.dep.size
   refine ⟨rfl,_,pocket F n t r,J.found n cap m v.dep,?_,?_,?_,?_,?_⟩
-  · exact if_neg v.legal
+  · exact ite_eq_right v.legal
   · simp only [Reading.item]; have := v.wide;omega
   · simpa only [Reading.item,rawWindow,restrict,Int.add_zero,Int.toNat_natCast,ite_self] using v.mark
   · simp only [Reading.item,Int.ofNat_sub (show i≤r by omega)]
   rw [pocket_bare _ (by omega) (by omega),Int.add_zero,bare,
-    if_pos (Int.ofNat_le.mpr v.dep.last)]
+    ite_eq_left (Int.ofNat_le.mpr v.dep.last)]
   rfl
 
 theorem far_true (v : Far step b (J.input n cap m t i) y₀ α β) :
@@ -66,7 +70,7 @@ theorem far_true (v : Far step b (J.input n cap m t i) y₀ α β) :
     · simp only [Reading.item] at wide;omega
     · simp only [Reading.item,Int.ofNat_sub (show i≤r by omega)]
     rw [pocket_bare _ (by omega) (by omega),Int.add_zero,bare,
-      if_pos (Int.ofNat_le.mpr h.last)]
+      ite_eq_left (Int.ofNat_le.mpr h.last)]
     rfl
 
 end

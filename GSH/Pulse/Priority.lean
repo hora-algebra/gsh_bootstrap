@@ -1,4 +1,8 @@
-import GSH.Pulse.Kit
+module
+
+public import GSH.Pulse.Kit
+
+@[expose] public section
 
 /-!
 Priority order in Sections 14.1, 17. A named prescription has to
@@ -34,7 +38,7 @@ def silent (q : Extra C V H M n) (v : High.Vector M n) (z : Flags n) :=
 theorem quiet {q : Extra C V H M n} (no : silent q v z) : extra q v z=none := by
   rcases q with _|⟨r,a⟩
   · rfl
-  · exact if_neg (no _ _ rfl)
+  · exact ite_eq_right (no _ _ rfl)
 
 theorem charged (a : d.marked=none) (s : Controlled d.angular (m*WideRows.limit m+1)) :
     Controlled d.rule (budget m) := by
@@ -48,12 +52,12 @@ theorem mark (a : d.marked=some p) : d.rule v z=some p := by rw [rule,a];rfl
 
 theorem inform (a : d.marked=none)
     (yes : d.informed=some (q,p)) (hit : q.fire v z) : d.rule v z=some p := by
-  rw [rule,a,arrange,prior,yes,extra,ask,if_pos hit]
+  rw [rule,a,arrange,prior,yes,extra,ask,ite_eq_left hit]
   rfl
 
 theorem at_end (a : d.marked=none) (b : silent d.informed v z)
     (yes : d.terminal=some (q,p)) (hit : q.fire v z) : d.rule v z=some p := by
-  rw [rule,a,arrange,prior,quiet b,prior,yes,extra,ask,if_pos hit]
+  rw [rule,a,arrange,prior,quiet b,prior,yes,extra,ask,ite_eq_left hit]
   rfl
 
 theorem masked (a : d.marked=none) (b : silent d.informed v z)

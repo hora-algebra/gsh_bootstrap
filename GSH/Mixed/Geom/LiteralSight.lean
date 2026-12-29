@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SightFinding
+module
+
+public import GSH.Mixed.Geom.SightFinding
+
+@[expose] public section
 
 /-! A failed literal test anywhere on the initial interval
 produces an actual first break, not a hypothetical angular

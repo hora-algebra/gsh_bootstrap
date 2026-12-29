@@ -1,4 +1,8 @@
-import GSH.Positive.Same
+module
+
+public import GSH.Positive.Same
+
+@[expose] public section
 
 /-! Agreement for positive shifts. The guard calculation for a
 small period is used both on the calls and on their actual starts. -/

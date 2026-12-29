@@ -1,5 +1,9 @@
-import GSH.Avoider.Local
-import GSH.Mix.Markers
+module
+
+public import GSH.Avoider.Local
+public import GSH.Mix.Markers
+
+@[expose] public section
 
 /-!
 Passage between finite words and strings on the line. All local data

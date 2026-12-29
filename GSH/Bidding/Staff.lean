@@ -1,4 +1,8 @@
-import GSH.Bidding.Limit
+module
+
+public import GSH.Bidding.Limit
+
+@[expose] public section
 
 /-! At a chosen spare, a comparison protecting a nearby
 opening is unavoidable when all its witnesses are visible.

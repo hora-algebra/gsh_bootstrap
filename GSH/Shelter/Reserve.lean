@@ -1,4 +1,8 @@
-import GSH.Shelter.Age
+module
+
+public import GSH.Shelter.Age
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

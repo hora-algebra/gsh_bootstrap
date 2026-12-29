@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialHigh
+module
+
+public import GSH.Mixed.Geom.TrialHigh
+
+@[expose] public section
 
 /-! Actual low divisions have both aligned endpoints and
 leave a witnessed right failure, or the true word end. -/
@@ -25,10 +29,10 @@ theorem low_in_view (offer : (R.layout w).Offers (.low A)) :
   have := ((R.layout w).sized A offer.1).within
   have := g.big
   cases h : A.bulky with
-  | true => simp only [Region.need,h,if_true]; omega
+  | true => simp only [Region.need,h,ite_true]; omega
   | false =>
     have width := (offer.2 h).1.2
-    simp only [Region.need,h,Bool.false_eq_true,if_false]
+    simp only [Region.need,h,Bool.false_eq_true,ite_false]
     omega
 
 def low (offer : (R.layout w).Offers (.low A)) (placed : R.Low w A q f x y copies) : Cut α :=

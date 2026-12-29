@@ -1,4 +1,8 @@
-import GSH.FineSignal.Agreement
+module
+
+public import GSH.FineSignal.Agreement
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.FineSignal.Coupling

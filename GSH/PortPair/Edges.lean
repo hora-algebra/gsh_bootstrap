@@ -1,4 +1,8 @@
-import GSH.PortPair.Recovery
+module
+
+public import GSH.PortPair.Recovery
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

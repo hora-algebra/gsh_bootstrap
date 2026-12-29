@@ -1,5 +1,9 @@
-import GSH.Necklaces.Small
-import GSH.Setup.Header
+module
+
+public import GSH.Necklaces.Small
+public import GSH.Setup.Header
+
+@[expose] public section
 
 /-!
 Deployment through the actual two-level station. The direct

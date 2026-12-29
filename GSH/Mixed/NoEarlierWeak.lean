@@ -1,4 +1,9 @@
-import GSH.Mixed.SameLaunch
+module
+
+public import GSH.Mixed.SameLaunch
+
+@[expose] public section
+
 /-!
 At a clean checkpoint there is no earlier pending weak challenge
 to any subsequent fresh visit. An earlier paired slot is checked

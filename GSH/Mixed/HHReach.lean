@@ -1,4 +1,9 @@
-import GSH.Rejoin.First
+module
+
+public import GSH.Rejoin.First
+
+@[expose] public section
+
 /-!
 The right-hand rank of an agreed high dispatch is read after
 the physical seam even when the first-site calculation used a

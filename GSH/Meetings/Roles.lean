@@ -1,5 +1,9 @@
-import GSH.Meetings.Future
-import GSH.Mixed.Geom.RoleRead
+module
+
+public import GSH.Meetings.Future
+public import GSH.Mixed.Geom.RoleRead
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

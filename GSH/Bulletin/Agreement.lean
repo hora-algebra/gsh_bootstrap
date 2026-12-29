@@ -1,4 +1,8 @@
-import GSH.Bulletin.Field
+module
+
+public import GSH.Bulletin.Field
+
+@[expose] public section
 
 /-! A common displayed state can be probed on an arbitrary
 continuation. Neither earlier syntax nor origin times need agree. -/

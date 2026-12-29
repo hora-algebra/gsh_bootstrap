@@ -1,4 +1,8 @@
-import GSH.Avoider.Seam
+module
+
+public import GSH.Avoider.Seam
+
+@[expose] public section
 
 /-!
 Full transfer of a receiving test. A censorship margin of L/10

@@ -1,4 +1,8 @@
-import GSH.Forecast.Shields
+module
+
+public import GSH.Forecast.Shields
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -54,8 +58,10 @@ variable {r₁ d₁ x₁ v₁ y₁ u₁ : Int} {trace : Int → Int} {opt : Opti
 theorem guard_near (C₀ : Equipment S D L.Q)
     (near : Physical.Near S.F.N G.D v y z) :
     GuardBook.Near S.F.N (v+y) z (300*(C₀.guard.W S.B).stride) := by
-  have base : G.D≤(C₀.guard.W S.B).stride :=
-    by simpa only [Int.mul_one] using Int.mul_le_mul_of_nonneg_left (show 1≤G.Φ by have := G.fp;omega) (Int.le_of_lt G.pos)
+  have base : G.D≤(C₀.guard.W S.B).stride := by
+    change G.D ≤ G.D*G.Φ
+    simpa only [Int.mul_one] using
+      Int.mul_le_mul_of_nonneg_left (show 1≤G.Φ by have := G.fp;omega) (Int.le_of_lt G.pos)
   have pos := (C₀.guard.W S.B).pos
   obtain ⟨i,b,l,u,x,e,rfl⟩ := near
   have m := Int.mul_le_mul_of_nonneg_left l (Int.le_of_lt G.pos)

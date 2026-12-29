@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HighJoin
+module
+
+public import GSH.Mixed.Geom.HighJoin
+
+@[expose] public section
 
 /-!
 Near-edge refinements of the exterior bound. A neighboring

@@ -1,4 +1,9 @@
-import GSH.Mixed.Review
+module
+
+public import GSH.Mixed.Review
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -54,13 +59,13 @@ theorem same_span (j : Nat) : S.span F t j=S₁.span F t j := by
   have a : Almanac.permitted L (S.script t) := h.ok
   have z := h.elapsed_at j
   simp only [List.length_nil,Nat.zero_add,List.nil_append] at z
-  rw [span,span,capElapsed,capElapsed,if_pos a,if_pos h.valid,←h.coincident,z]
+  rw [span,span,capElapsed,capElapsed,ite_eq_left a,ite_eq_left h.valid,←h.coincident,z]
 
 theorem funds (j : Nat) : S.uncut F t j=S₁.uncut F t j := by
   funext m
   by_cases u : m<S₁.span F t j
   · simpa using h.shared j m u
-  rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,h.same_span,if_neg u,if_neg u]
+  rw [uncut,uncut,Pay.Tape.advance,Pay.Tape.advance,h.same_span,ite_eq_right u,ite_eq_right u]
   rw [table,table,h.cache_eq]
 
 theorem money (j : Nat) (d : Mandate p M V) :

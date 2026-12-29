@@ -1,4 +1,8 @@
-import GSH.Dispatch.Late
+module
+
+public import GSH.Dispatch.Late
+
+@[expose] public section
 
 /-!
 The periodic interval and all of its placement margins
@@ -91,7 +95,7 @@ theorem periodic (room : S.Room L f x d δ)
   have spread (y : Int) (w : Physical.Band S.F.toFrame family o y) :
       100*v.G<y ∧ y<v.W := by
     obtain ⟨_,lo,_,h,hi⟩ := w
-    simp only [High.Frame.band,last,if_true] at h
+    simp only [High.Frame.band,last,ite_true] at h
     exact ⟨Int.lt_of_lt_of_le (show 100*v.G<y-o from h.1) (by omega),hi⟩
   exact ⟨show q<v.d by omega,last,
     fun y w => by have := spread y w;omega,

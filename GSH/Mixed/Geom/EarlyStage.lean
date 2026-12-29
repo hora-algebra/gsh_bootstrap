@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.EarlyGrid
-import GSH.Realm.Chart
-import GSH.Rejoin.Later
+module
+
+public import GSH.Mixed.Geom.EarlyGrid
+public import GSH.Realm.Chart
+public import GSH.Rejoin.Later
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

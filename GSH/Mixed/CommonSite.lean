@@ -1,4 +1,9 @@
-import GSH.Mixed.Live
+module
+
+public import GSH.Mixed.Live
+
+@[expose] public section
+
 /-!
 A comparison of two possible applications in the same
 episode, through the canonical cut of a current live site.

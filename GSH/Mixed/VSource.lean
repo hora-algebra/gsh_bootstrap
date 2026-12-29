@@ -1,4 +1,9 @@
-import GSH.Mixed.CountV
+module
+
+public import GSH.Mixed.CountV
+
+@[expose] public section
+
 /-!
 The V proposal carries its literal post packet and the actual
 product from the opening up to the designated counting site.

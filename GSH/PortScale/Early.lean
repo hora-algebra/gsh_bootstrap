@@ -1,6 +1,10 @@
-import GSH.Founding.Setup
-import GSH.Mixed.Geom.EarlyScale
-import GSH.Observatory.Width
+module
+
+public import GSH.Founding.Setup
+public import GSH.Mixed.Geom.EarlyScale
+public import GSH.Observatory.Width
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

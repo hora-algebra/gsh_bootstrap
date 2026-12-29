@@ -1,4 +1,9 @@
-import GSH.Mixed.VResent
+module
+
+public import GSH.Mixed.VResent
+
+@[expose] public section
+
 /-! Continuing an in-flight ticket after a prescribed step count.
 All numerical comparisons are on the unmodified donor line. -/
 set_option autoImplicit false

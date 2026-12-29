@@ -1,5 +1,9 @@
-import GSH.Report
-import GSH.Codes
+module
+
+public import GSH.Report
+public import GSH.Codes
+
+@[expose] public section
 
 /-!
 The split count table, its verification, and the bounded list of heavy

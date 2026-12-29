@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WireAdvance
+module
+
+public import GSH.Mixed.Geom.WireAdvance
+
+@[expose] public section
 
 /-! Paired receiving episodes in the presence of external fields.
 They leave identical hard assignments and identical unread wires.

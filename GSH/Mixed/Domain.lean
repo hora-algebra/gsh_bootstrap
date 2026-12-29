@@ -1,5 +1,10 @@
-import GSH.Mixed.Platform
-import GSH.Mixed.SyntaxCheck
+module
+
+public import GSH.Mixed.Platform
+public import GSH.Mixed.SyntaxCheck
+
+@[expose] public section
+
 /-!
 Unassigned single-segment histories. A strict earlier seal
 cannot be hidden by a later zero-width symbol. Their regular

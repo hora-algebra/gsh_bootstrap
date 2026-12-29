@@ -1,4 +1,8 @@
-import GSH.Survey.Range
+module
+
+public import GSH.Survey.Range
+
+@[expose] public section
 
 /-! Directed branches may point near a source or near a
 distant first break. Their public names do not contain the
@@ -59,7 +63,7 @@ theorem far_eq (near : b≤s.R) (pos : 0<q) (small : q≤g.d) :
   have no : ¬∃ r, Departure T R u i b q r := by
     rintro ⟨r,v⟩
     exact yes ⟨r,v.transfer h.symm near pos small⟩
-  rw [far,far,dif_neg yes,dif_neg no]
+  rw [far,far,dite_eq_right yes,dite_eq_right no]
 
 theorem path_eq (v : Route s g) :
     path (T:=T) (R:=R) t i v=path (T:=T) (R:=R) u i v := by

@@ -1,4 +1,8 @@
-import GSH.Bidding.Bridge
+module
+
+public import GSH.Bidding.Bridge
+
+@[expose] public section
 
 /-! In particular a pair whose first member is fully on the
 left and whose second member is fully on the right cannot need

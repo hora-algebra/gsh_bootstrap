@@ -1,5 +1,10 @@
-import GSH.HighJoins.Links
-import GSH.Mixed.HHInput
+module
+
+public import GSH.HighJoins.Links
+public import GSH.Mixed.HHInput
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate
@@ -153,7 +158,9 @@ theorem as_input
   have full := margin lnk play.visit bound
   have pos := play.present
   rw [Dossier.position,Journal.cut] at pos
-  exact ⟨play.formed,(FirstGap.split ..).mp play.clean,pos,play.waiting.1,play.free,by omega⟩
+  refine ⟨play.formed,(FirstGap.split ..).mp play.clean,pos,play.waiting.1,play.free,?_⟩
+  simp only [← Nat.add_assoc] at full
+  exact full
 
 end
 end GSH.HighJoins

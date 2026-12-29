@@ -1,4 +1,8 @@
-import GSH.Dispatch.Moving
+module
+
+public import GSH.Dispatch.Moving
+
+@[expose] public section
 
 /-!
 §11.3, late ordinary placements. With no interior marker
@@ -31,7 +35,7 @@ theorem token (tune : Tune P a) (S : Stretch L f g q d l r)
   · obtain ⟨α,lo,hi,yes⟩ := S.noPilot h (C.demand w (limit L q δ)) b
     exact ⟨α,⟨lo,Int.lt_of_lt_of_le hi tune.room.1⟩,yes⟩
   obtain ⟨α,lo,hi,yes⟩ := S.markedPilot (by omega) (C.demand w (limit L q δ))
-    b tune.token (by simp only [demand,limit,if_neg h];omega)
+    b tune.token (by simp only [demand,limit,ite_eq_right h];omega)
   exact ⟨α,⟨lo,Int.lt_of_lt_of_le hi tune.room.2⟩,yes⟩
 
 def Delayed (R₁ : Request draft₁) (w : D.Request) (f : High.Line A)

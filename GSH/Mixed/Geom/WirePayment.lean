@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WireBoth
-import GSH.Mixed.Geom.WireRestart
+module
+
+public import GSH.Mixed.Geom.WireBoth
+public import GSH.Mixed.Geom.WireRestart
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

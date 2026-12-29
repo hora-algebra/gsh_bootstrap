@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeElect
+module
+
+public import GSH.Mixed.Geom.RangeElect
+
+@[expose] public section
 
 /-! The low checkpoint on the actual donor, including a choice
 when no nonterminal payment occurs in the usable range. -/

@@ -1,5 +1,9 @@
-import GSH.FirstSite.Waiting
-import GSH.Mixed.Geom.LowParallel
+module
+
+public import GSH.FirstSite.Waiting
+public import GSH.Mixed.Geom.LowParallel
+
+@[expose] public section
 
 /-! A replacement may alter the length of a retained power
 and the numerical account, including its hard bit. For a U

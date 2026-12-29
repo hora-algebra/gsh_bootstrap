@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Shape
+module
+
+public import GSH.EqualEnd.Shape
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SharedSuffix
+module
+
+public import GSH.Mixed.Geom.SharedSuffix
+
+@[expose] public section
 
 /-!
 A finite numerical state at an arbitrary ordered tape boundary.
@@ -70,7 +74,7 @@ theorem truncated (out : Finished u x k j y r) (active : k≠.passive)
   have len := out.width_eq
   have eq : pending u = r.foldl advance j.val := by
     obtain ⟨q,rfl,_⟩ := out
-    rw [pending,List.foldl_append,List.foldl_cons,advance,if_neg active]
+    rw [pending,List.foldl_append,List.foldl_cons,advance,ite_eq_right active]
   have := residual j.val r v
   unfold width at len
   unfold headAt at this

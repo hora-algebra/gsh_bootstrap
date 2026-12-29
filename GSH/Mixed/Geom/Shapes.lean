@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Sharp
+module
+
+public import GSH.Mixed.Geom.Sharp
+
+@[expose] public section
 
 /-! Raw physical hypotheses needed specifically for confining marks.
 A shifted arm fixes its own long power. An extra right uses a long

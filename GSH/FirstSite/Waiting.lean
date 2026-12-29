@@ -1,4 +1,8 @@
-import GSH.FirstSite.Vacant
+module
+
+public import GSH.FirstSite.Vacant
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

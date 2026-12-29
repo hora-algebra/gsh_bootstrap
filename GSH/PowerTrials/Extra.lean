@@ -1,4 +1,8 @@
-import GSH.PowerTrials.Ordinary
+module
+
+public import GSH.PowerTrials.Ordinary
+
+@[expose] public section
 
 /-!
 The arithmetic offer for each extra sweep has a testable

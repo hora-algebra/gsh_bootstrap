@@ -1,4 +1,8 @@
-import GSH.GuardBook.Earlier
+module
+
+public import GSH.GuardBook.Earlier
+
+@[expose] public section
 
 /-!
 The two unilateral tests that consume an address and a phase

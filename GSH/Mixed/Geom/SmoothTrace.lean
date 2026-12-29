@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.SmoothAdmit
-import GSH.Mixed.NameRecovery
+module
+
+public import GSH.Mixed.Geom.SmoothAdmit
+public import GSH.Mixed.NameRecovery
+
+@[expose] public section
+
 /-! A two-rank history is decoded at exactly the same times, even
 if the chosen canonical factorizations are different. -/
 set_option autoImplicit false

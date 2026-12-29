@@ -1,5 +1,10 @@
-import GSH.Mixed.VInitial
-import GSH.Mixed.Geom.RoleProspect
+module
+
+public import GSH.Mixed.VInitial
+public import GSH.Mixed.Geom.RoleProspect
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

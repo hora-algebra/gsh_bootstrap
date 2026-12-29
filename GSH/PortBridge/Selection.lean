@@ -1,4 +1,8 @@
-import GSH.PortBridge.Mounted
+module
+
+public import GSH.PortBridge.Mounted
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

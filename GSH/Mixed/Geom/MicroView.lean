@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MicroBare
+module
+
+public import GSH.Mixed.Geom.MicroBare
+
+@[expose] public section
 
 /-! Uniform upper bound for the first right marker, in the
 physical word or in the projected tape. -/

@@ -1,7 +1,12 @@
-import GSH.HighGate.High
-import GSH.Bridging.Compare
-import GSH.Mixed.Geom.BroadJoin
-import GSH.Mixed.Geom.WirePayment
+module
+
+public import GSH.HighGate.High
+public import GSH.Bridging.Compare
+public import GSH.Mixed.Geom.BroadJoin
+public import GSH.Mixed.Geom.WirePayment
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate

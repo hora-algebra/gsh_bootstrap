@@ -1,4 +1,8 @@
-import GSH.Tether.Measure
+module
+
+public import GSH.Tether.Measure
+
+@[expose] public section
 
 /-!
 At a genuine low tag match the actual launch verification uses

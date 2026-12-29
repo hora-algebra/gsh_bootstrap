@@ -1,5 +1,10 @@
-import GSH.Mixed.FreshTable
-import GSH.Mixed.ExactLanding
+module
+
+public import GSH.Mixed.FreshTable
+public import GSH.Mixed.ExactLanding
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

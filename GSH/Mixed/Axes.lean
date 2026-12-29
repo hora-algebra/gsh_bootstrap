@@ -1,4 +1,9 @@
-import GSH.Mixed.ReceiptRead
+module
+
+public import GSH.Mixed.ReceiptRead
+
+@[expose] public section
+
 /-!
 Absolute and relative positions. A canonical local prefix is
 characterized by the literal gap it names. Only such gaps can

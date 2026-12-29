@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Menu
+module
+
+public import GSH.Mixed.Geom.Menu
+
+@[expose] public section
 
 /-!
 The finite schedule as a literal sorted list of coordinates.
@@ -15,7 +19,8 @@ theorem which (h : P.Measured δ g) (initial : P.site a)
     P.Visible δ a x ∧ P.slot δ a x=i+1 := by
   have v := (P.in_menu δ a x).mp (List.mem_of_getElem? item)
   have nd : (P.menu δ a).Nodup := (P.menu_sorted δ a).imp (fun lt => Nat.ne_of_lt lt)
-  have eq := List.getElem?_inj (List.getElem?_eq_some_iff.mp item).choose nd
+  have indexInRange := (List.getElem?_eq_some_iff.mp item).choose
+  have eq := (List.Nodup.getElem?_inj indexInRange nd).mp
     (item.trans (v.item h initial).symm)
   exact ⟨v,by rw [eq,slot]; omega⟩
 

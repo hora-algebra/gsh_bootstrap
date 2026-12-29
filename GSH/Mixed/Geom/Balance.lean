@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestBuild
+module
+
+public import GSH.Mixed.Geom.WestBuild
+
+@[expose] public section
 
 /-! Replacing the unknown end by a plain fragment changes
 neither the contact coordinate nor any output preceding

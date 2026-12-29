@@ -1,5 +1,9 @@
-import GSH.Avoider.Local
-import GSH.Observer
+module
+
+public import GSH.Avoider.Local
+public import GSH.Observer
+
+@[expose] public section
 
 /-!
 The finite action of the transformation monoid on Boolean vectors.
@@ -57,7 +61,7 @@ theorem push_identity_entry (x : Obs Q) (q : Q) (nd : l.Nodup) :
 theorem push_identity (x : Obs Q) (nd : l.Nodup) (all : ∀ q, q∈l) :
     push id x l=x := by
   funext q
-  rw [push_identity_entry _ _ nd,if_pos (all q)]
+  rw [push_identity_entry _ _ nd,ite_eq_left (all q)]
 
 theorem push_insert (f : Q → Q) (x : Obs Q) (a : Q) (l : List Q) :
     push f x (a::l)=plus (if x a then basis (f a) else zero) (push f x l) := by
@@ -101,7 +105,7 @@ theorem multiplier_basis (C : Machine α Q) (nd : l.Nodup) (all : ∀ q, q∈l)
     (w : Word α) :
     (action C l nd all).act (basis C.start) ((action C l nd all).prod w)=basis (C.run w) := by
   change push (multiplier C w) (basis C.start) l=_
-  rw [push_basis _ _ nd,if_pos (all _)]
+  rw [push_basis _ _ nd,ite_eq_left (all _)]
   rfl
 
 end GSH.Avoider

@@ -1,4 +1,8 @@
-import GSH.HighGate.Sent
+module
+
+public import GSH.HighGate.Sent
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

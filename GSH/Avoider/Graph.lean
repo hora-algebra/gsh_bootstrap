@@ -1,4 +1,8 @@
-import GSH.Avoider.Factors
+module
+
+public import GSH.Avoider.Factors
+
+@[expose] public section
 
 /-!
 Equation (6.2). Soundness compares adjacent factors in an arbitrary

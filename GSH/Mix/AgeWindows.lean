@@ -1,5 +1,9 @@
-import GSH.Mix.Backup
-import GSH.Mix.Placement
+module
+
+public import GSH.Mix.Backup
+public import GSH.Mix.Placement
+
+@[expose] public section
 
 /-!
 Ages used by the count gate on the structural line. This estimate only

@@ -1,4 +1,8 @@
-import GSH.PortPair.Office
+module
+
+public import GSH.PortPair.Office
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Mix.Cyclic
+module
+
+public import GSH.Mix.Cyclic
+
+@[expose] public section
 
 /-!
 The numerical implications behind the small-terminal gate (§15).

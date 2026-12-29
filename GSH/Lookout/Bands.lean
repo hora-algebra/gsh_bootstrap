@@ -1,4 +1,8 @@
-import GSH.Lookout.Stock
+module
+
+public import GSH.Lookout.Stock
+
+@[expose] public section
 
 /-! Ordinary positions have a spare width even in the final
 late trial. The last digit of the signed band is strictly
@@ -47,7 +51,7 @@ theorem band_margin (l : B.F.L t z) {family : High.Family n}
     have m : index a.t.1=family.h.val+1 := by
       change role a.t.1 (B.G.hint a.t)=_ at e
       rw [←recover a.t.1 (B.G.hint a.t),e]
-      simp only [stage,use,if_true]
+      simp only [stage,use,ite_true]
       unfold index Scaled.late
       simp only
       repeat' split
@@ -56,7 +60,7 @@ theorem band_margin (l : B.F.L t z) {family : High.Family n}
   | false =>
     have m := Physical.Band.plain ((B.F.left l).2.2 family e) use
     unfold High.Frame.band at m
-    rw [if_neg (by simp [use])] at m
+    rw [ite_eq_right (by simp [use])] at m
     rcases B.F.strong family.h.isLt with ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,_,_,_,_,_,_,_⟩
     omega
 

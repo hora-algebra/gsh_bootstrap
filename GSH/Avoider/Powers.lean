@@ -1,5 +1,9 @@
-import GSH.Avoider.Offers
-import GSH.Avoider.Words
+module
+
+public import GSH.Avoider.Offers
+public import GSH.Avoider.Words
+
+@[expose] public section
 
 /-! Avoiding all m-th powers of nonempty words of length at most d
 is a hereditary star-free restriction, for every d and m. -/

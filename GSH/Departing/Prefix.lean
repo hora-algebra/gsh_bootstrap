@@ -1,5 +1,9 @@
-import GSH.Departing.Window
-import GSH.Orbit.Restrictions
+module
+
+public import GSH.Departing.Window
+public import GSH.Orbit.Restrictions
+
+@[expose] public section
 
 /-! The first break after a genuine positive shift is fixed by the
 right sight once a full overlap is present. -/

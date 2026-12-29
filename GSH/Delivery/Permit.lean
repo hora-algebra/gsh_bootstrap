@@ -1,4 +1,8 @@
-import GSH.Delivery.Edges
+module
+
+public import GSH.Delivery.Edges
+
+@[expose] public section
 
 /-! A successful family test on the original word supplies exactly
 the phase test used by the high dispatcher, at every later cut

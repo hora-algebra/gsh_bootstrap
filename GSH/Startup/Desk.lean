@@ -1,4 +1,8 @@
-import GSH.Startup.Profile
+module
+
+public import GSH.Startup.Profile
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup

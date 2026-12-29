@@ -1,4 +1,8 @@
-import GSH.Beacon.Witness
+module
+
+public import GSH.Beacon.Witness
+
+@[expose] public section
 
 /-!
 Extract the three oriented families of §20.6 from actual
@@ -49,13 +53,13 @@ theorem marking : Nonempty (C.Marking T P δ k) := by
   let y := fun i => if h : C.lost T P δ k i then (w i h).choose_spec.choose else fun _ => none
   refine ⟨x,y,?_,?_,?_⟩
   · intro i h
-    simp only [x,dif_pos h]
+    simp only [x,dite_eq_left h]
     exact (w i h).choose_spec.choose_spec.1
   · intro i h
-    simp only [x,dif_pos h]
+    simp only [x,dite_eq_left h]
     exact (w i h).choose_spec.choose_spec.2.1
   · intro i h
-    simp only [x,y,dif_pos h]
+    simp only [x,y,dite_eq_left h]
     exact (w i h).choose_spec.choose_spec.2.2
 
 variable {C T P δ k}

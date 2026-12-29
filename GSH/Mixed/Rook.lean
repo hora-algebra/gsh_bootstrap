@@ -1,5 +1,10 @@
-import GSH.Mixed.Handoff
-import GSH.Mixed.Geom.Outputs
+module
+
+public import GSH.Mixed.Handoff
+public import GSH.Mixed.Geom.Outputs
+
+@[expose] public section
+
 /-!
 Bounded observations at movable letter gaps. An offset is in
 letters, not tape symbols. Absolute ends are handled by

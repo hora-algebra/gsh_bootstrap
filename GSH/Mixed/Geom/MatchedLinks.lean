@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.NextLinks
+module
+
+public import GSH.Mixed.Geom.NextLinks
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

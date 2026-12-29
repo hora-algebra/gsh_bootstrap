@@ -1,4 +1,8 @@
-import GSH.Aperiodic.SFMonoid
+module
+
+public import GSH.Aperiodic.SFMonoid
+
+@[expose] public section
 
 /-!
 Cut the word immediately after each occurrence of the distinguished letter.

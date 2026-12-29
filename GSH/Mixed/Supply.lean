@@ -1,4 +1,8 @@
-import GSH.Mixed.Tests
+module
+
+public import GSH.Mixed.Tests
+
+@[expose] public section
 
 /-!
 Local existence requirements for completeness. A previous receiving

@@ -1,4 +1,8 @@
-import GSH.Incidence.Mate
+module
+
+public import GSH.Incidence.Mate
+
+@[expose] public section
 
 /-!
 Signed and weak data at one or two actual or projected

@@ -1,7 +1,12 @@
-import GSH.HighGate.Costs
-import GSH.HighGate.Buffered
-import GSH.Mixed.Extended
-import GSH.Mixed.Geom.RememberHigh
+module
+
+public import GSH.HighGate.Costs
+public import GSH.HighGate.Buffered
+public import GSH.Mixed.Extended
+public import GSH.Mixed.Geom.RememberHigh
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

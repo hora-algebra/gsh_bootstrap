@@ -1,4 +1,9 @@
-import GSH.Mixed.Hearing
+module
+
+public import GSH.Mixed.Hearing
+
+@[expose] public section
+
 /-! Turn the key of an attached booklet into an earlier,
 current or newly completed opening on the full journal. -/
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem role_eq (J : Dispatching F) : (S.sample J E t).kind key=role := by
   cases k₀ with
   | old => exact Booklet.kind_zero _
   | fresh e =>
-    simp only [Booklet.kind,Archive.query e,Nat.succ_ne_zero,if_false,
+    simp only [Booklet.kind,Archive.query e,Nat.succ_ne_zero,ite_false,
       Message.notice,Queue.kind]
 
 theorem exact (J : Dispatching F) :
@@ -96,7 +101,7 @@ theorem exact (J : Dispatching F) :
       ((S.sample J E t).notice key).last := by
   cases k₀ with
   | old => rfl
-  | fresh e => rw [Archive.query e,Notice.sender,if_neg (kind_fresh _)];rfl
+  | fresh e => rw [Archive.query e,Notice.sender,ite_eq_right (kind_fresh _)];rfl
 
 theorem placed (J : Dispatching F) (ok : Almanac.permitted L (S.script t)) :
     (S.sample J E t).clock key=block (F.changed (S.script t)) i := by

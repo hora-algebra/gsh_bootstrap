@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DayStep
+module
+
+public import GSH.Mixed.Geom.DayStep
+
+@[expose] public section
 
 /-! Blocked and raw readings at a later break following a real visit. -/
 set_option autoImplicit false

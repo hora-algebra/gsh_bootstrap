@@ -1,5 +1,9 @@
-import GSH.PortDraw.Backing
-import GSH.PortTarget.Offer
+module
+
+public import GSH.PortDraw.Backing
+public import GSH.PortTarget.Offer
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

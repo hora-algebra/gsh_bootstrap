@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftRenew
+module
+
+public import GSH.Mixed.Geom.SoftRenew
+
+@[expose] public section
 
 /-! Recovery of the literal crossing test from a pair of retained
 port coordinates. All high trial readings agree on a long prefix

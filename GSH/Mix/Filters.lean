@@ -1,4 +1,8 @@
-import GSH.Mix.Families
+module
+
+public import GSH.Mix.Families
+
+@[expose] public section
 
 /-!
 The two filtering properties from §2.6. Witnesses use one ordered
@@ -76,7 +80,7 @@ theorem passive_left (p : Size d R)
     have f := right i
     rw [set v (by simp)] at hx f
     rw [set w (by simp)] at hy
-    simp only [g,if_pos,if_neg distinct.symm,Role.right] at hx hy f
+    simp only [g,ite_eq_left,ite_eq_right distinct.symm,Role.right] at hx hy f
     have a : b=0 := hb
     rw [a,hy,Int.add_zero,Int.sub_zero] at e
     exact sep x (Z i) hx f e
@@ -93,7 +97,7 @@ theorem passive_left (p : Size d R)
     rw [set v (by simp)] at f
     rw [set w (by simp)] at hy
     rw [blank u (by simp [pool]) (by simp [same,diff])] at hx
-    simp only [g,if_pos,if_neg distinct.symm,Role.right,Role.left] at hx hy f
+    simp only [g,ite_eq_left,ite_eq_right distinct.symm,Role.right,Role.left] at hx hy f
     have a : b=0 := hb
     rw [a,hy,hx,f,Int.zero_add,Int.sub_zero] at e
     exact p.high_ne_zero e

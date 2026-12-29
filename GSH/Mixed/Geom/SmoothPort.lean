@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothBase
+module
+
+public import GSH.Mixed.Geom.SmoothBase
+
+@[expose] public section
 
 /-! A right trim queries at most three full periods of
 the following text. Late passive outputs are harmless. -/
@@ -33,7 +37,7 @@ theorem delay_origin (u : Tape α M D d) :
     refine ⟨k,j,y,r,?_⟩
     have e := f.prepend [a]
     have eq : width [a]+(delay u:Int)=delay (a::u) := by
-      cases a <;> first | contradiction | simp [width,letters,Symbol.literal,delay] <;> omega
+      cases a <;> first | contradiction | simp [width,letters,List.filterMap_cons,Symbol.literal,delay] <;> omega
     rw [eq] at e
     exact e
 

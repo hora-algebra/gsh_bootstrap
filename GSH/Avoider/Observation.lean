@@ -1,4 +1,8 @@
-import GSH.Avoider.Window
+module
+
+public import GSH.Avoider.Window
+
+@[expose] public section
 
 /-!
 Literal observations at a receiving cut. The anchor z is an

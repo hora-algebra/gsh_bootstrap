@@ -1,4 +1,8 @@
-import GSH.FineSignal.Test
+module
+
+public import GSH.FineSignal.Test
+
+@[expose] public section
 
 /-!
 Assemble the preliminary report and both extra layers. The

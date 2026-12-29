@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Confined
+module
+
+public import GSH.Mixed.Geom.Confined
+
+@[expose] public section
 
 /-! The phased word and both nominal endpoints of an actual
 shortened group relative to a representative gap. -/

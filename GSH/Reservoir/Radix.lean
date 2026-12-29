@@ -1,5 +1,9 @@
-import GSH.LowPulse.Address
-import GSH.Mix.Projection
+module
+
+public import GSH.LowPulse.Address
+public import GSH.Mix.Projection
+
+@[expose] public section
 
 /-!
 Signed Euclidean splitting at an ordinary radix. No hypotheses

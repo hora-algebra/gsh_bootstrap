@@ -1,4 +1,8 @@
-import GSH.Multiple.Lists
+module
+
+public import GSH.Multiple.Lists
+
+@[expose] public section
 
 /-!
 Public interface for §7.6. Enlarge the demand by a finite pair of
@@ -69,7 +73,7 @@ noncomputable def issue : Dispatch E D δ k c where
     obtain ⟨t,x,y,lab,aux,copy,l,r,eq,fix⟩ := a.tower.cover z ok i e (d,a.lists z) v js len
     have prop : a.proposed ⟨i,t⟩=a.lists z := congrArg Prod.snd aux
     exact ⟨t,x,y,lab,congrArg Prod.fst aux,copy,l,
-      ⟨r,x,l,by rw [eq,prop]⟩,eq,fix⟩
+      ⟨r,x,l,by erw [eq,prop] <;> rfl⟩,eq,fix⟩
   lists := a.lists
   proposed := a.proposed
   short := a.short

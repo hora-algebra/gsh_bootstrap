@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WireAnchor
+module
+
+public import GSH.Mixed.Geom.WireAnchor
+
+@[expose] public section
 
 /-! An episode opening immediately after the output of a physical
 contact, with the new history unrestricted apart from its syntax.

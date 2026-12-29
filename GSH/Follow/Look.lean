@@ -1,5 +1,9 @@
-import GSH.Follow.Steps
-import GSH.Later.Observation
+module
+
+public import GSH.Follow.Steps
+public import GSH.Later.Observation
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

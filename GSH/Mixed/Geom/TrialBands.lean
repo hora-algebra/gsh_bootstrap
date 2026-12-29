@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ReviewBridge
-import GSH.Mixed.Geom.RightShield
+module
+
+public import GSH.Mixed.Geom.ReviewBridge
+public import GSH.Mixed.Geom.RightShield
+
+@[expose] public section
 
 /-! Placement requirements for the two sorts of genuine
 trial cuts. All widths are measured in raw letters. -/

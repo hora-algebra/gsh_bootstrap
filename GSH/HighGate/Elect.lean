@@ -1,4 +1,8 @@
-import GSH.HighGate.Slate
+module
+
+public import GSH.HighGate.Slate
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

@@ -1,5 +1,9 @@
-import GSH.Boundary.Meeting
-import GSH.Mixed.Geom.Rim
+module
+
+public import GSH.Boundary.Meeting
+public import GSH.Mixed.Geom.Rim
+
+@[expose] public section
 
 /-! The end of the projection depends on the first few letters
 of a following maximal run. Its left endpoint need not be matched. -/

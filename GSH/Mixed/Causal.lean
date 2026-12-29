@@ -1,4 +1,9 @@
-import GSH.Mixed.Aligned
+module
+
+public import GSH.Mixed.Aligned
+
+@[expose] public section
+
 /-!
 Causality and regularity for a complete episode calculation.
 The induction uses first payments only, so a proposed off-orbit
@@ -42,7 +47,7 @@ theorem Common.change (h : G.Common L w x y z q) (s : G.Synchronized L)
   have l := Born.application h.left h.first k a
   have r := Born.application h.right h.second t b
   unfold Terminal at a b
-  simp only [round,k,t,output,remedy,if_neg a,if_neg b]
+  simp only [round,k,t,output,remedy,ite_eq_right a,ite_eq_right b]
   exact ⟨c,.inr ⟨_,_,rfl,rfl,rfl,.inr ⟨w++x,l,r,Quiet.initial G _ _,Quiet.initial G _ _⟩⟩⟩
 
 theorem Common.preserves (h : G.Common L w x y z q) (s : G.Synchronized L) :

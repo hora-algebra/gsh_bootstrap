@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleKnown
+module
+
+public import GSH.Mixed.Geom.RoleKnown
+
+@[expose] public section
 
 /-! An arbitrarily long declaration occupies at most 140 clock
 units. This includes declarations ending after a nearby stopping
@@ -40,7 +44,7 @@ theorem no_sites {P : Line} (δ : Nat) (empty : ∀ k, i≤k → k<j → k<P.bou
     | @step j le ih =>
       have l : i≤j := le
       have no : P.bound≤P.pick j := Nat.le_trans none (search_mono _ _ l)
-      have eq : P.tick δ j=0 := if_neg (fun e => Nat.not_lt_of_ge no e.1)
+      have eq : P.tick δ j=0 := ite_eq_right (fun e => Nat.not_lt_of_ge no e.1)
       rw [Line.clock_succ,eq,Nat.add_zero]
       by_cases ge : j≤P.pick i
       · exact Nat.le_trans (P.ordered δ ge) (P.wait_cost δ i)

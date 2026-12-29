@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PlainTrace
-import GSH.Mixed.Geom.OrderPanels
+module
+
+public import GSH.Mixed.Geom.PlainTrace
+public import GSH.Mixed.Geom.OrderPanels
+
+@[expose] public section
 
 /-! Each raw letter is a retained letter or belongs to a deleted turn.
 Starting at any gap outside deleted interiors one can traverse the

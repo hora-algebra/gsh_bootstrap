@@ -1,4 +1,8 @@
-import GSH.PortCall.Horizon
+module
+
+public import GSH.PortCall.Horizon
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -53,9 +57,9 @@ theorem high_request (open₀ : a.kind.hard=false) (west : a.kind.right=false)
     (fresh : (offer.options rank).fresh) :
     J.low (S.script t) a.output r=some
       (expected J (S.script t) a r (taskU offer rank) offer.y) := by
-  rw [J.low_own e.opening,if_neg (by rw [open₀];decide),if_neg (by rw [west];decide),
-      Almanac.askU,if_pos ready,request,address,billU]
-  simp only [Option.bind_some,if_pos fresh]
+  rw [J.low_own e.opening,ite_eq_right (by rw [open₀];decide),ite_eq_right (by rw [west];decide),
+      Almanac.askU,ite_eq_left ready,request,address,billU]
+  simp only [Option.bind_some,ite_eq_left fresh]
   rfl
 
 theorem goU (named : (offer.options rank).applies (F.line (erase (S.script t))) s.δ r q)

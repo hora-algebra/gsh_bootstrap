@@ -1,5 +1,10 @@
-import GSH.Bridging.Checked
-import GSH.Settling.Span
+module
+
+public import GSH.Bridging.Checked
+public import GSH.Settling.Span
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

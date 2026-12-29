@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RecordPair
-import GSH.Boundary.Follows
+module
+
+public import GSH.Mixed.Geom.RecordPair
+public import GSH.Boundary.Follows
+
+@[expose] public section
 
 /-! A high site cannot lie after an active slot and at or before
 its original output. Thus an active output later than a high

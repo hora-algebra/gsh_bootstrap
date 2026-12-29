@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReviewHigh
+module
+
+public import GSH.Mixed.Geom.ReviewHigh
+
+@[expose] public section
 
 /-! An ordinary key, or the long count of a shifted left,
 is already present on the unilateral letter interval. -/

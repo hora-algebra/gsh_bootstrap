@@ -1,4 +1,8 @@
-import GSH.Mixed.PacketSpec
+module
+
+public import GSH.Mixed.PacketSpec
+
+@[expose] public section
 
 /-!
 Row data in the early packet and the signed table. Moving an
@@ -30,19 +34,19 @@ def Finish.kind : Finish p → Forecast.Finish (Color p)
   | .singleU => .singleU
   | .lowV z x => .lowV z.val x
 
-private def residue {n : Nat} (yes : 0<n) (j : Int) : Fin n :=
+def packetPositionResidue {n : Nat} (yes : 0<n) (j : Int) : Fin n :=
   ⟨(j%n).toNat,by
     have := Int.emod_lt_of_pos j (show 0<(n : Int) by omega)
     omega⟩
 
 private theorem read {n : Nat} (yes : 0<n) (j : Int) :
-    ((residue yes j).val : Int)=j%n := by
-  unfold residue
+    ((packetPositionResidue yes j).val : Int)=j%n := by
+  unfold packetPositionResidue
   exact Int.toNat_of_nonneg (Int.emod_nonneg _ (show (n : Int)≠0 by omega))
 
 def Position.store (p : Param) (x : Forecast.Address) : Position p :=
-  ⟨residue p.positive.1 x.single,residue p.positive.2.1 x.opposite,
-    residue p.positive.2.2 x.binary⟩
+  ⟨packetPositionResidue p.positive.1 x.single,packetPositionResidue p.positive.2.1 x.opposite,
+    packetPositionResidue p.positive.2.2 x.binary⟩
 
 def Position.ofInt (p : Param) (x : Int) : Position p := .store p (Forecast.pos x)
 
@@ -94,9 +98,9 @@ theorem Row.shift_issue (u : Channels p) (kind : Finish p) (x t : Int) :
   have start := Position.relative u x 0
   rw [Int.sub_zero] at start
   unfold issue shift
-  congr 1
-  apply Position.ext
-  rw [Position.shifted u,start,Forecast.Table.shift_twice,Int.zero_add,Position.relative u]
+  congr 1 <;>
+    (apply Position.ext
+     rw [Position.shifted u,start,Forecast.Table.shift_twice,Int.zero_add,Position.relative u])
 
 theorem Row.signed (u : Channels p) (kind : Finish p) (x t : Int)
     (c : Forecast.Column (Color p)) :

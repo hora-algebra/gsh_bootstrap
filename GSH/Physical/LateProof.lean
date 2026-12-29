@@ -1,4 +1,8 @@
-import GSH.Physical.Sleeve
+module
+
+public import GSH.Physical.Sleeve
+
+@[expose] public section
 
 /-!
 Exact agreement over displaced late bands, including the relative

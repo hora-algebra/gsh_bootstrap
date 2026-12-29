@@ -1,5 +1,9 @@
-import GSH.Incidence.Redirect
-import GSH.Mixed.Almanac
+module
+
+public import GSH.Incidence.Redirect
+public import GSH.Mixed.Almanac
+
+@[expose] public section
 
 /-! Finite branches supplied by the local exceptions.
 A directed point may be arbitrarily far from its branch label. -/
@@ -75,7 +79,7 @@ theorem high_marked : Marked (F.highData S B) := by
     simp
   · rintro ⟨j,_,_,a,b⟩
     obtain rfl := a.2.2.2.2
-    rw [if_pos (show F.highOK S t i from a),b]
+    rw [ite_eq_left (show F.highOK S t i from a),b]
 
 include B in
 theorem valid_high : Marked (F.highOK S) := by

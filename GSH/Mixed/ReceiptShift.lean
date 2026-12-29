@@ -1,4 +1,9 @@
-import GSH.Mixed.Convert
+module
+
+public import GSH.Mixed.Convert
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open GSH.Mixed.PacketSpec GSH.Incidence Hot
@@ -33,13 +38,14 @@ theorem install (a : EqAt U δ x y) (d : Mandate p M V) (A : Pay.Tape (Content p
     (d.command y).install p.L (tape δ A)=
       ((d.command x).install p.L A).map (child δ) := by
   simp only [Pay.Receipt.install,Mandate.command,prepare]
-  split
-  · cases d.order.prepare p.L A with
+  by_cases permit : d.mode.permit d.order=true
+  · simp only [permit,ite_true]
+    cases d.order.prepare p.L A with
     | none => rfl
     | some o =>
       simp only [Option.map_some,Mandate.admit,allowed a]
-      split <;> rfl
-  rfl
+      by_cases accepts : d.allowed x o <;> simp [accepts]
+  · simp only [permit,Bool.false_eq_true,ite_false,Option.map_none]
 
 theorem next (a : EqAt U δ x y) (d : Mandate p M V) (o : Option (Owner (Content p M V))) :
     d.next y (o.map (child δ))=d.next x o := by

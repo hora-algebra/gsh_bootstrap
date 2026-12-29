@@ -1,4 +1,9 @@
-import GSH.Mixed.Complaints
+module
+
+public import GSH.Mixed.Complaints
+
+@[expose] public section
+
 /-! The two marked tests implement the actual ordinary
 weak conditions at every uniquely owned slot. -/
 set_option autoImplicit false

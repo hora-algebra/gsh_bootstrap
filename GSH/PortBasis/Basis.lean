@@ -1,4 +1,8 @@
-import GSH.PortLift.Edges
+module
+
+public import GSH.PortLift.Edges
+
+@[expose] public section
 
 /-! A local value installed on entry to an interrupted episode need not
 be the image of a value at the episode origin. Account from the actual

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleOwner
+module
+
+public import GSH.Mixed.Geom.RoleOwner
+
+@[expose] public section
 
 /-! A short right-only lookup cannot see through the common
 suffix boundary. A large directed distance from the recovered

@@ -1,4 +1,8 @@
-import GSH.Mixed.Engine
+module
+
+public import GSH.Mixed.Engine
+
+@[expose] public section
 
 /-!
 Opening and discharge on the ordinary board. Eligibility,

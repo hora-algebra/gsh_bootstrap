@@ -1,4 +1,8 @@
-import GSH.Mix.Columns
+module
+
+public import GSH.Mix.Columns
+
+@[expose] public section
 
 /-!
 The simultaneous sector law applied to the *physical* cap formula
@@ -103,10 +107,10 @@ theorem crossover_parts (order : 0<h) (hz : h≤z) (zt : z≤t) (size : t≤e.m)
   unfold location frame
   by_cases lo : i<j
   · obtain ⟨l,h⟩ := earlier i left right lo
-    rw [if_pos lo,if_pos lo]
+    rw [ite_eq_left lo,ite_eq_left lo]
     exact e.relative ((parts x y same).2 (e.level i) l h)
   obtain ⟨l,h⟩ := later i left right (by omega)
-  rw [if_neg lo,if_neg lo,e.absolute ((parts x y same).1 (e.level i) l h)]
+  rw [ite_eq_right lo,ite_eq_right lo,e.absolute ((parts x y same).1 (e.level i) l h)]
 
 /-- Actual contact has the genuine relative caps under the one true
 error, simultaneously at every level. -/

@@ -1,4 +1,9 @@
-import GSH.Mixed.Shelves
+module
+
+public import GSH.Mixed.Shelves
+
+@[expose] public section
+
 /-!
 Reading the new history at a later launch. The configured
 effective owner is already tested by the old archive whenever

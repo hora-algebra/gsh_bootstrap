@@ -1,5 +1,10 @@
-import GSH.HighGate.WestRead
-import GSH.Mixed.Geom.SmoothApproach
+module
+
+public import GSH.HighGate.WestRead
+public import GSH.Mixed.Geom.SmoothApproach
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

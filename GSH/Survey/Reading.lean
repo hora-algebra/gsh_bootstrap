@@ -1,4 +1,8 @@
-import GSH.Survey.Pocket
+module
+
+public import GSH.Survey.Pocket
+
+@[expose] public section
 
 /-! A reset suffices for the bounded reading, and ordinary
 letters at the break are available even without the reset. -/

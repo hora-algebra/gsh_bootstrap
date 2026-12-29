@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowReceipt
+module
+
+public import GSH.Mixed.Geom.LowReceipt
+
+@[expose] public section
 
 /-! Common protected continuations through the first hard from an
 arbitrary common earlier epoch. The epoch need not begin before the

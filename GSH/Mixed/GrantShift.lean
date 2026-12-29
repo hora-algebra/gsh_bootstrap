@@ -1,4 +1,9 @@
-import GSH.Mixed.Aperture
+module
+
+public import GSH.Mixed.Aperture
+
+@[expose] public section
+
 /-!
 Exact success equivalence for arbitrary later fresh applications,
 including first launches on the cut and terminal actions on zero

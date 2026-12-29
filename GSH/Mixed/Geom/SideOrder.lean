@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Central
+module
+
+public import GSH.Mixed.Geom.Central
+
+@[expose] public section
 
 /-! A nonempty support ending exactly at the seam or starting
 exactly there is treated as incident. The strict inequalities

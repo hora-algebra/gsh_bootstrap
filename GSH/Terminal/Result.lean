@@ -1,4 +1,8 @@
-import GSH.Terminal.Tiny
+module
+
+public import GSH.Terminal.Tiny
+
+@[expose] public section
 
 /-!
 A terminal emits the direct pair, a positive selector, and
@@ -110,7 +114,7 @@ theorem chosen (yes : W.selected u₀ z=some (t,α₀,m₀)) :
 theorem responds (a : W.emitted o₀ z t α₀ m₀) (good : aligned S o₀ z) :
     W.selected (some o₀) z=some (t,α₀,m₀) := by
   have key : ∃ v, W.closure (some o₀) z v := ⟨(t,α₀,m₀),_,rfl,a⟩
-  rw [selected,dif_pos key]
+  rw [selected,dite_eq_left key]
   obtain ⟨v,e,h⟩ := choose_spec key
   cases Option.some.inj e
   obtain ⟨b,c,d⟩ := W.one good h a

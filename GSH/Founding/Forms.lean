@@ -1,4 +1,8 @@
-import GSH.Founding.Place
+module
+
+public import GSH.Founding.Place
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

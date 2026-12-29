@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CenterSelect
+module
+
+public import GSH.Mixed.Geom.CenterSelect
+
+@[expose] public section
 
 /-! At a true high-to-high contact the ordinary next step
 passes every indicated threshold. A compulsory post before
@@ -97,7 +101,7 @@ theorem landing (short : θ≤s.g) (live : A.line.next i<A.stop) :
   · rw [normal] at live ⊢
     exact h.approach.lands short live
   have forced : A.line.next i=A.line.force i := by
-    rw [Line.next,if_pos old] at normal ⊢
+    rw [Line.next,ite_eq_left old] at normal ⊢
     omega
   apply h.compulsory_late short live
   rw [forced] at live ⊢

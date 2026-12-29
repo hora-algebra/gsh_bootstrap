@@ -1,5 +1,10 @@
-import GSH.Mixed.Impact
-import GSH.Mixed.AtTime
+module
+
+public import GSH.Mixed.Impact
+public import GSH.Mixed.AtTime
+
+@[expose] public section
+
 /-! A two-mark probe on the paid journal can be included as
 an arbitrary field at every unspent episode cut. -/
 set_option autoImplicit false

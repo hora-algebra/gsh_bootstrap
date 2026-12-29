@@ -1,4 +1,8 @@
-import GSH.Mix.Independent
+module
+
+public import GSH.Mix.Independent
+
+@[expose] public section
 
 /-!
 Finite binary-code pattern families. The number of coordinates is
@@ -142,18 +146,18 @@ theorem assign {pool : List A} (cap : pool.length≤28)
     · intro y hy nm
       have miss : ¬q.accepts p y := fun hit => nm (List.mem_cons.mpr
         (Or.inl (only y hy hit)))
-      rw [index,if_neg miss]
+      rw [index,ite_eq_right miss]
       exact absent y hy (fun h => nm (List.mem_cons.mpr (Or.inr h)))
     · intro i hi
       rw [List.length_cons] at hi
       by_cases eq : i=xs.length
       · refine ⟨x,by simp,?_⟩
-        rw [index,if_pos yes,eq,size]
+        rw [index,ite_eq_left yes,eq,size]
       · obtain ⟨y,mem,spot⟩ := found i (by omega)
         have yy := inside y (by simp [mem])
         have miss : ¬q.accepts p y := fun hit => skip ((only y yy hit) ▸ mem)
         refine ⟨y,by simp [mem],?_⟩
-        rw [index,if_neg miss,spot]
+        rw [index,ite_eq_right miss,spot]
 
 end Codes
 end GSH.Mix.Patterns

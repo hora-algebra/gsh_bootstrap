@@ -1,4 +1,8 @@
-import GSH.GuardBook.Schema
+module
+
+public import GSH.GuardBook.Schema
+
+@[expose] public section
 
 /-!
 A complete guard policy suitable as input to the angular

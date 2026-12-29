@@ -1,4 +1,8 @@
-import GSH.Incidence.Compare
+module
+
+public import GSH.Incidence.Compare
+
+@[expose] public section
 
 /-!
 Chapter 18.2. A single observation is either exact or a residue

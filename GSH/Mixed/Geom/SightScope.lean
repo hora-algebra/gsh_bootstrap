@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LiteralSight
+module
+
+public import GSH.Mixed.Geom.LiteralSight
+
+@[expose] public section
 
 /-! The ordinary right's weaker scope starts at the physical
 cut and need not recover the source or the earlier letters. -/

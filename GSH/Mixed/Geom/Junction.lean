@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Group
+module
+
+public import GSH.Mixed.Geom.Group
+
+@[expose] public section
 
 /-!
 A physical junction forces the true long preview. Distinct
@@ -67,7 +71,7 @@ theorem cap (long : Q.Many K) (short : B.x+B.y<g.period) (inward : p.out≤B.fir
   change (B.run.plan K w p).e K≤B.x+B.z*g.period at le
   unfold Plan.cap
   have e : (B.run.plan K w p).b=B.x+B.z*g.period := h.anchor long
-  rw [e,if_neg (by omega)]
+  rw [e,ite_eq_right (by omega)]
 
 theorem output (long : Q.Many K) (short : B.x+B.y<g.period) (inward : p.out≤B.first R)
     (clear : B.Free K) (ready : B.run.Ready K w p) :

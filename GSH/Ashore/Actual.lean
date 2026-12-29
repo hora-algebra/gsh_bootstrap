@@ -1,4 +1,8 @@
-import GSH.Ashore.Arrival
+module
+
+public import GSH.Ashore.Arrival
+
+@[expose] public section
 
 /-!
 Two exact tests for the closing. Both allow arbitrary hidden

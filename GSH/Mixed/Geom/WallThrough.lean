@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.ThroughPoint
-import GSH.Mixed.Geom.EastView
-import GSH.Mixed.Geom.WallClock
-import GSH.Mixed.Geom.WallPower
+module
+
+public import GSH.Mixed.Geom.ThroughPoint
+public import GSH.Mixed.Geom.EastView
+public import GSH.Mixed.Geom.WallClock
+public import GSH.Mixed.Geom.WallPower
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Geom

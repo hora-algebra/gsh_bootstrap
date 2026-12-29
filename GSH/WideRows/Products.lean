@@ -1,4 +1,8 @@
-import GSH.WideRows.Agreement
+module
+
+public import GSH.WideRows.Agreement
+
+@[expose] public section
 
 /-!
 The products are carried along translated representatives. Only the

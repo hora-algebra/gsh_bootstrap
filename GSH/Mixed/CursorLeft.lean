@@ -1,4 +1,9 @@
-import GSH.Mixed.Cursor
+module
+
+public import GSH.Mixed.Cursor
+
+@[expose] public section
+
 /-! The common history ends strictly before the latest paired pulse. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

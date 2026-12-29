@@ -1,4 +1,8 @@
-import GSH.Ordinary.Step
+module
+
+public import GSH.Ordinary.Step
+
+@[expose] public section
 
 /-!
 Assembling the numerical tiers and their divisibility chain. One

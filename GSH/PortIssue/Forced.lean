@@ -1,4 +1,8 @@
-import GSH.PortIssue.Forecast
+module
+
+public import GSH.PortIssue.Forecast
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

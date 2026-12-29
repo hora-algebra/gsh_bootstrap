@@ -1,5 +1,9 @@
-import GSH.Service.Both
-import GSH.Mixed.Geom.WestActual
+module
+
+public import GSH.Service.Both
+public import GSH.Mixed.Geom.WestActual
+
+@[expose] public section
 
 /-!
 The incoming observer on a single V. The short method uses
@@ -43,7 +47,7 @@ theorem v_short (ready : West.Ready S s step)
     omega
   have le := prior_halt (F:=F) wf yes brief.1 (Nat.le_trans brief.2.2.1 e)
   rw [F.v_known S reg step yes,vAt,stored]
-  simp only [if_pos small]
+  simp only [ite_eq_left small]
   exact F.short_true S reg step ready wf brief
     (by have := m.halt_eq F.space;omega) (Nat.le_of_lt le) (Nat.le_trans e yes.long.2.1)
 
@@ -56,7 +60,7 @@ theorem v_long {x : Origin b V} (reg : Pilot.Registry I num S.F.N) (step : Int)
       some (T.act x.claim (prod T (between t i (m.haltAt s)))) := by
   have e := prior_halt (F:=F) wf yes old early
   rw [F.v_known S reg step yes,vAt,stored]
-  simp only [large,Bool.false_eq_true,false_and,if_false,record,Option.bind_some,if_pos near]
+  simp only [large,Bool.false_eq_true,false_and,ite_false,record,Option.bind_some,ite_eq_left near]
   exact transfer_true _ (Nat.le_of_lt e) (by have := m.halt_eq F.space;omega)
 
 end Almanac

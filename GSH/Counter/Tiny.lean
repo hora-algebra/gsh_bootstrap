@@ -1,4 +1,8 @@
-import GSH.Counter.Supply
+module
+
+public import GSH.Counter.Supply
+
+@[expose] public section
 
 /-!
 The one-sided test (9.7) recovers an exact tiny exposure. It

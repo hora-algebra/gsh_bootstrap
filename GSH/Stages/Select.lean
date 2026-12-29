@@ -1,4 +1,8 @@
-import GSH.Stages.Reader
+module
+
+public import GSH.Stages.Reader
+
+@[expose] public section
 
 /-!
 Selecting a label after the desired total is known, then a preliminary

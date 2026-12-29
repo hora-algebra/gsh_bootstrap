@@ -1,4 +1,8 @@
-import GSH.PortCall.UArrival
+module
+
+public import GSH.PortCall.UArrival
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -50,7 +54,7 @@ theorem whole_age (ok : Almanac.permitted L (S.script t))
     apply (walks name.count name.rank attend (r:=s.δ) (q:=S.position t j) _).2
     rw [HName.goal] at a
     cases f : name.rank <;> rw [f] at a <;> exact a
-  rw [span,capElapsed,if_pos ok,Nat.min_eq_left]
+  rw [span,capElapsed,ite_eq_left ok,Nat.min_eq_left]
   have e : block Q S.first≤block Q r := Q.label_mono early
   have := p.L.veryLong
   have n : (p.L.H+1)/2≤name.count.val := yes.1
@@ -71,8 +75,8 @@ theorem paymentU
     have hi := offer.action.post.age.isLt
     have e := m.obtained ok hi
     simp only [Mandate.mode,Pay.Mode.ready,Pay.Mode.width,long,decide_true,Bool.true_and]
-    rw [Pay.Tape.lookup,if_pos ⟨m.1,hi⟩,Pay.Tape.cut,if_pos (Nat.lt_min.mpr ⟨hi,Nat.lt_succ_self _⟩),
-      Pay.Tape.advance,if_pos hi]
+    rw [Pay.Tape.lookup,ite_eq_left ⟨m.1,hi⟩,Pay.Tape.cut,ite_eq_left (Nat.lt_min.mpr ⟨hi,Nat.lt_succ_self _⟩),
+      Pay.Tape.advance,ite_eq_left hi]
     exact e
   | some z => exact decide_eq_true long
 

@@ -1,8 +1,12 @@
-import GSH.Inscription.Allocation
-import GSH.Mixed.Geom.StripBounds
-import GSH.Mixed.Geom.MemoryHigh
-import GSH.Mixed.Geom.RememberHigh
-import GSH.Rightward.Reading
+module
+
+public import GSH.Inscription.Allocation
+public import GSH.Mixed.Geom.StripBounds
+public import GSH.Mixed.Geom.MemoryHigh
+public import GSH.Mixed.Geom.RememberHigh
+public import GSH.Rightward.Reading
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

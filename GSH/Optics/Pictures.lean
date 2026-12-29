@@ -1,4 +1,8 @@
-import GSH.Optics.Detector
+module
+
+public import GSH.Optics.Detector
+
+@[expose] public section
 
 /-!
 The two single-arm projections to the incidence alphabet

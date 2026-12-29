@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothDispatch
+module
+
+public import GSH.Mixed.Geom.SmoothDispatch
+
+@[expose] public section
+
 /-! Ordinary tests of old proposals on every prefix completion. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

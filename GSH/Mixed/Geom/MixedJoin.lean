@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Join
+module
+
+public import GSH.Mixed.Geom.Join
+
+@[expose] public section
 
 /-!
 Both unlike low projections give the same retained gap. Their

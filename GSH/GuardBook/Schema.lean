@@ -1,4 +1,8 @@
-import GSH.GuardBook.Summary
+module
+
+public import GSH.GuardBook.Summary
+
+@[expose] public section
 
 /-!
 The code alphabet and the supply of ordinary, outer, and

@@ -1,5 +1,10 @@
-import GSH.Endorse.Prior
-import GSH.Settling.Authorize
+module
+
+public import GSH.Endorse.Prior
+public import GSH.Settling.Authorize
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Endorse
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall Incidence Beacon

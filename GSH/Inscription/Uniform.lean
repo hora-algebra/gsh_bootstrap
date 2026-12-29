@@ -1,4 +1,8 @@
-import GSH.Inscription.Allocation
+module
+
+public import GSH.Inscription.Allocation
+
+@[expose] public section
 
 /-! In the simultaneous choice of the two numerical addresses,
 the residue of the displacement is shared by all spare positions.

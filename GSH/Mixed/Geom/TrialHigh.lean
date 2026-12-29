@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialBare
+module
+
+public import GSH.Mixed.Geom.TrialBare
+
+@[expose] public section
 
 /-! A high placement gives the literal band guards with
 the exact demanded endpoint in the route induction. -/

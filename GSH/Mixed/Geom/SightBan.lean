@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SightWide
+module
+
+public import GSH.Mixed.Geom.SightWide
+
+@[expose] public section
 
 /-! The third ordinary veto supplies the named age that
 witnesses validity of the short replacement band. -/

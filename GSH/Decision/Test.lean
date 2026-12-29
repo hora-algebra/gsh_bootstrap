@@ -1,5 +1,10 @@
-import GSH.Decision.Powers
-import GSH.Decision.Closure
+module
+
+public import GSH.Decision.Powers
+public import GSH.Decision.Closure
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Decision
 variable {A Q : Type} {states : List Q} {alphabet : List A}

@@ -1,4 +1,8 @@
-import GSH.Mixed.Raw
+module
+
+public import GSH.Mixed.Raw
+
+@[expose] public section
 
 /-!
 A phase-aligned stretch of z entire turns is a literal list of z

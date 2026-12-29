@@ -1,4 +1,8 @@
-import GSH.HighGate.Travels
+module
+
+public import GSH.HighGate.Travels
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

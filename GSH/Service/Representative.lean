@@ -1,5 +1,9 @@
-import GSH.Service.Announced
-import GSH.Dispatch.Clearance
+module
+
+public import GSH.Service.Announced
+public import GSH.Dispatch.Clearance
+
+@[expose] public section
 
 /-!
 For an exposed left, moving the reference by any nonnegative

@@ -1,4 +1,9 @@
-import GSH.Mixed.CursorLeft
+module
+
+public import GSH.Mixed.CursorLeft
+
+@[expose] public section
+
 /-! When the incoming scalar is supplied inside the current
 segment, crop both pulses to the common history. -/
 set_option autoImplicit false

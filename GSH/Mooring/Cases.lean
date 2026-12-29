@@ -1,4 +1,8 @@
-import GSH.Mooring.Adjacent
+module
+
+public import GSH.Mooring.Adjacent
+
+@[expose] public section
 
 /-!
 In the nonagreeing cases both marks are active, the main

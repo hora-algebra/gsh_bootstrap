@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RenewAxis
+module
+
+public import GSH.Mixed.Geom.RenewAxis
+
+@[expose] public section
 
 /-! Full renewal of the original winning tests on the donor
 continuation. The center need not be absent, and no particular

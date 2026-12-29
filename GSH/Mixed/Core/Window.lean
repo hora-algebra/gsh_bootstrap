@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Minima
+module
+
+public import GSH.Mixed.Core.Minima
+
+@[expose] public section
 
 /-!
 Literal 61g windows in both directions and their effect on the chart.

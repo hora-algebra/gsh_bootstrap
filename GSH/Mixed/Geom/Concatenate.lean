@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PadRange
+module
+
+public import GSH.Mixed.Geom.PadRange
+
+@[expose] public section
 
 /-! Equal aligned supports combine into a single group. Two
 distinct maximal supports of adjacent pads are chronologically

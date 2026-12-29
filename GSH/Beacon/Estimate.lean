@@ -1,4 +1,8 @@
-import GSH.Beacon.Marker
+module
+
+public import GSH.Beacon.Marker
+
+@[expose] public section
 
 /-! The bound on an earlier target is five exceptional spares and
 one fixed list. The estimate is uniform in the period, the marker

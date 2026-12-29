@@ -1,4 +1,8 @@
-import GSH.Mixed.Regions
+module
+
+public import GSH.Mixed.Regions
+
+@[expose] public section
 
 /-!
 A maximal separated family of the remaining hard supports.
@@ -37,7 +41,7 @@ theorem Selected.criterion (s : W.Selected m l) (inW : x ∈ W.barriers)
 theorem Selected.more (s : W.Selected m l) (ok : W.Offers (.low x))
     (clear : ∀ b, b ∈ l → x.bulky ∧ b.bulky ∨ Separate g x b) :
     W.Selected (x::m) (x::l) := by
-  refine ⟨s.sub.cons₂ _,?_,?_,List.pairwise_cons.mpr ⟨clear,s.spaced⟩,?_⟩
+  refine ⟨s.sub.cons_cons _,?_,?_,List.pairwise_cons.mpr ⟨clear,s.spaced⟩,?_⟩
   · intro a member big
     rcases List.mem_cons.mp member with eq|tail
     · exact eq ▸ List.mem_cons_self

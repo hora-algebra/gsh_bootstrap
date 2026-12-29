@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WindowSoft
+module
+
+public import GSH.Mixed.Geom.WindowSoft
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

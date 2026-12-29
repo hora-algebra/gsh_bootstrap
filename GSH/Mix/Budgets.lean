@@ -1,5 +1,9 @@
-import GSH.Mix.Placement
-import GSH.Mix.Rows
+module
+
+public import GSH.Mix.Placement
+public import GSH.Mix.Rows
+
+@[expose] public section
 
 /-!
 Concrete finite budgets in §17.4. All calculations use ordinary natural

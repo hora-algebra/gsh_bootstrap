@@ -1,4 +1,9 @@
-import GSH.Mixed.ActiveFrame
+module
+
+public import GSH.Mixed.ActiveFrame
+
+@[expose] public section
+
 /-!
 Coordinates of a nonempty declaration. The two letter gaps
 and one finite code determine the full active frame. The

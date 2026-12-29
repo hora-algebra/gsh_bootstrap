@@ -1,4 +1,8 @@
-import GSH.PortSignal.Survey
+module
+
+public import GSH.PortSignal.Survey
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

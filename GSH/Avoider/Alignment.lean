@@ -1,4 +1,8 @@
-import GSH.Avoider.Link
+module
+
+public import GSH.Avoider.Link
+
+@[expose] public section
 
 /-!
 Two orbit points align until both pass the censor site. Hence a

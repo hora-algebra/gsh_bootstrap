@@ -1,4 +1,8 @@
-import GSH.Pinning.Config
+module
+
+public import GSH.Pinning.Config
+
+@[expose] public section
 
 /-!
 Choose a guard on each concrete tag. The first module carries
@@ -23,12 +27,12 @@ variable (B : Assembly P A k)
 
 abbrev T := B.G.T
 abbrev first := B.G.part (inner n)
-abbrev typeOf (t : B.T) := role t.1 (B.G.hint t)
+noncomputable abbrev typeOf (t : B.T) := role t.1 (B.G.hint t)
 abbrev recd (t : B.T) : P.Form := (B.G.label t.1 t.2).1.2
 abbrev proj (t : B.T) := P.before (B.recd t).payload
-abbrev pre (t : B.T) : Int := (B.recd t).phase.val
-abbrev fixed (t : B.T) : Int := (B.G.data t).1.val
-abbrev stored (t : B.T) : Int := (B.G.data t).2.val
+noncomputable abbrev pre (t : B.T) : Int := (B.recd t).phase.val
+noncomputable abbrev fixed (t : B.T) : Int := (B.G.data t).1.val
+noncomputable abbrev stored (t : B.T) : Int := (B.G.data t).2.val
 noncomputable def width (t : B.T) := P.modulus k t.1 (past B.G.part t.1)
 def sent (t : B.T) (z : Int) := B.stored t=z%B.width t
 abbrev pos := P.policy.positive B.first
@@ -37,15 +41,15 @@ noncomputable abbrev Q := P.seed.order B.G.part
 def front (t : B.T) (e : t.1=inner n) : B.first.T :=
   cast (congrArg (fun i => (B.G.part i).T) e) t.2
 
-def protection (t : B.T) : Guard (P.policy.order B.first) :=
+noncomputable def protection (t : B.T) : Guard (P.policy.order B.first) :=
   if e : t.1=inner n then
     P.policy.inner B.first (B.front t e) (B.proj t) (B.recd t).parameter (B.recd t).summary
   else P.policy.ordinary B.first (B.typeOf t) (B.proj t) (B.recd t).parameter
 
-def below (t : B.T) : Guard B.Q :=
+noncomputable def below (t : B.T) : Guard B.Q :=
   guarded (B.protection t) P.fp B.pos (B.pre t)
 
-def guard (t : B.T) : Guard B.Q :=
+noncomputable def guard (t : B.T) : Guard B.Q :=
   if t.1=inner n then B.below t else pin (B.below t) (B.fixed t)
 
 noncomputable def offset (t : B.T) : Int :=
@@ -87,7 +91,7 @@ theorem lowR {t : B.T} {g : Int} (h : (B.guard t).R g) :
 
 theorem locked {t : B.T} {g : Int} (h : (B.guard t).L g) (e : t.1≠inner n) :
     g=B.fixed t := by
-  rw [guard,if_neg e] at h
+  rw [guard,ite_eq_right e] at h
   exact h.2
 
 end Assembly

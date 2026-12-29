@@ -1,4 +1,9 @@
-import GSH.Mixed.Consistent
+module
+
+public import GSH.Mixed.Consistent
+
+@[expose] public section
+
 /-!
 Simultaneous chronology and finite compilation of actual
 marked requests. No candidate at an unmatched terminal is

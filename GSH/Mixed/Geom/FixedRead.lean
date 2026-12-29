@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ResetPast
+module
+
+public import GSH.Mixed.Geom.ResetPast
+
+@[expose] public section
 
 /-! The fixed donor suffix and its use through arbitrary common
 epoch choices. The original history and full word may contain

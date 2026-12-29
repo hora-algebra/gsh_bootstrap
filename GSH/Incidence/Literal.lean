@@ -1,4 +1,8 @@
-import GSH.Incidence.Product
+module
+
+public import GSH.Incidence.Product
+
+@[expose] public section
 
 /-!
 Endpoint and concatenation laws for the full step product

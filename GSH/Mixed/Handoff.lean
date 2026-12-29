@@ -1,4 +1,9 @@
-import GSH.Mixed.Domain
+module
+
+public import GSH.Mixed.Domain
+
+@[expose] public section
+
 /-!
 Admit the requested finite state if its displacement test
 has a witness. Use the empty genesis otherwise. Historical

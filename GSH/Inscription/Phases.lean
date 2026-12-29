@@ -1,5 +1,9 @@
-import GSH.Inscription.Names
-import GSH.Necklaces.Extras
+module
+
+public import GSH.Inscription.Names
+public import GSH.Necklaces.Extras
+
+@[expose] public section
 
 /-! A short-phase bid keeps the same independent projection. -/
 set_option autoImplicit false

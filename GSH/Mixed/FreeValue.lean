@@ -1,4 +1,9 @@
-import GSH.Mixed.ReadValue
+module
+
+public import GSH.Mixed.ReadValue
+
+@[expose] public section
+
 /-!
 Dropping the unsuccessful applications at a free checkpoint,
 including all charges to the end even when a terminal V intervenes.

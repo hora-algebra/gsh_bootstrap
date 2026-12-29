@@ -1,4 +1,8 @@
-import GSH.PortQueue.History
+module
+
+public import GSH.PortQueue.History
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -81,13 +85,15 @@ theorem laterOk (ok : Almanac.permitted L w) (e : a.Own c L (erase w)) (pos : c.
     laterConsent F m σ w c.output j ↔ east F m w j a c σ := by
   have same : EqAt U 0 j (j%U.total) := EqAt.zero.mpr (Int.emod_emod _ _).symm
   have nm := (a.norm_ok.target c.norm_ok).name same
-  rw [laterConsent,capBlocks,if_pos ok,e.recorded F.opening_size,east,e.blend F.length_pos,nm]
+  rw [laterConsent,capBlocks,ite_eq_left ok,e.recorded F.opening_size,east,e.blend F.length_pos,nm]
   have le : block (F.changed w) c.output≤block (F.changed w) j :=
     (F.changed w).label_mono pos
   constructor
   · intro h k age
     exact h _ _ rfl k (by omega)
-  rintro h x y eq k age
+  intro h
+  dsimp only
+  intro x y eq k age
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj (Option.some.inj eq)
   exact h k (by omega)
 

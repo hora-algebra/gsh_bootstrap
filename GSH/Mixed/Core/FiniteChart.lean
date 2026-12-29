@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Recall
+module
+
+public import GSH.Mixed.Core.Recall
+
+@[expose] public section
 
 /-!
 Finite charts for Sections 13.1–5 and 26.1. The exclusion of a stop
@@ -29,11 +33,11 @@ structure IsFirst (F : Nat → Bool) (b x y : Nat) : Prop where
 theorem search (F : Nat → Bool) (b x : Nat) : IsFirst F b x (first F b x) := by
   rw [first]
   by_cases h : x < b
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     by_cases f : F x
-    · rw [if_pos f]
+    · rw [ite_eq_left f]
       exact ⟨Nat.le_of_lt h, Nat.min_le_left _ _, fun _ => f, fun _ e _ _ => e⟩
-    · rw [if_neg f]
+    · rw [ite_eq_right f]
       have r := search F b (x+1)
       refine ⟨r.upper, ?_, r.yes, ?_⟩
       · have := r.lower
@@ -42,7 +46,7 @@ theorem search (F : Nat → Bool) (b x : Nat) : IsFirst F b x (first F b x) := b
         by_cases e : x = i
         · subst i; exact False.elim (f fi)
         exact r.least i (by omega) hi' fi
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact ⟨Nat.le_refl _,Nat.min_le_right _ _,by omega,by intro; omega⟩
 termination_by b - x
 
@@ -100,7 +104,7 @@ def next (p : Nat) :=
 theorem next_bounded {p : Nat} (live : p < A.bound) :
     A.next p ≤ A.bound := by
   have up := (search A.site A.bound (A.probe p + A.delay)).upper
-  rw [next,if_pos live]
+  rw [next,ite_eq_left live]
   exact Nat.le_trans (Nat.min_le_left _ _) up
 
 theorem next_adv (p : Nat) : p < A.next p := by
@@ -109,34 +113,34 @@ theorem next_adv (p : Nat) : p < A.next p := by
     have b : min (A.theta p) A.bound ≤ A.probe p := (search _ _ _).lower
     have c : min (A.probe p + A.delay) A.bound ≤ A.ordinary p := (search _ _ _).lower
     have d : min (p+1) A.bound ≤ A.force p := (search _ _ _).lower
-    rw [next,if_pos h]
+    rw [next,ite_eq_left h]
     omega
-  · rw [next,if_neg h]; omega
+  · rw [next,ite_eq_right h]; omega
 
 theorem next_mono {p q : Nat} (h : p ≤ q) : A.next p ≤ A.next q := by
   by_cases lq : q < A.bound
   · have lp := Nat.lt_of_le_of_lt h lq
-    rw [next,next,if_pos lp,if_pos lq]
+    rw [next,next,ite_eq_left lp,ite_eq_left lq]
     have f : A.force p ≤ A.force q := search_mono _ _ (Nat.succ_le_succ h)
     have a : A.probe p ≤ A.probe q := search_mono _ _ (A.mono h)
     have b : A.ordinary p ≤ A.ordinary q :=
       search_mono _ _ (Nat.add_le_add_right a A.delay)
     omega
-  · conv => rhs; rw [next,if_neg lq] -- expand only the right-hand occurrence
+  · conv => rhs; rw [next,ite_eq_right lq] -- expand only the right-hand occurrence
     by_cases lp : p < A.bound
     · have := A.next_bounded lp
       omega
-    · rw [next,if_neg lp]; omega
+    · rw [next,ite_eq_right lp]; omega
 
 def chart : Chart := ⟨A.next,A.next_mono,A.next_adv⟩
 
 theorem next_site {p : Nat} (h : A.next p < A.bound) : A.site (A.next p) := by
   have l := Nat.lt_trans (A.next_adv p) h
   by_cases ho : A.ordinary p ≤ A.force p
-  · have eq : A.next p = A.ordinary p := by rw [next,if_pos l,Nat.min_eq_left ho]
+  · have eq : A.next p = A.ordinary p := by rw [next,ite_eq_left l,Nat.min_eq_left ho]
     rw [eq] at h ⊢
     exact (search _ _ _).yes h
-  · have eq : A.next p = A.force p := by rw [next,if_pos l,Nat.min_eq_right (by omega)]
+  · have eq : A.next p = A.force p := by rw [next,ite_eq_left l,Nat.min_eq_right (by omega)]
     rw [eq] at h ⊢
     exact A.marked _ h ((search _ _ _).yes h)
 
@@ -144,7 +148,7 @@ theorem must {c : Nat} (h : c < A.bound) (pc : A.post c) : A.chart.compulsory c 
   intro i hi
   have hf : A.force i ≤ c := (search _ _ _).least c hi h pc
   change A.next i ≤ c
-  rw [next,if_pos (Nat.lt_trans hi h)]
+  rw [next,ite_eq_left (Nat.lt_trans hi h)]
   exact Nat.le_trans (Nat.min_le_right _ _) hf
 
 theorem through {p c n : Nat} (h : c < A.bound) (pc : A.post c)

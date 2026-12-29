@@ -1,7 +1,11 @@
-import GSH.PortPaper.Launch
-import GSH.Mixed.Superseded
-import GSH.Mixed.Geom.WindowRank
-import GSH.PortCharts.Offset
+module
+
+public import GSH.PortPaper.Launch
+public import GSH.Mixed.Superseded
+public import GSH.Mixed.Geom.WindowRank
+public import GSH.PortCharts.Offset
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

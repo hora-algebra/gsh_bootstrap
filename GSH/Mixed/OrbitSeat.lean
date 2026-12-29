@@ -1,4 +1,9 @@
-import GSH.Mixed.Older
+module
+
+public import GSH.Mixed.Older
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -73,7 +78,7 @@ theorem Phase.assigned (h : Phase J E v S w t) (all : Entire J E v)
   refine ⟨r,⟨h.reached.valid,h.reached.valid_V a,pre,⟨place,h.word ▸ post⟩,
     h.untagged_from past,owner,by omega,?_,a⟩,vr,num⟩
   rw [initial_table h.reached m.left src (all.filled h.reached h.text) live a]
-  exact m.shared (by rw [elapsed,if_pos live];omega)
+  exact m.shared (by rw [elapsed,ite_eq_left live];omega)
 
 
 namespace OrbitSeat

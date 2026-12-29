@@ -1,4 +1,8 @@
-import GSH.Rejoin.Origin
+module
+
+public import GSH.Rejoin.Origin
+
+@[expose] public section
 
 /-! A change of names on the two sides of a splice acts on actual
 letters by the same translation as the seam. -/
@@ -44,7 +48,7 @@ variable {G : Board K H Y g.d}
 
 theorem data (ok : F.highOK S t i) (G : Board K H Y g.d) :
     F.highData S G t i=some (F.steady S G t i) := by
-  simp only [Almanac.highData,ok,if_true,Almanac.steady,Option.getD_some]
+  simp only [Almanac.highData,ok,ite_true,Almanac.steady,Option.getD_some]
 
 theorem pointAt (ok : F.highOK S t i) {a : H} (h : (F.steady S G t i).start=some a) :
     F.whereAt S G t i=G.path t i a := by
@@ -84,7 +88,8 @@ theorem paths (size : Stage F B W) (st : i≤j) (st' : i'≤j')
     have late := h.late
     have first := earlyCut h.second size h.new (by omega) near k
     right
-    rw [pointAt h.first.atSite b,pointAt h.second.atSite a,h.first.leave,h.second.leave]
+    rw [pointAt h.first.atSite b,pointAt h.second.atSite a]
+    erw [h.first.leave,h.second.leave]
     omega
 
 end Joint

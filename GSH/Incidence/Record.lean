@@ -1,5 +1,9 @@
-import GSH.Dispatch.Plans
-import GSH.Mixed.Geom.Symbol
+module
+
+public import GSH.Dispatch.Plans
+public import GSH.Mixed.Geom.Symbol
+
+@[expose] public section
 
 /-!
 The raw payload of a closing symbol in §27.1. The value of b

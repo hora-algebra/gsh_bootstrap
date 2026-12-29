@@ -1,4 +1,8 @@
-import GSH.Aperiodic.SFDecode
+module
+
+public import GSH.Aperiodic.SFDecode
+
+@[expose] public section
 
 /-!
 Aperiodic recognition implies generalized star height zero. The outer

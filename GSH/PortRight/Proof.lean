@@ -1,5 +1,9 @@
-import GSH.PortPaper.Launch
-import GSH.Mixed.Geom.RangeSelect
+module
+
+public import GSH.PortPaper.Launch
+public import GSH.Mixed.Geom.RangeSelect
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

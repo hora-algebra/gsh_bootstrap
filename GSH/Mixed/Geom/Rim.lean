@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Slide
+module
+
+public import GSH.Mixed.Geom.Slide
+
+@[expose] public section
 
 /-! Corresponding maximal supports at a raw right cut.
 The left endpoints need not correspond. The last aligned

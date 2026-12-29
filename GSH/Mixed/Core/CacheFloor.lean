@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Checkpoint
+module
+
+public import GSH.Mixed.Core.Checkpoint
+
+@[expose] public section
 
 /-!
 The semantic cache and actual floor on a changing chronology.
@@ -76,7 +80,7 @@ theorem advance (young : a<L.d) :
   unfold Tape.advance
   split
   · rename_i new
-    rw [h.here _ new,if_pos (by omega)]
+    rw [h.here _ new,ite_eq_left (by omega)]
   · rw [cache _ (by omega),show s-(a-e.span)=t-a by omega]
     split <;> split <;> first | rfl | omega
 
@@ -140,7 +144,7 @@ theorem install_v {v : Packet α} {r : Goal}
       obtain ⟨old,young,seen⟩ := Tape.lookup_pos read
       have room := Tape.lookup_below (A:=Tape.advance e.span e.newer K) read
       unfold Offer.incoming Tape.cut at seen
-      rw [if_pos room] at seen
+      rw [ite_eq_left room] at seen
       refine ⟨?_,old,young,seen,target⟩
       rw [order] at permit
       cases eq : e.command.mode <;> simp [eq,Mode.permit,Mode.change] at *

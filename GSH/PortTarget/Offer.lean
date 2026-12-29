@@ -1,5 +1,9 @@
-import GSH.PortTarget.Paid
-import GSH.EqualEnd.Receipt
+module
+
+public import GSH.PortTarget.Paid
+public import GSH.EqualEnd.Receipt
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

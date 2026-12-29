@@ -1,4 +1,9 @@
-import GSH.Mixed.ShiftGap
+module
+
+public import GSH.Mixed.ShiftGap
+
+@[expose] public section
+
 /-!
 Transfer bounded-window calculations at arbitrary letter
 coordinates. The length flag fixes truncation at the first gap.

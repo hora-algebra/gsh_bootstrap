@@ -1,4 +1,9 @@
-import GSH.Mixed.Arriving
+module
+
+public import GSH.Mixed.Arriving
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -62,7 +67,7 @@ theorem answer (op : Operating J E) (k : Arriving F v q S₁ t j l l')
     S₁.value J E t a'=S.value J E (x++rest v q) a := by
   have ord : d₀.plan.mode≠Pay.Mode.terminalV := by
     rw [cmd];cases goal <;> simp [Mandate.mode]
-  rw [paid.value,if_neg ord,claim,cmd]
+  rw [paid.value,ite_eq_right ord,claim,cmd]
   exact ((h.receive op k target).2 a).symm
 
 

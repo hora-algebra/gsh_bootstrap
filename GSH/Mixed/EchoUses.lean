@@ -1,4 +1,9 @@
-import GSH.Mixed.Echo
+module
+
+public import GSH.Mixed.Echo
+
+@[expose] public section
+
 /-!
 Split the weak comparisons of a low opening at a later visit.
 The continuation supplies only the answer table, queried at a

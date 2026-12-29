@@ -1,4 +1,9 @@
-import GSH.Mixed.Arrival
+module
+
+public import GSH.Mixed.Arrival
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -52,7 +57,7 @@ theorem Arrived.opens (e : Arrived J E S t) (cover : Covered J E A) :
     have term : ((G.poll (S.written A).1 (x++y)).request i).order.command.mode≠Pay.Mode.terminalV :=
       by rw [f,(h.1.sent (phi:=phi) cover).2];exact o
     unfold G at term m
-    exact l.2 _ (by simp only [Agenda.round,m,Agenda.output,Agenda.remedy,if_neg term])
+    exact l.2 _ (by simp only [Agenda.round,m,Agenda.output,Agenda.remedy,ite_eq_right term])
 
 /-- The unspent part x of an arbitrary clear prefix t, in
 front of a particular continuation y. Every event through the

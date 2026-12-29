@@ -1,4 +1,8 @@
-import GSH.Avoider.Prefix
+module
+
+public import GSH.Avoider.Prefix
+
+@[expose] public section
 
 /-!
 The virtual probes fill every default gap before the next reset.

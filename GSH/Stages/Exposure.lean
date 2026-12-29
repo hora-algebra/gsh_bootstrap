@@ -1,4 +1,8 @@
-import GSH.Stages.Tower
+module
+
+public import GSH.Stages.Tower
+
+@[expose] public section
 
 /-!
 Relating the physical address digits to the abstract external shifts.
@@ -39,15 +43,15 @@ theorem at_slot (g : a.L t x) (i : Fin s) :
 theorem at_role (g : a.L t x) (i j : Fin s) :
     a.raw i x j = (a.Z i).book.shift δ (a.role i t) j := by
   by_cases h : t.1=i
-  · rw [role,if_pos h,Mix.External.Book.blank]
+  · rw [role,ite_eq_left h,Mix.External.Book.blank]
     unfold raw
     split
     · rfl
     · next n => exact g.2.2 _ (show j≠t.1 by rw [h]; exact n)
-  · rw [role,if_neg h]
+  · rw [role,ite_eq_right h]
     by_cases eq : t.1=j
     · subst j
-      rw [raw,if_neg h,at_slot g]
+      rw [raw,ite_eq_right h,at_slot g]
       simp [Mix.External.Book.shift,Mix.External.Book.digit,Domain.book,ident]
     · have b : a.raw i x j=0 := by
         unfold raw
@@ -85,7 +89,7 @@ theorem Near.at_active (err : a.Near x y z) (g : a.L t x) (f : a.L u x')
   apply Domain.shifted
   intro j
   have m := err.raw i j
-  rw [raw_sum,at_role f,role,if_pos hi,Mix.External.Book.blank,Int.zero_add]
+  rw [raw_sum,at_role f,role,ite_eq_left hi,Mix.External.Book.blank,Int.zero_add]
   rw [←at_role g,Int.add_comm]
   exact m
 
@@ -98,7 +102,7 @@ theorem Near.at_passive (err : a.Near x y z) (g : a.L t x) (f : a.L u x')
   have near (j : Fin s) : Close ((a.Z i).mod j) δ
       (a.raw i (valSum x' y) j+p j) (a.raw i z j) := by
     have m := err.raw i j
-    rw [raw_sum,at_role f,role,if_neg hi]
+    rw [raw_sum,at_role f,role,ite_eq_right hi]
     unfold p
     rw [←at_role g]
     rw [show ∀ a b c : Int, a+b+(c-a)=c+b from fun a b c => by omega]

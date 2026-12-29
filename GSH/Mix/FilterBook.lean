@@ -1,5 +1,9 @@
-import GSH.Mix.Passive
-import GSH.Mix.SparseAddresses
+module
+
+public import GSH.Mix.Passive
+public import GSH.Mix.SparseAddresses
+
+@[expose] public section
 
 /-!
 Constructive per-module filter kit for §2.6. Given injective bounded

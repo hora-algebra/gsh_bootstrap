@@ -1,6 +1,10 @@
-import GSH.PortBridge.Quay
-import GSH.Mixed.ActiveFrame
-import GSH.Incidence.Mate
+module
+
+public import GSH.PortBridge.Quay
+public import GSH.Mixed.ActiveFrame
+public import GSH.Incidence.Mate
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

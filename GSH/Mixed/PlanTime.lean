@@ -1,4 +1,9 @@
-import GSH.Mixed.Names
+module
+
+public import GSH.Mixed.Names
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -29,7 +34,7 @@ namespace Dossier
 
 theorem beat_read (E : Ledger F) (ok : Almanac.permitted L (S.script t)) (j : Nat) :
     E.beat S.past t j=block (F.changed (S.script t)) (S.position t j) :=
-  if_pos ok
+  ite_eq_left ok
 
 theorem Granted.plan_time (h : S.Granted J E t i j d₀)
     (gen : d₀.plan.aim.general) :

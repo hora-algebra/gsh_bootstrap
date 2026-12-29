@@ -1,4 +1,8 @@
-import GSH.Service.Displaced
+module
+
+public import GSH.Service.Displaced
+
+@[expose] public section
 
 /-!
 The threshold of a single U. A real list begins strictly

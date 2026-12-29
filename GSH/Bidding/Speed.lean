@@ -1,5 +1,9 @@
-import GSH.Bidding.Staff
-import GSH.Mixed.Pace
+module
+
+public import GSH.Bidding.Staff
+public import GSH.Mixed.Pace
+
+@[expose] public section
 
 /-! Even when the incoming history has paid several endpoints,
 elapsed cost is bounded by the number of blocks, up to the two
@@ -29,7 +33,7 @@ theorem capped (P : Line) (d i : Nat) :
     by_cases e : i<P.bound
     · rw [Nat.min_eq_left e]
     have pick : min i P.bound ≤ P.pick i := (search _ _ _).lower
-    have z : P.tick d i=0 := if_neg (by omega)
+    have z : P.tick d i=0 := ite_eq_right (by omega)
     rw [Nat.min_eq_right (by omega)] at ih
     rw [Nat.min_eq_right (by omega),Line.clock_succ,z,Nat.add_zero,ih]
 
@@ -43,7 +47,7 @@ theorem speed (metric : P.Measured d q) (w : Journal A M Y b) :
   change Q.clock d (Q.next j)≤Q.clock d j+100*d
   by_cases live : j<Q.bound
   · have ord : Q.next j ≤ Q.ordinary j := by
-      rw [Line.next,if_pos live]; exact Nat.min_le_left _ _
+      rw [Line.next,ite_eq_left live]; exact Nat.min_le_left _ _
     have a := Q.ordered d ord
     have b : Q.clock d (Q.ordinary j) ≤ Q.clock d (Q.probe j+Q.delay)+40*d :=
       Q.wait_cost d _

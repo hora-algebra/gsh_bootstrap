@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaterSuffix
+module
+
+public import GSH.Mixed.Geom.LaterSuffix
+
+@[expose] public section
 
 /-! All later geometric operations are equivariant for the two
 orders, with the same translated letter differences. -/

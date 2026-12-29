@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Pair
+module
+
+public import GSH.Mixed.Geom.Pair
+
+@[expose] public section
 
 /-!
 A one-sided contact may be deep instead of near an output.

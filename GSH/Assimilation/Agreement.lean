@@ -1,5 +1,9 @@
-import GSH.Assimilation.Passage
-import GSH.Assimilation.Outcome
+module
+
+public import GSH.Assimilation.Passage
+public import GSH.Assimilation.Outcome
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Assimilation

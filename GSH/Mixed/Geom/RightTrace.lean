@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Steps
-import GSH.Mixed.Geom.HighSpelling
+module
+
+public import GSH.Mixed.Geom.Steps
+public import GSH.Mixed.Geom.HighSpelling
+
+@[expose] public section
 
 /-! All deleted turns lie weakly before the physical right end
 of a chain. Thus even the natural erasure coordinate at that end,

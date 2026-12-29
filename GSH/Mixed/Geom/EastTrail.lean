@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WallThrough
-import GSH.Mixed.Geom.ShiftedStep
+module
+
+public import GSH.Mixed.Geom.WallThrough
+public import GSH.Mixed.Geom.ShiftedStep
+
+@[expose] public section
 
 /-! Three views at the eastern end of a U transaction. The original
 and renewed high witness are t₀,t₁. On the receiving side t₂ is the

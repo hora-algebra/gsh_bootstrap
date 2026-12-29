@@ -1,5 +1,9 @@
-import GSH.PortPair.Short
-import GSH.PortFront.Receive
+module
+
+public import GSH.PortPair.Short
+public import GSH.PortFront.Receive
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

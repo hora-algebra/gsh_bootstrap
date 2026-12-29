@@ -1,4 +1,8 @@
-import GSH.Observatory.Excerpt
+module
+
+public import GSH.Observatory.Excerpt
+
+@[expose] public section
 
 /-!
 The two projections coincide after deleting pads, or when

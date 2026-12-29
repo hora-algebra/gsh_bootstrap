@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.StripMove
+module
+
+public import GSH.Mixed.Geom.StripMove
+
+@[expose] public section
 
 /-! The priority detector is present exactly when the
 observed mark window at the genuine contact is nonempty. -/

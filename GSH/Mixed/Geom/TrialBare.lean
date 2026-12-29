@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialSeams
+module
+
+public import GSH.Mixed.Geom.TrialSeams
+
+@[expose] public section
 
 /-! High offers and nonbulky guards exclude long powers
 on every wholly contained subinterval. -/

@@ -1,4 +1,8 @@
-import GSH.Counter.Faces
+module
+
+public import GSH.Counter.Faces
+
+@[expose] public section
 
 /-!
 No agreement needed. After the neutral digit the effective carry

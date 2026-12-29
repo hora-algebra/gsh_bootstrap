@@ -1,4 +1,8 @@
-import GSH.Cove.Finish
+module
+
+public import GSH.Cove.Finish
+
+@[expose] public section
 
 /-!
 Freely replacing a previous episode does not introduce a

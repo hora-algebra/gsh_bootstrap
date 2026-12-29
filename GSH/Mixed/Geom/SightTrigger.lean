@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LossSupport
-import GSH.Mixed.Geom.SightScope
+module
+
+public import GSH.Mixed.Geom.LossSupport
+public import GSH.Mixed.Geom.SightScope
+
+@[expose] public section
 
 /-! A single failed ordinary trial supplies a complete actual
 probe of the required earlier phase. The three causes remain

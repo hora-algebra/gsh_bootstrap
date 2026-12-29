@@ -1,4 +1,9 @@
-import GSH.Mixed.Speaker
+module
+
+public import GSH.Mixed.Speaker
+
+@[expose] public section
+
 /-!
 The weak veto uses all occupied low slots, not the
 set of successful applications. Slot endpoints are in letter

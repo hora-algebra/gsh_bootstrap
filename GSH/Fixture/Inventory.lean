@@ -1,4 +1,8 @@
-import GSH.Greeting.Current
+module
+
+public import GSH.Greeting.Current
+
+@[expose] public section
 
 /-!
 The early angular choices and the spare quotas do not depend

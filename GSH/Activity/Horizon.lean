@@ -1,4 +1,8 @@
-import GSH.Activity.Daylight
+module
+
+public import GSH.Activity.Daylight
+
+@[expose] public section
 
 /-! The second full arrival after a single left already
 suffices. A recent payment can be part of its history. -/

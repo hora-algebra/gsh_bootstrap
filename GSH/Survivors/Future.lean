@@ -1,5 +1,9 @@
-import GSH.Tether.Cross
-import GSH.Mixed.Geom.BatchText
+module
+
+public import GSH.Tether.Cross
+public import GSH.Mixed.Geom.BatchText
+
+@[expose] public section
 
 /-!
 After the central low group every support starts strictly

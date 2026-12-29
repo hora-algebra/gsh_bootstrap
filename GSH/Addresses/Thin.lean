@@ -1,4 +1,8 @@
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 A directed graph of out-degree at most one on 3*k distinct

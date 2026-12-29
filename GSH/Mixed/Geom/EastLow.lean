@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastRates
+module
+
+public import GSH.Mixed.Geom.EastRates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

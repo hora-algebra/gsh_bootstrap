@@ -1,6 +1,10 @@
-import GSH.PortPier.Route
-import GSH.PortPair.Transfers
-import GSH.PortDraw.Liquid
+module
+
+public import GSH.PortPier.Route
+public import GSH.PortPair.Transfers
+public import GSH.PortDraw.Liquid
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,5 +1,10 @@
-import GSH.Mixed.HHInput
-import GSH.Mixed.Geom.HorizonPost
+module
+
+public import GSH.Mixed.HHInput
+public import GSH.Mixed.Geom.HorizonPost
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

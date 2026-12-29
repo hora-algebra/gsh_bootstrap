@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NaturalEnd
+module
+
+public import GSH.Mixed.Geom.NaturalEnd
+
+@[expose] public section
 
 /-! A hidden completed interval whose raw natural end is
 retained produces exactly the ordinary alignment. A visible
@@ -29,7 +33,6 @@ theorem natural_cover (phase : OffsetCovariant R)
   have eq := hit.separate look.broken A.space (by omega) (by omega)
   constructor
   · have off := congrArg (fun z => ordinaryOffset R A.observed z (100*s.R)) eq
-    dsimp only at off
     rw [off,look.ordinary phase]
     unfold Port.place
     rw [Nat.min_eq_left look.delayFull]

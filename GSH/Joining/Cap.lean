@@ -1,4 +1,8 @@
-import GSH.Joining.Span
+module
+
+public import GSH.Joining.Span
+
+@[expose] public section
 
 /-! The last output and alignment of a support starting on the
 old side of a cut both occur before a point of small cost. -/

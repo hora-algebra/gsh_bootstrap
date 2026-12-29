@@ -1,4 +1,8 @@
-import GSH.Orbit.Bands
+module
+
+public import GSH.Orbit.Bands
+
+@[expose] public section
 
 /-!
 Distant references are unique over the entire ordinary

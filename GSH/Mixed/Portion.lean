@@ -1,4 +1,9 @@
-import GSH.Mixed.Prefill
+module
+
+public import GSH.Mixed.Prefill
+
+@[expose] public section
+
 /-!
 Restricting an old ledger to future payments. Every new
 payment has the original eligibility comparisons against all
@@ -58,12 +63,12 @@ theorem reduced {i : I} (z : B.legal (x++t) i) (past : x.length<B.pos i) :
   have eq : (B.portion L held f x.length).pos i=B.pos i-x.length := rfl
   refine ⟨by omega,by omega,?_⟩
   by_cases v : B.ends i
-  · rw [if_pos v] at c
-    rw [if_pos ((B.through _ _ _ _ _).mpr v)]
+  · rw [ite_eq_left v] at c
+    rw [ite_eq_left ((B.through _ _ _ _ _).mpr v)]
     rw [List.length_append] at c
     exact ⟨by omega,ending (by omega) c.2⟩
-  · rw [if_neg v] at c
-    rw [if_neg (mt (B.through _ _ _ _ _).mp v),eq]
+  · rw [ite_eq_right v] at c
+    rw [ite_eq_right (mt (B.through _ _ _ _ _).mp v),eq]
     rw [List.take_append,List.take_of_length_le (Nat.le_of_lt past),Geom.Tape.seals_append] at c
     omega
 

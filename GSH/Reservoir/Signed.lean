@@ -1,4 +1,8 @@
-import GSH.Reservoir.Forms
+module
+
+public import GSH.Reservoir.Forms
+
+@[expose] public section
 
 /-! The bias bounds both signed arms through the omitted tuple. -/
 set_option autoImplicit false

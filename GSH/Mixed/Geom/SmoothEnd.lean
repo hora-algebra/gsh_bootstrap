@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Smooth
+module
+
+public import GSH.Mixed.Geom.Smooth
+
+@[expose] public section
 
 /-! Every earlier active output and its entire saved frame
 are ordered identically under the unilateral construction. -/

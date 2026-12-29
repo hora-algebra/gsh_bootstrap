@@ -1,4 +1,8 @@
-import GSH.Counter.Request
+module
+
+public import GSH.Counter.Request
+
+@[expose] public section
 
 /-!
 Every allowed choice of base summands and comparison vectors

@@ -1,5 +1,10 @@
-import GSH.Relocation.Prices
-import GSH.Lanes.Chosen
+module
+
+public import GSH.Relocation.Prices
+public import GSH.Lanes.Chosen
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

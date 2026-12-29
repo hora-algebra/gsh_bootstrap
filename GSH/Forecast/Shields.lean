@@ -1,4 +1,8 @@
-import GSH.Forecast.Strict
+module
+
+public import GSH.Forecast.Strict
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

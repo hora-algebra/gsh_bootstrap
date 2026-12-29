@@ -1,4 +1,8 @@
-import GSH.Cinder.Germ
+module
+
+public import GSH.Cinder.Germ
+
+@[expose] public section
 
 /-!
 The literal frame and phase record on an actual closing

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MiddleActive
+module
+
+public import GSH.Mixed.Geom.MiddleActive
+
+@[expose] public section
 
 /-! On a high-high seam no new supplementary break is placed
 by rule 2 anywhere in the protected interior. The argument is

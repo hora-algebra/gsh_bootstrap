@@ -1,4 +1,9 @@
-import GSH.Mixed.AtAge
+module
+
+public import GSH.Mixed.AtAge
+
+@[expose] public section
+
 /-!
 Fresh cache history at a payment before the possible deletion.
 The list supplied to the installation mechanism is first cut
@@ -66,7 +71,7 @@ theorem newer_visit (ok : permitted L w) (le : i≤q) (e : AtAge (F.changed w) i
     (inside : m<p.L.d) :
     F.newer w q m=(F.readPost (erase w) i).map
       (fun z => Register.emit Content.target (.inl z)) := by
-  simp only [newer,Register.reveal,dif_pos inside,newAt,seen_visit ok le e]
+  simp only [newer,Register.reveal,dite_eq_left inside,newAt,seen_visit ok le e]
   cases F.readPost (erase w) i <;> rfl
 
 theorem witnessed {x : Pay.Packet (Content p M V)}

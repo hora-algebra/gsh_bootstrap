@@ -1,4 +1,8 @@
-import GSH.PortJoins.Measure
+module
+
+public import GSH.PortJoins.Measure
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture
@@ -127,7 +131,7 @@ theorem oneHL (fits : Fits k s) (pads : Iter (R₂).pad z₁) (view : Trial.East
   have dock := hit.dock mount small
   rw [measure strong ready mature mount.length_ok laws x₀, observer]
   rw [again strong ready mature fits laws mount checked.fit trade.move view]
-  rw [mount.east (φ.correct N' reserve letter ready mature).tests laws]
+  erw [mount.east (φ.correct N' reserve letter ready mature).tests laws]
   apply trade.right dock
   rw [hit.future]
   exact bill

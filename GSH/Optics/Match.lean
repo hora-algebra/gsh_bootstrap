@@ -1,4 +1,8 @@
-import GSH.Optics.Single
+module
+
+public import GSH.Optics.Single
+
+@[expose] public section
 
 /-!
 On a physical low agreement the right can replay the actual

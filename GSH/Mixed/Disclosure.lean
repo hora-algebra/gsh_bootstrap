@@ -1,5 +1,10 @@
-import GSH.Mixed.Ballots
-import GSH.Mixed.Aligned
+module
+
+public import GSH.Mixed.Ballots
+public import GSH.Mixed.Aligned
+
+@[expose] public section
+
 /-!
 The source disclosure and the receipt disclosure are separate.
 The former requires only that an opening with this ticket and

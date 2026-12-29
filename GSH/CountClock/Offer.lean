@@ -1,4 +1,8 @@
-import GSH.CountClock.Receipt
+module
+
+public import GSH.CountClock.Receipt
+
+@[expose] public section
 
 /-!
 All real arms, including the signed short edge and an

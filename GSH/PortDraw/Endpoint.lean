@@ -1,5 +1,9 @@
-import GSH.PortDraw.Liquid
-import GSH.Mixed.Geom.EastHistory
+module
+
+public import GSH.PortDraw.Liquid
+public import GSH.Mixed.Geom.EastHistory
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

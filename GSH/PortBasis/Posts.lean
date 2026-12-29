@@ -1,5 +1,9 @@
-import GSH.PortBasis.Basis
-import GSH.Mixed.Resumed
+module
+
+public import GSH.PortBasis.Basis
+public import GSH.Mixed.Resumed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Terminal.Unique
+module
+
+public import GSH.Terminal.Unique
+
+@[expose] public section
 
 /-!
 The intrinsic test is insensitive to the particular terminal

@@ -1,4 +1,9 @@
-import GSH.Mixed.Budget
+module
+
+public import GSH.Mixed.Budget
+
+@[expose] public section
+
 /-!
 A cold reading over actual words, processed in projected order
 with arbitrary external assignments. Cuts in the original word

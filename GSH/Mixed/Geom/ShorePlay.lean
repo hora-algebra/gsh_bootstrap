@@ -1,6 +1,11 @@
-import GSH.Mixed.Geom.ShoreSeam
-import GSH.Bridging.Playing
-import GSH.Bridging.Settings
+module
+
+public import GSH.Mixed.Geom.ShoreSeam
+public import GSH.Bridging.Playing
+public import GSH.Bridging.Settings
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

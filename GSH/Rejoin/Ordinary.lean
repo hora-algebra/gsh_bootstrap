@@ -1,4 +1,8 @@
-import GSH.Rejoin.Heading
+module
+
+public import GSH.Rejoin.Heading
+
+@[expose] public section
 
 /-! An ordinary agreed high trial. The spliced side only supplies
 a left check. The actual scalar and comparison with the true calls

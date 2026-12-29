@@ -1,4 +1,8 @@
-import GSH.Rejoin.Joint
+module
+
+public import GSH.Rejoin.Joint
+
+@[expose] public section
 
 /-! The ordinary right checks a restriction on the short phase
 starting at threshold. It eliminates every near candidate. -/

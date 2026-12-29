@@ -1,4 +1,8 @@
-import GSH.Pinning.Veto
+module
+
+public import GSH.Pinning.Veto
+
+@[expose] public section
 
 /-!
 Simultaneous selection against the prospective veto lists.

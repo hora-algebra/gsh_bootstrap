@@ -1,4 +1,8 @@
-import GSH.Coarse.Guard
+module
+
+public import GSH.Coarse.Guard
+
+@[expose] public section
 
 /-!
 The placement takes the bias of a requested family and tag. The

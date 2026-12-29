@@ -1,4 +1,8 @@
-import GSH.Observatory.Equal
+module
+
+public import GSH.Observatory.Equal
+
+@[expose] public section
 
 /-!
 One-sided reconstruction algorithm, with no condition on its
@@ -50,7 +54,7 @@ theorem recovered (fits : Fits k s) (h : N.Pair l w) (right : N.low w.tag)
     read s N f b q m t=project s N f b q w t := by
   have a : Possible N w m := ⟨_,_,h,eq⟩
   have yes : ∃ i, Possible N w i := ⟨m,a⟩
-  have ok : Possible N w (chosen N w) := by rw [chosen,dif_pos yes];exact yes.choose_spec
+  have ok : Possible N w (chosen N w) := by rw [chosen,dite_eq_left yes];exact yes.choose_spec
   exact replay _ _ ⟨right,a,ok⟩ fits _ _
 
 end Excerpt

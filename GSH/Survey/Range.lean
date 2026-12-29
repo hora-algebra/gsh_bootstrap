@@ -1,5 +1,9 @@
-import GSH.Survey.Certify
-import GSH.Service.Outer
+module
+
+public import GSH.Survey.Certify
+public import GSH.Service.Outer
+
+@[expose] public section
 
 /-! Regular comparison of a letter coordinate with the
 position at a signed offset from a first failure. -/
@@ -23,7 +27,7 @@ def far (b q : Nat) (x : Int) (t : Tape A M Y g.d) (i : Nat) :=
 theorem far_at (v : Departure T R t i b q r) (x : Int) :
     far (T:=T) (R:=R) b q x t i=max i (r+x:Int).toNat := by
   have a : ∃ r, Departure T R t i b q r := ⟨_,v⟩
-  rw [far,dif_pos a,←v.unique a.choose_spec]
+  rw [far,dite_eq_left a,←v.unique a.choose_spec]
 
 include F
 

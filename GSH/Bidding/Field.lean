@@ -1,4 +1,8 @@
-import GSH.Bidding.Axis
+module
+
+public import GSH.Bidding.Axis
+
+@[expose] public section
 
 /-! The same two references suffice both for necessity
 and for covering all the comparison witnesses in the

@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LateFactor
-import GSH.Mixed.Geom.Shapes
+module
+
+public import GSH.Mixed.Geom.LateFactor
+public import GSH.Mixed.Geom.Shapes
+
+@[expose] public section
 
 /-! Before the end of a sending factor use just the supports
 with a witnessed terminal disagreement. This ordered list is

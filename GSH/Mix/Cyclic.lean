@@ -1,4 +1,8 @@
-import GSH.Mix.Carry
+module
+
+public import GSH.Mix.Carry
+
+@[expose] public section
 
 /-!
 Cyclic distances and signed arithmetic lemmas used in the two-scale clock.

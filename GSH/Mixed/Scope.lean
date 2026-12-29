@@ -1,4 +1,9 @@
-import GSH.Mixed.GrantShift
+module
+
+public import GSH.Mixed.GrantShift
+
+@[expose] public section
+
 /-!
 A trace starts no more than hist ordinary steps before its
 hit. This holds for every accepted synthetic rewrite, without

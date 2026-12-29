@@ -1,4 +1,8 @@
-import GSH.Periods.Threshold
+module
+
+public import GSH.Periods.Threshold
+
+@[expose] public section
 
 /-! The exact test I of §15.1, also on bounded local
 readings that start with the genuine source letter. -/

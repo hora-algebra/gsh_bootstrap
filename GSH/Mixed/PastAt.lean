@@ -1,4 +1,9 @@
-import GSH.Mixed.Choir
+module
+
+public import GSH.Mixed.Choir
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

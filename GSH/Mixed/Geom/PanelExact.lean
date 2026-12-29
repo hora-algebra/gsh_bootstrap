@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelExpose
+module
+
+public import GSH.Mixed.Geom.PanelExpose
+
+@[expose] public section
 
 /-! An age read suffices for the exact mate test at every
 relevant distance. A large nominal representative cannot be

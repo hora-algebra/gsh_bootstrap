@@ -1,5 +1,9 @@
-import GSH.Scaled.Offer
-import GSH.Pinning.Interface
+module
+
+public import GSH.Scaled.Offer
+public import GSH.Pinning.Interface
+
+@[expose] public section
 
 /-!
 Two additional guard digits. A calibrated least digit stores a

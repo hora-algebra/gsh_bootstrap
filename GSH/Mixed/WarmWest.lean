@@ -1,5 +1,10 @@
-import GSH.Mixed.Warm
-import GSH.Activity.Pilots
+module
+
+public import GSH.Mixed.Warm
+public import GSH.Activity.Pilots
+
+@[expose] public section
+
 /-!
 The pilot judge depends on the recent visit window, not on
 earlier paid tags. An apparent predecessor with a long literal

@@ -1,4 +1,8 @@
-import GSH.Setup.Before
+module
+
+public import GSH.Setup.Before
+
+@[expose] public section
 
 /-!
 Construction of the actual angular station with a prescribed

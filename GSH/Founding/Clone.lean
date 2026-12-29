@@ -1,4 +1,8 @@
-import GSH.Founding.Neutral
+module
+
+public import GSH.Founding.Neutral
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

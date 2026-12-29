@@ -1,4 +1,8 @@
-import GSH.Observer
+module
+
+public import GSH.Observer
+
+@[expose] public section
 
 /-!
 A conditional generalized star-height theorem. The remaining mathematical

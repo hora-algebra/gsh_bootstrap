@@ -1,4 +1,8 @@
-import GSH.TrialSize
+module
+
+public import GSH.TrialSize
+
+@[expose] public section
 
 /-!
 Successive disjoint blocks, then c+1 consecutive intervals. Any list of

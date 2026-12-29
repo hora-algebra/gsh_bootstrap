@@ -1,5 +1,9 @@
-import GSH.Mix.Caps
-import GSH.Mix.Products
+module
+
+public import GSH.Mix.Caps
+public import GSH.Mix.Products
+
+@[expose] public section
 
 /-!
 Instantiation of the two-branch replay bound on the underlying word.
@@ -86,10 +90,10 @@ theorem dpos (i : Nat) : 0<a.d i := by
   omega
 
 theorem none_shift (x : X) {i : Nat} (late : a.j≤i) : a.off x i=0 :=
-  if_neg (by omega)
+  ite_eq_right (by omega)
 
 theorem shift (x : X) {i : Nat} (early : i<a.j) : a.off x i=a.e.cut x :=
-  if_pos early
+  ite_eq_left early
 
 theorem steady (x : X) {i : Nat} (ordinary : i+1≠a.j) :
     a.off x (i+1)=a.off x i := by
@@ -149,7 +153,7 @@ theorem across (b : Valid a l r q h) (lo : a.k≤a.j) (hi : a.j≤a.n)
   obtain ⟨py,by',ry⟩ := state y
   rw [c] at px
   have ans := px.unique py
-  simp only [view,off,Caps.Data.frame,if_neg (Nat.lt_irrefl a.j),localize,
+  simp only [view,off,Caps.Data.frame,ite_eq_right (Nat.lt_irrefl a.j),localize,
     bx,by',rx,ry,ans]
 
 theorem rep_bounds (b : Valid a l r q h)

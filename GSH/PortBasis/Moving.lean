@@ -1,4 +1,8 @@
-import GSH.PortBasis.Posts
+module
+
+public import GSH.PortBasis.Posts
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Junction
+module
+
+public import GSH.Mixed.Geom.Junction
+
+@[expose] public section
 
 /-!
 Move one erasure to its physical pad block. This only concerns

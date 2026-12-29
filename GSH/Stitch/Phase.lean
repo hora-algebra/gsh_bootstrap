@@ -1,4 +1,8 @@
-import GSH.Stitch.Matched
+module
+
+public import GSH.Stitch.Matched
+
+@[expose] public section
 
 /-!
 The reader pre-state in a genuine left name is selected

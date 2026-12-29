@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Suffix
+module
+
+public import GSH.Mixed.Geom.Suffix
+
+@[expose] public section
 
 /-! Relative right-list ranks and names transfer literally. -/
 set_option autoImplicit false
@@ -13,7 +17,7 @@ theorem rank_none (T : Nat) (off : ∀ i, i<a → P.site i → P.clock δ i<T) :
   | zero => rfl
   | succ a ih =>
     rw [rank_succ,ih (fun i le => off i (by omega)),
-      if_neg (fun h => Nat.not_le_of_gt (off a (by omega) h.1) h.2),Nat.add_zero]
+      ite_eq_right (fun h => Nat.not_le_of_gt (off a (by omega) h.1) h.2),Nat.add_zero]
 
 theorem rank_at (h : P.Measured δ g) (site : P.site b) (live : b<P.bound) (o : a≤b) :
     P.rank δ (P.clock δ b) a = 0 := by

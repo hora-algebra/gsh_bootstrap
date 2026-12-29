@@ -1,4 +1,9 @@
-import GSH.Mixed.Origin
+module
+
+public import GSH.Mixed.Origin
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -78,7 +83,7 @@ theorem sourced_fresh (touched : S.aperture F t j d₀.plan m=some packet)
     (new' : m<S.span F t j) :
     Origin F v (S.position t j) m packet := by
   have cut := (after_cut touched).2
-  rw [uncut,Pay.Tape.advance,if_pos new'] at cut
+  rw [uncut,Pay.Tape.advance,ite_eq_left new'] at cut
   obtain ⟨r,z,_,_,le,e,read,rfl⟩ := Almanac.witnessed cut
   rw [←h.word] at read
   rcases e with ⟨rfl,rfl⟩|⟨lt,y,l⟩
@@ -89,7 +94,7 @@ theorem sourced_fresh (touched : S.aperture F t j d₀.plan m=some packet)
     intro b
     have c : block (F.changed (S.script t)) r≤block (F.changed (S.script t)) S.first :=
       Line.label_mono _ b
-    rw [span,capElapsed,if_pos a.1.valid] at new'
+    rw [span,capElapsed,ite_eq_left a.1.valid] at new'
     unfold elapsed at l new'
     omega
   have ge := Nat.le_of_lt high

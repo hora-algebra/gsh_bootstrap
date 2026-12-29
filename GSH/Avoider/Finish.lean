@@ -1,4 +1,8 @@
-import GSH.Avoider.Receiver
+module
+
+public import GSH.Avoider.Receiver
+
+@[expose] public section
 
 /-!
 Terminal computation (including artificial extensions beyond a
@@ -62,7 +66,7 @@ theorem leap_adjust (P : Probe V) (v : V) :
   exact C.regular_adjust T P v
 
 theorem halt (late : n<P.pos+d.L) : C.finish T n P=T.act P.x (C.product P.pos n) := by
-  rw [finish,if_neg (by omega)]
+  rw [finish,ite_eq_right (by omega)]
 
 namespace Valid
 variable {C T} (ok : C.Valid)
@@ -70,7 +74,7 @@ include ok
 
 theorem continue_at (site : C.site P.pos) (room : P.pos+d.L≤n) :
     C.finish T n P=C.finish T n (C.leap T P) := by
-  rw [finish,if_pos ⟨room,ok.advances T site⟩]
+  rw [finish,ite_eq_left ⟨room,ok.advances T site⟩]
 
 theorem pass (site : C.site P.pos) (path : C.Reach T P Q)
     (room : Q.pos+d.L≤n) : C.finish T n P=C.finish T n Q := by

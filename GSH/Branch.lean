@@ -1,5 +1,9 @@
-import GSH.Replay
-import GSH.Small
+module
+
+public import GSH.Replay
+public import GSH.Small
+
+@[expose] public section
 
 /-!
 Reading a varying reference does not cost an unbounded branch.

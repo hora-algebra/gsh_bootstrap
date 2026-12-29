@@ -1,4 +1,8 @@
-import GSH.Rightward.Compare
+module
+
+public import GSH.Rightward.Compare
+
+@[expose] public section
 
 /-! Copy the calculation onto the genuine right continuation. At
 the moment of an ordinary bid the terminal report may reach beyond the
@@ -128,7 +132,7 @@ theorem off (eq : tracks F B t i=none) : packet F B t i=none := by
     have := yes.chosen
     rw [eq] at this
     contradiction
-  rw [packet,dif_neg no]
+  rw [packet,dite_eq_right no]
 
 theorem sheet : Sheet F B t i=Sheet F B u i := by
   rw [Sheet,Sheet,h.zeta]

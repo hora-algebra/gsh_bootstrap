@@ -1,4 +1,8 @@
-import GSH.Mixed.Sampled
+module
+
+public import GSH.Mixed.Sampled
+
+@[expose] public section
 
 /-!
 Simultaneous marking. The output chunk at each letter can

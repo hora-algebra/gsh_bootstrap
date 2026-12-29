@@ -1,4 +1,8 @@
-import GSH.Inscription.Armed
+module
+
+public import GSH.Inscription.Armed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

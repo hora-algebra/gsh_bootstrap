@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Carried
+module
+
+public import GSH.Mixed.Geom.Carried
+
+@[expose] public section
 
 /-! Cutting at an entire frame does not depend on how a
 well-formed description is parsed. That remains true for frames

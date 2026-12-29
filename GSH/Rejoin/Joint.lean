@@ -1,4 +1,8 @@
-import GSH.Rejoin.Facing
+module
+
+public import GSH.Rejoin.Facing
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Rejoin

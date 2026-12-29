@@ -1,4 +1,8 @@
-import GSH.Beacon.Orders
+module
+
+public import GSH.Beacon.Orders
+
+@[expose] public section
 
 /-! All nine entries of §19.3. A stored forecast is allowed to
 have arbitrary relative positions, including its installation
@@ -91,7 +95,7 @@ theorem singleV {r : Past p} {d : Int}
     (need : T.R.E ((insist r).atCut d%T.R.order) (insist r).val) :
     ¬ Signed T r (Future.place .singleV d) := by
   obtain ⟨k,a⟩ := r
-  simp only [insist,Need.atCut,if_true,show -a.opposite+d=d-a.opposite by omega,T.right] at need
+  simp only [insist,Need.atCut,ite_true,show -a.opposite+d=d-a.opposite by omega,T.right] at need
   rw [T.bin] at bit
   cases k
   · exact fun no => no need

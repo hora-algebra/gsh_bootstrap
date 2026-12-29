@@ -1,4 +1,8 @@
-import GSH.Forecast.Earlier
+module
+
+public import GSH.Forecast.Earlier
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

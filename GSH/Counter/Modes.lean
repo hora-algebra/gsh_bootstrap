@@ -1,4 +1,8 @@
-import GSH.Counter.Sums
+module
+
+public import GSH.Counter.Sums
+
+@[expose] public section
 
 /-!
 A diagonal agrees on the mode and the ordinary total of its

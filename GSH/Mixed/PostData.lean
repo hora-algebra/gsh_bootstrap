@@ -1,4 +1,9 @@
-import GSH.Mixed.Additional
+module
+
+public import GSH.Mixed.Additional
+
+@[expose] public section
+
 /-!
 The immutable packet of a compulsory post includes the raw
 coordinate of its neutral right boundary in the three table

@@ -1,5 +1,10 @@
-import GSH.Mixed.Pace
-import GSH.Mixed.Reverse
+module
+
+public import GSH.Mixed.Pace
+public import GSH.Mixed.Reverse
+
+@[expose] public section
+
 /-!
 The readings at both ends of a slot. Both endpoints are marked
 at their actual declarations. No declaration is guessed from

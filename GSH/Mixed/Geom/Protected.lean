@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LiteralStrip
+module
+
+public import GSH.Mixed.Geom.LiteralStrip
+
+@[expose] public section
 
 /-!
 The high-high chain spelling inside the actual full projection.

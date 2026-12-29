@@ -1,5 +1,9 @@
-import GSH.Realm.Opening
-import GSH.Intervals.Accurate
+module
+
+public import GSH.Realm.Opening
+public import GSH.Intervals.Accurate
+
+@[expose] public section
 
 /-!
 Every offset used in a small interval falls both in the

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Enclose
+module
+
+public import GSH.Mixed.Geom.Enclose
+
+@[expose] public section
 
 /-! A phased prefix and its first observed failure. The answer
 is unique and unchanged by any sufficiently overlapping probe. -/

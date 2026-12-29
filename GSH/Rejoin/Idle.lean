@@ -1,4 +1,8 @@
-import GSH.Rejoin.Short
+module
+
+public import GSH.Rejoin.Short
+
+@[expose] public section
 
 /-! Full agreement theorem for the two unshifted extra families. -/
 set_option autoImplicit false

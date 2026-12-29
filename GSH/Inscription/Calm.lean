@@ -1,5 +1,9 @@
-import GSH.Inscription.Idle
-import GSH.Mixed.Geom.ReviewHigh
+module
+
+public import GSH.Inscription.Idle
+public import GSH.Mixed.Geom.ReviewHigh
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

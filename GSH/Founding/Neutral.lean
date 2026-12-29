@@ -1,7 +1,12 @@
-import GSH.Founding.Bulletins
-import GSH.Mixed.LedgerAt
-import GSH.Bridging.Team
-import GSH.Mixed.Geom.EarlyArea
+module
+
+public import GSH.Founding.Bulletins
+public import GSH.Mixed.LedgerAt
+public import GSH.Bridging.Team
+public import GSH.Mixed.Geom.EarlyArea
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

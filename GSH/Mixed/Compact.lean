@@ -1,4 +1,9 @@
-import GSH.Mixed.Flow
+module
+
+public import GSH.Mixed.Flow
+
+@[expose] public section
+
 /-!
 Compute all the intervening episodes by a left scan whose state
 is a function of the right context. The number of payments and

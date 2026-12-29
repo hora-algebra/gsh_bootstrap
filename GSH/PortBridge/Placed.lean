@@ -1,5 +1,9 @@
-import GSH.PortBridge.Dock
-import GSH.PortBridge.NoTwin
+module
+
+public import GSH.PortBridge.Dock
+public import GSH.PortBridge.NoTwin
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

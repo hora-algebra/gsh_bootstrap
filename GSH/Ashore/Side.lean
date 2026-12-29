@@ -1,4 +1,8 @@
-import GSH.Ashore.Exact
+module
+
+public import GSH.Ashore.Exact
+
+@[expose] public section
 
 /-!
 Each proposed physical right names the displacement on its

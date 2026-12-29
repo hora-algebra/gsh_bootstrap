@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.CacheFloor
+module
+
+public import GSH.Mixed.Core.CacheFloor
+
+@[expose] public section
 
 /-!
 Extract an actual aged post from every successful installation of

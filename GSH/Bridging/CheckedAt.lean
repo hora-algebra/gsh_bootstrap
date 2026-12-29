@@ -1,6 +1,11 @@
-import GSH.Bridging.ExaminedAt
-import GSH.Bridging.Checked
-import GSH.Relocation.Rejects
+module
+
+public import GSH.Bridging.ExaminedAt
+public import GSH.Bridging.Checked
+public import GSH.Relocation.Rejects
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

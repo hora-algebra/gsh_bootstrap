@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ThresholdInTime
+module
+
+public import GSH.Mixed.Geom.ThresholdInTime
+
+@[expose] public section
 
 /-! Producing a timely visit from either a known later visit or
 a guaranteed cost horizon, including an arbitrary prehistory. -/

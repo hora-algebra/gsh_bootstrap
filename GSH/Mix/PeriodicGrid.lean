@@ -1,5 +1,9 @@
-import GSH.Mix.Grid
-import GSH.Mix.Residues
+module
+
+public import GSH.Mix.Grid
+public import GSH.Mix.Residues
+
+@[expose] public section
 
 /-!
 Explicit deterministic reset-free grids. A period comprises h−1
@@ -139,7 +143,7 @@ theorem periodic_ok (p : 0<P) (t : 1<h) (space : B≤span h P) (l : Int) :
         if x<last h P z then plain P z x else Tile.mk (last h P z) 1 := rfl
     rw [a] at inside ⊢
     by_cases firstPart : x<last h P z
-    · rw [if_pos firstPart] at inside ⊢
+    · rw [ite_eq_left firstPart] at inside ⊢
       have b := (plain_ok p z B).same _ _ inside
       have end₀ := first_below p (last_mod _ _ _) firstPart
       have start := first_above (l:=z) p rfl band.1
@@ -147,7 +151,7 @@ theorem periodic_ok (p : 0<P) (t : 1<h) (space : B≤span h P) (l : Int) :
       have same : first (span h P) l y=z := first_eq pos
         (first_mod _ _ _) (by omega) (by omega)
       simp [periodic,same,show y<last h P z by omega,b]
-    · rw [if_neg firstPart] at inside ⊢
+    · rw [ite_eq_right firstPart] at inside ⊢
       simp only [Tile.contains,Tile.finish] at inside
       have same : first (span h P) l y=z := first_eq pos
         (first_mod _ _ _) (by omega) (by omega)
@@ -174,8 +178,8 @@ theorem periodic_move (h P l x j : Int) :
      Tile.move (if x<last h P z then plain P z x else ⟨last h P z,1⟩) (j*S)
   rw [same,late,reg]
   split
-  · rw [if_pos (by omega)]
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_left (by omega)]
+  · rw [ite_eq_right (by omega)]
     rfl
 
 theorem periodic_first_extended (p : 0<P) (t : 1<h)

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ShiftedDay
+module
+
+public import GSH.Mixed.Geom.ShiftedDay
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

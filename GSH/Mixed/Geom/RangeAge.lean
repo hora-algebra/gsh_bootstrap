@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeSlot
+module
+
+public import GSH.Mixed.Geom.RangeSlot
+
+@[expose] public section
 
 /-! After the last discharge in the usable range all later
 ordinary targets have to overshoot the cap. In the absence of

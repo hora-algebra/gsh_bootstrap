@@ -1,5 +1,9 @@
-import GSH.Mixed.Target
-import GSH.Fields
+module
+
+public import GSH.Mixed.Target
+public import GSH.Fields
+
+@[expose] public section
 
 /-!
 The fixed projected alphabet of §27.1, independent of the late
@@ -155,14 +159,16 @@ def mapPayload (f : D → D') (t : Tape α M D d) : Tape α M D' d :=
     letters (mapPayload f u) = letters u := by
   induction u with
   | nil => rfl
-  | cons a t ih => cases a <;> simp_all [mapPayload,letters,Symbol.mapPayload,Symbol.literal]
+  | cons a t ih =>
+    simp only [mapPayload, letters, List.map_cons] at ih ⊢
+    cases a <;> simp only [Symbol.mapPayload, List.filterMap_cons, Symbol.literal, ih]
 
 @[simp] theorem mapPayload_seals (f : D → D') (u : Tape α M D d) :
     seals (mapPayload f u) = seals u := by
   induction u with
   | nil => rfl
   | cons a t ih =>
-    cases a <;> simp_all [mapPayload,seals,List.countP_cons,Symbol.mapPayload,Symbol.isSeal]
+    cases a <;> simp_all [mapPayload,seals,List.countP_cons,Symbol.mapPayload,Symbol.isSeal] <;> rfl
 
 @[simp] theorem mapPayload_prod (T : Action α M V) (f : D → D') (u : Tape α M D d) :
     prod T (mapPayload f u) = prod T u := by

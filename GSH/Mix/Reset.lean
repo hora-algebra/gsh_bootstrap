@@ -1,4 +1,8 @@
-import GSH.Mix.PeriodicGrid
+module
+
+public import GSH.Mix.PeriodicGrid
+
+@[expose] public section
 
 /-!
 The deterministic fill and one delayed signal, §§5.2 and 11.5. If

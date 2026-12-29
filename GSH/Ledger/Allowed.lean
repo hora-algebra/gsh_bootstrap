@@ -1,4 +1,8 @@
-import GSH.Ledger.Decode
+module
+
+public import GSH.Ledger.Decode
+
+@[expose] public section
 
 /-!
 The right calculates the information needed at agreement

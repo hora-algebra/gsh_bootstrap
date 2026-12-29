@@ -1,4 +1,8 @@
-import GSH.Mixed.HHElapsed
+module
+
+public import GSH.Mixed.HHElapsed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -58,10 +62,10 @@ theorem uncut_age (ok : Almanac.permitted L (S.script t)) (size : m<p.L.d) :
         F.newer (S.script t) (S.position t j) m
       else S.table (m-elapsed (F.changed (S.script t)) S.first (S.position t j)) := by
   unfold uncut Pay.Tape.advance span capElapsed
-  rw [if_pos ok]
+  rw [ite_eq_left ok]
   split
-  · rw [if_pos (by omega)]
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_left (by omega)]
+  · rw [ite_eq_right (by omega)]
     congr 1
     omega
 
@@ -76,11 +80,11 @@ theorem uncut_advance (ok : Almanac.permitted L (S.script t))
   have low : S.first≤S.position t i := (bounds _ _ _).1
   rw [uncut_age ok size,elapsed_at seat low (Nat.le_of_lt lt)]
   by_cases u : m<elapsed (F.changed (S.script t)) (S.position t i) (S.position t j)
-  · rw [if_pos u,if_pos (by omega)]
-  rw [if_neg u,uncut_age ok (by omega),Almanac.redirect ok seat lt (Nat.le_of_not_gt u) size]
+  · rw [ite_eq_left u,ite_eq_left (by omega)]
+  rw [ite_eq_right u,uncut_age ok (by omega),Almanac.redirect ok seat lt (Nat.le_of_not_gt u) size]
   split
-  · rw [if_pos (by omega)]
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_left (by omega)]
+  · rw [ite_eq_right (by omega)]
     congr 1
     omega
 

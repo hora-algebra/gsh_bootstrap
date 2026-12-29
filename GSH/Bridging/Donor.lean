@@ -1,5 +1,9 @@
-import GSH.Inscription.Calm
-import GSH.Bridging.Select
+module
+
+public import GSH.Inscription.Calm
+public import GSH.Bridging.Select
+
+@[expose] public section
 
 /-! The positive and the static receipt read on the actual extension
 of the right factor. The supplied field of the lower tag is conditional

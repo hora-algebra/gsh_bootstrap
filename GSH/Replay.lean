@@ -1,4 +1,8 @@
-import GSH.Divergence
+module
+
+public import GSH.Divergence
+
+@[expose] public section
 
 /-!
 Chapter 4.6. The right side may check a list, not a single guessed

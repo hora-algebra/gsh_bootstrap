@@ -1,4 +1,8 @@
-import GSH.Intervals.Key
+module
+
+public import GSH.Intervals.Key
+
+@[expose] public section
 
 /-! Single-valued output at the estimated endpoints. -/
 set_option autoImplicit false

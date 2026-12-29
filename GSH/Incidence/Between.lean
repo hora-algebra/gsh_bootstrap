@@ -1,4 +1,8 @@
-import GSH.Incidence.Index
+module
+
+public import GSH.Incidence.Index
+
+@[expose] public section
 
 /-!
 Reading an actual interval in the presence of arbitrary

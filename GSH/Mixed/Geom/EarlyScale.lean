@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.Tiles
-import GSH.Mix.Causal
-import GSH.Fixture.Clock
-import GSH.Startup.Sweep
+module
+
+public import GSH.Mixed.Geom.Tiles
+public import GSH.Mix.Causal
+public import GSH.Fixture.Clock
+public import GSH.Startup.Sweep
+
+@[expose] public section
 
 /-! A single early scale, independent of every late alphabet and
 of the amount of room selected after the low clock. -/

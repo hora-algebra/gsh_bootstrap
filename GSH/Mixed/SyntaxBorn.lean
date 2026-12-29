@@ -1,4 +1,9 @@
-import GSH.Mixed.Edition
+module
+
+public import GSH.Mixed.Edition
+
+@[expose] public section
+
 /-!
 Preservation of the continuation syntax at every actual receipt.
 The representative vocabulary can be chosen before any bound on

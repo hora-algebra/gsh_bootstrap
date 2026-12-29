@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Smooth
-import GSH.Mixed.Geom.TapeLater
+module
+
+public import GSH.Mixed.Geom.Smooth
+public import GSH.Mixed.Geom.TapeLater
+
+@[expose] public section
 
 /-! Literal agreement and absence of stamps suffice even
 at the shared gap, where both sides inherit the same old

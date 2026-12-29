@@ -1,4 +1,8 @@
-import GSH.Terminal.Result
+module
+
+public import GSH.Terminal.Result
+
+@[expose] public section
 
 /-!
 Actual shifted left at a terminal. The hypothetical inner

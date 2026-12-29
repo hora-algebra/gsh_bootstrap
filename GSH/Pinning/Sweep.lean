@@ -1,5 +1,9 @@
-import GSH.Pinning.Active
-import GSH.Mix.Bands
+module
+
+public import GSH.Pinning.Active
+public import GSH.Mix.Bands
+
+@[expose] public section
 
 /-!
 The eight separated zones are literal sets of offers, rather

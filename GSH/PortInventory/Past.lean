@@ -1,5 +1,9 @@
-import GSH.PortSignal.Pack
-import GSH.Relocation.Inventory
+module
+
+public import GSH.PortSignal.Pack
+public import GSH.Relocation.Inventory
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

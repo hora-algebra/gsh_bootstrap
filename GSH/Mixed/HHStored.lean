@@ -1,4 +1,9 @@
-import GSH.Mixed.HHOrder
+module
+
+public import GSH.Mixed.HHOrder
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -64,7 +69,7 @@ theorem pack (b : Frontier E w q) :
   rcases claim.issued with ⟨old,eq,rfl,rfl,o⟩|⟨role,rfl,ok,use⟩
   · right
     have u₀ := claim.origin
-    rw [Notice.sender,if_pos old,←eq] at u₀
+    rw [Notice.sender,ite_eq_left old,←eq] at u₀
     exact ⟨⟨old,u₀,Fin.ext (by omega),by rw [eq];exact claim.seen⟩,eq,rfl,o⟩
   have fresh := Dossier.kind_fresh (E.announce w i)
   have lo : i<q := by
@@ -74,7 +79,7 @@ theorem pack (b : Frontier E w q) :
     exact (fresh (role.trans x)).elim
   have u₀ := claim.origin
   have no : e₀.role≠.old := fun v => fresh (role.trans v)
-  rw [Notice.sender,if_neg no] at u₀
+  rw [Notice.sender,ite_eq_right no] at u₀
   refine .inl ⟨⟨lo,role,u₀,ok,?_,claim.finish,claim.seen⟩,use⟩
   intro slot
   have good := claim.passed (role.symm.trans ((Dossier.slot_kind _).mpr slot))

@@ -1,4 +1,8 @@
-import GSH.PortCall.Completion
+module
+
+public import GSH.PortCall.Completion
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

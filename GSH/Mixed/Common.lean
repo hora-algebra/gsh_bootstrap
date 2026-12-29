@@ -1,4 +1,9 @@
-import GSH.Mixed.Compact
+module
+
+public import GSH.Mixed.Compact
+
+@[expose] public section
+
 /-!
 Causal questions in a two-sided calculation. The answer fields
 and the compiled origin labels need not agree on competing

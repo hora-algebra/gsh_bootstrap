@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.QuietInterval
+module
+
+public import GSH.Mixed.Geom.QuietInterval
+
+@[expose] public section
 
 /-! The full product and all literal letters of each completed
 transaction are the same. No cancellation is involved. -/

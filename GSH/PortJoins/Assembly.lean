@@ -1,5 +1,9 @@
-import GSH.PortJoins.Right
-import GSH.PortJoins.Left
+module
+
+public import GSH.PortJoins.Right
+public import GSH.PortJoins.Left
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

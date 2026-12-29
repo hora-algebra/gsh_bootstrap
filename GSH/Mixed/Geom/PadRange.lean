@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Saturate
+module
+
+public import GSH.Mixed.Geom.Saturate
+
+@[expose] public section
 
 /-!
 Every literal pad in an arbitrary word, even with its own choice

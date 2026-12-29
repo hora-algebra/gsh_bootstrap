@@ -1,5 +1,10 @@
-import GSH.Mixed.Walk
-import GSH.Mixed.Geom.Relabel
+module
+
+public import GSH.Mixed.Walk
+public import GSH.Mixed.Geom.Relabel
+
+@[expose] public section
+
 /-!
 Which questions about a real frame suffice to execute the
 entire certified port transition? The only low count readings
@@ -58,12 +63,24 @@ theorem large (p : Plan) (ready : p.Good K) (ok : Y.cut < p.n%g.period) :
   have h : p.e K + (p.n%g.period-6*g.d) ≤ p.w := by
     unfold Plan.e
     rcases p.del_cases K with a|⟨_,_,a⟩ <;> omega
-  simp only [Plan.copies,Plan.stamp,Plan.extra,Plan.m,decide_eq_false_iff_not]
-  refine ⟨by omega,by omega,by omega,?_⟩
-  unfold Plan.chosen Plan.m
-  split
-  · rfl
-  split <;> omega
+  have width : K.τ₀ ≤ p.n%g.period-6*g.d := by
+    apply Nat.le_sub_of_add_le
+    exact Nat.le_trans (by omega : K.τ₀+6*g.d ≤ Y.cut) (Nat.le_of_lt ok)
+  have cutoff := Nat.sub_le_sub_right (Nat.le_of_lt ok) (6*g.d)
+  have enough : K.τ₀ ≤ p.m K := by
+    unfold Plan.m
+    omega
+  have tooLarge : 20*g.d < (p.n%g.period)*p.q := by omega
+  refine ⟨?_,?_,?_,?_⟩
+  · unfold Plan.copies
+    omega
+  · unfold Plan.stamp
+    exact decide_eq_false_iff_not.mpr (fun small => (Nat.not_lt_of_ge enough) small.2)
+  · unfold Plan.extra
+    exact decide_eq_false_iff_not.mpr (fun small => (Nat.not_le_of_gt tooLarge) small.2.2.1)
+  · have chosen : p.e K+K.τ₀ ≤ p.w := by omega
+    by_cases zero : p.del K=0 <;>
+      simp [Plan.chosen,zero,enough,Nat.max_eq_left chosen]
 
 theorem unshortened (p : Plan) (ready : p.Good K) (ok : 200≤R.top p.n)
     (fixed : p.del K=0) :

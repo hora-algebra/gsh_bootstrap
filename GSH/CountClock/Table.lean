@@ -1,4 +1,8 @@
-import GSH.CountClock.Physical
+module
+
+public import GSH.CountClock.Physical
+
+@[expose] public section
 
 /-! Reading the count table, with the top suppression and trim. -/
 set_option autoImplicit false
@@ -26,7 +30,7 @@ theorem read (n : Int) :
   simp only [Table.read,table,M.decays]
 
 theorem active (n : Int) (t : Kept M.s n a b) : M.table.read n=M.decision n := by
-  rw [M.read,if_pos ⟨t.lo,t.hi⟩]
+  rw [M.read,ite_eq_left ⟨t.lo,t.hi⟩]
 
 theorem passive (n : Int) (t : M.decision n=.blank) : M.table.read n=.blank := by
   rw [M.read,t]
@@ -87,8 +91,8 @@ theorem answer : M.table.read n=M.answer w := by
   rw [M.read,r.decision eq,Machine.answer,←r.stage eq]
   simp only [Table.openAt,classifyTop,classify,capped,decide_eq_true_eq]
   by_cases a : M.s.stage n≤M.s.Z-11 ∧ 90≤M.s.stage n
-  · rw [if_pos (And.symm a),if_pos ⟨a.1,by omega⟩];rfl
-  · rw [if_neg (by omega),if_neg (by omega)]
+  · rw [ite_eq_left (And.symm a),ite_eq_left ⟨a.1,by omega⟩];rfl
+  · rw [ite_eq_right (by omega),ite_eq_right (by omega)]
 
 theorem kind : M.table.kind n=M.output w := by
   rw [Table.kind,r.answer eq,output,←r.stage eq]

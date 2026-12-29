@@ -1,5 +1,9 @@
-import GSH.PortIssue.Pending
-import GSH.Mixed.Prospective
+module
+
+public import GSH.PortIssue.Pending
+public import GSH.Mixed.Prospective
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -34,7 +38,7 @@ theorem finish :
   h.at_stage.port h.opening.end_known h.arm_order
 
 theorem kind : (S.sample J E t).kind (i+1)=.slot := by
-  rw [Booklet.kind,if_neg (Nat.succ_ne_zero _),h.notice,if_pos (by exact True.intro)]
+  rw [Booklet.kind,ite_eq_right (Nat.succ_ne_zero _),h.notice,ite_eq_left (by exact True.intro)]
 
 theorem present : ((S.sample J E t).notice (i+1)).present := by rw [h.notice];trivial
 

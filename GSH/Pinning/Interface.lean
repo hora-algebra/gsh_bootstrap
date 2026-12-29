@@ -1,4 +1,8 @@
-import GSH.Physical.Frame
+module
+
+public import GSH.Physical.Frame
+
+@[expose] public section
 
 /-!
 Additional information available to the right on the extra

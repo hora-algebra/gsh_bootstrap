@@ -1,4 +1,9 @@
-import GSH.Mixed.PostData
+module
+
+public import GSH.Mixed.PostData
+
+@[expose] public section
+
 /-!
 A cache entry comes from the unique right incidence attached
 to this site. A prior dismissal, a mate or the absence of

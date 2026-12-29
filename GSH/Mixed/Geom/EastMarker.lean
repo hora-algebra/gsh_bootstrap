@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastTransfer
+module
+
+public import GSH.Mixed.Geom.EastTransfer
+
+@[expose] public section
 
 /-! Exact literal marker transport from the contact itself.
 There may be a stamp at the first right letter. It is irrelevant

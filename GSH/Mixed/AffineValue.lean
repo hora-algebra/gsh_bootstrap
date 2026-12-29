@@ -1,4 +1,9 @@
-import GSH.Mixed.Earnings
+module
+
+public import GSH.Mixed.Earnings
+
+@[expose] public section
+
 /-!
 An installed state at a clear prefix may be assigned any observer,
 including values outside the image of the prefix product. Previous
@@ -53,10 +58,10 @@ theorem value_shift (J : Dispatching F) (E : Ledger F) (laws : Laws T)
     obtain ⟨i,due⟩ := invoice_ok hi
     rw [due.value,due.value]
     by_cases endAt : d.plan.mode=Pay.Mode.terminalV
-    · rw [if_pos endAt,if_pos endAt,(due.1.end_eq endAt).1,List.take_length,
+    · rw [ite_eq_left endAt,ite_eq_left endAt,(due.1.end_eq endAt).1,List.take_length,
         levy,levy,T.distrib,T.assoc]
 
-    rw [if_neg endAt,if_neg endAt,levy,levy,T.distrib,T.assoc,
+    rw [ite_eq_right endAt,ite_eq_right endAt,levy,levy,T.distrib,T.assoc,
       value_shift J E laws _ (t.drop j) _,T.action,←Tape.prod_append laws,List.take_append_drop]
 termination_by t.length
 decreasing_by

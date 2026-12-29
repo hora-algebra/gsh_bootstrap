@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Ordinary
+module
+
+public import GSH.Mixed.Geom.Ordinary
+
+@[expose] public section
 
 /-! The pending alignment is truncated at the first completed
 output of the suffix, even an output at the same letter gap. -/

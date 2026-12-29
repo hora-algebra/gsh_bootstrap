@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Offsets
-import GSH.Mixed.Geom.Seam
+module
+
+public import GSH.Mixed.Geom.Offsets
+public import GSH.Mixed.Geom.Seam
+
+@[expose] public section
 
 /-! A structural terminal interval inside a protected physical
 right strip has a single actual support also at large periods. -/

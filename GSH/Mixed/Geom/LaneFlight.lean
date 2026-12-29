@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaneTrace
+module
+
+public import GSH.Mixed.Geom.LaneTrace
+
+@[expose] public section
 
 /-! Construction of the ordinary, short extra, and deep
 flights. All geometric constraints apart from the signed

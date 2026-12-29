@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ThresholdHit
+module
+
+public import GSH.Mixed.Geom.ThresholdHit
+
+@[expose] public section
 
 /-! Uniform charge for the first counting visit. From the
 unshortened end of the already paid part of a journal to this

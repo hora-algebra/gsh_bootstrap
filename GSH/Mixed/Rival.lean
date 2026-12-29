@@ -1,4 +1,9 @@
-import GSH.Mixed.Attend
+module
+
+public import GSH.Mixed.Attend
+
+@[expose] public section
+
 /-!
 Prefix comparisons of one possible arrival. Unused launch names
 can differ on continuations. For the active names it suffices to

@@ -1,4 +1,8 @@
-import GSH.Scaled.Wiring
+module
+
+public import GSH.Scaled.Wiring
+
+@[expose] public section
 
 /-!
 Uniform construction of physical offers. Only a late ordinary
@@ -40,7 +44,7 @@ theorem band (l : W.P.left x) (u : W.Positioned x)
     · change 0≤(G.B.R.a.lev (j.h.val+1)).G
       omega
     · unfold High.Frame.band
-      simp only [h,Bool.false_eq_true,if_false,Int.sub_zero]
+      simp only [h,Bool.false_eq_true,ite_false,Int.sub_zero]
       exact d
     · change _<(G.B.R.a.lev (j.h.val+1)).W
       omega
@@ -57,7 +61,7 @@ theorem band (l : W.P.left x) (u : W.Positioned x)
       unfold Ordinary.Scale.init at *
       omega
     · unfold High.Frame.band
-      simp only [h,if_true]
+      simp only [h,ite_true]
       exact G.B.R.in_P _ _ z (guarded l) (alpha l)
 
 theorem available (l : W.P.Lhs x) (a : W.answer.valid x.t) (u : W.Positioned x) :

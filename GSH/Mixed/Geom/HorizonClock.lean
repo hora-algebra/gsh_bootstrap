@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.HorizonOffset
-import GSH.Mixed.RoadAim
+module
+
+public import GSH.Mixed.Geom.HorizonOffset
+public import GSH.Mixed.RoadAim
+
+@[expose] public section
 
 /-! An alignment of sites relative to two live boundaries.
 The charged duration and every name ordinal at positive offset

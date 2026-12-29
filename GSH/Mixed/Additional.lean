@@ -1,4 +1,9 @@
-import GSH.Mixed.Supplied
+module
+
+public import GSH.Mixed.Supplied
+
+@[expose] public section
+
 /-!
 Raw low rows are retained even if their owners do not survive.
 This covers a provisional U whose potential mate comes after a

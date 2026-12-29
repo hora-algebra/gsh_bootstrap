@@ -1,5 +1,9 @@
-import GSH.Mainstay.Copies
-import GSH.Mixed.Lookup
+module
+
+public import GSH.Mainstay.Copies
+public import GSH.Mixed.Lookup
+
+@[expose] public section
 
 /-!
 The lookup table for the eventual observer may use any
@@ -29,7 +33,7 @@ theorem tiny (small : Y.cut<d) : Y.tiny p₁.n=Y.tiny p₂.n := by
       intro a
       have w := (h.narrow _ (Nat.lt_of_le_of_lt a small)).mpr rfl
       exact e (w.symm ▸ a)
-    rw [if_neg e,if_neg f]
+    rw [ite_eq_right e,ite_eq_right f]
 
 theorem code (div : Y.m∣d) (eq : p₁.n%d=p₂.n%d) : Y.code p₁=Y.code p₂ := by
   have lo : Y.cut<d := Nat.lt_of_lt_of_le Y.short

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DaySite
+module
+
+public import GSH.Mixed.Geom.DaySite
+
+@[expose] public section
 
 /-! Displaced steps after an arbitrary later high visit. -/
 set_option autoImplicit false

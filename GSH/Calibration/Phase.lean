@@ -1,5 +1,9 @@
-import GSH.Calibration.Late
-import GSH.Calibration.Coding
+module
+
+public import GSH.Calibration.Late
+public import GSH.Calibration.Coding
+
+@[expose] public section
 
 /-!
 Apply the two enlargements in order, first a slot for the

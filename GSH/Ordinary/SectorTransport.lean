@@ -1,6 +1,10 @@
-import GSH.Ordinary.SectorBlocks
-import GSH.High.Sectors
-import GSH.High.Bounds
+module
+
+public import GSH.Ordinary.SectorBlocks
+public import GSH.High.Sectors
+public import GSH.High.Bounds
+
+@[expose] public section
 
 /-!
 The simultaneous four sectors in §§2.8 and 4.5. All choices are literal,

@@ -1,4 +1,9 @@
-import GSH.Mixed.Tally
+module
+
+public import GSH.Mixed.Tally
+
+@[expose] public section
+
 /-!
 Reachable episode starts and a common uncommitted prefix.
 The observation at the first possible payment is enough to
@@ -22,14 +27,15 @@ def Quiet (q : Entry p.L K U) (t : Geom.Tape α M D d) (x : Nat) :=
 def Terminal (q : Entry p.L K U) (t : Geom.Tape α M D d) (i : Nat) :=
   ((G.poll q.1 t).request i).order.command.mode=Mode.terminalV
 
-inductive Born (L : Nat) :
+inductive Born (G : Agenda T p D K U J d) (L : Nat) :
     Geom.Tape α M D d → Geom.Tape α M D d → Entry p.L K U → Prop where
-  | start {t} : Segment L t → Born L [] t G.seat
-  | application {w x t q i v} : Born L w (x++t) q →
+  | start {t : Geom.Tape α M D d} : Segment L t → Born G L [] t G.seat
+  | application {w x t : Geom.Tape α M D d} {q : Entry p.L K U} {i : Nat}
+      {v : GSH.Pay.Answer K U} : Born G L w (x++t) q →
       G.Quiet q (x++t) x.length →
       G.focus q (x++t) x.length=some (i,v) →
       ¬G.Terminal q (x++t) i →
-      Born L (w++x) t (restart p.L v)
+      Born G L (w++x) t (restart p.L v)
 
 structure Common (L : Nat) (w x y z : Geom.Tape α M D d)
     (q : Entry p.L K U) : Prop where
@@ -101,7 +107,7 @@ theorem Common.ordinary (h : G.Common L w x y z q)
   intro terminal
   obtain ⟨_,_,last⟩ := G.placed q.1 (x++y) i m.1
   have u : ((G.poll q.1 (x++y)).request i).pos=(x++y).length ∧ Geom.Tape.Through (x++y) := by
-    rw [if_pos (show ((G.poll q.1 (x++y)).page G.times G.table).ends i from terminal)] at last
+    rw [ite_eq_left (show ((G.poll q.1 (x++y)).page G.times G.table).ends i from terminal)] at last
     exact last
   have a := m.2
   rw [a,List.length_append] at u

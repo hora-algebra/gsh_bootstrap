@@ -1,4 +1,8 @@
-import GSH.GuardScale.Opened
+module
+
+public import GSH.GuardScale.Opened
+
+@[expose] public section
 
 /-!
 An inner address indexes the actual module tag. Its fine
@@ -34,26 +38,26 @@ theorem passiveL (v : B.F.L q x)
 
 theorem address (u : B.typeOf t=.inner) :
     (H.key B t).index=some (.inl (B.front t ((B.is_inner t).mpr u))) := by
-  rw [key,dif_pos ((B.is_inner t).mpr u)]
+  rw [key,dite_eq_left ((B.is_inner t).mpr u)]
   rfl
 
 theorem external (u : B.typeOf t=.outer) :
     (H.key B t).index=some (.inr (H.cmd B t).index) := by
   have n : t.1≠Scaled.inner n := fun h => by cases (u.symm.trans ((B.is_inner t).mp h))
-  rw [key,dif_neg n,u]
+  rw [key,dite_eq_right n,u]
   rfl
 
 theorem joined (u : B.typeOf t=.positive) :
     (H.key B t).index=none ∧ (H.key B t).knob=none ∧
       (H.key B t).lamp=(H.cmd B t).lamp := by
   have n : t.1≠Scaled.inner n := fun h => by cases (u.symm.trans ((B.is_inner t).mp h))
-  rw [key,dif_neg n,u]
+  rw [key,dite_eq_right n,u]
   exact ⟨rfl,rfl,rfl⟩
 
 theorem ordinary {f} (u : B.typeOf t=.ordinary f) :
     (H.key B t).index=none ∧ (H.key B t).lamp=none := by
   have n : t.1≠Scaled.inner n := fun h => by cases (u.symm.trans ((B.is_inner t).mp h))
-  rw [key,dif_neg n,u]
+  rw [key,dite_eq_right n,u]
   exact ⟨rfl,rfl⟩
 
 theorem front_injective {t' : B.T} (h : t.1=Scaled.inner n)

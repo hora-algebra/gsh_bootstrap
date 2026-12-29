@@ -1,4 +1,8 @@
-import GSH.Wake.Birth
+module
+
+public import GSH.Wake.Birth
+
+@[expose] public section
 
 /-!
 When the sender's display is genuine, the physical receipt

@@ -1,4 +1,8 @@
-import GSH.Startup.Proximity
+module
+
+public import GSH.Startup.Proximity
+
+@[expose] public section
 
 /-! Long observations uniquely come from a stored interval.
 The bound uses the literal right strip for an unshifted origin,

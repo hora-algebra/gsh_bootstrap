@@ -1,4 +1,8 @@
-import GSH.Settling.Names
+module
+
+public import GSH.Settling.Names
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

@@ -1,5 +1,9 @@
-import GSH.Ordinary.Blocks
-import GSH.Stages.Interface
+module
+
+public import GSH.Ordinary.Blocks
+public import GSH.Stages.Interface
+
+@[expose] public section
 
 /-!
 Packing across a sequence of nonoverlapping blocks, with arbitrary

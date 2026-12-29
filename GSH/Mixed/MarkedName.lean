@@ -1,4 +1,9 @@
-import GSH.Mixed.Progression
+module
+
+public import GSH.Mixed.Progression
+
+@[expose] public section
+
 /-!
 Testing an actual orbit hit or a general hit by its default
 reference and true one-based ordinal in §21. No comparison

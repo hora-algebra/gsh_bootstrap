@@ -1,4 +1,8 @@
-import GSH.Terminal.Informed
+module
+
+public import GSH.Terminal.Informed
+
+@[expose] public section
 
 /-!
 On an actual angular inequality the combined frame provides

@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Cost
+module
+
+public import GSH.Mixed.Core.Cost
+
+@[expose] public section
 
 /-!
 Literal formula for the site chart in Chapter 13. The raw inputs

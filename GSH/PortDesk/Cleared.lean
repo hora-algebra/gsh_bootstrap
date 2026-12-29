@@ -1,4 +1,8 @@
-import GSH.PortDesk.Accept
+module
+
+public import GSH.PortDesk.Accept
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

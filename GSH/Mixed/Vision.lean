@@ -1,5 +1,10 @@
-import GSH.Mixed.LowRead
-import GSH.Mixed.Retro
+module
+
+public import GSH.Mixed.LowRead
+public import GSH.Mixed.Retro
+
+@[expose] public section
+
 /-!
 A nonempty output at a marked gap determines a unique frame.
 The descriptor and both residues are observable. Full integer

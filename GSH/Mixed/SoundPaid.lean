@@ -1,5 +1,10 @@
-import GSH.Mixed.SoundFuture
-import GSH.Mixed.SoundWindow
+module
+
+public import GSH.Mixed.SoundFuture
+public import GSH.Mixed.SoundWindow
+
+@[expose] public section
+
 /-! A nonterminal bid, plan and price survive all the way to a
 genuine visit. The local symbol numbers need not survive. -/
 set_option autoImplicit false

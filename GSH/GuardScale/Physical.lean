@@ -1,4 +1,8 @@
-import GSH.GuardScale.Slots
+module
+
+public import GSH.GuardScale.Slots
+
+@[expose] public section
 
 /-!
 The formula for an actual signed angular summand. The

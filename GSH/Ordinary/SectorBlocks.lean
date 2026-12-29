@@ -1,4 +1,8 @@
-import GSH.Ordinary.Blocks
+module
+
+public import GSH.Ordinary.Blocks
+
+@[expose] public section
 
 /-!
 One-bit simultaneous control of affine residues on a divisible chain.

@@ -1,4 +1,8 @@
-import GSH.Avoider.Observation
+module
+
+public import GSH.Avoider.Observation
+
+@[expose] public section
 
 /-!
 The receiving predicate. Its word is a factor in isolation. In

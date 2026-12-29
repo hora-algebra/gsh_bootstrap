@@ -1,4 +1,8 @@
-import GSH.PortPack.Span
+module
+
+public import GSH.PortPack.Span
+
+@[expose] public section
 
 /-! What a donor must know on the two sides. Weak auxiliary checks do
 not require a choice of visit, or a decision on a nearby high row. -/

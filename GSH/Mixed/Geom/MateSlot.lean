@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Adjacent
+module
+
+public import GSH.Mixed.Geom.Adjacent
+
+@[expose] public section
 
 /-! Timing of two adjacent slots and the intervening high sites.
 This statement works on formal tapes as well as actual ones,

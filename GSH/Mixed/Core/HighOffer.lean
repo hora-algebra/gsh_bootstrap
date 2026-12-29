@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.PacketHistory
-import GSH.Mixed.Core.RankHistory
+module
+
+public import GSH.Mixed.Core.PacketHistory
+public import GSH.Mixed.Core.RankHistory
+
+@[expose] public section
 
 /-!
 The two kinds of high receipt of §24.3, including a common target

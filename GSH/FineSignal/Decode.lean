@@ -1,4 +1,8 @@
-import GSH.FineSignal.Bounds
+module
+
+public import GSH.FineSignal.Bounds
+
+@[expose] public section
 
 /-!
 Canonical interpretation of the integer and recovery of all

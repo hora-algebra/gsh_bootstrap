@@ -1,4 +1,8 @@
-import GSH.Settling.Balance
+module
+
+public import GSH.Settling.Balance
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling
@@ -117,7 +121,7 @@ theorem notice :
         (E₁.voice.column (erase (σ.script t₀)) (σ.position t₀ k))).notice (k+1) := by
   rw [Archive.query h.left,E₁.high_at h.valid h.visit]
   have eq : E₁.untilAt σ.past t₀ k=k := by
-    rw [Ledger.untilAt,if_pos h.left,E₁.plain,local_point _ h.left]
+    rw [Ledger.untilAt,ite_eq_left h.left,E₁.plain,local_point _ h.left]
     change ¬(E₁.announce (σ.script t₀) (σ.position t₀ k)).isSlot
     rw [E₁.high_at h.valid h.visit];exact id
   rw [eq]

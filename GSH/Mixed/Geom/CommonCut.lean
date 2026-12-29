@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ViewFirst
-import GSH.Mixed.Geom.Inward
+module
+
+public import GSH.Mixed.Geom.ViewFirst
+public import GSH.Mixed.Geom.Inward
+
+@[expose] public section
 
 /-! The history preceding a donor cut can be fixed before
 considering arbitrary extensions. The site witnessing the common

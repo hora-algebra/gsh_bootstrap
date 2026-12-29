@@ -1,4 +1,8 @@
-import GSH.Beacon.Decode
+module
+
+public import GSH.Beacon.Decode
+
+@[expose] public section
 
 /-!
 Allow a bounded set of fixed lists and a bounded exceptional

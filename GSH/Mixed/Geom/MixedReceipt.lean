@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Routes
+module
+
+public import GSH.Mixed.Geom.Routes
+
+@[expose] public section
 
 /-! A high right receiving from a low sender observes the
 literal suffix with at most an initial mark. -/

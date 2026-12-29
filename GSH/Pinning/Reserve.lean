@@ -1,4 +1,8 @@
-import GSH.Pinning.Prepare
+module
+
+public import GSH.Pinning.Prepare
+
+@[expose] public section
 
 /-!
 A requested primary, tail bit and optional certificate select a

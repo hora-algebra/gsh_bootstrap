@@ -1,4 +1,9 @@
-import GSH.Mixed.Designated
+module
+
+public import GSH.Mixed.Designated
+
+@[expose] public section
+
 /-!
 The installation check uses the supplied designation and
 all immediate tests. The state returned at payment is a

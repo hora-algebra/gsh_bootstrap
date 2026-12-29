@@ -1,4 +1,8 @@
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 An elementary selection argument for a one-reference-per-name graph.

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Flight
+module
+
+public import GSH.Mixed.Geom.Flight
+
+@[expose] public section
 
 /-! All high-origin hypotheses from actual, bounded raw
 placement data. The margin assumptions are independent of

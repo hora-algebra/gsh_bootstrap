@@ -1,4 +1,9 @@
-import GSH.Mixed.Challenge
+module
+
+public import GSH.Mixed.Challenge
+
+@[expose] public section
+
 /-!
 Disclosure of the chronological table. Two continuations may
 differ on every field of an unsettled high visit and on all

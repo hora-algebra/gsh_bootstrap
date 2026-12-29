@@ -1,4 +1,9 @@
-import GSH.Mixed.Compiled
+module
+
+public import GSH.Mixed.Compiled
+
+@[expose] public section
+
 /-!
 The directed rank used by a fresh proposal. Its first visible
 site and the actual first counting visit need not coincide.
@@ -51,7 +56,7 @@ theorem lineRank_eq {u : Rank p} :
     simp
   rintro ⟨h,l⟩
   have k := Nat.succ_le_of_lt u.isLt
-  rw [if_pos ⟨h,by omega⟩]
+  rw [ite_eq_left ⟨h,by omega⟩]
   exact congrArg some (Fin.ext (by simp only [PacketSpec.key,code,l,Nat.add_sub_cancel,
     Nat.mod_eq_of_lt u.isLt]))
 
@@ -79,7 +84,7 @@ theorem rank_valid {v : Rank p} :
     requestedRank p δ Y set f t i j=some v ↔
       set t i ∧ (Y t).Visible δ (f t i) j ∧ (Y t).slot δ (f t i) j=v.val+1 := by
   by_cases h : set t i
-  · simp only [requestedRank,h,if_true,lineRank_eq,true_and]
+  · simp only [requestedRank,h,ite_true,lineRank_eq,true_and]
   simp [requestedRank,h]
 
 theorem Timing.requested (H : Timing good Y) (p : Param) (δ : Nat)

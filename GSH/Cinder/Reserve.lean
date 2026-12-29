@@ -1,4 +1,8 @@
-import GSH.Cinder.Script
+module
+
+public import GSH.Cinder.Script
+
+@[expose] public section
 
 /-!
 Selection of a late slot for either kind of post, together

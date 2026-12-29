@@ -1,4 +1,8 @@
-import GSH.Orbit.Interior
+module
+
+public import GSH.Orbit.Interior
+
+@[expose] public section
 
 /-!
 Extra positions. The physical class can be chosen before the

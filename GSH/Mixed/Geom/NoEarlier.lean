@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Contacts
+module
+
+public import GSH.Mixed.Geom.Contacts
+
+@[expose] public section
 
 /-! At a high-left/low-right contact, every earlier active
 support ends strictly before the projected gap, even with a

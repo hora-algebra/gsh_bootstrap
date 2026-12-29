@@ -1,4 +1,8 @@
-import GSH.PortRoot.Choices
+module
+
+public import GSH.PortRoot.Choices
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MemorySpan
+module
+
+public import GSH.Mixed.Geom.MemorySpan
+
+@[expose] public section
 
 /-! The original winner and its reference continuation agree
 through an arbitrary protected cost or guarded literal distance.

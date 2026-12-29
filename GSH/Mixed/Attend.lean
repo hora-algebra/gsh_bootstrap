@@ -1,4 +1,9 @@
-import GSH.Mixed.DeskReads
+module
+
+public import GSH.Mixed.DeskReads
+
+@[expose] public section
+
 /-!
 Simultaneous local readout on a common prefix. A successful
 local award at the first active time is the global payment.

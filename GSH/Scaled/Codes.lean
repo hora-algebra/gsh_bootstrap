@@ -1,4 +1,8 @@
-import GSH.Scaled.Root
+module
+
+public import GSH.Scaled.Root
+
+@[expose] public section
 
 /-!
 A late block uses exactly the same physical weight as in the unit
@@ -84,7 +88,7 @@ theorem codes (i j h : Nat) {x : Int} (d : Signed (R.width i) x) :
     by_cases eq : j+1=i
     · subst i
       exact e
-    rw [if_neg eq] at e ⊢
+    rw [ite_eq_right eq] at e ⊢
     exact e
 
 end GSH.Scaled.Root

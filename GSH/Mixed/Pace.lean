@@ -1,4 +1,9 @@
-import GSH.Mixed.CommonSite
+module
+
+public import GSH.Mixed.CommonSite
+
+@[expose] public section
+
 /-!
 After the last tagged edge, count full default steps between
 arbitrary cuts. A mate whose finish lies after a queried visit

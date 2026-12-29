@@ -1,4 +1,8 @@
-import GSH.Correspond.Central
+module
+
+public import GSH.Correspond.Central
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,8 @@
-import GSH.Scaled.Caps
+module
+
+public import GSH.Scaled.Caps
+
+@[expose] public section
 
 /-!
 Attachment of the actual unilateral witnesses. On a right, ask

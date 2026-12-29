@@ -1,5 +1,10 @@
-import GSH.Mixed.RealChoice
-import GSH.Mix.Tally
+module
+
+public import GSH.Mixed.RealChoice
+public import GSH.Mix.Tally
+
+@[expose] public section
+
 /-!
 Copying an old replacement history. A nontrivial role distinction
 is retained at small age. All three moduli are transferred to the

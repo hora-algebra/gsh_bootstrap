@@ -1,5 +1,9 @@
-import GSH.PortDraw.Claim
-import GSH.EqualEnd.Soft
+module
+
+public import GSH.PortDraw.Claim
+public import GSH.EqualEnd.Soft
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

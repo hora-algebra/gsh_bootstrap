@@ -1,4 +1,8 @@
-import GSH.PortStop.Paid
+module
+
+public import GSH.PortStop.Paid
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -39,7 +43,7 @@ theorem PortIssue.hard_v (e : PortIssue J E S t a a i) (hard : a.kind.hard)
     (wide : Almanac.Sufficient W F) (west : A₀.left U (cut-δ)) :
     S.value J E t v₀=a.saved.right.now := by
   rw [e.hard_paid hard laws claim enough typed
-    (pre.singleV typed e.valid e.opening ex wide west),PortRef.gain,if_pos ex.angle.2]
+    (pre.singleV typed e.valid e.opening ex wide west),PortRef.gain,ite_eq_left ex.angle.2]
 
 theorem PortIssue.from_either (e : PortIssue J E S t a c i)
     (hard : c.kind.hard)

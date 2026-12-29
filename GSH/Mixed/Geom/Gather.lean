@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Concatenate
+module
+
+public import GSH.Mixed.Geom.Concatenate
+
+@[expose] public section
 
 /-!
 From an arbitrary list of literal pads to the grouped chronological

@@ -1,4 +1,8 @@
-import GSH.Terminal.Ticket
+module
+
+public import GSH.Terminal.Ticket
+
+@[expose] public section
 
 /-!
 The measured parameters used by the terminal rules.

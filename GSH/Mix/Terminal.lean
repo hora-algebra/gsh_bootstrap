@@ -1,4 +1,8 @@
-import GSH.Mix.Prefixes
+module
+
+public import GSH.Mix.Prefixes
+
+@[expose] public section
 
 /-!
 The finite list of prospective cuts in §14.3. The two ordinary or

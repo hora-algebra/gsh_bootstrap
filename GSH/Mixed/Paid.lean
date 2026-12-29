@@ -1,4 +1,9 @@
-import GSH.Mixed.Preimages
+module
+
+public import GSH.Mixed.Preimages
+
+@[expose] public section
+
 /-!
 The historical cut is the first cut with the requested number
 of letters. A tag lives on its last consumed letter, independently

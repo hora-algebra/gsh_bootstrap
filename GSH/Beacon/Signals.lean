@@ -1,4 +1,8 @@
-import GSH.Beacon.Ports
+module
+
+public import GSH.Beacon.Ports
+
+@[expose] public section
 
 /-! Unilateral parts of §19.6. At an actual contact the spare
 indices on opposite sides, and even those of different kinds

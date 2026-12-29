@@ -1,8 +1,12 @@
-import GSH.Founding.Finish
-import GSH.Mixed.HHComplete
-import GSH.Decision.Minimum
-import GSH.PositiveForm.Normal
-import GSH.Unary
+module
+
+public import GSH.Founding.Finish
+public import GSH.Mixed.HHComplete
+public import GSH.Decision.Minimum
+public import GSH.PositiveForm.Normal
+public import GSH.Unary
+
+@[expose] public section
 
 /-!
 # The generalized star height problem

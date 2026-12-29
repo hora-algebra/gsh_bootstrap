@@ -1,4 +1,8 @@
-import GSH.Vetting.Center
+module
+
+public import GSH.Vetting.Center
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

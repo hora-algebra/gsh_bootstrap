@@ -1,4 +1,8 @@
-import GSH.PortPack.Apply
+module
+
+public import GSH.PortPack.Apply
+
+@[expose] public section
 
 /-! One fixed low name works simultaneously for all completions
 appearing in its specified geometric direction. -/

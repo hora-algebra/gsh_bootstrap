@@ -1,5 +1,9 @@
-import GSH.Incidence.Between
-import GSH.Mixed.Preimage
+module
+
+public import GSH.Incidence.Between
+public import GSH.Mixed.Preimage
+
+@[expose] public section
 
 /-!
 Every ordinary regular test on the exact ordered interval
@@ -40,12 +44,12 @@ theorem split_read (t : Tape A M D d) :
       have u : headAt [a]=0 := by omega
       have v : headAt t=0 := by omega
       rw [lead_zero h,remnant_zero h,lead_zero v,remnant_zero v]
-      simp only [gapScan,h,u,v,eq_self,and_self,if_true]
+      simp only [gapScan,h,u,v,eq_self,and_self,ite_true]
       rfl
     · have e : ¬(headAt [a]=0 ∧ headAt t=0) := by
         rw [head_cons] at h;omega
       rw [lead_cons_pos (by omega),remnant_cons_pos (by omega)]
-      simp only [gapScan,e,if_false,h,read_cons]
+      simp only [gapScan,e,ite_false,h,read_cons]
 
 end Capsule
 
@@ -63,8 +67,8 @@ theorem sectionTest {X : Sort w} {f : Tape A M D d → X}
   rw [between_three,between_three]
   apply S
   by_cases q : headAt y=0
-  · rw [if_pos q,if_pos (e ▸ q)]
-  rw [if_neg q,if_neg (e ▸ q)]
+  · rw [ite_eq_left q,ite_eq_left (e ▸ q)]
+  rw [ite_eq_right q,ite_eq_right (e ▸ q)]
   rw [C.read_append,C.read_append,u,v]
 
 theorem product (T : Action A M V) (hm : Listed M) :

@@ -1,4 +1,8 @@
-import GSH.Terminal.Survey
+module
+
+public import GSH.Terminal.Survey
+
+@[expose] public section
 
 /-!
 One list suffices when the combined report has its correct
@@ -88,7 +92,7 @@ theorem stated (C : Equipment S D Q) (B : Type) (z : Int)
     {o : Survey A} (v : o.represent N j w) (yes : o.informed=true) :
     informed C N B z (some o)=indication C N B j z w := by
   have f : 0<o.q ∧ o.q≤π.d ∧ o.informed=true := by rw [v.1];exact ⟨j.pos,j.size,yes⟩
-  simp only [informed,Option.bind_some,dif_pos f]
+  simp only [informed,Option.bind_some,dite_eq_left f]
   have h : (⟨o.q,f.1,f.2.1⟩ : Pitch π)=j := by
     cases j; have := v.1; simp_all
   rw [h,indication,CountClock.Machine.action_equal v.aligned]

@@ -1,5 +1,9 @@
-import GSH.HighPair.Written
-import GSH.HighPair.Decision
+module
+
+public import GSH.HighPair.Written
+public import GSH.HighPair.Decision
+
+@[expose] public section
 
 /-! Direct action at unequal tags when the sender has no
 periodic displacement. The right can be of any physical kind. -/

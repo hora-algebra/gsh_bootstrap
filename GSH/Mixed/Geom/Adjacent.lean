@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NoLater
+module
+
+public import GSH.Mixed.Geom.NoLater
+
+@[expose] public section
 
 /-! Unlike low pairings. The raw data give both short ages and
 the entire geometric mate predicate. No active opportunity sits

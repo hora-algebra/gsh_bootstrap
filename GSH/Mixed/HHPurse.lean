@@ -1,5 +1,9 @@
-import GSH.Mixed.HHCash
-import GSH.Mixed.FreshTable
+module
+
+public import GSH.Mixed.HHCash
+public import GSH.Mixed.FreshTable
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

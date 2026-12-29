@@ -1,4 +1,8 @@
-import GSH.Stages.Reader
+module
+
+public import GSH.Stages.Reader
+
+@[expose] public section
 
 /-!
 The four cases at a stage. An active witness is recovered directly from
@@ -19,7 +23,7 @@ theorem active (n : u ≠ v) (h : b.L u x) (g : b.R v y)
     b.screen l z (some (b.G.lab u,b.G.lab v)) = some (b.G.lab u,b.G.lab v) := by
   have ok : b.accepts l z (b.G.lab v) := ⟨v,u,rfl,
     b.chart.make.force_active n off (fun i => ⟨x i,y i,h i,g i,to_carry (err i)⟩)⟩
-  simp only [screen,if_pos ok]
+  simp only [screen,ite_eq_left ok]
 
 theorem only_right (g : b.R v y)
     (off : d.book.near δ (d.box.coord l)

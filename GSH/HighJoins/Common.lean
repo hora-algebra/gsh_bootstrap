@@ -1,4 +1,8 @@
-import GSH.HighJoins.Credit
+module
+
+public import GSH.HighJoins.Credit
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighJoins

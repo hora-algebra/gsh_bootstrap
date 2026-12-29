@@ -1,4 +1,9 @@
-import GSH.Mixed.Agenda
+module
+
+public import GSH.Mixed.Agenda
+
+@[expose] public section
+
 /-!
 Replace a page election by the absence of any earlier signed,
 weak or later prediction conflict. Position zero of the tape

@@ -1,6 +1,10 @@
-import GSH.Mixed.Progress
-import GSH.Avoider.Push
-import GSH.Reduction
+module
+
+public import GSH.Mixed.Progress
+public import GSH.Avoider.Push
+public import GSH.Reduction
+
+@[expose] public section
 
 /-!
 The factor language and the final observer reduction. Joint is

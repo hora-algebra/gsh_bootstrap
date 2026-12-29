@@ -1,4 +1,8 @@
-import GSH.GuardBook.Keys
+module
+
+public import GSH.GuardBook.Keys
+
+@[expose] public section
 
 /-!
 An inner tag pins exactly the basic coordinates of its left

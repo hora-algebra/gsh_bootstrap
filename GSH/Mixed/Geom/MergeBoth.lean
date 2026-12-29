@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MergeRight
+module
+
+public import GSH.Mixed.Geom.MergeRight
+
+@[expose] public section
 
 /-!
 Grouping between dissimilar low endpoints. The outer ages

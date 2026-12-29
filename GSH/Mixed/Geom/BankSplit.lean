@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Relax
+module
+
+public import GSH.Mixed.Geom.Relax
+
+@[expose] public section
 
 /-! Split any sorted prefix into hidden and strict
 supports. This split is at starts, not at outputs. -/

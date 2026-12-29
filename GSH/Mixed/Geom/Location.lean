@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Centers
+module
+
+public import GSH.Mixed.Geom.Centers
+
+@[expose] public section
 
 /-! Exact location of the center and compulsory post of a
 designated output in terms of its available suffix. -/

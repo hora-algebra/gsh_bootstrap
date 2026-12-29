@@ -1,5 +1,10 @@
-import GSH.Bridging.VotesAt
-import GSH.Bridging.Examined
+module
+
+public import GSH.Bridging.VotesAt
+public import GSH.Bridging.Examined
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

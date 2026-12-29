@@ -1,8 +1,12 @@
-import GSH.Mixed.Geom.FinalPanel
-import GSH.Mixed.Geom.TwinShield
-import GSH.Mixed.Geom.Angular
-import GSH.Service.Tile
-import GSH.Mixed.Live
+module
+
+public import GSH.Mixed.Geom.FinalPanel
+public import GSH.Mixed.Geom.TwinShield
+public import GSH.Mixed.Geom.Angular
+public import GSH.Service.Tile
+public import GSH.Mixed.Live
+
+@[expose] public section
 
 /-! The translated grid near the joining point needs the strict
 positive part of the common suffix. The seam gap itself can contain

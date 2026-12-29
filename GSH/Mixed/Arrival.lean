@@ -1,4 +1,9 @@
-import GSH.Mixed.Rewarded
+module
+
+public import GSH.Mixed.Rewarded
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -32,8 +37,10 @@ namespace Dossier
 inductive Arrived (J : Dispatching F) (E : Ledger F) :
     RegisterState α M V D₀ b Aux g.d →
     Incidence.Program α M V D₀ b Aux g.d → Prop where
-  | start {t} : Segment L t → Arrived J E (initial α M V _ _ p) t
-  | paid {S t i j d₀} : Arrived J E S t → S.Due J E t i j d₀ →
+  | start {t : Incidence.Program α M V D₀ b Aux g.d} :
+      Segment L t → Arrived J E (initial α M V _ _ p) t
+  | paid {S : RegisterState α M V D₀ b Aux g.d} {t : Incidence.Program α M V D₀ b Aux g.d}
+      {i j : Nat} {d₀ : Bid p M V} : Arrived J E S t → S.Due J E t i j d₀ →
       d₀.plan.mode≠Pay.Mode.terminalV →
       Arrived J E (S.advance F t j d₀.plan) (t.drop j)
 

@@ -1,4 +1,8 @@
-import GSH.Rightward.Raised
+module
+
+public import GSH.Rightward.Raised
+
+@[expose] public section
 
 /-! Dichotomy for a displaced sender. In the second case both sides
 can read the same final phase, including the absolute end position. -/

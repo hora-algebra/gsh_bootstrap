@@ -1,4 +1,9 @@
-import GSH.Mixed.VBacking
+module
+
+public import GSH.Mixed.VBacking
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -54,7 +59,7 @@ theorem kept (S : RegisterState α M V D₀ b Aux g.d)
     (t : Incidence.Program α M V D₀ b Aux g.d) (j : Nat)
     (local₀ : ¬z₀.aim.general) :
     (S.advance F t j z₀).script (t.drop j)=S.script t := by
-  simp only [script,advance,Mandate.entered,if_neg local₀,attach,
+  simp only [script,advance,Mandate.entered,ite_eq_right local₀,attach,
     List.append_assoc,←plain_add,List.take_append_drop]
 
 

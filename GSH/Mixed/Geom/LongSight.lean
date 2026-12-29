@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Fragment
+module
+
+public import GSH.Mixed.Geom.Fragment
+
+@[expose] public section
 
 /-! Both preview tests can be performed entirely in their
 advertised windows. The second uses only a bounded beginning

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothInterval
+module
+
+public import GSH.Mixed.Geom.SmoothInterval
+
+@[expose] public section
 
 /-! Agreement is invariant under passage to the suffix
 after a completed common episode. -/

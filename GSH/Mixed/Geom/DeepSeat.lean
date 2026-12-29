@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DeepFlight
+module
+
+public import GSH.Mixed.Geom.DeepFlight
+
+@[expose] public section
 
 /-! A concrete moving seat provides all directed-age and
 one-sided hypotheses, including the signed short-opponent

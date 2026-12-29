@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ChainTrace
+module
+
+public import GSH.Mixed.Geom.ChainTrace
+
+@[expose] public section
 
 /-! If a rule-2 mark were made, the literal letters would
 still continue the old phase at its predicted natural failure.

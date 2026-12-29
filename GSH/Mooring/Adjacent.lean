@@ -1,4 +1,8 @@
-import GSH.Mooring.Together
+module
+
+public import GSH.Mooring.Together
+
+@[expose] public section
 
 /-!
 For consecutive low supports separated by zero or more

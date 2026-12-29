@@ -1,5 +1,9 @@
-import GSH.Departing.Clear
-import GSH.Positive.Success
+module
+
+public import GSH.Departing.Clear
+public import GSH.Positive.Success
+
+@[expose] public section
 
 /-! A positive sender provides only the left part of an unmarked
 periodic word. The end is determined from the supplied continuation. -/

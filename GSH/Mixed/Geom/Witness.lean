@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Panel
+module
+
+public import GSH.Mixed.Geom.Panel
+
+@[expose] public section
 
 /-!
 Every real output including a passive coincident one is witnessed

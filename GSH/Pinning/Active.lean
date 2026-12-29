@@ -1,4 +1,8 @@
-import GSH.Pinning.PassiveOffers
+module
+
+public import GSH.Pinning.PassiveOffers
+
+@[expose] public section
 
 /-!
 Choice of one unblocked fine label at a fixed scalar, followed by

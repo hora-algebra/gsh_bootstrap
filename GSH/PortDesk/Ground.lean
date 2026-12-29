@@ -1,5 +1,9 @@
-import GSH.PortDraw.Ground
-import GSH.HighGate.Supply
+module
+
+public import GSH.PortDraw.Ground
+public import GSH.HighGate.Supply
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FirmStep
+module
+
+public import GSH.Mixed.Geom.FirmStep
+
+@[expose] public section
 
 /-! Ordered matching of strict future supports. No
 alignment of partial supports at the left boundary is
@@ -29,7 +33,7 @@ variable {p' : Prior} {F' G' : Run α} {t' : Tape α M D g.d}
 inductive Batch (K : Control R) (w w' : Word α) (a b : Nat) :
     List (Run α) → List (Run α) → Prop where
   | nil : Batch K w w' a b [] []
-  | cons {F G l r} : Firm K w w' a b F G →
+  | cons {F G : Run α} {l r : List (Run α)} : Firm K w w' a b F G →
       Batch K w w' a b l r → Batch K w w' a b (F::l) (G::r)
 
 namespace Batch

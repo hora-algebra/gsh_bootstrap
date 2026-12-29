@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothReservations
+module
+
+public import GSH.Mixed.Geom.SmoothReservations
+
+@[expose] public section
+
 /-! The fixed lag is sufficient for the actual low qualification
 test, even at an observed site that is not visited. -/
 set_option autoImplicit false

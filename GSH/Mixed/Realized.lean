@@ -1,4 +1,9 @@
-import GSH.Mixed.Tied
+module
+
+public import GSH.Mixed.Tied
+
+@[expose] public section
+
 /-!
 Chapter 27 link built from the agenda. After a hard reset
 the witness may carry unresolved applications. No well-formed

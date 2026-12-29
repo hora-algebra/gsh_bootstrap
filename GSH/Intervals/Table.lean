@@ -1,5 +1,9 @@
-import GSH.Intervals.Interval
-import GSH.Early.Board
+module
+
+public import GSH.Intervals.Interval
+public import GSH.Early.Board
+
+@[expose] public section
 
 /-! Width and output types of the projected arithmetic
 tables are fixed before the count clock. -/
@@ -46,7 +50,7 @@ def consult (s : GSH.Sites.Scale) (Y₀ : Table s S) (x : Int) : Docket S :=
 
 theorem consult_put (ok : -20*(s.δ:Int)≤x ∧ x≤20*(s.δ:Int)) (n : Int) :
     consult s (put s B ρ n) x=B.record ρ (ρ.q*n+x) := by
-  rw [consult,dif_pos ok,put]
+  rw [consult,dite_eq_left ok,put]
   congr 2
   unfold Slot.valAt
   simp only

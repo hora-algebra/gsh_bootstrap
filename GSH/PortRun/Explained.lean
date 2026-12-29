@@ -1,4 +1,8 @@
-import GSH.PortRun.Together
+module
+
+public import GSH.PortRun.Together
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

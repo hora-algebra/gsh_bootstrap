@@ -1,5 +1,9 @@
-import GSH.Inscription.Names
-import GSH.Lookout.Retain
+module
+
+public import GSH.Inscription.Names
+public import GSH.Lookout.Retain
+
+@[expose] public section
 
 /-! Keeping an arbitrary prescribed early label in each ordinary
 seat, including a late reservation using the power collar. -/

@@ -1,4 +1,8 @@
-import GSH.Ashore.Landing
+module
+
+public import GSH.Ashore.Landing
+
+@[expose] public section
 
 /-!
 The actual ordered frame displays the right primary and,

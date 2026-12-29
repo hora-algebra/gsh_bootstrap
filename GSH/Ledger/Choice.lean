@@ -1,4 +1,8 @@
-import GSH.Ledger.Foreign
+module
+
+public import GSH.Ledger.Foreign
+
+@[expose] public section
 
 /-!
 Simultaneous coverage of an arbitrary signed total by each

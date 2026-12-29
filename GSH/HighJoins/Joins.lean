@@ -1,6 +1,11 @@
-import GSH.HighJoins.Connect
-import GSH.HighJoins.Payment
-import GSH.HighJoins.Margin
+module
+
+public import GSH.HighJoins.Connect
+public import GSH.HighJoins.Payment
+public import GSH.HighJoins.Margin
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate

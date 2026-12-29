@@ -1,4 +1,8 @@
-import GSH.Mainstay.Tail
+module
+
+public import GSH.Mainstay.Tail
+
+@[expose] public section
 
 /-!
 The default right trim depends only on the common suffix.

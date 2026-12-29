@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.PairedOrigin
-import GSH.Meetings.Roles
+module
+
+public import GSH.Mixed.Geom.PairedOrigin
+public import GSH.Meetings.Roles
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Meetings
 open GSH.Delivery

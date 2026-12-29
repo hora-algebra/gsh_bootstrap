@@ -1,4 +1,9 @@
-import GSH.Mixed.Spot
+module
+
+public import GSH.Mixed.Spot
+
+@[expose] public section
+
 /-!
 Recognizing frames by delimiters, literal repetition, and
 the first subsequent active output.

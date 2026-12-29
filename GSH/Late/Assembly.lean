@@ -1,5 +1,9 @@
-import GSH.Late.Merge
-import GSH.Late.Coherent
+module
+
+public import GSH.Late.Merge
+public import GSH.Late.Coherent
+
+@[expose] public section
 
 /-!
 Assemble the unilateral late trial. No separate collar test by the

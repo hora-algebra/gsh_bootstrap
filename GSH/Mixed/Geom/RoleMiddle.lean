@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleKey
-import GSH.Boundary.Reduce
+module
+
+public import GSH.Mixed.Geom.RoleKey
+public import GSH.Boundary.Reduce
+
+@[expose] public section
 
 /-! Simultaneous active central supports have identical exit
 trims. Their left ends and lengths need not agree. -/

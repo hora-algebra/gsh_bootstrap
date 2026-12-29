@@ -1,5 +1,10 @@
-import GSH.HighJoins.Soft
-import GSH.HighJoins.Prepare
+module
+
+public import GSH.HighJoins.Soft
+public import GSH.HighJoins.Prepare
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate

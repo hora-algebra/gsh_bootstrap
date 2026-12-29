@@ -1,4 +1,8 @@
-import GSH.Survivors.Ticket
+module
+
+public import GSH.Survivors.Ticket
+
+@[expose] public section
 
 /-! Recover the same-support, same-tag case after arbitrary pads. -/
 set_option autoImplicit false

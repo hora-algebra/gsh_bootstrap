@@ -1,4 +1,8 @@
-import GSH.Compare.Gap
+module
+
+public import GSH.Compare.Gap
+
+@[expose] public section
 
 /-!
 Finite family of comparisons chosen before the clock.

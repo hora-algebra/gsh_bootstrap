@@ -1,5 +1,9 @@
-import GSH.Pulse.Priority
-import GSH.Pinning.Scalar
+module
+
+public import GSH.Pulse.Priority
+public import GSH.Pinning.Scalar
+
+@[expose] public section
 
 /-!
 An extra field stores a prefix result only on distant arms.

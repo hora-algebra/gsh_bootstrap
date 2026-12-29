@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.VisibleList
-import GSH.Mixed.Core.Opportunity
+module
+
+public import GSH.Mixed.Core.VisibleList
+public import GSH.Mixed.Core.Opportunity
+
+@[expose] public section
 
 /-!
 Recent factual histories under replacements. An invalid replacement

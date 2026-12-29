@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowDisplay
+module
+
+public import GSH.Mixed.Geom.LowDisplay
+
+@[expose] public section
 
 /-! A deterministic unilateral tape ending eighty base lengths
 inside the final frame.  The clock gap used by the observer

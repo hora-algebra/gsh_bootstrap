@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchBridge
+module
+
+public import GSH.Mixed.WatchBridge
+
+@[expose] public section
+
 /-! Application of the prefix forecast to a completed selection. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

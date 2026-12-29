@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ThresholdVisit
+module
+
+public import GSH.Mixed.Geom.ThresholdVisit
+
+@[expose] public section
 
 /-! Exact first counting visit for a single left incidence.
 Arbitrary inserted payments still route to genuine sites. -/

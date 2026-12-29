@@ -1,5 +1,9 @@
-import GSH.Mixed.PacketSpec
-import GSH.Mixed.Core.Resolved
+module
+
+public import GSH.Mixed.PacketSpec
+public import GSH.Mixed.Core.Resolved
+
+@[expose] public section
 
 /-!
 One-based names on a finite ordinary orbit and their finite

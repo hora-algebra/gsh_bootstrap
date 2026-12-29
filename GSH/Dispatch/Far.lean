@@ -1,4 +1,8 @@
-import GSH.Dispatch.Trials
+module
+
+public import GSH.Dispatch.Trials
+
+@[expose] public section
 
 /-!
 Separate the two displacements of a remote arm. A phase

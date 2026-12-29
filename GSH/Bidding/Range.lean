@@ -1,4 +1,8 @@
-import GSH.Bidding.Reach
+module
+
+public import GSH.Bidding.Reach
+
+@[expose] public section
 
 /-! A pending suffix is enough to recover the reverse
 inequality from cost to visit count. If it starts in the

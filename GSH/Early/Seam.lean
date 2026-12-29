@@ -1,4 +1,8 @@
-import GSH.Early.Compressed
+module
+
+public import GSH.Early.Compressed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

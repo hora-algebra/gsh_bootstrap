@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelLink
+module
+
+public import GSH.Mixed.Geom.PanelLink
+
+@[expose] public section
 
 /-! Full actual mixed exposures at every concatenation of
 an arbitrary accepted low and arbitrary accepted high. -/

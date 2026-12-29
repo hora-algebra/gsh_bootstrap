@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Curb
+module
+
+public import GSH.Mixed.Geom.Curb
+
+@[expose] public section
 
 /-! Either the two previous records match or they are
 both in the window where a later first input needs no

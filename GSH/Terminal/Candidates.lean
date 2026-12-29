@@ -1,5 +1,9 @@
-import GSH.Terminal.Mismatch
-import GSH.Mix.Terminal
+module
+
+public import GSH.Terminal.Mismatch
+public import GSH.Mix.Terminal
+
+@[expose] public section
 
 /-!
 All prospective large cuts in a common coordinate frame,

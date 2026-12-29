@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Canonical
+module
+
+public import GSH.Mixed.Geom.Canonical
+
+@[expose] public section
 
 /-! The natural quotient of all raw gaps by the deleted letter intervals.
 Unlike a contact representative, this coordinate always lies on the

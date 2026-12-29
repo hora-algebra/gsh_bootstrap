@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialBands
+module
+
+public import GSH.Mixed.Geom.TrialBands
+
+@[expose] public section
 
 /-! Full literal guards leave an interior half-band at
 each high placement, including a microscopic marker window. -/

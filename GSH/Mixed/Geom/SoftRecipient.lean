@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftNames
+module
+
+public import GSH.Mixed.Geom.SoftNames
+
+@[expose] public section
 
 /-! Every rank in an addressed offer survives replacing a suffix
 while retaining a sufficiently long common prefix. -/

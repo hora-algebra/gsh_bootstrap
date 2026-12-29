@@ -1,4 +1,8 @@
-import GSH.Pinning.Sweep
+module
+
+public import GSH.Pinning.Sweep
+
+@[expose] public section
 
 /-!
 A single additional integer field describes all non-reporting
@@ -26,8 +30,8 @@ theorem change (f g : Fin s → Int) (i : Fin s) (h : ∀ j, j≠i → f j=g j)
     have z := ih n.2
     by_cases e : a=i
     · subst a
-      rw [if_neg n.1] at z
-      rw [if_pos List.mem_cons_self,add,add]
+      rw [ite_eq_right n.1] at z
+      rw [ite_eq_left List.mem_cons_self,add,add]
       omega
     · rw [add,add,h a e]
       simp only [List.mem_cons,Ne.symm e,false_or]
@@ -65,7 +69,7 @@ theorem fixedResidue (l : P.L t g a) (v : P.L t g a') (r : P.R t h b) :
     unfold f
     rw [val_add,val_add,val_zero (G.foreign lr) n,val_zero (G.foreign lv) n]
   have sum := change (f x) (f x') t.1 same _ (Count.fin_nd s)
-  rw [if_pos (Count.fin_mem _)] at sum
+  rw [ite_eq_left (Count.fin_mem _)] at sum
   have coeff (x : P.X) : f x t.1=P.W.q t.1*(val x t.1+val y t.1) := by
     unfold f
     rw [val_add]

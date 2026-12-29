@@ -1,4 +1,8 @@
-import GSH.Pinning.Region
+module
+
+public import GSH.Pinning.Region
+
+@[expose] public section
 
 /-!
 Instantiation after the fine stage. The joint phase modulus

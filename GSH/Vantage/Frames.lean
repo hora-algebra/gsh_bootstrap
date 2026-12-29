@@ -1,4 +1,8 @@
-import GSH.Vantage.Scalar
+module
+
+public import GSH.Vantage.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

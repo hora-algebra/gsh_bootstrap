@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Trace
+module
+
+public import GSH.Mixed.Geom.Trace
+
+@[expose] public section
 
 /-! Raw and projected ordering, including zero-width panels. -/
 set_option autoImplicit false

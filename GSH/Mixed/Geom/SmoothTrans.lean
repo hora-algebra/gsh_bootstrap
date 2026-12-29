@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothShift
+module
+
+public import GSH.Mixed.Geom.SmoothShift
+
+@[expose] public section
 
 /-! Transitivity permits changing the horizon independently
 on the two tapes, e.g. at their next hard stops. -/

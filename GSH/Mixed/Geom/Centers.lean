@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CenterPort
+module
+
+public import GSH.Mixed.Geom.CenterPort
+
+@[expose] public section
 
 /-! Ordinary and designated centers, and the compulsory bit.
 The designated choice depends on completed outputs, including
@@ -55,7 +59,7 @@ theorem adjust_close (T : Action α M V) (R : Raw α g) (s : GSH.Sites.Scale)
 theorem broken.ordinary (_h : broken T R s t b)
     (no : ¬Nonempty (Port t b)) :
     adjust T R s t b = b - ordinaryOffset R (observed T R t) b (100*s.R) := by
-  rw [adjust,dif_neg no]
+  rw [adjust,dite_eq_right no]
 
 theorem broken.center (h : broken T R s t b) : center T R s t (adjust T R s t b) :=
   ⟨_,h,rfl⟩
@@ -67,7 +71,7 @@ theorem compulsory.center (h : compulsory T R s t c) : center T R s t c := by
 theorem center.br (h : center T R s t c) :
     broken T R s t (Tape.br T R s t c) ∧
     adjust T R s t (Tape.br T R s t c)=c := by
-  rw [Tape.br,dif_pos h]
+  rw [Tape.br,dite_eq_left h]
   exact h.choose_spec
 
 theorem center.close (h : center T R s t c) (align : s.g=g.d+1) :

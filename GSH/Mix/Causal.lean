@@ -1,4 +1,8 @@
-import GSH.Mix.Reset
+module
+
+public import GSH.Mix.Reset
+
+@[expose] public section
 
 /-!
 Delayed visibility in both directions and invariance under all
@@ -20,7 +24,7 @@ theorem right (earlier : l.Pairwise (· < ·)) (o x : Int) :
     obtain ⟨low,tail⟩ := List.pairwise_cons.mp earlier
     by_cases before : y≤x+a.delay
     · rw [run,a.retained (a.run_ok _ _) before]
-      rw [List.filter_cons,if_neg (by simpa using show ¬x+a.delay<y by omega)]
+      rw [List.filter_cons,ite_eq_right (by simpa using show ¬x+a.delay<y by omega)]
       exact ih tail
     · have same : (y::ys).filter (fun z => decide (x+a.delay<z))=y::ys := by
         apply List.filter_eq_self.mpr

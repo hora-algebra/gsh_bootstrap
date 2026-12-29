@@ -1,4 +1,8 @@
-import GSH.Founding.Clone
+module
+
+public import GSH.Founding.Clone
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

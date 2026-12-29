@@ -1,4 +1,9 @@
-import GSH.Mixed.Delays
+module
+
+public import GSH.Mixed.Delays
+
+@[expose] public section
+
 /-!
 An arbitrary fixed signed displacement inside a letter track.
 For a negative displacement, sufficiently early gaps read the

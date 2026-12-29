@@ -1,4 +1,8 @@
-import GSH.Bidding.Rays
+module
+
+public import GSH.Bidding.Rays
+
+@[expose] public section
 
 /-! Exclusion of every nearby owner on the actual journal,
 including a pair with the high visit between its endpoints. -/

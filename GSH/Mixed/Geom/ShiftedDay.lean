@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.DayWitness
-import GSH.Relocation.Cost
-import GSH.Later.Agreement
+module
+
+public import GSH.Mixed.Geom.DayWitness
+public import GSH.Relocation.Cost
+public import GSH.Later.Agreement
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

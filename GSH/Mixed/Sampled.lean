@@ -1,4 +1,8 @@
-import GSH.Mixed.Selected
+module
+
+public import GSH.Mixed.Selected
+
+@[expose] public section
 
 /-!
 An instruction on the complete word may depend on its future.
@@ -59,7 +63,7 @@ theorem Sampled.observe {cmd : S → I} (h : Sampled rep cmd) :
   intro x q s xp
   have e : ∃ i, P (C.read x) q i := ⟨_,x,s,rfl,xp,rfl⟩
   dsimp only [decode]
-  rw [dif_pos e]
+  rw [dite_eq_left e]
   obtain ⟨y,t,yt,rt,et⟩ := e.choose_spec
   rw [←et,r yt q t s rt xp]
 

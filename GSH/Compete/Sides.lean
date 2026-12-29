@@ -1,4 +1,8 @@
-import GSH.Compete.Narrow
+module
+
+public import GSH.Compete.Narrow
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

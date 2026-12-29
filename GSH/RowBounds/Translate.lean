@@ -1,4 +1,8 @@
-import GSH.High.Tracks
+module
+
+public import GSH.High.Tracks
+
+@[expose] public section
 
 /-!
 Capped first hits use only [reference−rho,cap). Translate their
@@ -53,7 +57,7 @@ theorem transport (h : Reads w U U ρ x a) (p : 0≤ρ)
     · omega
   · intro bit
     have := h.repEq bit
-    split at this <;> split <;> omega
+    omega
 
 theorem canonical (h : Reads w U U ρ x a) (p : 0≤ρ)
     (xl : l≤x-ρ) (xh : x≤r) (yl : l≤y-ρ) (yh : y≤r) (large : r≤U)

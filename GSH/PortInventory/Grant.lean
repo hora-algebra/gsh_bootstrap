@@ -1,4 +1,8 @@
-import GSH.PortInventory.Past
+module
+
+public import GSH.PortInventory.Past
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

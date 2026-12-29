@@ -1,4 +1,8 @@
-import GSH.Orbit.Circular
+module
+
+public import GSH.Orbit.Circular
+
+@[expose] public section
 
 /-!
 Three exact prescriptions, plus two coarse prescriptions

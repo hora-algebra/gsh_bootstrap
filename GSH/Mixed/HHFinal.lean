@@ -1,5 +1,9 @@
-import GSH.Mixed.HHFuture
-import GSH.Mixed.InUse
+module
+
+public import GSH.Mixed.HHFuture
+public import GSH.Mixed.InUse
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

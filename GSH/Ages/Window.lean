@@ -1,4 +1,8 @@
-import GSH.Ages.Residual
+module
+
+public import GSH.Ages.Residual
+
+@[expose] public section
 
 /-!
 Only a fixed cap is used in top communication, except for
@@ -51,7 +55,7 @@ theorem high_top (h : Match s m₀ f g) (l : f.HighL s m₀) (r : g.HighR s d m�
 theorem far_top (h : Match s .ordinary f g) (l : f.U s r₀ i true) (z : Int) :
     s.stage (f.sum s g z)=(r₀.mu i+g.top)%s.Z := by
   have e : f.top=r₀.mu i := l.mark
-  rw [h.stage,e,if_pos rfl]
+  rw [h.stage,e,ite_eq_left rfl]
 
 theorem near_top (h : Match s .ordinary f g) (l : f.U s r₀ i false)
     (r : g.V s r₀ i false) (z : Int) :
@@ -59,7 +63,7 @@ theorem near_top (h : Match s .ordinary f g) (l : f.U s r₀ i false)
   have a : 100≤f.top ∧ 100*f.top≤35*s.Z := l.mark
   have b : 100≤g.top ∧ 100*g.top≤35*s.Z := r.mark
   have := s.zp
-  rw [h.stage,if_pos rfl,Int.emod_eq_of_lt (by omega) (by omega),
+  rw [h.stage,ite_eq_left rfl,Int.emod_eq_of_lt (by omega) (by omega),
     ←capped_add _ _ (by omega) (by omega)]
   simp [classifyTop,terminal,classify,show f.top+g.top≤s.Z-11 by omega,
      show f.top+g.top≠s.Z-1 by omega]
@@ -70,7 +74,7 @@ theorem low_top (h : Match s .ordinary f g) (l : f.U s r₀ i d)
   have := l.top
   have := r.top
   have := Int.mul_nonneg z₀ (Int.le_of_lt s.turns)
-  rw [h.top,if_pos rfl,group]
+  rw [h.top,ite_eq_left rfl,group]
   omega
 
 end Face.Match

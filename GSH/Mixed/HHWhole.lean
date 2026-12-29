@@ -1,4 +1,8 @@
-import GSH.Mixed.HHMoney
+module
+
+public import GSH.Mixed.HHMoney
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

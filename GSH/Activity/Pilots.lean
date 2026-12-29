@@ -1,4 +1,8 @@
-import GSH.Activity.Exposed
+module
+
+public import GSH.Activity.Exposed
+
+@[expose] public section
 
 /-! Actual pilot judge used by the low qualification procedure.
 The fixed lag counts visits, not letters. -/

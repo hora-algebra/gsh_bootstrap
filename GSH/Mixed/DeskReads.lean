@@ -1,4 +1,9 @@
-import GSH.Mixed.Desk
+module
+
+public import GSH.Mixed.Desk
+
+@[expose] public section
+
 /-!
 Assemble the local answers without guessing a winning payment
 or inspecting any episode after its target.

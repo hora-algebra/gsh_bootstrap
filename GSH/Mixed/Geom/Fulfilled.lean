@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Approved
+module
+
+public import GSH.Mixed.Geom.Approved
+
+@[expose] public section
 
 /-! A chosen high sender in a genuine offered corridor can
 be fulfilled by one physical high slot. The two alternative

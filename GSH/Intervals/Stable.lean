@@ -1,4 +1,8 @@
-import GSH.Intervals.Overlap
+module
+
+public import GSH.Intervals.Overlap
+
+@[expose] public section
 
 /-! A passive output may be unknown on the very last strip
 of the prefix. Before that strip its entire frame is known. -/

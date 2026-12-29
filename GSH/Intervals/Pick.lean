@@ -1,4 +1,8 @@
-import GSH.Intervals.Identify
+module
+
+public import GSH.Intervals.Identify
+
+@[expose] public section
 
 /-! Return the projected interval table and the combined
 offset, or no reading if there was no eligible interval. -/
@@ -24,7 +28,7 @@ theorem Source.value_eq (a : Source L area b₀ q t i j u v B) :
       some (B.val.payload,(u:Int)-B.val.startTrim.val-i+j-(v+B.val.endTrim.val:Nat)) := by
   obtain ⟨k,y,e⟩ := witness a
   have x := Exists.intro k (p:=fun v => Key.fits v L q t i j) y
-  rw [value,pick,dif_pos x,Key.same x.choose_spec y,e]
+  rw [value,pick,dite_eq_left x,Key.same x.choose_spec y,e]
 
 theorem true_source {y : Y} {x : Int} (p : value L area b₀ q t i j=some (y,x)) :
     ∃ u v B, Source L area b₀ q t i j u v B ∧ y=B.val.payload ∧

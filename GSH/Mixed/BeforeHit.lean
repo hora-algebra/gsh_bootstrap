@@ -1,4 +1,9 @@
-import GSH.Mixed.ReverseRank
+module
+
+public import GSH.Mixed.ReverseRank
+
+@[expose] public section
+
 /-!
 One possible shortened edge is enough for the entering
 history. A name specifies its destination if it is not the

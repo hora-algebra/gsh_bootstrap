@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestPast
+module
+
+public import GSH.Mixed.Geom.WestPast
+
+@[expose] public section
 
 /-! Translation of an aligned maximal interval under a
 change of the absolute origin. Both endpoints in a Twin

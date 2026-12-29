@@ -1,5 +1,9 @@
-import GSH.PortBridge.Forms
-import GSH.Mixed.Geom.LowBerth
+module
+
+public import GSH.PortBridge.Forms
+public import GSH.Mixed.Geom.LowBerth
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

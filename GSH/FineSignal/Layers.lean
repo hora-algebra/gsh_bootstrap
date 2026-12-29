@@ -1,4 +1,8 @@
-import GSH.Multiple.Both
+module
+
+public import GSH.Multiple.Both
+
+@[expose] public section
 
 /-!
 The auxiliary tests for the fine report. The bit words of the

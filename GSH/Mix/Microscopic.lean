@@ -1,4 +1,8 @@
-import GSH.Mix.Bands
+module
+
+public import GSH.Mix.Bands
+
+@[expose] public section
 
 /-!
 The one-sided marker distances of §§7.8 and 11.3. Marker positions

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SeamStep
+module
+
+public import GSH.Mixed.Geom.SeamStep
+
+@[expose] public section
 
 /-! A long straight strip reaches a site of the true chart
 even if a final hard clips the chart stop. -/

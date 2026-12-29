@@ -1,5 +1,9 @@
-import GSH.PortRun.Explained
-import GSH.PortRun.Low
+module
+
+public import GSH.PortRun.Explained
+public import GSH.PortRun.Low
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

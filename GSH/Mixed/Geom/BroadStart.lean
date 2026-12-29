@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.BroadBase
-import GSH.Mixed.Geom.SmoothSeal
+module
+
+public import GSH.Mixed.Geom.BroadBase
+public import GSH.Mixed.Geom.SmoothSeal
+
+@[expose] public section
 
 /-! Preservation of the physical base under a possibly unresolved
 header. This also handles coincident administrative operations. -/

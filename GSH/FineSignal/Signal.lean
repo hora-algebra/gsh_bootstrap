@@ -1,4 +1,8 @@
-import GSH.FineSignal.Bundle
+module
+
+public import GSH.FineSignal.Bundle
+
+@[expose] public section
 
 /-!
 Separate diagonal tests. The label in an asserted self-pair must

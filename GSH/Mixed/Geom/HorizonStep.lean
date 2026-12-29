@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HorizonClock
+module
+
+public import GSH.Mixed.Geom.HorizonClock
+
+@[expose] public section
 
 /-! Payment from two visits before a high seam. The ordinal carried
 by the registers counts to the seam, then both orbits have a common

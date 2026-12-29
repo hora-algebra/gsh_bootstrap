@@ -1,4 +1,8 @@
-import GSH.Periods.Phase
+module
+
+public import GSH.Periods.Phase
+
+@[expose] public section
 
 /-! Equivalence between a successful arithmetic probe of
 the phase and an actual clean run with its first break. -/

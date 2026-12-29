@@ -1,4 +1,8 @@
-import GSH.HighJoins.Broad
+module
+
+public import GSH.HighJoins.Broad
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighJoins

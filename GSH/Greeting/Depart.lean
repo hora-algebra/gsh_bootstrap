@@ -1,4 +1,8 @@
-import GSH.Greeting.Share
+module
+
+public import GSH.Greeting.Share
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

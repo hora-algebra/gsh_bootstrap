@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleResidue
-import GSH.Mixed.Geom.RoleKnown
+module
+
+public import GSH.Mixed.Geom.RoleResidue
+public import GSH.Mixed.Geom.RoleKnown
+
+@[expose] public section
 
 /-! Arbitrary histories and exactly the same suffix. No
 requirement that an old hard output be the last hard output. -/

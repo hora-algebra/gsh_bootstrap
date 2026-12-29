@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.DayPair
-import GSH.Later.Signs
+module
+
+public import GSH.Mixed.Geom.DayPair
+public import GSH.Later.Signs
+
+@[expose] public section
 
 /-! The registered high signs on the donor's original seeing. -/
 set_option autoImplicit false

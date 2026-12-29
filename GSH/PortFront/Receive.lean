@@ -1,4 +1,8 @@
-import GSH.PortFront.Restart
+module
+
+public import GSH.PortFront.Restart
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -53,7 +57,7 @@ theorem first_seal (f : Geom.Frame A M (Record D M V b Aux) g.d)
   rw [remaining]
   split
   · next h => rw [(f.through h).split,List.append_nil]
-  · next h => rw [Tape.clear (by rw [Frame.seals_emit,if_neg h])]
+  · next h => rw [Tape.clear (by rw [Frame.seals_emit,ite_eq_right h])]
 
 theorem segment (past : History L u) (ok : f.Admissible L) (wf : WellFormed L v) :
     Segment L (u++f.emit++remaining f v) := by
@@ -93,7 +97,7 @@ theorem Emitted.discharged (gate : Emitted read get t state f.payload.left)
     (read.pass T state f.emit).2=if f.kind.right then f.payload.right.now else T.zero := by
   obtain ⟨u,past,same⟩ := honest
   obtain ⟨c,own⟩ := owner ok left u []
-  have e₀ : remaining f []=[] := if_pos hard
+  have e₀ : remaining f []=[] := ite_eq_left hard
   have eq : c=name u f := by
     rcases own with ⟨_,rfl⟩ | mate
     · rfl

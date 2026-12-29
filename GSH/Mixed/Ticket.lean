@@ -1,4 +1,9 @@
-import GSH.Mixed.Aim
+module
+
+public import GSH.Mixed.Aim
+
+@[expose] public section
+
 /-!
 Finite content of a settled opening and the numerical map
 it carries at the first counting site. A recalled appointment

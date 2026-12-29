@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Causal
+module
+
+public import GSH.Mixed.Geom.Causal
+
+@[expose] public section
 
 /-! Full retained geometry of a designated frame. This uses the
 actual entire interior, not just its admission lower bound. -/

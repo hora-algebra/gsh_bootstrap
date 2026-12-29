@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Portage
+module
+
+public import GSH.Mixed.Geom.Portage
+
+@[expose] public section
 
 /-! A real west and any legal high east give the full
 assessment at their common contact. The east may be the

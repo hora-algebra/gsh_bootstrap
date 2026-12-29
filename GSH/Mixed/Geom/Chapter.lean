@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.PairedEnds
-import GSH.Mixed.Geom.FrameTail
-import GSH.Relocation.Link
+module
+
+public import GSH.Mixed.Geom.PairedEnds
+public import GSH.Mixed.Geom.FrameTail
+public import GSH.Relocation.Link
+
+@[expose] public section
 
 /-! Cuts after a high slot truncate real declarations at the next seal
 and may change the history. The frames following that high slot

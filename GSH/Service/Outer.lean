@@ -1,5 +1,9 @@
-import GSH.Service.Single
-import GSH.Mixed.Geom.WestPeriod
+module
+
+public import GSH.Service.Single
+public import GSH.Mixed.Geom.WestPeriod
+
+@[expose] public section
 
 /-!
 Moving one endpoint in an ordered test. Both retained gaps are

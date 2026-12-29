@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NearLane
+module
+
+public import GSH.Mixed.Geom.NearLane
+
+@[expose] public section
 
 /-! Extra and shifted families have fixed visibility over
 an entire spare request. Only the numerical conditions on the

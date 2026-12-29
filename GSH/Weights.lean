@@ -1,5 +1,9 @@
-import GSH.Probability
-import GSH.Codes
+module
+
+public import GSH.Probability
+public import GSH.Codes
+
+@[expose] public section
 
 /-!
 Polynomially bounded weights distinguishing unequal supports. We need

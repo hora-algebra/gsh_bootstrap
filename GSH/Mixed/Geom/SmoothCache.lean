@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothRecords
+module
+
+public import GSH.Mixed.Geom.SmoothRecords
+
+@[expose] public section
+
 /-! Reading the post cache at an arbitrary point of the common
 prefix. The point need not itself be a visit. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.PortQueue.Region
+module
+
+public import GSH.PortQueue.Region
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -49,7 +53,7 @@ theorem objection (E : Ledger F) (d : EarlierOrder p M V) :
     (fun p r => p.1 ∧ p.2 ∧ ¬r)).iff
   intro w i q _ _
   by_cases ok : Almanac.permitted L w
-  · simp only [capBlocks,ok,if_true,expects_view E]
+  · simp only [capBlocks,ok,ite_true,expects_view E]
   simp [ok]
 
 theorem signs (E : Ledger F) (d : EarlierOrder p M V) :

@@ -1,6 +1,10 @@
-import GSH.Return.Decision
-import GSH.Mixed.Geom.DeepMemory
-import GSH.Mixed.Geom.Fulfilled
+module
+
+public import GSH.Return.Decision
+public import GSH.Mixed.Geom.DeepMemory
+public import GSH.Mixed.Geom.Fulfilled
+
+@[expose] public section
 
 /-! The information furnished by each high offer, prior to
 changing either side of its projected word. -/

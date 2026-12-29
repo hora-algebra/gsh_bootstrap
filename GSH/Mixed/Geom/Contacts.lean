@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MixedDeparture
+module
+
+public import GSH.Mixed.Geom.MixedDeparture
+
+@[expose] public section
 
 /-! Literal one-sided contact statements at the actual projected gap.
 No parameter for the number of middle pad groups is needed. -/

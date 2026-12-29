@@ -1,4 +1,9 @@
-import GSH.Mixed.First
+module
+
+public import GSH.Mixed.First
+
+@[expose] public section
+
 /-!
 Finite observation of the ordinary progression, including
 the two searches of the threshold and the compulsory override.
@@ -66,7 +71,7 @@ theorem successor :
       (search _ _ _).lower
     have force : min (i+1) (P t).bound ≤ (P t).force i := (search _ _ _).lower
     have := (P t).ahead i
-    rw [Line.next,if_pos (Nat.lt_of_le_of_lt le live)]
+    rw [Line.next,ite_eq_left (Nat.lt_of_le_of_lt le live)]
     constructor
 
     · rintro ⟨yes,no⟩

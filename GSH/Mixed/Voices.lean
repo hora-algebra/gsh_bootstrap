@@ -1,5 +1,10 @@
-import GSH.Mixed.Disclosed
-import GSH.Service.Continuity
+module
+
+public import GSH.Mixed.Disclosed
+public import GSH.Service.Continuity
+
+@[expose] public section
+
 /-!
 The angular issuance in the signed table, including the
 unusable branch when the next visit has too little width.
@@ -54,7 +59,7 @@ theorem issued (prompt : F.Prompt S B) (after : r≤i) (a : Attend (F.changed w)
   rw [h.follows after a done] at room
   have no₂ : ¬ F.highOK S (Journal.erase v) i := fun e => room e.2.2.1
   simp only [Almanac.steady,Almanac.highData,Almanac.anchor,Almanac.okHigh,
-    no₁,no₂,false_and,if_false,and_self]
+    no₁,no₂,false_and,ite_false,and_self]
 
 end CommonSite
 

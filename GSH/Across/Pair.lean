@@ -1,4 +1,8 @@
-import GSH.Across.Joined
+module
+
+public import GSH.Across.Joined
+
+@[expose] public section
 
 /-! Endpoint and command comparison for an acknowledged
 positive left. The reference and actual ages may differ. -/

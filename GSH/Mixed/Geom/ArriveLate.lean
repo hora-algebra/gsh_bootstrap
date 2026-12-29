@@ -1,5 +1,9 @@
-import GSH.Mixed.Arriving
-import GSH.Mixed.Geom.MeetLate
+module
+
+public import GSH.Mixed.Arriving
+public import GSH.Mixed.Geom.MeetLate
+
+@[expose] public section
 
 /-! A late reference at a physical seam has one canonical receiver
 gap, even when several syntax symbols have the same letter index. -/

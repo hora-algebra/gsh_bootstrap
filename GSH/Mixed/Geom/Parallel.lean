@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.TapeLater
-import GSH.Mixed.Geom.GridShift
+module
+
+public import GSH.Mixed.Geom.TapeLater
+public import GSH.Mixed.Geom.GridShift
+
+@[expose] public section
 
 /-!
 On corresponding right suffixes the strict marker set, grid and

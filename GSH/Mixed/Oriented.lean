@@ -1,4 +1,9 @@
-import GSH.Mixed.LocalCharge
+module
+
+public import GSH.Mixed.LocalCharge
+
+@[expose] public section
+
 /-!
 Transport through an arbitrary assigned prefix. The prefix
 need not end at the boundary of an episode.

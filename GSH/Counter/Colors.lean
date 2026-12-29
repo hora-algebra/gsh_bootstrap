@@ -1,4 +1,8 @@
-import GSH.Counter.Bottom
+module
+
+public import GSH.Counter.Bottom
+
+@[expose] public section
 
 /-!
 The residue and color can be chosen before any concrete

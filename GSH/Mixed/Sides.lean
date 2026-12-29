@@ -1,5 +1,10 @@
-import GSH.Mixed.Refusals
-import GSH.Mixed.Tally
+module
+
+public import GSH.Mixed.Refusals
+public import GSH.Mixed.Tally
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall Hot Hot.Booklet GSH.Control

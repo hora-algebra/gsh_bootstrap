@@ -1,5 +1,9 @@
-import GSH.High.Actual
-import GSH.RowBounds.Translate
+module
+
+public import GSH.High.Actual
+public import GSH.RowBounds.Translate
+
+@[expose] public section
 
 /-!
 Earlier answers strictly before the lower bound of every cap
@@ -30,8 +34,8 @@ theorem recapped {m : Line Prop} {z : Moving.Reading}
   · exact read
   exact ⟨⟨read.first.lo,by omega,fun _ => read.first.hit e.1,read.first.least⟩,
     read.backHit,read.noBack,fun h => by
-      rw [if_pos e.2]
-      simpa only [if_pos e.1] using read.repEq h⟩
+      rw [ite_eq_left e.2]
+      simpa only [ite_eq_left e.1] using read.repEq h⟩
 
 theorem step_eq (b₁ : Track Z f t w) (b₂ : Track Z h u b) (le : i<n)
     (word : Same 0 (F.lev (i+1)).M f h)

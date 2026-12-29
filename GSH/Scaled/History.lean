@@ -1,4 +1,8 @@
-import GSH.Scaled.Transfer
+module
+
+public import GSH.Scaled.Transfer
+
+@[expose] public section
 
 /-!
 The numeric guard order need only be known after the first
@@ -85,7 +89,7 @@ theorem width (k : Nat) (i : Index n) :
   | zero => simp [Root.width,root,position]
   | succ j =>
     rw [Root.width]
-    simp only [root,sizes,Nat.succ_ne_zero,if_false]
+    simp only [root,sizes,Nat.succ_ne_zero,ite_false]
 
 def transfer (k : Nat) : Transfer σ k p := ⟨S.root p k,S.width p k⟩
 

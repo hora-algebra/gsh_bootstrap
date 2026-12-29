@@ -1,4 +1,9 @@
-import GSH.Mixed.Move
+module
+
+public import GSH.Mixed.Move
+
+@[expose] public section
+
 /-!
 Assignment of a new finite state at a completed port. The
 admission relation is existential in a prefix. Cap comparisons
@@ -34,7 +39,7 @@ def restore (i : Offset d) (s : c.C.Prefix) : c.C.Prefix :=
   if U.Admits c i s then s else c.C.start
 
 theorem chosen {i : Offset d} {s : c.C.Prefix} (ok : U.Admits c i s) :
-    U.restore c i s=s := if_pos ok
+    U.restore c i s=s := ite_eq_left ok
 
 theorem legal (i : Offset d) (s : c.C.Prefix) : U.Admits c i (U.restore c i s) := by
   unfold restore

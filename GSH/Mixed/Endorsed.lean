@@ -1,4 +1,9 @@
-import GSH.Mixed.Represented
+module
+
+public import GSH.Mixed.Represented
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -84,7 +89,7 @@ theorem short (x : Int) (bank : Pay.Tape (Content p M V)) :
       (z₀.command x).install p.L (Pay.Tape.cut (age.val+1) bank) := by
   have e : Pay.Tape.lookup p.L (Pay.Tape.cut (age.val+1) bank) age.val=
       Pay.Tape.lookup p.L bank age.val := by
-    simp only [Pay.Tape.lookup,Pay.Tape.cut,if_pos (Nat.lt_succ_self _)]
+    simp only [Pay.Tape.lookup,Pay.Tape.cut,ite_eq_left (Nat.lt_succ_self _)]
   simp only [Pay.Receipt.install,Mandate.command,h.order,Pay.Order.prepare,e]
 
 end Endorsed

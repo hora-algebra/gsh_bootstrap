@@ -1,4 +1,9 @@
-import GSH.Mixed.View
+module
+
+public import GSH.Mixed.View
+
+@[expose] public section
+
 /-!
 Substitution of a finite, possibly tape-dependent value into a
 family of marked tests. Finiteness is inferred from regularity
@@ -23,7 +28,7 @@ theorem Tri.bind {f : List A → List A → List A → I}
   let decode (i : C.State) := if u : ∃ t, C.read t=i then u.choose else []
   have back (x : List A) : C.read (decode (C.read x))=C.read x := by
     have yes : ∃ t, C.read t=C.read x := ⟨_,rfl⟩
-    rw [show decode _=yes.choose from dif_pos yes]
+    rw [show decode _=yes.choose from dite_eq_left yes]
     exact yes.choose_spec
   let key (x y z : List A) := (C.read x,C.read y,C.read z)
   let F (v : C.State × C.State × C.State) := f (decode v.1) (decode v.2.1) (decode v.2.2)

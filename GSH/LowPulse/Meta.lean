@@ -1,4 +1,8 @@
-import GSH.LowPulse.StageEdges
+module
+
+public import GSH.LowPulse.StageEdges
+
+@[expose] public section
 
 /-!
 All selection overhead is a fixed finite set, independent of
@@ -64,8 +68,12 @@ theorem covered (enough : 4≤k)
   obtain ⟨u,v',l',m,h⟩ := (r.layer p).split ⟨i,t⟩ q cq lock
   obtain ⟨al,ar⟩ := a.grant l v s f
   refine ⟨t,x,y,u,v',e₁,aux,e₃,?_,?_,s,h⟩
-  · rw [left,prof];exact ⟨al,l'⟩
-  · rw [right,prof];exact ⟨ar,m⟩
+  · unfold left
+    erw [prof]
+    exact ⟨al,l'⟩
+  · unfold right
+    erw [prof]
+    exact ⟨ar,m⟩
 
 theorem valid (l : r.left p t x u) (g : r.right p t y v) :
     a.safe (valSum x y) ∧ (r.layer p).legal (valSum u v) ∧

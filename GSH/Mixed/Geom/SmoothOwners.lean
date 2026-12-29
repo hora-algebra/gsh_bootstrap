@@ -1,6 +1,11 @@
-import GSH.Mixed.QueuePrefix
-import GSH.Mixed.Geom.SmoothVoices
-import GSH.Mixed.Geom.SmoothSpot
+module
+
+public import GSH.Mixed.QueuePrefix
+public import GSH.Mixed.Geom.SmoothVoices
+public import GSH.Mixed.Geom.SmoothSpot
+
+@[expose] public section
+
 /-! Unabbreviated owners of already resolved records are unchanged
 by a smooth alteration of the next active interval. -/
 set_option autoImplicit false

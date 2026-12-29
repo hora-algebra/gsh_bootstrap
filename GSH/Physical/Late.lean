@@ -1,4 +1,8 @@
-import GSH.Physical.Frame
+module
+
+public import GSH.Physical.Frame
+
+@[expose] public section
 
 /-!
 A late trial with a fixed guard offset. The certificate and

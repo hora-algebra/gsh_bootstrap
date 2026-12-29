@@ -1,7 +1,12 @@
-import GSH.HighGate.Interprets
-import GSH.Mixed.Geom.RestartSuffix
-import GSH.Mixed.Geom.WireBoth
-import GSH.Mixed.Geom.SoftRenew
+module
+
+public import GSH.HighGate.Interprets
+public import GSH.Mixed.Geom.RestartSuffix
+public import GSH.Mixed.Geom.WireBoth
+public import GSH.Mixed.Geom.SoftRenew
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

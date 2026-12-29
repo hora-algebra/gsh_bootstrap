@@ -1,4 +1,8 @@
-import GSH.Reservoir.Observation
+module
+
+public import GSH.Reservoir.Observation
+
+@[expose] public section
 
 /-!
 A single physical core for all low arms. The only dimensions

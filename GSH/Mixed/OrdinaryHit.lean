@@ -1,4 +1,9 @@
-import GSH.Mixed.SyntaxBorn
+module
+
+public import GSH.Mixed.SyntaxBorn
+
+@[expose] public section
+
 /-!
 Every ordinary hit occurs at a canonical common location,
 far enough past its opening to apply the disclosure calculation.

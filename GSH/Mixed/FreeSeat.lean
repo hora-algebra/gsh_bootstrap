@@ -1,7 +1,12 @@
-import GSH.Mixed.CurrentHistory
-import GSH.Mixed.NameRecovery
-import GSH.Mixed.CurrentCache
-import GSH.Mixed.RealChoice
+module
+
+public import GSH.Mixed.CurrentHistory
+public import GSH.Mixed.NameRecovery
+public import GSH.Mixed.CurrentCache
+public import GSH.Mixed.RealChoice
+
+@[expose] public section
+
 /-!
 The rank and forecast certificate at a genuine unpaid checkpoint
 is independent of every possible sender. The sender does not

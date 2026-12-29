@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Resize
+module
+
+public import GSH.Mixed.Core.Resize
+
+@[expose] public section
 
 /-!
 An unpaid free checkpoint may be well inside an ordinary episode.
@@ -59,9 +63,7 @@ theorem old_queue (t : Nat) (keep : I → Bool) (xs : List I) :
     by_cases allowed : D.E.Wins i ∧ D.valid i
     · cases h : keep i <;>
         simp [omitOld,allowed.1,allowed.2,h,projected]
-    · have nope : ¬ (D.E.Wins i ∧ D.valid i ∧ keep i) :=
-        fun x => allowed ⟨x.1,x.2.1⟩
-      simp only [omitOld, if_neg allowed, if_neg nope]
+    · cases h : keep i <;> simp [omitOld, allowed, h, projected]
 
 theorem interior {L : Limits} {A B : Tape α} {t : Nat} {keep : I → Bool}
     (survives : ∀ i x, first L A D.queue = some (i,x) → keep i)
@@ -78,13 +80,13 @@ theorem interior {L : Limits} {A B : Tape α} {t : Nat} {keep : I → Bool}
   | cons i tail ih =>
     by_cases yes : D.E.Wins i ∧ D.valid i
     · have current : D.pending (i::tail) = (i,D.action i)::D.pending tail :=
-        by rw [pending,if_pos yes]
+        by rw [pending,ite_eq_left yes]
       rw [current] at survives ⊢
       cases kept : keep i with
       | false =>
         have rejected : ¬ ((D.omitOld t keep).E.Wins i ∧ (D.omitOld t keep).valid i) :=
           fun e => Bool.false_ne_true (kept.symm.trans e.2.2)
-        rw [pending,if_neg rejected]
+        rw [pending,ite_eq_right rejected]
         cases ready : (D.action i).run L A with
         | some x =>
           have := survives i x (by simp [first,ready])
@@ -99,7 +101,7 @@ theorem interior {L : Limits} {A B : Tape α} {t : Nat} {keep : I → Bool}
         have same := Offer.independent elapsed later fresh A B
         rw [show (D.omitOld t keep).pending (i::tail) =
           (i,(D.action i).shorten t)::(D.omitOld t keep).pending tail from
-          by rw [pending,if_pos accepted]; rfl]
+          by rw [pending,ite_eq_left accepted]; rfl]
         cases ready : (D.action i).run L A with
         | some x => simp [first,←same,ready]
         | none =>
@@ -107,8 +109,8 @@ theorem interior {L : Limits} {A B : Tape α} {t : Nat} {keep : I → Bool}
           exact ih survives
     · have no : ¬ ((D.omitOld t keep).E.Wins i ∧ (D.omitOld t keep).valid i) :=
         fun e => yes ⟨e.1,e.2.1⟩
-      rw [pending,if_neg yes] at survives ⊢
-      rw [pending,if_neg no]
+      rw [pending,ite_eq_right yes] at survives ⊢
+      rw [pending,ite_eq_right no]
       exact ih survives
 
 end Board

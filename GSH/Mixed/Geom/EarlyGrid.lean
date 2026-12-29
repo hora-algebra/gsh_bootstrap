@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EarlyScale
+module
+
+public import GSH.Mixed.Geom.EarlyScale
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

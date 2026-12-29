@@ -1,4 +1,8 @@
-import GSH.Startup.Finding
+module
+
+public import GSH.Startup.Finding
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup
@@ -72,7 +76,7 @@ theorem calls (multiple : N.s.period∣(g.period:Int))
   have eq := a₁.chosen
   unfold tracks probe at eq
   rw [choose]
-  rw [zero a₁.atSite a₁.fits.δ,eq]
+  simp only [zero a₁.atSite a₁.fits.δ,eq]
   exact (a₁.accuracy multiple saved text).calls _ _ (a₁.fits.digit _ _)
 
 theorem leave (v : Terminal.TPoint B.Ys) :
@@ -89,7 +93,7 @@ theorem no_detection (ok : F.highOK S t i) (fit : Fits F B) (no : tracks F B t i
   change choose B.early table ν (scan F B.early t i)=_
   unfold tracks probe at no
   rw [choose]
-  rw [zero ok fit.δ,no]
+  simp only [zero ok fit.δ,no]
 
 end
 end GSH.Startup

@@ -1,4 +1,8 @@
-import GSH.Observatory.Tick
+module
+
+public import GSH.Observatory.Tick
+
+@[expose] public section
 
 /-!
 Agreement on any two real left alternatives restores the
@@ -51,7 +55,7 @@ theorem recovered (fits : Fits k s) (h : N.Pair l w) (right : N.low w.tag)
   have a : Excerpt.Possible N w m := ⟨_,_,h,eq⟩
   have yes : ∃ i, Excerpt.Possible N w i := ⟨m,a⟩
   have ok : Excerpt.Possible N w (Excerpt.chosen N w) := by
-    rw [Excerpt.chosen,dif_pos yes];exact yes.choose_spec
+    rw [Excerpt.chosen,dite_eq_left yes];exact yes.choose_spec
   exact equal f b fits q ⟨right,a,ok⟩
 
 theorem natural (fits : Fits k s) (h : N.Pair l w) (right : N.low w.tag)

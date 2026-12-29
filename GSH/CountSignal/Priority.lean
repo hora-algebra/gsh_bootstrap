@@ -1,4 +1,8 @@
-import GSH.CountSignal.Check
+module
+
+public import GSH.CountSignal.Check
+
+@[expose] public section
 
 /-!
 The complete additional instruction. Eligibility is a test on
@@ -50,7 +54,7 @@ theorem defined {R : X → Prop} (u : ∀ i j, R i → R j → i=j) :
     exact ⟨by simp,fun a => False.elim (neg ⟨j,a⟩)⟩
 
 theorem unavailable {R : X → Prop} (k : ∀ i, ¬R i) :
-    decideJ R=none := dif_neg (by rintro ⟨i,a⟩;exact k i a)
+    decideJ R=none := dite_eq_right (by rintro ⟨i,a⟩;exact k i a)
 
 theorem selects :
     M.action g n s t test=some j ↔ M.eligible g n s t test j :=

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Preview
+module
+
+public import GSH.Mixed.Geom.Preview
+
+@[expose] public section
 
 /-! An arrival in raw coordinates remembers both the preceding
 output and (only for the extra presence rule) the preceding full

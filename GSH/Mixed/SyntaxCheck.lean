@@ -1,4 +1,9 @@
-import GSH.Mixed.Blocks
+module
+
+public import GSH.Mixed.Blocks
+
+@[expose] public section
+
 /-!
 Finite recognition of the regular enlargement in §27.2.
 Lengths of a passive interior may be arbitrarily large or zero.

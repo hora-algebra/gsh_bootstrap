@@ -1,4 +1,8 @@
-import GSH.Strip.Actual
+module
+
+public import GSH.Strip.Actual
+
+@[expose] public section
 
 /-! The marked instruction at a real high-high contact,
 and the exclusion of all such instructions off a seam. -/

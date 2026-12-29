@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FlightOrigin
+module
+
+public import GSH.Mixed.Geom.FlightOrigin
+
+@[expose] public section
 
 /-! Calibration on a chosen raw high window. The phase test
 supplies a raw Flight, and the spare supplies all marker tests.

@@ -1,4 +1,9 @@
-import GSH.Mixed.CountU
+module
+
+public import GSH.Mixed.CountU
+
+@[expose] public section
+
 /-!
 The high request issued from a genuine U slot. Its control is
 that of a high response and its comparison record that of a
@@ -70,8 +75,8 @@ theorem u_transfer (ready : West.Ready S s step) (h : CommonSite F r w v q)
   have early := Nat.lt_of_lt_of_le e.bounds.1 (Nat.le_trans e.bounds.2 le)
   have eq := same_interval (h.same.shorter le)
     (Nat.le_trans (Nat.le_of_lt e.bounds.1) e.bounds.2)
-  rw [askU,if_pos e,h.debit (reg:=reg) ready u early,eq,k.same,e.same_rank h le] at x
-  rw [askU,if_pos (e.transfer h le)]
+  rw [askU,ite_eq_left e,h.debit (reg:=reg) ready u early,eq,k.same,e.same_rank h le] at x
+  rw [askU,ite_eq_left (e.transfer h le)]
   exact x
 
 theorem u_unique {o' : Ticket p M V} (x : F.askU S reg step w i j=some o)

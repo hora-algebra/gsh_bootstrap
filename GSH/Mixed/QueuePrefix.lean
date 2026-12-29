@@ -1,4 +1,9 @@
-import GSH.Mixed.Queue
+module
+
+public import GSH.Mixed.Queue
+
+@[expose] public section
+
 /-! Ordinary tests of old proposals on every prefix completion. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

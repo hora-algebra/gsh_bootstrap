@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PendingPanel
+module
+
+public import GSH.Mixed.Geom.PendingPanel
+
+@[expose] public section
 
 /-! Before the onset of possible uncertain stamp positions,
 the actual unresolved suffix and a literal replacement have

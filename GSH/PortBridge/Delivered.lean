@@ -1,5 +1,9 @@
-import GSH.PortBridge.Plenty
-import GSH.PortBridge.Hinge
+module
+
+public import GSH.PortBridge.Plenty
+public import GSH.PortBridge.Hinge
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -76,10 +80,10 @@ theorem Manifest.closed (h : Manifest J E read l shift state t ω)
   split
   · next hard =>
     have e := post.hard kit.safe.laws hard kit.marker kit.safe.typed kit.wide.toSufficient
-    rw [PortRef.gain,if_pos post.right] at e
+    rw [PortRef.gain,ite_eq_left post.right] at e
     exact e.trans ((congrArg (fun ω₁ : Incidence.Closing D M V => ω₁.now) loaded).trans hardPrice)
   · next soft =>
-    rw [PortFront.remaining,if_neg soft] at post
+    rw [PortFront.remaining,ite_eq_right soft] at post
     have no : f.kind.hard=false := Bool.eq_false_iff.mpr soft
     exact h.paid (g₀ no) old new kit.fin kit.last kit.room kit.toWindow past ok no trim loaded post
 

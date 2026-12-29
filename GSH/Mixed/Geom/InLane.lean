@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RawFlights
+module
+
+public import GSH.Mixed.Geom.RawFlights
+
+@[expose] public section
 
 /-! A live departure in the central part of an offered high
 region. Its raw key precedes the site and is preserved exactly

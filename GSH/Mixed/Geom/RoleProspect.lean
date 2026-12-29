@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RolePost
+module
+
+public import GSH.Mixed.Geom.RolePost
+
+@[expose] public section
 
 /-! The packet logged at every compulsory site strictly beyond
 the hypothetical post is independent of the past. -/

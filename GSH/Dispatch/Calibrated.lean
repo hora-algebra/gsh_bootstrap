@@ -1,4 +1,8 @@
-import GSH.Dispatch.Clocks
+module
+
+public import GSH.Dispatch.Clocks
+
+@[expose] public section
 
 /-!
 Turn displacement demands on the real markers into the exact

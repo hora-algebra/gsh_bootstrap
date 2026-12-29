@@ -1,5 +1,10 @@
-import GSH.Mixed.Sweep
-import GSH.Mixed.Geom.GridShift
+module
+
+public import GSH.Mixed.Sweep
+public import GSH.Mixed.Geom.GridShift
+
+@[expose] public section
+
 /-!
 Finite observations sufficient for a grid sample. Expose one
 possible near reset and the residue of the next periodic
@@ -21,7 +26,7 @@ theorem Observable.modulo {S : Int} (pos : 0<S) :
   let step (_ : α) (i : Fin S.toNat) := dig ((i.val:Int)+1)
   have fold (x : List α) : ((x.foldr step (dig 0)).val:Int)=(x.length:Int)%S := by
     induction x with
-    | nil => simpa only [List.length_nil,Int.natCast_zero] using val 0
+    | nil => simpa only [List.foldr_nil,List.length_nil,Int.natCast_zero] using val 0
     | cons a x ih =>
       rw [List.foldr_cons,List.length_cons,Int.natCast_add,Int.natCast_one]
       unfold step
@@ -112,13 +117,13 @@ theorem exact_view (o x : Int) (r : List Int)
   | cons z r =>
     have e := clear z (by simp)
     by_cases mid : z<x+s.g
-    · simp only [sample,if_pos mid,display]
+    · simp only [sample,ite_eq_left mid,display]
       have := P.nonnegative
       rw [show x+(z-x).toNat=z by omega,Program.run]
       exact P.program.depends
         (painted P o z _ _ (by omega) (List.pairwise_cons.mp spread).1)
         (painted P o z _ _ (by omega) (List.pairwise_cons.mp spread).1)
-    · simp only [sample,if_neg mid,display]
+    · simp only [sample,ite_eq_right mid,display]
       apply painted P o x x (z::r) (Int.le_refl _)
       intro w h
       rcases List.mem_cons.mp h with eq|u

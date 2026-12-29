@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 A finite abstraction of the moving-cut replay in §§4.3–4.6.

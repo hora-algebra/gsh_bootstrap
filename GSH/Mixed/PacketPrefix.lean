@@ -1,4 +1,8 @@
-import GSH.Mixed.PacketNames
+module
+
+public import GSH.Mixed.PacketNames
+
+@[expose] public section
 
 /-!
 Unilateral name and cap tests. Facts at y do not require

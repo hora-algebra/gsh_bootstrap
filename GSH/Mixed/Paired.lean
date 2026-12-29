@@ -1,4 +1,9 @@
-import GSH.Mixed.Tie
+module
+
+public import GSH.Mixed.Tie
+
+@[expose] public section
+
 /-!
 The role of prefix disclosure. Instantaneous outputs are forced
 on the intersection of all the admitted completion classes. The

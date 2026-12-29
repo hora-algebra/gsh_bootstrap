@@ -1,5 +1,10 @@
-import GSH.Bridging.Playing
-import GSH.Mixed.MirrorWaiting
+module
+
+public import GSH.Bridging.Playing
+public import GSH.Mixed.MirrorWaiting
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

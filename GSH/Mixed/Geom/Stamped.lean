@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ExtraMark
+module
+
+public import GSH.Mixed.Geom.ExtraMark
+
+@[expose] public section
 
 /-! Projected coordinates of all three explicit mark causes
 on one actual group, measured from the physical joined gap. -/

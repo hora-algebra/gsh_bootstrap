@@ -1,4 +1,8 @@
-import GSH.Survivors.Paid
+module
+
+public import GSH.Survivors.Paid
+
+@[expose] public section
 
 /-!
 At a low offer the whole mathematical support and preceding

@@ -1,4 +1,8 @@
-import GSH.Rejoin.Narrow
+module
+
+public import GSH.Rejoin.Narrow
+
+@[expose] public section
 
 /-! For unshifted angular agreement the true displacement from
 the Startup.scalar to the break is shared. Short reads need no index. -/

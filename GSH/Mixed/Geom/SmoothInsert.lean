@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothTrace
+module
+
+public import GSH.Mixed.Geom.SmoothTrace
+
+@[expose] public section
+
 /-! Equality of inserted payment tags through every common
 prefix, including coincident penultimate and last ranks. -/
 set_option autoImplicit false

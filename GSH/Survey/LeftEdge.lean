@@ -1,5 +1,9 @@
-import GSH.Service.Offset
-import GSH.Mixed.Geom.SmoothPrompt
+module
+
+public import GSH.Service.Offset
+public import GSH.Mixed.Geom.SmoothPrompt
+
+@[expose] public section
 
 /-! Angular observations on the whole signed grid, including
 a displacement to the left of zero in a provisional estimate.

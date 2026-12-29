@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Launch
-import GSH.Mixed.Core.SharedRanks
+module
+
+public import GSH.Mixed.Geom.Launch
+public import GSH.Mixed.Core.SharedRanks
+
+@[expose] public section
 
 /-! The one-based rank of an arriving introduction is already
 known from the past at its arrival. The prefix is allowed to end

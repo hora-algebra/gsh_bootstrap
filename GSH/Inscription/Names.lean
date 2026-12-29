@@ -1,4 +1,8 @@
-import GSH.Necklaces.Equipment
+module
+
+public import GSH.Necklaces.Equipment
+
+@[expose] public section
 
 /-! One additional finite field fixed before the lamp, period,
 guards and count clock. It is read on the projection of a tag,

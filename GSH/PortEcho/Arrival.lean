@@ -1,4 +1,8 @@
-import GSH.PortEcho.Shelf
+module
+
+public import GSH.PortEcho.Shelf
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

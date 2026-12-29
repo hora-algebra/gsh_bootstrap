@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.GuardBridge
+module
+
+public import GSH.Mixed.Geom.GuardBridge
+
+@[expose] public section
 
 /-! A nonempty group at a high-high meeting can only be the last.
 Its active status forces a long receiving portion on its own phase.

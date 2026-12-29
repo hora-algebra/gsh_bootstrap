@@ -1,4 +1,9 @@
-import GSH.Mixed.Signals
+module
+
+public import GSH.Mixed.Signals
+
+@[expose] public section
+
 /-!
 The break criterion, alignment and candidates using the
 preliminary active delimiter. The nominal alignment search
@@ -43,7 +48,7 @@ theorem ordinary {f : Tape α M D d → Nat → Decorated α M} (p : Probe f)
   have a : ¬ ∃ q z, View g.d (underlying (f u)) m l q z := by
     rintro ⟨q,z,c⟩
     exact h ⟨q,z,c.congr (fun i hi => congrArg Prod.fst (b i hi).symm)⟩
-  rw [ordinaryOffset,ordinaryOffset,dif_neg h,dif_neg a]
+  rw [ordinaryOffset,ordinaryOffset,dite_eq_right h,dite_eq_right a]
 
 def NearPort (p : Kind → Nat → Prop) (t : Tape α M D d) (b : Nat) :=
   ∃ a : Tape.Port t b, p a.k (a.place+10*d-b)

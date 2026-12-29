@@ -1,4 +1,8 @@
-import GSH.Delivery.Permit
+module
+
+public import GSH.Delivery.Permit
+
+@[expose] public section
 
 /-! An actual short backup carries the declaration about its
 earlier onset, and a full short-period signature in the last

@@ -1,4 +1,8 @@
-import GSH.Avoider.Metric
+module
+
+public import GSH.Avoider.Metric
+
+@[expose] public section
 
 /-! Default orbit search and clearance of the two offered thresholds. -/
 set_option autoImplicit false
@@ -173,14 +177,14 @@ theorem clearance (θ : Nat) : ∃ e, C.clear θ e (5*d.H) := by
     intro x site
     have none : ¬(C.dist θ x≤d.G+5*d.H ∧ d.G≤C.dist θ x+5*d.H) :=
       fun h => old ⟨x,site,h⟩
-    simp only [threshold,Bool.false_eq_true,if_false]
+    simp only [threshold,Bool.false_eq_true,ite_false]
     omega
   obtain ⟨x,a,l,r⟩ := first
   refine ⟨true,?_⟩
   intro y b
   have deny : ¬(C.dist θ y≤d.G+d.g/2+5*d.H ∧ d.G+d.g/2≤C.dist θ y+5*d.H) :=
     fun h => ok.unique a b l r h.1 h.2
-  simp only [threshold,if_true]
+  simp only [threshold,ite_true]
   omega
 
 theorem offer (site : C.site p) : ∃ e, ∀ c, p≤c → c≤p+d.H → C.clear c e (3*d.H) := by

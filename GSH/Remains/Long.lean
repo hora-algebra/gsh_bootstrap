@@ -1,4 +1,8 @@
-import GSH.Remains.Small
+module
+
+public import GSH.Remains.Small
+
+@[expose] public section
 
 /-! Long retained counts suppress all exceptional stamps
 and may only change the exponent of the interior power. -/
@@ -22,7 +26,7 @@ theorem plain (a : p.Good K) (large : 20*g.d+K.τ₀+1≤d)
     omega
   have m : K.τ₀≤p.m K := by unfold Geom.Plan.m;omega
   refine ⟨?_,?_,?_,?_⟩
-  · rw [Geom.Plan.chosen,if_pos m,Nat.max_eq_left (by omega)]
+  · rw [Geom.Plan.chosen,ite_eq_left m,Nat.max_eq_left (by omega)]
     split <;> rfl
   · simp [Geom.Plan.stamp,Nat.not_lt.mpr m]
   · rw [Geom.Plan.extra,decide_eq_false_iff_not]

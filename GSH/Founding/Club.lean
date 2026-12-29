@@ -1,5 +1,10 @@
-import GSH.Founding.Board
-import GSH.Founding.Ledger
+module
+
+public import GSH.Founding.Board
+public import GSH.Founding.Ledger
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothOwners
+module
+
+public import GSH.Mixed.Geom.SmoothOwners
+
+@[expose] public section
+
 /-! All directed observations through previously resolved port
 packets. At a radial read the literal letters suffice. -/
 set_option autoImplicit false

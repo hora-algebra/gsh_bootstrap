@@ -1,5 +1,9 @@
-import GSH.Stages.Produce
-import GSH.Multiple.Both
+module
+
+public import GSH.Stages.Produce
+public import GSH.Multiple.Both
+
+@[expose] public section
 
 /-!
 Synthesis of a local tag from the desired tuple. In particular, the

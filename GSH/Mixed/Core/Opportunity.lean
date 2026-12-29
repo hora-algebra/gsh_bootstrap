@@ -1,6 +1,10 @@
-import GSH.Mixed.Core.Packing
-import GSH.Mixed.Core.Veto
-import GSH.Mixed.Core.Band
+module
+
+public import GSH.Mixed.Core.Packing
+public import GSH.Mixed.Core.Veto
+public import GSH.Mixed.Core.Band
+
+@[expose] public section
 
 /-!
 Physical opportunity in a reverse band, Sections 20.6, 22.4, 24.3.

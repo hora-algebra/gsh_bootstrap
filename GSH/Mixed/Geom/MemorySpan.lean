@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Inward
+module
+
+public import GSH.Mixed.Geom.Inward
+
+@[expose] public section
 
 /-! Extending the tile calculation through a prescribed literal
 distance on any common epoch with an inward guard. -/

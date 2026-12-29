@@ -1,4 +1,9 @@
-import GSH.Mixed.VProgram
+module
+
+public import GSH.Mixed.VProgram
+
+@[expose] public section
+
 /-! Interface for the right operand supplying a positive low fallback. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

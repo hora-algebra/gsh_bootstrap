@@ -1,5 +1,9 @@
-import GSH.PortRight.Moving
-import GSH.Mixed.Geom.PersistentView
+module
+
+public import GSH.PortRight.Moving
+public import GSH.Mixed.Geom.PersistentView
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,9 @@
-import GSH.Mixed.Separation
+module
+
+public import GSH.Mixed.Separation
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -52,7 +57,7 @@ theorem Arrived.instant (cover : Covered J E A)
   have ok := h.segment
   unfold Hot.Agenda.queries Round.query
   dsimp only
-  rw [List.append_assoc,if_pos ok,e]
+  rw [List.append_assoc,ite_eq_left ok,e]
   rfl
 
 theorem Arrived.silent (cover : Covered J E A)
@@ -64,7 +69,7 @@ theorem Arrived.silent (cover : Covered J E A)
   have u := quiet.down (i:=l.length+1) (by rw [List.length_append];omega)
   refine ⟨r++y,?_⟩
   rw [h.instant cover (u.down (Nat.le_succ _)) ne,u.empty cover h.one]
-  rw [if_neg (show r++y≠[] from fun e => ny (List.append_eq_nil_iff.mp e).2)]
+  rw [ite_eq_right (show r++y≠[] from fun e => ny (List.append_eq_nil_iff.mp e).2)]
 
 theorem Arrived.sum (cover : Covered J E A)
     (h : Arrived J E S (x++y)) (quiet : S.Quiet J E (x++y) x.length)
@@ -98,7 +103,7 @@ theorem Arrived.closed (cover : Covered J E A)
   have a := full.sum (phi:=phi) cover (k.down (Nat.le_succ _)) e
   dsimp only at a
   rw [k.empty cover full.one] at a
-  simpa only [List.append_nil,if_true] using a
+  simpa only [List.append_nil,ite_true] using a
 
 
 end Dossier

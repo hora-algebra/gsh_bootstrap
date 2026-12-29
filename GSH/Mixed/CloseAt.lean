@@ -1,4 +1,9 @@
-import GSH.Mixed.NoOlder
+module
+
+public import GSH.Mixed.NoOlder
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -87,7 +92,7 @@ theorem mirror : CloseAt F w v r q :=
 theorem elapsed_eq (u : r≤i) (z : i≤q) :
     elapsed (F.changed v) i q=elapsed (F.changed w) i q := by
   have a := h.balance i u z
-  rw [elapsed,if_pos h.live,elapsed,if_pos h.mirror.live];omega
+  rw [elapsed,ite_eq_left h.live,elapsed,ite_eq_left h.mirror.live];omega
 
 theorem stage (u : r≤i) (z : i≤q) :
     AtAge (F.changed v) i q m ↔ AtAge (F.changed w) i q m := by

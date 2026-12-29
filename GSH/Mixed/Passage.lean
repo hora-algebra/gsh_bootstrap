@@ -1,5 +1,10 @@
-import GSH.Mixed.SharedFresh
-import GSH.Mixed.Prefill
+module
+
+public import GSH.Mixed.SharedFresh
+public import GSH.Mixed.Prefill
+
+@[expose] public section
+
 /-!
 Removing the consumed part x of the current epoch, at a
 canonical point. The two sets of application keys differ by

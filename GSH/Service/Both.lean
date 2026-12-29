@@ -1,4 +1,8 @@
-import GSH.Service.Shared
+module
+
+public import GSH.Service.Shared
+
+@[expose] public section
 
 /-! Computing the single V term needs no continuation of a
 completed low output. This includes a closing hard step. -/
@@ -57,14 +61,14 @@ theorem send (ready : West.Ready S s step) (ex : F.vData S reg step t m.output=s
     dsimp only at ex ⊢
     split at ex
     next yes =>
-      rw [if_pos yes]
+      rw [ite_eq_left yes]
       exact k.send_brief ready yes.2 ex
     next no =>
-      rw [if_neg no]
+      rw [ite_eq_right no]
       cases hv : m.saved.source <;> simp only [hv,Option.bind_none,Option.bind_some] at ex ⊢
       · contradiction
       split at ex
-      next close => rw [if_pos close];exact k.send_long ex
+      next close => rw [ite_eq_left close];exact k.send_long ex
       contradiction
 
 theorem same_v (ready : West.Ready S s step) :

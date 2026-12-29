@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PairedRest
-import GSH.Mixed.Geom.PairedEnds
+module
+
+public import GSH.Mixed.Geom.PairedRest
+public import GSH.Mixed.Geom.PairedEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Geom

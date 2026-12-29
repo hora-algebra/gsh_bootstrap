@@ -1,4 +1,8 @@
-import GSH.Language
+module
+
+public import GSH.Language
+
+@[expose] public section
 
 /-!
 The outer induction of Chapter 29. A right-hand witness is local to its

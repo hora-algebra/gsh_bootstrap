@@ -1,4 +1,8 @@
-import GSH.CountSupply.Available
+module
+
+public import GSH.CountSupply.Available
+
+@[expose] public section
 
 /-!
 On a physical left and right the declared nominal index of
@@ -51,7 +55,7 @@ theorem pad {t : M.F} (u : M.name (M.kit.a.onF t)=.inr h)
   rw [M.kit.paid]
   change Ticket.trim p (M.name (M.kit.a.onF t)) (M.data (M.kit.a.onF t))=_
   rw [u,Ticket.trim]
-  exact if_pos (v.shift u).1
+  exact ite_eq_left (v.shift u).1
 
 theorem inactive (u : M.name t=.inl (d,e)) : M.plain t=false := by
   rw [plain,u];rfl

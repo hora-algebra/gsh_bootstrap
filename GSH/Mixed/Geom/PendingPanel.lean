@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Smooth
+module
+
+public import GSH.Mixed.Geom.Smooth
+
+@[expose] public section
 
 /-! Distances to both ends of the first unresolved panel.
 The passive case needs the three-copy right trim. Active

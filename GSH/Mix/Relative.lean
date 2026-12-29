@@ -1,4 +1,8 @@
-import GSH.Mix.GuardGrid
+module
+
+public import GSH.Mix.GuardGrid
+
+@[expose] public section
 
 /-!
 Invariance on an actual earlier shift. The candidate shift can be

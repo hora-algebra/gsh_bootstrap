@@ -1,4 +1,8 @@
-import GSH.PortPack.Covers
+module
+
+public import GSH.PortPack.Covers
+
+@[expose] public section
 
 /-! Geometric interface. Earlier arms use the same literal history.
 Later arms may be read in coordinates of a different earlier history. -/

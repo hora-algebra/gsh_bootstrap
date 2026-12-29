@@ -1,5 +1,9 @@
-import GSH.Service.Continuity
-import GSH.Pinning.Separation
+module
+
+public import GSH.Service.Continuity
+public import GSH.Pinning.Separation
+
+@[expose] public section
 
 /-!
 Single-U arithmetic. No test of the right word, terminal screen,
@@ -37,7 +41,7 @@ def read (S : Station K P) (z : Int) :=
 
 theorem exact (h : Names S z a) : read S z=some (Dispatch.last (S.read a)) := by
   have e := Exists.intro _ h
-  rw [read,dif_pos e,unique e.choose_spec h]
+  rw [read,dite_eq_left e,unique e.choose_spec h]
 
 theorem predicted {e j ε : Int} (r : S.F.R a y) (l : 0≤e) (h : e≤1)
     (lo : -1≤ε) (hi : ε≤1) (eq : z=y-P.D*e+j*S.F.N+ε) :

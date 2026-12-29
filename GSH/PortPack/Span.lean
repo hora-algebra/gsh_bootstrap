@@ -1,4 +1,8 @@
-import GSH.PortPack.Arrays
+module
+
+public import GSH.PortPack.Arrays
+
+@[expose] public section
 
 /-! From the exact chronological horizons to the raw charged windows. -/
 set_option autoImplicit false

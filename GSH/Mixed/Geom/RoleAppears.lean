@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleFirst
-import GSH.Boundary.Counted
+module
+
+public import GSH.Mixed.Geom.RoleFirst
+public import GSH.Boundary.Counted
+
+@[expose] public section
 
 /-! The true central support is determined by the shifted
 physical inlet. Its activity is determined by the public or

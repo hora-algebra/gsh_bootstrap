@@ -1,4 +1,9 @@
-import GSH.PortWest.Prompt
+module
+
+public import GSH.PortWest.Prompt
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall GSH.Incidence GSH.Mixed.PacketSpec

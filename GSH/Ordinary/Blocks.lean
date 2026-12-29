@@ -1,4 +1,8 @@
-import GSH.Pack
+module
+
+public import GSH.Pack
+
+@[expose] public section
 
 /-!
 Elementary block arithmetic for §2.8. A projected signed block is the

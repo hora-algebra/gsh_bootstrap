@@ -1,4 +1,8 @@
-import GSH.FineSignal.Checked
+module
+
+public import GSH.FineSignal.Checked
+
+@[expose] public section
 
 /-!
 Selection from the product of groups and copies. The wide

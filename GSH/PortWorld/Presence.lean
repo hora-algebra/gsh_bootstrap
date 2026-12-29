@@ -1,4 +1,8 @@
-import GSH.PortWorld.Window
+module
+
+public import GSH.PortWorld.Window
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

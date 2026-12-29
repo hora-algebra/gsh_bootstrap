@@ -1,4 +1,9 @@
-import GSH.Mixed.WeakTests
+module
+
+public import GSH.Mixed.WeakTests
+
+@[expose] public section
+
 /-!
 The weak qualification of a raw low slot is tested once, on
 the ordinary continuation. The pilot module provides its own

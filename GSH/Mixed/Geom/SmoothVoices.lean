@@ -1,6 +1,11 @@
-import GSH.Mixed.Voices
-import GSH.Mixed.Geom.SmoothSite
-import GSH.Mixed.Geom.SmoothPrompt
+module
+
+public import GSH.Mixed.Voices
+public import GSH.Mixed.Geom.SmoothSite
+public import GSH.Mixed.Geom.SmoothPrompt
+
+@[expose] public section
+
 /-!
 The angular issuance in the signed table, including the
 unusable branch when the next visit has too little width.
@@ -45,7 +50,7 @@ theorem issued (prompt : F.SmoothPrompt S B) (after : r≤i) (a : Attend (F.chan
   rw [h.follows after a done] at room
   have no₂ : ¬ F.highOK S (Journal.erase v) i := fun e => room e.2.2.1
   simp only [Almanac.steady,Almanac.highData,Almanac.anchor,Almanac.okHigh,
-    no₁,no₂,false_and,if_false,and_self]
+    no₁,no₂,false_and,ite_false,and_self]
 
 end SmoothSite
 

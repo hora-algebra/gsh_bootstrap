@@ -1,4 +1,8 @@
-import GSH.Pinning.Receipt
+module
+
+public import GSH.Pinning.Receipt
+
+@[expose] public section
 
 /-!
 The physical arms are arithmetic relations. A live left additionally

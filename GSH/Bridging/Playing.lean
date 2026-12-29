@@ -1,6 +1,11 @@
-import GSH.Bridging.VotesAt
-import GSH.Mixed.WatchFree
-import GSH.Mixed.SoundArrival
+module
+
+public import GSH.Bridging.VotesAt
+public import GSH.Mixed.WatchFree
+public import GSH.Mixed.SoundArrival
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorRange
+module
+
+public import GSH.Mixed.Geom.SectorRange
+
+@[expose] public section
 
 /-! Select an actual sender and an actual ready recipient in the
 interior of the newly numbered episode. -/

@@ -1,4 +1,8 @@
-import GSH.Service.Board
+module
+
+public import GSH.Service.Board
+
+@[expose] public section
 
 /-!
 The first threshold of the instruction, including the

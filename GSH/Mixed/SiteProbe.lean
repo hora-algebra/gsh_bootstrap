@@ -1,4 +1,9 @@
-import GSH.Mixed.CenterProbe
+module
+
+public import GSH.Mixed.CenterProbe
+
+@[expose] public section
+
 /-!
 The chart of §13 as regular marked tests. The actual scalar
 is immaterial for the tests of sites and posts. No agreement

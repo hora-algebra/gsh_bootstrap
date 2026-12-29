@@ -1,4 +1,9 @@
-import GSH.Mixed.BlockCount
+module
+
+public import GSH.Mixed.BlockCount
+
+@[expose] public section
+
 /-!
 Changing a site into a paid hit preserves all labels strictly
 before that site. Its new label is the actual arrival number,

@@ -1,4 +1,9 @@
-import GSH.Mixed.Ticker
+module
+
+public import GSH.Mixed.Ticker
+
+@[expose] public section
+
 /-!
 An interval of a simultaneous track can be measured by
 two extra marks. The labels of the track still see both
@@ -62,7 +67,7 @@ theorem trace_skip (p t : List (Bool × A)) (x : List A) :
   | cons a x ih =>
     change traceAt _ _ ((false,a) :: (flag false x ++ t))=_
     rw [traceAt]
-    simpa only [trim,Bool.false_eq_true,if_false,List.nil_append,flag,List.map_cons,
+    simpa only [trim,Bool.false_eq_true,ite_false,List.nil_append,flag,List.map_cons,
       List.append_assoc,List.singleton_append] using ih (p++[(false,a)])
 
 theorem trace_done (p : List (Bool × A)) (x : List A) :

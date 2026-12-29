@@ -1,4 +1,8 @@
-import GSH.Vantage.Port
+module
+
+public import GSH.Vantage.Port
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

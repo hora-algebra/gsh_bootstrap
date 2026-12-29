@@ -1,4 +1,8 @@
-import GSH.Factors
+module
+
+public import GSH.Factors
+
+@[expose] public section
 
 /-!
 We work directly with a finite set Q of states. A multiplier can be *any*
@@ -58,7 +62,7 @@ theorem Listed.arrows (ha : Listed α) (hb : Listed β) (b : β) :
       intro x hx
       by_cases e : x = a
       · simp [extend, e]
-      · exact (if_neg e).trans (he _ ((List.mem_cons.mp hx).resolve_left e))
+      · exact (ite_eq_right e).trans (he _ ((List.mem_cons.mp hx).resolve_left e))
   obtain ⟨l, h⟩ := h s
   refine ⟨l, ?_⟩
   intro f
@@ -125,7 +129,7 @@ theorem Op.diff (a : Op Q) {l : List Q} (hn : l.Nodup) (hl : ∀ q, q ∈ l)
     (x : Obs Q) (q : Q) :
     a.apply l (plus x (basis q)) = plus (a.apply l x) (basis (a.move q)) := by
   unfold Op.apply
-  rw [push_add, push_basis a.move q hn, if_pos (hl q)]
+  rw [push_add, push_basis a.move q hn, ite_eq_left (hl q)]
   funext b
   simp only [plus]
   cases push a.move x l b <;> cases basis (a.move q) b <;> cases a.shift b <;> rfl

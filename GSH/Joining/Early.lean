@@ -1,5 +1,9 @@
-import GSH.Joining.Gap
-import GSH.Joining.Next
+module
+
+public import GSH.Joining.Gap
+public import GSH.Joining.Next
+
+@[expose] public section
 
 /-! Finding a literal boundary before the first hundred lengths of
 the charged clock on both sides of an arbitrary high splice. -/

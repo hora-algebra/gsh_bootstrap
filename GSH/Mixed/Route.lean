@@ -1,4 +1,9 @@
-import GSH.Mixed.Paid
+module
+
+public import GSH.Mixed.Paid
+
+@[expose] public section
+
 /-!
 The default progression through a historical birth. Adding
 compulsory stops at attained payments is enough to describe

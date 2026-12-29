@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WiredHead
+module
+
+public import GSH.Mixed.Geom.WiredHead
+
+@[expose] public section
 
 /-! A true late visit on the revised episode cannot have
 crossed a hard in its preceding omitted piece. -/

@@ -1,5 +1,9 @@
-import GSH.Wiring.Shifted
-import GSH.Mix.Rounding
+module
+
+public import GSH.Wiring.Shifted
+public import GSH.Mix.Rounding
+
+@[expose] public section
 
 /-!
 A common right count test at both kinds of period. Allow

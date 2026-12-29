@@ -1,4 +1,8 @@
-import GSH.Across.Ages
+module
+
+public import GSH.Across.Ages
+
+@[expose] public section
 
 /-! The same periodic interval permits each translated angular
 test and also permits the later choice of the first site. -/

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Balance
+module
+
+public import GSH.Mixed.Geom.Balance
+
+@[expose] public section
 
 /-! A pivot can be either the first pad group or the genuine
 receiving low support. Every unresolved support strictly before

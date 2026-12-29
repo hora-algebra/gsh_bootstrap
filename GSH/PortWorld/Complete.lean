@@ -1,4 +1,8 @@
-import GSH.PortWorld.Presence
+module
+
+public import GSH.PortWorld.Presence
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MemoryPanel
+module
+
+public import GSH.Mixed.Geom.MemoryPanel
+
+@[expose] public section
 
 /-! Inward-facing low suffixes. The receiver keeps a complete
 ordered output, even on a bulky support whose only guard is the

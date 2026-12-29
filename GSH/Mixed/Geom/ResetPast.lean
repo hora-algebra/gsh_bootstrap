@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FirstPast
+module
+
+public import GSH.Mixed.Geom.FirstPast
+
+@[expose] public section
 
 /-! Moving a common site after replacing a shared prefix by any
 other one. Only the price through the cut and two further clock

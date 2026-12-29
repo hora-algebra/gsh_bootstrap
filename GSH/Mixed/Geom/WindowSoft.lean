@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WindowBirth
+module
+
+public import GSH.Mixed.Geom.WindowBirth
+
+@[expose] public section
 
 /-! Put the actual U frame after an arbitrary new history.
 The representative still sits strictly after the input, and

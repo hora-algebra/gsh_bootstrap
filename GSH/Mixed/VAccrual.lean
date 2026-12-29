@@ -1,4 +1,9 @@
-import GSH.Mixed.VInstant
+module
+
+public import GSH.Mixed.VInstant
+
+@[expose] public section
+
 /-! An ordinary interval starting at a remembered post. The post
 and every younger entry can be read from the unmodified route
 inside this interval. -/
@@ -43,7 +48,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -79,7 +84,7 @@ theorem ticks : block (F.changed w) r+m=block (F.changed w) q :=
 
 theorem time : elapsed (F.changed w) r q=m := by
   have := way.ticks
-  rw [elapsed,if_pos way.endpoint];omega
+  rw [elapsed,ite_eq_left way.endpoint];omega
 
 theorem on : AtAge (F.changed w) r q m := by
   rcases Nat.eq_or_lt_of_le way.early with rfl|a

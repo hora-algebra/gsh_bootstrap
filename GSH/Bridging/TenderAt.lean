@@ -1,5 +1,10 @@
-import GSH.Bridging.CheckedAt
-import GSH.Bridging.Tender
+module
+
+public import GSH.Bridging.CheckedAt
+public import GSH.Bridging.Tender
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

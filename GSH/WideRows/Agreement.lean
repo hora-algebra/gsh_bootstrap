@@ -1,4 +1,8 @@
-import GSH.WideRows.Witness
+module
+
+public import GSH.WideRows.Witness
+
+@[expose] public section
 
 /-!
 Equal sectors give equal scalars in fixed coordinates. The first

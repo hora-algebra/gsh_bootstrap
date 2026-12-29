@@ -1,4 +1,9 @@
-import GSH.Mixed.Sides
+module
+
+public import GSH.Mixed.Sides
+
+@[expose] public section
+
 /-!
 Finite mark tests for an individual offer. The entire order,
 including an application to an external cache, is considered as

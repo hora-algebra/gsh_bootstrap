@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleOutput
+module
+
+public import GSH.Mixed.Geom.RoleOutput
+
+@[expose] public section
 
 /-! The exact part of a matched packet needed by each signed
 and ordinary comparison. -/

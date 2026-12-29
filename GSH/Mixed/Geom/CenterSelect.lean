@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CorridorBand
+module
+
+public import GSH.Mixed.Geom.CorridorBand
+
+@[expose] public section
 
 /-! The actual dispatch choice lies in the high lane. The
 path's control hypotheses are needed only on the guarded

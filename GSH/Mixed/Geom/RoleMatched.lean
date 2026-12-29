@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleWindow
+module
+
+public import GSH.Mixed.Geom.RoleWindow
+
+@[expose] public section
 
 /-! Slots in the physical future of a high visit when no pair
 straddles this visit. -/

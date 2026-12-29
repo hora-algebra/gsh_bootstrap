@@ -1,4 +1,8 @@
-import GSH.PortPack.EndSlot
+module
+
+public import GSH.PortPack.EndSlot
+
+@[expose] public section
 
 /-! A low offer pays for every recorded declaration and every live site
 in a centered cost interval. The chart need not yet have chosen its visits. -/

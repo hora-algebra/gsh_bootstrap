@@ -1,4 +1,8 @@
-import GSH.Mixed.Correction
+module
+
+public import GSH.Mixed.Correction
+
+@[expose] public section
 
 /-!
 The four cases of §23.5, covering also the single-incidence

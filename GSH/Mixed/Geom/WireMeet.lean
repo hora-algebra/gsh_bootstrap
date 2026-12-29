@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WireSlot
+module
+
+public import GSH.Mixed.Geom.WireSlot
+
+@[expose] public section
 
 /-! Two legal starts on an assigned wire, including a restart
 whose preceding hard straddles the nominal high contact. -/

@@ -1,6 +1,10 @@
-import GSH.PortLamps.Episode
-import GSH.PortInventory.Grant
-import GSH.Mixed.Geom.RenewPilot
+module
+
+public import GSH.PortLamps.Episode
+public import GSH.PortInventory.Grant
+public import GSH.Mixed.Geom.RenewPilot
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

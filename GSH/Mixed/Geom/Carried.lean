@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Recut
+module
+
+public import GSH.Mixed.Geom.Recut
+
+@[expose] public section
 
 /-! Replacing an arbitrary history and truncating a legal suffix
 at a first hard adds at most two clock lengths on any interval. -/

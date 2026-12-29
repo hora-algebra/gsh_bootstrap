@@ -1,4 +1,8 @@
-import GSH.Survivors.Transport
+module
+
+public import GSH.Survivors.Transport
+
+@[expose] public section
 
 /-!
 The two unilateral tests use independent placements. An

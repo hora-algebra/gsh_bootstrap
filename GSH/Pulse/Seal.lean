@@ -1,4 +1,8 @@
-import GSH.Pulse.Stability
+module
+
+public import GSH.Pulse.Stability
+
+@[expose] public section
 
 /-!
 A single early finite alphabet for the agreement data of all distant

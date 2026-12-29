@@ -1,5 +1,9 @@
-import GSH.Mixed.HHOld
-import GSH.Incidence.Literal
+module
+
+public import GSH.Mixed.HHOld
+public import GSH.Incidence.Literal
+
+@[expose] public section
 
 /-!
 The equality of interval products need not be established

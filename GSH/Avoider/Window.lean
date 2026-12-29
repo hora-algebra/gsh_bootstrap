@@ -1,4 +1,8 @@
-import GSH.Avoider.Offer
+module
+
+public import GSH.Avoider.Offer
+
+@[expose] public section
 
 /-!
 A right-hand trial sees a single bounded prefix at the beginning
@@ -63,7 +67,7 @@ theorem sees (time : d.H+d.R≤p) :
     (D.synthetic T d w θ s).theta p=D.theta d w (p-d.H)+d.H ∧
     (D.synthetic T d w θ s).signal p=D.sig d w (p-d.H) := by
   have := d.localData
-  exact ⟨if_neg (by omega),if_neg (by omega)⟩
+  exact ⟨ite_eq_right (by omega),ite_eq_right (by omega)⟩
 
 theorem insert (past : d.R≤p) :
     (D.synthetic T d w θ s).site (p+d.H) ↔ (D.line T d w).site p := by

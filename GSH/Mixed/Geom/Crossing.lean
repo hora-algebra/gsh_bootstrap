@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BothStrips
+module
+
+public import GSH.Mixed.Geom.BothStrips
+
+@[expose] public section
 
 /-!
 If high arms meet without pads, a power may cross the unaligned

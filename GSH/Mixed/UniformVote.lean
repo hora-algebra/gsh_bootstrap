@@ -1,4 +1,9 @@
-import GSH.Mixed.Unison
+module
+
+public import GSH.Mixed.Unison
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -79,10 +84,10 @@ theorem license (J : Dispatching F) (a : ((S.sample J E t).notice (i+1)).present
     E.permittedStart S₁.start.past S₁.first (S₁.script t) S₁.first (S₁.position t i) := by
   have b : (E.signal S.past t i).present := a
   by_cases y : FirstGap t i
-  · rw [Ledger.signal,if_pos y] at b
+  · rw [Ledger.signal,ite_eq_left y] at b
     rw [h.same]
     exact h.actual.licensed (i:=gap t i) b _
-  rw [Ledger.signal,if_neg y] at b
+  rw [Ledger.signal,ite_eq_right y] at b
   exact False.elim b
 
 end Unison

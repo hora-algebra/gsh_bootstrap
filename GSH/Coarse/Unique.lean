@@ -1,4 +1,8 @@
-import GSH.Coarse.Mismatch
+module
+
+public import GSH.Coarse.Mismatch
+
+@[expose] public section
 
 /-!
 At a fixed position every surviving left tag has an opposite

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReadPlan
+module
+
+public import GSH.Mixed.Geom.ReadPlan
+
+@[expose] public section
 
 /-! Right-side previews require only a bounded strip around
 the final aligned gap.  Neither the distant left end nor a

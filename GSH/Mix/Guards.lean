@@ -1,6 +1,10 @@
-import GSH.Mix.Shift
-import GSH.Mix.Rounding
-import GSH.Mix.Addresses
+module
+
+public import GSH.Mix.Shift
+public import GSH.Mix.Rounding
+public import GSH.Mix.Addresses
+
+@[expose] public section
 
 /-!
 Terminal guard tests. This file covers the deterministic implications

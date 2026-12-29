@@ -1,4 +1,8 @@
-import GSH.Boundary.Follows
+module
+
+public import GSH.Boundary.Follows
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Boundary

@@ -1,12 +1,21 @@
-import Bridge
-import GSH.Solution
+module
 
-/-! Upper and lower bounds in the formulation of the OpenAI library. -/
+public import GSH.Registry.Bridge
+public import GSH.Solution
+
+public section
+
+/-! The upper bound and sharpness in the Challenge vocabulary. -/
+
 set_option autoImplicit false
+
 universe u
+
 open OAI.GeneralizedStarHeight
 
-/-- The alphabet can be in any universe. -/
+namespace GSH.Registry
+
+/-- Every regular language over a finite alphabet has generalized star height at most one. -/
 theorem height_one {Alphabet : Type u} [Finite Alphabet]
     (L : Language Alphabet) (hL : L.IsRegular) : HasHeightAtMost L 1 := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin Alphabet
@@ -14,13 +23,9 @@ theorem height_one {Alphabet : Type u} [Finite Alphabet]
   exact GSH.generalized_star_height (Comparison.listed (Fin n)) _
     ((Comparison.regular_iff e.symm L).mp hL)
 
-/-- The universal bound is sharp even at the alphabet with a single letter. -/
+/-- The upper bound is attained over the one-letter alphabet. -/
 theorem height_one_optimal : ∃ L : Language Unit, L.IsRegular ∧
-    HasHeightAtMost L 1 ∧ ¬ HasHeightAtMost L 0 := Comparison.unary_sharp
+    HasHeightAtMost L 1 ∧ ¬ HasHeightAtMost L 0 := by
+  exact Comparison.unary_sharp
 
-#check height_one
-#check height_one_optimal
-#print axioms height_one
-#print axioms height_one_optimal
-#print axioms Comparison.regular_iff
-#print axioms Comparison.height_iff
+end GSH.Registry

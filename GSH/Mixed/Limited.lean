@@ -1,4 +1,9 @@
-import GSH.Mixed.Prospective
+module
+
+public import GSH.Mixed.Prospective
+
+@[expose] public section
+
 /-!
 The amount of old cache that a new free launch would inspect
 is zero. A fresh V only needs ages younger than its own post.
@@ -121,7 +126,7 @@ theorem Limited.fits (a : Limited z₀)
 
 theorem Eligible.fits (h : S.Eligible J E t i j d₀) :
     d₀.plan.mode.width p.L≤S.span F t j := by
-  rw [span,capElapsed,if_pos (show Almanac.permitted L (S.script t) from h.1.perm)]
+  rw [span,capElapsed,ite_eq_left (show Almanac.permitted L (S.script t) from h.1.perm)]
   refine Nat.le_min.mpr ⟨mode_bound _ _,?_⟩
   obtain ⟨_,_,k,o,_,e,r,rfl⟩ := eligible.mp h
   rcases r.2.2.2 with a|a

@@ -1,4 +1,9 @@
-import GSH.Mixed.Value
+module
+
+public import GSH.Mixed.Value
+
+@[expose] public section
+
 /-!
 Equivalent histories give identical numerical results on the
 entire remaining segment. It suffices to compare the first unpaid

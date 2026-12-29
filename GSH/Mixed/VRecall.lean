@@ -1,4 +1,9 @@
-import GSH.Mixed.VAfter
+module
+
+public import GSH.Mixed.VAfter
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeFee
+module
+
+public import GSH.Mixed.Geom.RangeFee
+
+@[expose] public section
 
 /-! A simultaneous interval of true visits with budget both for
 large lower counts and an ordinary residual. -/

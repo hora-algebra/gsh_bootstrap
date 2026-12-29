@@ -1,4 +1,8 @@
-import GSH.Stitch.Source
+module
+
+public import GSH.Stitch.Source
+
+@[expose] public section
 
 /-! The exact part through a completed output. -/
 set_option autoImplicit false

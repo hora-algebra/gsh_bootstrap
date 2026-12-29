@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.OriginPair
-import GSH.Mixed.Geom.Ownership
+module
+
+public import GSH.Mixed.Geom.OriginPair
+public import GSH.Mixed.Geom.Ownership
+
+@[expose] public section
 
 /-! Crossings for the compiler's own mate predicate, without
 requiring either projected opposite age to be exact globally. -/

@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.EastDonor
-import GSH.Mixed.Geom.WindowGenuine
-import GSH.Mixed.Geom.WireRestart
-import GSH.Mixed.Geom.RestartSuffix
+module
+
+public import GSH.Mixed.Geom.EastDonor
+public import GSH.Mixed.Geom.WindowGenuine
+public import GSH.Mixed.Geom.WireRestart
+public import GSH.Mixed.Geom.RestartSuffix
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

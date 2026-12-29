@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowOrbit
+module
+
+public import GSH.Mixed.Geom.LowOrbit
+
+@[expose] public section
 
 /-!
 Reconstruct a default step without the old visit coordinate.
@@ -36,7 +40,7 @@ theorem force_probe (h : P.Measured δ g) (old : P.site p) (live : p<P.bound) :
 
 theorem receive_next (h : P.Measured δ g) (old : P.site p) (live : p<P.bound)
     (threshold : P.pick t=P.probe p) : P.receiveAt t=P.next p := by
-  rw [receiveAt,threshold,land,next,if_pos live,force_probe h old live]
+  rw [receiveAt,threshold,land,next,ite_eq_left live,force_probe h old live]
   rfl
 
 theorem receive_suffix (le : a≤P.bound) (t : Nat) :

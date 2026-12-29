@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyCampaign
-import GSH.Mixed.VComplete
+module
+
+public import GSH.Mixed.Geom.EarlyCampaign
+public import GSH.Mixed.VComplete
+
+@[expose] public section
 
 /-! The ledger sizes precede every raw instance. -/
 set_option autoImplicit false
@@ -48,9 +52,16 @@ theorem storage (e : Line C a) : Storage p e.scale.δ e.scale.g := by
   exact u.plate
 
 theorem ranks (e : Line C a) : Ranks p e.scale.δ e.scale.g := by
-  have a := u.history;have b := u.plate
-  constructor <;>
-    rw [e.ratio,←Nat.mul_assoc,Nat.mul_div_cancel _ e.scale.gap] <;> omega
+  have hist : 22 ≤ p.hist := Nat.le_trans (Nat.le_add_left 22 _) u.history
+  have rankBound (c : Nat) (small : c ≤ 2001) : c*100000000000+2 ≤ p.B := by
+    have room : c+1 ≤ 100*p.hist := by omega
+    calc
+      c*100000000000+2 ≤ c*100000000000+100000000000 := Nat.add_le_add_left (by decide) _
+      _ = (c+1)*100000000000 := by rw [Nat.add_mul, Nat.one_mul]
+      _ ≤ p.B := Nat.le_trans (Nat.mul_le_mul_right _ room) u.plate
+  constructor <;> rw [e.ratio,←Nat.mul_assoc,Nat.mul_div_cancel _ e.scale.gap]
+  · exact rankBound 301 (by decide)
+  · exact rankBound 2001 (by decide)
 
 theorem sized {F₀ : Almanac T R e.scale code L (Incidence.Record D M V b Aux)}
     {J : Dispatching F₀} {clock : Dispatch.Clock D a}
@@ -58,9 +69,17 @@ theorem sized {F₀ : Almanac T R e.scale code L (Incidence.Record D M V b Aux)}
     PortPack.Sized (J.ledgerAt lamp clock.coarse h) l := by
   refine ⟨fin,100000000000,Nat.le_refl _,?_⟩
   change PortPack.reserve p (PortPack.budget p l (Bidding.horizon h)) 100000000000≤p.B
-  have := u.ports
-  unfold PortPack.reserve PortPack.scope PortPack.budget at *
-  omega
+  have budget_le : PortPack.budget p l (Bidding.horizon h) ≤
+      PortPack.budget p (h+3) (Bidding.horizon h) :=
+    Nat.add_le_add_right (Nat.add_le_add_left le _) _
+  have scale_le : PortPack.scope (PortPack.budget p l (Bidding.horizon h)) ≤
+      PortPack.scope (PortPack.budget p (h+3) (Bidding.horizon h)) :=
+    Nat.mul_le_mul_left _ (Nat.add_le_add_right budget_le _)
+  apply Nat.le_trans _ u.ports
+  unfold PortPack.reserve
+  apply Nat.add_le_add_right
+  exact Nat.add_le_add (Nat.add_le_add_right (Nat.mul_le_mul_left 2 scale_le) 2)
+    (Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right _ scale_le)) 1)
 
 end LedgerBounds
 end

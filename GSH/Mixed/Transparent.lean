@@ -1,4 +1,8 @@
-import GSH.Mixed.Checkpoint
+module
+
+public import GSH.Mixed.Checkpoint
+
+@[expose] public section
 
 /-!
 A genuine state transmission at a completed port may leave

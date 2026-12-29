@@ -1,4 +1,8 @@
-import GSH.PortCall.Settlement
+module
+
+public import GSH.PortCall.Settlement
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Control.Episode

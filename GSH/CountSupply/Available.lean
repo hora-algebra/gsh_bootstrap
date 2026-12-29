@@ -1,4 +1,8 @@
-import GSH.CountSupply.Color
+module
+
+public import GSH.CountSupply.Color
+
+@[expose] public section
 
 /-! Simultaneous availability and both physical bounds. -/
 set_option autoImplicit false

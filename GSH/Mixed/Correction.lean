@@ -1,4 +1,8 @@
-import GSH.Mixed.Approach
+module
+
+public import GSH.Mixed.Approach
+
+@[expose] public section
 
 /-!
 Reading at a physical left and cancellation at payment, including

@@ -1,4 +1,8 @@
-import GSH.Mixed.HorizonHH
+module
+
+public import GSH.Mixed.HorizonHH
+
+@[expose] public section
 
 /-! Visit ordinals at two corresponding points of a high agreement.
 We allow arbitrary displacement at the source visit. -/

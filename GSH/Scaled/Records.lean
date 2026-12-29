@@ -1,4 +1,8 @@
-import GSH.Scaled.History
+module
+
+public import GSH.Scaled.History
+
+@[expose] public section
 
 /-!
 The late certificate, of length bounded by the ordinary trial,

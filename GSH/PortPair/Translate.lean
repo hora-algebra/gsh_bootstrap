@@ -1,4 +1,8 @@
-import GSH.PortPair.Transfers
+module
+
+public import GSH.PortPair.Transfers
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

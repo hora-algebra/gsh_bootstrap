@@ -1,4 +1,8 @@
-import GSH.Orbit.Restrictions
+module
+
+public import GSH.Orbit.Restrictions
+
+@[expose] public section
 
 /-!
 Periodic references move with the letter phase. Every marked

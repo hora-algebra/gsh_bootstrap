@@ -1,4 +1,8 @@
-import GSH.Ages.Readings
+module
+
+public import GSH.Ages.Readings
+
+@[expose] public section
 
 /-!
 At a single exposed low arm no opposite report auxiliary can

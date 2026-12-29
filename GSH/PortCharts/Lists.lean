@@ -1,6 +1,10 @@
-import GSH.PortFront.Receive
-import GSH.PortEast.Offset
-import GSH.Dispatch.Instructions
+module
+
+public import GSH.PortFront.Receive
+public import GSH.PortEast.Offset
+public import GSH.Dispatch.Instructions
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.PortInk.Reading
+module
+
+public import GSH.PortInk.Reading
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Protected
+module
+
+public import GSH.Mixed.Geom.Protected
+
+@[expose] public section
 
 /-!
 The dual raw suffix assertion, allowing arbitrary earlier

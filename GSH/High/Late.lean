@@ -1,4 +1,8 @@
-import GSH.High.Fixed
+module
+
+public import GSH.High.Fixed
+
+@[expose] public section
 
 /-! Unilateral late trial tests. Only the intended tag of an
 agreement must give a unique tuple on its compatible left contexts. -/

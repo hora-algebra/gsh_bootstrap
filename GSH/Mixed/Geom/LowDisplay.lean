@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ReadFront
-import GSH.Mixed.Geom.Singles
+module
+
+public import GSH.Mixed.Geom.ReadFront
+public import GSH.Mixed.Geom.Singles
+
+@[expose] public section
 
 /-! A physical low sender can evaluate the entire front from
 the actual clipped prefix. Nonemptiness need be true only on

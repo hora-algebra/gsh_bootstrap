@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelU
+module
+
+public import GSH.Mixed.Geom.PanelU
+
+@[expose] public section
 
 /-! Literal bounds on a stretch with no very long power. Formulating
 them on letters permits changing epoch prefixes and dropping the tape

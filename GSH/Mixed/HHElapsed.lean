@@ -1,4 +1,8 @@
-import GSH.Mixed.HHDecode
+module
+
+public import GSH.Mixed.HHDecode
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -55,7 +59,7 @@ theorem elapsed_at (seat : Attend P q) (base : i≤q) (le : q≤j) :
   have a : block P i≤block P q := P.label_mono base
   have b : block P q≤block P j := P.label_mono le
   unfold elapsed
-  rw [if_pos seat]
+  rw [ite_eq_left seat]
   omega
 
 theorem AtAge.redirect (seat : Attend P q) (lt : q<j)

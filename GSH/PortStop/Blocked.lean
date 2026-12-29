@@ -1,4 +1,8 @@
-import GSH.PortStop.Final
+module
+
+public import GSH.PortStop.Final
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

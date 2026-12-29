@@ -1,4 +1,9 @@
-import GSH.Mixed.Particles
+module
+
+public import GSH.Mixed.Particles
+
+@[expose] public section
+
 /-!
 Auxiliary language tests for completed geometric intervals.
 -/

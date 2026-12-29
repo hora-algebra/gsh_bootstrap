@@ -1,4 +1,8 @@
-import GSH.GuardScale.Faithful
+module
+
+public import GSH.GuardScale.Faithful
+
+@[expose] public section
 
 /-!
 Actual forcing statements, with no hypotheses on labels

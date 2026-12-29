@@ -1,4 +1,8 @@
-import GSH.Later.After
+module
+
+public import GSH.Later.After
+
+@[expose] public section
 
 /-! The interval readout uses a frame starting no more than ten
 clock lengths before the current visit. Such a frame lies wholly

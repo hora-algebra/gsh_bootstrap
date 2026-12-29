@@ -1,5 +1,9 @@
-import GSH.Mooring.Ports
-import GSH.Mixed.Geom.PanelBearer
+module
+
+public import GSH.Mooring.Ports
+public import GSH.Mixed.Geom.PanelBearer
+
+@[expose] public section
 
 /-!
 Single-incidence contacts also recover the exact original

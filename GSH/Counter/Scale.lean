@@ -1,5 +1,9 @@
-import GSH.Mix.GateFlow
-import GSH.Pilot.Positive
+module
+
+public import GSH.Mix.GateFlow
+public import GSH.Pilot.Positive
+
+@[expose] public section
 
 /-!
 Canonical count coordinates. The four independent positive

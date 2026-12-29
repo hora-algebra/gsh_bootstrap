@@ -1,7 +1,11 @@
-import GSH.Mixed.Combined
-import GSH.Mixed.Message
-import GSH.Activity.Pilots
-import GSH.Bidding.Reach
+module
+
+public import GSH.Mixed.Combined
+public import GSH.Mixed.Message
+public import GSH.Activity.Pilots
+public import GSH.Bidding.Reach
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

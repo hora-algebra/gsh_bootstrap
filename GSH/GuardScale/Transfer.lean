@@ -1,4 +1,8 @@
-import GSH.GuardScale.Window
+module
+
+public import GSH.GuardScale.Window
+
+@[expose] public section
 
 /-!
 Transfer from the common physical scalar to the guards used by

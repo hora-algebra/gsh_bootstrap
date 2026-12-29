@@ -1,4 +1,8 @@
-import GSH.PortRoot.Distinct
+module
+
+public import GSH.PortRoot.Distinct
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Mix.Signal
+module
+
+public import GSH.Mix.Signal
+
+@[expose] public section
 
 /-!
 The two coarse lists of §7.6. Common-coordinate separation and the

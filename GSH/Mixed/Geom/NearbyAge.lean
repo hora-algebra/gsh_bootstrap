@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Seated
+module
+
+public import GSH.Mixed.Geom.Seated
+
+@[expose] public section
 
 /-! Exact signed ages for short displacements. The same
 negative unit is retained until the clock has been consulted. -/

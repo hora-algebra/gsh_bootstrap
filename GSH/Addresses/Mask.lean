@@ -1,5 +1,9 @@
-import GSH.Addresses.Thin
-import GSH.Mix.Cyclic
+module
+
+public import GSH.Addresses.Thin
+public import GSH.Mix.Cyclic
+
+@[expose] public section
 
 /-!
 For guards use an even u=2h, with h much larger than

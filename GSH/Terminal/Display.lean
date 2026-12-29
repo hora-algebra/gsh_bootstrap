@@ -1,4 +1,8 @@
-import GSH.Terminal.Circuit
+module
+
+public import GSH.Terminal.Circuit
+
+@[expose] public section
 
 /-!
 The pinning budget for a large presentation. The prospective

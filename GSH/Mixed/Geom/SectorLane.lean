@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorBack
+module
+
+public import GSH.Mixed.Geom.SectorBack
+
+@[expose] public section
 
 /-! Each actual site chosen in this interval determines a literal
 raw departure, with both cost margins after relocation. -/

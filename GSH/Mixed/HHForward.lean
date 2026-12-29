@@ -1,5 +1,10 @@
-import GSH.Mixed.HHHistory
-import GSH.Mixed.SpeakerAdmit
+module
+
+public import GSH.Mixed.HHHistory
+public import GSH.Mixed.SpeakerAdmit
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

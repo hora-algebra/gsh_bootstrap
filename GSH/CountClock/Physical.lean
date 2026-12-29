@@ -1,4 +1,8 @@
-import GSH.CountClock.Same
+module
+
+public import GSH.CountClock.Same
+
+@[expose] public section
 
 /-! Reading all low-level components on a matched contact. -/
 set_option autoImplicit false
@@ -37,7 +41,6 @@ theorem bot : n%M.s.W=(M.data w.tag).n₀ := by
   rw [v,r.count eq] at f
   have d : n%M.s.W%M.s.W=(M.data w.tag).n₀%M.s.W := by
     have q := congrArg (fun a => a%M.s.W) f
-    dsimp at q
     rw [←M.core.identity,Int.mul_assoc,Int.add_mul_emod_self_left,
       Int.add_mul_emod_self_left,Int.mul_assoc,Int.add_mul_emod_self_left,
       Int.add_mul_emod_self_left] at q

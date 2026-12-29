@@ -1,4 +1,8 @@
-import GSH.Lookout.Barriers
+module
+
+public import GSH.Lookout.Barriers
+
+@[expose] public section
 
 /-!
 Numerical and geometric hypotheses on an intended unchanged

@@ -1,4 +1,8 @@
-import GSH.Mixed.HHCache
+module
+
+public import GSH.Mixed.HHCache
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

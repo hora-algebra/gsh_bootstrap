@@ -1,4 +1,8 @@
-import GSH.Meetings.Opposed
+module
+
+public import GSH.Meetings.Opposed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

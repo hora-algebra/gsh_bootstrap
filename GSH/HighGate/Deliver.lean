@@ -1,5 +1,10 @@
-import GSH.HighGate.Opening
-import GSH.HighGate.Send
+module
+
+public import GSH.HighGate.Opening
+public import GSH.HighGate.Send
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.TracedLane
-import GSH.Startup.Status
-import GSH.Lookout.Barriers
+module
+
+public import GSH.Mixed.Geom.TracedLane
+public import GSH.Startup.Status
+public import GSH.Lookout.Barriers
+
+@[expose] public section
 
 /-! Signed inspection of the current physical spelling. A
 negative coordinate, a stamp, and a true end all interrupt a

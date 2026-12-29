@@ -1,4 +1,8 @@
-import GSH.Beacon.Estimate
+module
+
+public import GSH.Beacon.Estimate
+
+@[expose] public section
 
 /-!
 A detector on the arm seeing the target. Only its own incidence,

@@ -1,4 +1,8 @@
-import GSH.Mix.Scaled
+module
+
+public import GSH.Mix.Scaled
+
+@[expose] public section
 
 /-!
 Recovery of the actual projected pair in the bounded seam search

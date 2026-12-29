@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Ages
+module
+
+public import GSH.Mixed.Geom.Ages
+
+@[expose] public section
 
 /-! Certificate for an actual retained power straddling an
 apparent continuation, with the two raw gaps possibly separated

@@ -1,4 +1,8 @@
-import GSH.Delivery.Docket
+module
+
+public import GSH.Delivery.Docket
+
+@[expose] public section
 
 /-! Transport of the source conditions at a displaced seam.
 The unmarked left word suffices for the earlier onset test. -/

@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.StopGap
-import GSH.Mixed.Core.AngularTime
+module
+
+public import GSH.Mixed.Core.StopGap
+public import GSH.Mixed.Core.AngularTime
+
+@[expose] public section
 
 /-!
 The visible-list tests of §13.4. The first actual visit on a

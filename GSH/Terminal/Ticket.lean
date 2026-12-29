@@ -1,4 +1,8 @@
-import GSH.Terminal.Candidates
+module
+
+public import GSH.Terminal.Candidates
+
+@[expose] public section
 
 /-!
 Decoding a proposed positive lift. The observed representative

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LeftStrip
+module
+
+public import GSH.Mixed.Geom.LeftStrip
+
+@[expose] public section
 
 /-!
 Literal two-arm spelling and raw origin of the physical join

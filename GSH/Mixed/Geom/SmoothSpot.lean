@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SmoothEnd
-import GSH.Mixed.Vision
+module
+
+public import GSH.Mixed.Geom.SmoothEnd
+public import GSH.Mixed.Vision
+
+@[expose] public section
 
 /-! Transfer of completed literal declarations to a unilateral
 reading before a pending contact. -/

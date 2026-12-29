@@ -1,4 +1,9 @@
-import GSH.Mixed.LaterVisits
+module
+
+public import GSH.Mixed.LaterVisits
+
+@[expose] public section
+
 /-!
 The unconstrained reference can end on or off the old orbit.
 When off, one more visit is counted at the new landing.

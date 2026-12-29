@@ -1,4 +1,8 @@
-import GSH.Panes.Place
+module
+
+public import GSH.Panes.Place
+
+@[expose] public section
 
 /-! The tested initial segment and its quotient. -/
 set_option autoImplicit false

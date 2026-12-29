@@ -1,4 +1,8 @@
-import GSH.PortDesk.Badge
+module
+
+public import GSH.PortDesk.Badge
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

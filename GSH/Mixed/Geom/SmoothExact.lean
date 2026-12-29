@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothSpot
+module
+
+public import GSH.Mixed.Geom.SmoothSpot
+
+@[expose] public section
 
 /-! Transfer of completed literal declarations to a unilateral
 reading before a pending contact. -/

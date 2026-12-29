@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.FirstRange
+module
+
+public import GSH.Mixed.Geom.FirstRange
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

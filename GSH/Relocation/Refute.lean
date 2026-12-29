@@ -1,4 +1,8 @@
-import GSH.Relocation.Witness
+module
+
+public import GSH.Relocation.Witness
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

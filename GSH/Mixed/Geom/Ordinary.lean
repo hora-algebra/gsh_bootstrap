@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.FinitePeriod
-import GSH.Mixed.Geom.Spelling
+module
+
+public import GSH.Mixed.Geom.FinitePeriod
+public import GSH.Mixed.Geom.Spelling
+
+@[expose] public section
 
 /-! The ordinary center is the last aligned gap of the unique
 primitive extension. A phase function covariant under displacement

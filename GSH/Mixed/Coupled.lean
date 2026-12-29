@@ -1,4 +1,9 @@
-import GSH.Mixed.Earlier
+module
+
+public import GSH.Mixed.Earlier
+
+@[expose] public section
+
 /-!
 Two operative histories on the same unmarked tape. A common
 arrival (or the beginning) suffices for all subsequent steps.

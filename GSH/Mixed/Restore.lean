@@ -1,4 +1,9 @@
-import GSH.Mixed.Prototype
+module
+
+public import GSH.Mixed.Prototype
+
+@[expose] public section
+
 /-!
 One does not always restart at an ordinary episode boundary.
 At a post-port installation, the new prefix can already have
@@ -37,7 +42,7 @@ theorem seat_stable (h : D.restored.Stable q x y)
     (origin : D.seat p (x++y)=q) :
     D.seat (p++x) y=(q.1,q.2++x) := by
   induction x using snoc generalizing y with
-  | nil => simpa only [List.append_nil] using origin
+  | nil => simpa only [List.append_nil,List.nil_append] using! origin
   | append_singleton x a ih =>
     rw [List.append_assoc] at origin
     have eq := ih h.before origin

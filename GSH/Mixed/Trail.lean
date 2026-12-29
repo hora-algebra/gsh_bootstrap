@@ -1,4 +1,9 @@
-import GSH.Mixed.Flux
+module
+
+public import GSH.Mixed.Flux
+
+@[expose] public section
+
 /-!
 Unbounded forward paths are regular even if two letter marks
 may correspond to different positions at one structural gap.
@@ -17,8 +22,8 @@ variable {α M D : Type} {d : Nat}
 
 inductive Trail (p : Tape α M D d → Nat → Nat → Prop) (t : Tape α M D d) :
     Nat → Nat → Prop
-  | refl (i) : Trail p t i i
-  | step {i m j} (lt : i<m) (edge : p t i m) (tail : Trail p t m j) : Trail p t i j
+  | refl (i : Nat) : Trail p t i i
+  | step {i m j : Nat} (lt : i<m) (edge : p t i m) (tail : Trail p t m j) : Trail p t i j
 
 namespace Trail
 

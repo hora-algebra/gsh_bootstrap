@@ -1,4 +1,8 @@
-import GSH.PortEcho.Signs
+module
+
+public import GSH.PortEcho.Signs
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

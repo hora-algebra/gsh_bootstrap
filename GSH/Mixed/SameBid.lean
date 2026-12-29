@@ -1,4 +1,9 @@
-import GSH.Mixed.Pressed
+module
+
+public import GSH.Mixed.Pressed
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -63,7 +68,7 @@ theorem release (x y : Incidence.Program α M V D₀ b Aux g.d) (d₀ : Mandate 
 theorem notify (k : permitted L (attach w t)) (i : Nat) :
     d₀.plan.notify F w A t i=d₀.plan.notify F v A t i := by
   unfold Mandate.notify capElapsed
-  rw [h.release,h.residue,if_pos k,if_pos (h.ok.mp k),h.elapsed_read k,
+  rw [h.release,h.residue,ite_eq_left k,ite_eq_left (h.ok.mp k),h.elapsed_read k,
     h.get.2.2.2.2.2.2.2.2.1.atCut t i]
 
 theorem ready (k : J.applyFor E w u t i j d₀) :
@@ -87,7 +92,7 @@ theorem ask (u : Start p M V) (t : Incidence.Program α M V D₀ b Aux g.d) (i :
     fun ⟨_,o⟩ => k ⟨_,_,h.symm.submitted o⟩
   unfold Dispatching.record Ledger.book
   dsimp only
-  rw [Shots.request,dif_neg none,Shots.request,dif_neg nothere]
+  rw [Shots.request,dite_eq_right none,Shots.request,dite_eq_right nothere]
   rfl
 
 end Similar

@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerBill
+module
+
+public import GSH.Mixed.SpeakerBill
+
+@[expose] public section
+
 /-! Completeness in coordinates, with automatic recovery of the local symbolic key. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

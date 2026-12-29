@@ -1,4 +1,8 @@
-import GSH.Optics.Labels
+module
+
+public import GSH.Optics.Labels
+
+@[expose] public section
 
 /-!
 The two physical incidence flags and the trim commanded

@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchPrediction
+module
+
+public import GSH.Mixed.WatchPrediction
+
+@[expose] public section
+
 /-! A certified general reference forces the earlier unilateral veto
 even if the rank in the actual future has no matching position. -/
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem no_terminal (draw : (J.pages E S.past S.start).draw t key k=some o)
     rw [Mandate.terminal ok.2.1,Aim.Ends,gen]
     exact nofun
   dsimp only [sample,Dispatching.record,Ledger.book]
-  rw [Shots.request,dif_neg a]
+  rw [Shots.request,dite_eq_right a]
   rfl
 
 theorem watch_key (d : Watch J E (S.script t) S.start S.first q role i j k cut₀ o)

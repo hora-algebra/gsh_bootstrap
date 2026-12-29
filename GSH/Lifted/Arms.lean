@@ -1,4 +1,8 @@
-import GSH.Lifted.Ahead
+module
+
+public import GSH.Lifted.Ahead
+
+@[expose] public section
 
 /-!
 Unilateral assertions about a positive arm. Lead, nominal

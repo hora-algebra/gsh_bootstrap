@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WindowReal
+module
+
+public import GSH.Mixed.Geom.WindowReal
+
+@[expose] public section
 
 /-! Establish room for the requested payment before the next hard
 seal, using only the absence of intervening hard outputs on the
@@ -38,7 +42,7 @@ theorem before_last (one : One t) (known : a.Known L t)
   change f.kind.hard at hard
   apply one
   refine ⟨l++f.emit,r,act.text,?_,?_⟩
-  · rw [seals_append,Frame.seals_emit,if_pos hard]
+  · rw [seals_append,Frame.seals_emit,ite_eq_left hard]
     omega
   rintro rfl
   rw [act.text,List.append_nil,←hi] at earlier

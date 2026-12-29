@@ -1,4 +1,8 @@
-import GSH.Mainstay.Code
+module
+
+public import GSH.Mainstay.Code
+
+@[expose] public section
 
 /-!
 Actual low receivers at two cuts with identical suffixes

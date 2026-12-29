@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Seal
+module
+
+public import GSH.EqualEnd.Seal
+
+@[expose] public section
 
 /-! Complete restart interface. The segment generator, initial
 waiting claims, exact surviving partner and translated future

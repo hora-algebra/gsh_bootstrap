@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Deep
-import GSH.Mixed.Geom.MergeBoth
+module
+
+public import GSH.Mixed.Geom.Deep
+public import GSH.Mixed.Geom.MergeBoth
+
+@[expose] public section
 
 /-! One-sided guarded strips. Their tests do not rely on
 whether the adjoining low incidence actually erases. -/

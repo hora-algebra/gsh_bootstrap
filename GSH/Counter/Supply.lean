@@ -1,4 +1,8 @@
-import GSH.Counter.Keep
+module
+
+public import GSH.Counter.Keep
+
+@[expose] public section
 
 /-!
 Simultaneous availability of the tops and the two exceptional

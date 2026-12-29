@@ -1,4 +1,8 @@
-import GSH.Greeting.Depart
+module
+
+public import GSH.Greeting.Depart
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

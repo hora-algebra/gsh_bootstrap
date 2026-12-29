@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Generalized Star Height at Most One
+  description: >-
+    Every regular language over a finite alphabet has generalized star height
+    at most one. The bound is attained by a unary regular language.
+  authors:
+    - Ryuya Hora
+  license: CC-BY-4.0
+  responsible_maintainers:
+    - Ryuya Hora
+
+classification:
+  arxiv: [cs.FL]
+  msc2020: ["68Q45", "20M35"]
+
+sources:
+  - title: Generalized Star Height at Most One
+    authors: [Ryuya Hora]
+    id: https://hexagonmath.org/2612.10435v2
+    type: preprint
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: Generalized Star Height at Most Three
+    id: https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Generalized-Star-Height-at-Most-Three-September-25-2026
+    type: preprint
+    relationship: background
+    note: The submission uses the generalized expression model from the associated Lean library.
+
+status:
+  scope: >-
+    Comparator checks the upper bound and unary optimality in Theorem 1.1 of
+    Hexagon v2 using Mathlib's definition of regularity.
+    The construction and dictionary normal form used for the upper bound
+    are part of the Lean development. The remaining consequences of the paper
+    are available in the original Lean 4.24.0 release.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["OpenAI GPT-6", "OpenAI GPT-6.2 Sol"]
+      framework: OpenAI Codex
+      tool_setup: Lean, Lake, and local command-line tools for proof development and verification.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Codex Cloud
+        prompting_notes: The maintainer chose the problem and directed verification and publication.
+  spend_usd: not tracked
+  notes: The manuscript and proof code are primarily AI-generated.
+
+fidelity:
+  divergences: >-
+    This port uses Lean 4.37.0 with the module system and presents the principal
+    theorems in the OpenAI expression model with Mathlib regularity. The bridge
+    proves equivalence with the representation in the Hexagon v2 development.
+
+review:
+  status: verified in Lean and partially understood by a human
+  reviewers: [Ryuya Hora]
+  notes: >-
+    The maintainer reviewed the significance and importance of the theorem.
+    The paper records the scope of human understanding as Some.
+
+alignment:
+  namespace: GSH.Registry
+  statements:
+    - source: Hexagon 2612.10435v2 Theorem 1.1, upper bound
+      lean: GSH.Registry.height_one
+      module: Solution
+      status: proved
+    - source: Hexagon 2612.10435v2 Theorem 1.1, optimality
+      lean: GSH.Registry.height_one_optimal
+      module: Solution
+      status: proved
+
+acknowledgements: This work was supported by JSPS KAKENHI Grant Number JP26K24500.

@@ -1,4 +1,8 @@
-import GSH.Ashore.Readout
+module
+
+public import GSH.Ashore.Readout
+
+@[expose] public section
 
 /-!
 These two equations express the ordinary right test. The
@@ -97,7 +101,7 @@ theorem receive (good : h.Honest ask f feed) (issued : h.Fed J₀ ask f feed) :
     (Wake.port length δ₀ ask).gate.reset t.endTrim t.kind t.payload.1 t.payload.2=
       resulting.1 := by
   intro t
-  rw [←Handoff.reinstated]
+  erw [←Handoff.reinstated]
   exact (congrArg δ₀.C.act (hit.recalled good)).trans
     (h.honest issued.length_ok issued.supported).equal
 

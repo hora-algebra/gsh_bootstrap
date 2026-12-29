@@ -1,8 +1,12 @@
-import GSH.Mixed.Geom.Recovery
-import GSH.Counter.Control
-import GSH.CountGate.Loss
-import GSH.CountClock.Silent
-import GSH.CountSupply.Available
+module
+
+public import GSH.Mixed.Geom.Recovery
+public import GSH.Counter.Control
+public import GSH.CountGate.Loss
+public import GSH.CountClock.Silent
+public import GSH.CountSupply.Available
+
+@[expose] public section
 
 /-! Binding the same clock to the observed plan and the raw
 support control. The exact clock over the input is not mapped

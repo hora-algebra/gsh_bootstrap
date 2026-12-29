@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleAcross
-import GSH.Mixed.Geom.PanelList
+module
+
+public import GSH.Mixed.Geom.RoleAcross
+public import GSH.Mixed.Geom.PanelList
+
+@[expose] public section
 
 /-! A central support is the first later nonempty port. All
 subsequent ports are in its literal tail. -/

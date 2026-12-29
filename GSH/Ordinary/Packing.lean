@@ -1,4 +1,8 @@
-import GSH.Ordinary.Order
+module
+
+public import GSH.Ordinary.Order
+
+@[expose] public section
 
 /-!
 Passing from signed tuples to independent integer witnesses. The only

@@ -1,4 +1,8 @@
-import GSH.PortPair.Cross
+module
+
+public import GSH.PortPair.Cross
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,9 @@
-import GSH.Mixed.ArcRanks
+module
+
+public import GSH.Mixed.ArcRanks
+
+@[expose] public section
+
 /-!
 Strict first arrival from a marked lower endpoint. All
 thresholds are relative to that endpoint. A general step

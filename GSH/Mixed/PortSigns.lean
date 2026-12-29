@@ -1,4 +1,9 @@
-import GSH.Mixed.Vision
+module
+
+public import GSH.Mixed.Vision
+
+@[expose] public section
+
 /-!
 A finite representative can replace every low record in every
 ordinary comparison, detector name and weak sign. In addition
@@ -33,8 +38,8 @@ def blend (a c : PortRef α M V D b Aux d) : D.Item :=
 theorem Own.blend (h : a.Own c L t) (pos : 0<L) : a.item c=a.blend c := by
   unfold PortRef.blend item
   rcases h with ⟨_,rfl⟩|k
-  · rw [if_pos rfl];rfl
-  rw [if_neg (Nat.ne_of_lt (k.order pos)),if_pos k.roles.1,if_pos k.roles.2.2.2]
+  · rw [ite_eq_left rfl];rfl
+  rw [ite_eq_right (Nat.ne_of_lt (k.order pos)),ite_eq_left k.roles.1,ite_eq_left k.roles.2.2.2]
 
 def row (a : PortRef α M V D b Aux d) := a.saved.row a.kind a.right
 def column (a : PortRef α M V D b Aux d) := a.saved.column a.kind a.left

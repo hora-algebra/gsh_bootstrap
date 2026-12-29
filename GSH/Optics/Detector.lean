@@ -1,4 +1,8 @@
-import GSH.Optics.Reading
+module
+
+public import GSH.Optics.Reading
+
+@[expose] public section
 
 /-!
 The short left detector remembers the overlap value -1
@@ -33,10 +37,10 @@ def pick (f : X → Prop) : Option X :=
 
 theorem pick_eq {f : X → Prop} {x : X} (h : ∀ a, f a ↔ a=x) : pick f=some x := by
   have p : ∃ a, f a := ⟨x,(h x).mpr rfl⟩
-  rw [pick,dif_pos p,(h _).mp p.choose_spec]
+  rw [pick,dite_eq_left p,(h _).mp p.choose_spec]
 
 theorem pick_none {f : X → Prop} (h : ∀ a, ¬f a) : pick f=none :=
-  dif_neg fun p => h _ p.choose_spec
+  dite_eq_right fun p => h _ p.choose_spec
 
 variable (v : Reading k)
 def signed := pick (fun x => -1≤x ∧ x≤k.Z ∧

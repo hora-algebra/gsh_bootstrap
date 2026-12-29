@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.References
+module
+
+public import GSH.Mixed.Core.References
+
+@[expose] public section
 
 /-!
 Sufficient visible-list geometry in Chapter 13.4. A single
@@ -72,7 +76,7 @@ theorem directed (large : 1000000000*s.R ≤ s.δ)
   have after := T.line.next_adv p
   have inside : p < T.line.bound := Nat.lt_trans after live
   have form : T.line.next p=T.line.ordinary p ∨ T.line.next p=T.line.force p := by
-    rw [Line.next,if_pos inside]
+    rw [Line.next,ite_eq_left inside]
     omega
   have := B.room
   rcases form with e|e

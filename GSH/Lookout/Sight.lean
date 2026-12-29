@@ -1,4 +1,8 @@
-import GSH.Lookout.Retain
+module
+
+public import GSH.Lookout.Retain
+
+@[expose] public section
 
 /-!
 Integer version of a literal reading. Good sites are those with

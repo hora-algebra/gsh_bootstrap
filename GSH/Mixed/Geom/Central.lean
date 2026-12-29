@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SignedQuiet
+module
+
+public import GSH.Mixed.Geom.SignedQuiet
+
+@[expose] public section
 
 /-! A nonempty exposed support is the true common phased
 word. The low agreement type on it is checked in the separate

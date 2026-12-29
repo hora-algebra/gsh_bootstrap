@@ -1,5 +1,10 @@
-import GSH.Mixed.Rook
-import GSH.Mixed.Geom.Pending
+module
+
+public import GSH.Mixed.Rook
+public import GSH.Mixed.Geom.Pending
+
+@[expose] public section
+
 /-!
 The counter after the last delimiter and every bounded
 truncation at the next one. A reset can carry a pending
@@ -24,6 +29,7 @@ theorem pending : Observable (Tape.pending (α:=α) (M:=M) (D:=D) (d:=d)) := by
     | nil => rfl
     | cons a x ih => exact ih (advance n a)
   have h := (foldl (Listed.fin _) (0 : Fin (3*d+1)) advance).map Fin.val
+  change Observable (fun x : Tape α M D d => x.foldl Tape.advance 0)
   simpa only [e,Fin.val_zero] using h
 
 theorem delay (k : Nat) :

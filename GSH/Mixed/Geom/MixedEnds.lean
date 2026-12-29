@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SingleBounds
+module
+
+public import GSH.Mixed.Geom.SingleBounds
+
+@[expose] public section
 
 /-! The two unlike high/low projections. The chain variable is
 the middle list only, after merging pads into the respective

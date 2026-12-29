@@ -1,4 +1,8 @@
-import GSH.Wiring.Dispatch
+module
+
+public import GSH.Wiring.Dispatch
+
+@[expose] public section
 
 /-!
 Choice of low tags after an actual witnessed angular offer.

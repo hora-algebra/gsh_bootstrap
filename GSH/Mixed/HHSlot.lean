@@ -1,5 +1,9 @@
-import GSH.Mixed.HHCut
-import GSH.Mixed.Geom.HorizonPost
+module
+
+public import GSH.Mixed.HHCut
+public import GSH.Mixed.Geom.HorizonPost
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

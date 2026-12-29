@@ -1,4 +1,8 @@
-import GSH.Cove.Own
+module
+
+public import GSH.Cove.Own
+
+@[expose] public section
 
 /-!
 A hard left-only credit can start a new history with zero

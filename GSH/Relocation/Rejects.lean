@@ -1,6 +1,11 @@
-import GSH.Relocation.Guarded
-import GSH.Mixed.Geom.Assessed
-import GSH.Mixed.Geom.RenewPilot
+module
+
+public import GSH.Relocation.Guarded
+public import GSH.Mixed.Geom.Assessed
+public import GSH.Mixed.Geom.RenewPilot
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

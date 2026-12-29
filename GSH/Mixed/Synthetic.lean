@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Opportunity
+module
+
+public import GSH.Mixed.Core.Opportunity
+
+@[expose] public section
 
 /-! A reduction of sparse sets to the numerical selection theorem.
 The abstract book used for counting need not contain the physical
@@ -33,7 +37,7 @@ include g
 
 theorem marked (m : mark x) : select s bad mark x=x := by
   have a : ∃ y, ball s mark x y := ⟨x,m,by omega,by omega⟩
-  rw [select,dif_pos a]
+  rw [select,dite_eq_left a]
   obtain ⟨p,l,r⟩ := a.choose_spec
   exact Nat.le_antisymm (Nat.le_of_not_gt (fun z => by have := g.gaps _ _ m p z;omega))
     (Nat.le_of_not_gt (fun z => by have := g.gaps _ _ p m z;omega))
@@ -47,7 +51,7 @@ theorem centered (b : bad x) : bad (select s bad mark x) ∧
       obtain ⟨m,l,r⟩ := k.choose_spec
       exact ⟨g.records _ m,l,r⟩
     have k : ∃ y, ball s bad x y := ⟨x,b,by omega,by omega⟩
-    rw [dif_pos k]
+    rw [dite_eq_left k]
     exact k.choose_spec
   obtain ⟨z,l,r⟩ := h
   exact ⟨z,g.narrow _ _ b z (by omega) (by omega),

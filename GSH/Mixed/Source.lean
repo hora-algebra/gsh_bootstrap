@@ -1,4 +1,9 @@
-import GSH.Mixed.LineRank
+module
+
+public import GSH.Mixed.LineRank
+
+@[expose] public section
+
 /-!
 Fresh openings use physical gaps, never the symbol indices.
 The installed request is restricted to the current marker.
@@ -76,7 +81,7 @@ def shots (w : Journal α M D g.d) (old : Option (Ticket p M V)) :
     simp only [draw]
     by_cases e : i=0
     · subst i;simp
-    rw [if_neg e,if_pos (Nat.pos_of_ne_zero e)]
+    rw [ite_eq_right e,ite_eq_left (Nat.pos_of_ne_zero e)]
   order := by
     intro x i a o v
     cases i with

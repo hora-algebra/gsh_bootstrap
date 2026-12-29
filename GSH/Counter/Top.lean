@@ -1,4 +1,8 @@
-import GSH.Counter.Scale
+module
+
+public import GSH.Counter.Scale
+
+@[expose] public section
 
 /-!
 Translation by whole pads. The base and number of turns are

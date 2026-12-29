@@ -1,4 +1,8 @@
-import GSH.Settling.Ticket
+module
+
+public import GSH.Settling.Ticket
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Orders
-import GSH.Mixed.Core.SignedTable
+module
+
+public import GSH.Mixed.Core.Orders
+public import GSH.Mixed.Core.SignedTable
+
+@[expose] public section
 
 /-!
 The ordinary opposition table from §19.3 with finite expiration

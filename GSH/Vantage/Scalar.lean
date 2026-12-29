@@ -1,5 +1,9 @@
-import GSH.Forecast.Arbitrate
-import GSH.Mix.GridAngle
+module
+
+public import GSH.Forecast.Arbitrate
+public import GSH.Mix.GridAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

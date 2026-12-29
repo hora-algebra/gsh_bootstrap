@@ -1,6 +1,10 @@
-import GSH.Mix.PureGrid
-import GSH.Mix.Guards
-import GSH.Mix.Sectors
+module
+
+public import GSH.Mix.PureGrid
+public import GSH.Mix.Guards
+public import GSH.Mix.Sectors
+
+@[expose] public section
 
 /-!
 A single angular register, its actual delayed grid, canonical

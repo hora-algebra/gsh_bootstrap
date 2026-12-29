@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.CleanRun
-import GSH.Mixed.Geom.Steps
+module
+
+public import GSH.Mixed.Geom.CleanRun
+public import GSH.Mixed.Geom.Steps
+
+@[expose] public section
 
 /-! Restoring arbitrary chains of deleted turns within a small
 clean interval. The start of the restored segment may be the

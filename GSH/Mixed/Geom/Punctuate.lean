@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TokenCost
+module
+
+public import GSH.Mixed.Geom.TokenCost
+
+@[expose] public section
 
 /-! Cutting after crossing a specified clock threshold. The cut
 is independent of any other proposed completion. -/

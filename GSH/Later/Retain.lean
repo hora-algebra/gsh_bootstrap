@@ -1,4 +1,8 @@
-import GSH.Later.Input
+module
+
+public import GSH.Later.Input
+
+@[expose] public section
 
 /-! The common late calculation has identical current data and the
 two next positions, including the first requested site, translate by

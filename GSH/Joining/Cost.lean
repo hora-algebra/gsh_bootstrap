@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.SameFuture
-import GSH.Mixed.Geom.LaterSites
-import GSH.Mixed.Core.StopGap
+module
+
+public import GSH.Mixed.Geom.SameFuture
+public import GSH.Mixed.Geom.LaterSites
+public import GSH.Mixed.Core.StopGap
+
+@[expose] public section
 
 /-! A segment periodic in the literal observation costs at most
 a fixed number of clock lengths, even if the stop is inside it. -/
@@ -37,7 +41,7 @@ theorem frozen (Q : Recall.Line) (b : Nat) :
     have searchAt : IsFirst Q.site Q.bound b (Q.pick b) := search _ _ _
     have := searchAt.lower
     rw [Recall.Line.clock_succ,ih,Nat.min_eq_right (show Q.bound≤b by omega),
-      Nat.min_eq_right (show Q.bound≤b+1 by omega),Recall.Line.tick,if_neg (by omega),Nat.add_zero]
+      Nat.min_eq_right (show Q.bound≤b+1 by omega),Recall.Line.tick,ite_eq_right (by omega),Nat.add_zero]
 
 theorem cheap (A₀ : Timeline T R s C L Y) (h : GSH.Sites.Low s A₀.observed a b) :
     A₀.cost b≤A₀.cost a+42*s.δ := by

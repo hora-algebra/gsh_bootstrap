@@ -1,4 +1,8 @@
-import GSH.LowPulse.Read
+module
+
+public import GSH.LowPulse.Read
+
+@[expose] public section
 
 /-! Directed bits give the strict density bound for the color mask. -/
 set_option autoImplicit false

@@ -1,4 +1,9 @@
-import GSH.Mixed.Range
+module
+
+public import GSH.Mixed.Range
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -28,7 +33,7 @@ def Generated (o : Ticket p M V) :=
 
 theorem bound (F : Almanac T R s C L D) :
     ∀ w, Almanac.permitted L w → (F.changed w).bound≤headAt w+1 :=
-  fun w e => by simpa only [Almanac.changed,route,erase_head] using F.within _ e
+  fun w e => by simpa only [Almanac.changed,route,erase_head] using! F.within _ e
 
 def SameAim (w v : Journal α M (Record D₀ M V b Aux) g.d) (o : Ticket p M V) :=
   PairRead (fun w i j => Almanac.permitted L w ∧ o.plan.aim.Moves (F.changed w) s.δ i j) w v ∧

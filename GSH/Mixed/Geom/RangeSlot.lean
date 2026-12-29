@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.RangeBand
-import GSH.Mixed.CleanVisit
-import GSH.Mixed.ClaimedPost
-import GSH.Mixed.OfferedSeat
+module
+
+public import GSH.Mixed.Geom.RangeBand
+public import GSH.Mixed.CleanVisit
+public import GSH.Mixed.ClaimedPost
+public import GSH.Mixed.OfferedSeat
+
+@[expose] public section
 
 /-! A checkpoint for the small low alternative. No
 recipient history participates in choosing this checkpoint. -/

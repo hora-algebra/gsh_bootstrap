@@ -1,4 +1,8 @@
-import GSH.Lanes.Route
+module
+
+public import GSH.Lanes.Route
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Lanes

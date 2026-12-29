@@ -1,4 +1,9 @@
-import GSH.Mixed.Sample
+module
+
+public import GSH.Mixed.Sample
+
+@[expose] public section
+
 /-!
 Actual angular values. These regular tests use two successive
 signals and hold even when both are arbitrarily far away.

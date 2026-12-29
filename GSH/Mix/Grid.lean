@@ -1,4 +1,8 @@
-import GSH.Mix.Shift
+module
+
+public import GSH.Mix.Shift
+
+@[expose] public section
 
 /-!
 A grid is a tiling of the integer line by intervals of length P

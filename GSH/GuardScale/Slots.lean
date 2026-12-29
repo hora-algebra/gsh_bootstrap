@@ -1,4 +1,8 @@
-import GSH.GuardScale.Binding
+module
+
+public import GSH.GuardScale.Binding
+
+@[expose] public section
 
 /-!
 The actual stride of the register equals the fine order times

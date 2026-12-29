@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Selection
+module
+
+public import GSH.Mixed.Core.Selection
+
+@[expose] public section
 
 /-!
 Intervals of a chronological list of successful issues. The only

@@ -1,4 +1,8 @@
-import GSH.Stages.Disagreement
+module
+
+public import GSH.Stages.Disagreement
+
+@[expose] public section
 
 /-!
 For each reserved bin construct one *arbitrary* otherwise valid realization

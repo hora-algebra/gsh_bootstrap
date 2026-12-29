@@ -1,7 +1,12 @@
-import GSH.Mixed.VShape
-import GSH.Mixed.Extended
-import GSH.Mixed.Superseded
-import GSH.Mixed.Surplus
+module
+
+public import GSH.Mixed.VShape
+public import GSH.Mixed.Extended
+public import GSH.Mixed.Superseded
+public import GSH.Mixed.Surplus
+
+@[expose] public section
+
 /-! The value announced at a V destination is independent of the
 continuation through exactly the prescribed prefix. -/
 set_option autoImplicit false

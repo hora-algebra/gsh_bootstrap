@@ -1,6 +1,10 @@
-import GSH.Intervals.Accurate
-import GSH.Periods.Onset
-import GSH.Strip.Contact
+module
+
+public import GSH.Intervals.Accurate
+public import GSH.Periods.Onset
+public import GSH.Strip.Contact
+
+@[expose] public section
 
 /-! All names and sensors of the high board are determined before
 the count machine is built. The span from the starting site only

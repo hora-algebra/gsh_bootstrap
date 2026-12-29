@@ -1,5 +1,9 @@
-import GSH.Beacon.Budget
-import GSH.Mixed.Core.Opportunity
+module
+
+public import GSH.Beacon.Budget
+public import GSH.Mixed.Core.Opportunity
+
+@[expose] public section
 
 /-!
 A common list of actual weak targets on the protected subword.

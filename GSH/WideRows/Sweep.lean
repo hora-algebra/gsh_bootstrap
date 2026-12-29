@@ -1,5 +1,9 @@
-import GSH.WideRows.Bound
-import GSH.Late.Assembly
+module
+
+public import GSH.WideRows.Bound
+public import GSH.Late.Assembly
+
+@[expose] public section
 
 /-!
 Matching suffixes in true coordinates. Synthetic targets are only

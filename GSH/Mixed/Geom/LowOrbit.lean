@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowTail
+module
+
+public import GSH.Mixed.Geom.LowTail
+
+@[expose] public section
 
 /-! Compare *any* earlier visit to the prospective post,
 including one situated before the receiving origin. -/

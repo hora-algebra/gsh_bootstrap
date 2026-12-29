@@ -1,4 +1,8 @@
-import GSH.Counter.Roles
+module
+
+public import GSH.Counter.Roles
+
+@[expose] public section
 
 /-!
 Neutral and unshifted arms. The unshifted right uses the

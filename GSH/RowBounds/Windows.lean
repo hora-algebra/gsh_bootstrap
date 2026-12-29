@@ -1,5 +1,9 @@
-import GSH.RowBounds.Translate
-import GSH.Ordinary.SectorTransport
+module
+
+public import GSH.RowBounds.Translate
+public import GSH.Ordinary.SectorTransport
+
+@[expose] public section
 
 /-!
 The fixed target supplies one word in cut coordinates for the low
@@ -71,7 +75,7 @@ theorem same_words {g : Line A} (matchF : Aligned g f a l 0 (30*F.N))
   · next b =>
     have on := ok b.2 _ trueBand
     unfold duration at upper
-    rw [if_pos b] at upper
+    rw [ite_eq_left b] at upper
     exact on _ lo upper
   · rfl
 

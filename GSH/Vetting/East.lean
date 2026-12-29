@@ -1,4 +1,8 @@
-import GSH.Vetting.Page
+module
+
+public import GSH.Vetting.Page
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

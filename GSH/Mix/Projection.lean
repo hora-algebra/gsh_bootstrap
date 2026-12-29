@@ -1,4 +1,8 @@
-import GSH.Mix.Cyclic
+module
+
+public import GSH.Mix.Cyclic
+
+@[expose] public section
 
 /-!
 The projection with a deliberately omitted modulus (§10).

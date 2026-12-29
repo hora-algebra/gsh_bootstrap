@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Symbol
+module
+
+public import GSH.Mixed.Geom.Symbol
+
+@[expose] public section
 
 /-!
 The count information used in the definition of the geometric

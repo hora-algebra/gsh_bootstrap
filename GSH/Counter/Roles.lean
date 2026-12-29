@@ -1,4 +1,8 @@
-import GSH.Counter.Turns
+module
+
+public import GSH.Counter.Turns
+
+@[expose] public section
 
 /-!
 Unilateral numerical hypotheses for all four long arms.

@@ -1,4 +1,8 @@
-import GSH.Cove.Retain
+module
+
+public import GSH.Cove.Retain
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

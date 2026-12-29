@@ -1,6 +1,10 @@
-import GSH.PortCall.VPort
-import GSH.Mixed.Late
-import GSH.Mixed.ShortGoal
+module
+
+public import GSH.PortCall.VPort
+public import GSH.Mixed.Late
+public import GSH.Mixed.ShortGoal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

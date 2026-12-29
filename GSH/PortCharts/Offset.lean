@@ -1,4 +1,8 @@
-import GSH.PortCharts.Radius
+module
+
+public import GSH.PortCharts.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

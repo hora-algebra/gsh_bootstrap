@@ -1,4 +1,8 @@
-import GSH.Terminal.Turns
+module
+
+public import GSH.Terminal.Turns
+
+@[expose] public section
 
 /-!
 The small-period candidate. A foreign match uses only a
@@ -55,7 +59,7 @@ theorem own_positive (C : Equipment S D Q) (h : (S.F.info t).1=.positive) :
     (own C t).lamp=(C.params t).lamp ∧ (own C t).index=none := by
   have hit : S.B.typeOf t.1=.positive := h
   have b : t.1.1≠Scaled.inner K.n := fun e => by cases hit.symm.trans ((S.B.is_inner _).mp e)
-  rw [own,GuardScale.Binding.key,dif_neg b,hit]
+  rw [own,GuardScale.Binding.key,dite_eq_right b,hit]
   exact ⟨rfl,rfl⟩
 
 namespace Circuit

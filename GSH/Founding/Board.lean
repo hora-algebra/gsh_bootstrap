@@ -1,4 +1,8 @@
-import GSH.Founding.Choose
+module
+
+public import GSH.Founding.Choose
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

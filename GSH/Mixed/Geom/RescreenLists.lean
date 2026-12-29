@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RescreenRange
+module
+
+public import GSH.Mixed.Geom.RescreenRange
+
+@[expose] public section
 
 /-! Transport of complete screening lists, including the central
 failed slot test. This uses both directions of the prefix comparison. -/

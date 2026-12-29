@@ -1,4 +1,8 @@
-import GSH.CountClock.Multiples
+module
+
+public import GSH.CountClock.Multiples
+
+@[expose] public section
 
 /-!
 The projected low primary has left datum D and right datum E.

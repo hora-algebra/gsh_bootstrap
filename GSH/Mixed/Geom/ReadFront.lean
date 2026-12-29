@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Front
+module
+
+public import GSH.Mixed.Geom.Front
+
+@[expose] public section
 
 /-! The low-side onset on a true prefix. Both total words
 can be varied beyond the physical cut, without knowing any

@@ -1,4 +1,8 @@
-import GSH.PortFront.Active
+module
+
+public import GSH.PortFront.Active
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Signals
+module
+
+public import GSH.EqualEnd.Signals
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

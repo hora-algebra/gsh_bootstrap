@@ -1,4 +1,9 @@
-import GSH.Mixed.Extended
+module
+
+public import GSH.Mixed.Extended
+
+@[expose] public section
+
 /-!
 For weak conditions we use the complete Boolean table on the
 finite set of tests. Translation acts on the names of tests, not

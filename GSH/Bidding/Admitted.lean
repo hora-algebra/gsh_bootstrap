@@ -1,4 +1,8 @@
-import GSH.Bidding.Single
+module
+
+public import GSH.Bidding.Single
+
+@[expose] public section
 
 /-! The two unilateral sets of comparisons are sufficient for
 the qualification consulted by the actual controller. -/

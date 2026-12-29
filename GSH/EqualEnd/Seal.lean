@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Soft
+module
+
+public import GSH.EqualEnd.Soft
+
+@[expose] public section
 
 /-!
 Everything is first related on the full literal continuation.

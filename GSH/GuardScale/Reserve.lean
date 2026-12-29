@@ -1,5 +1,9 @@
-import GSH.GuardScale.Known
-import GSH.CountSignal.Lists
+module
+
+public import GSH.GuardScale.Known
+public import GSH.CountSignal.Lists
+
+@[expose] public section
 
 /-!
 Preparation of the veto-safe angular request. The whole list of

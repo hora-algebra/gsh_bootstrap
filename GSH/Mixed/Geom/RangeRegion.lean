@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeAge
+module
+
+public import GSH.Mixed.Geom.RangeAge
+
+@[expose] public section
 
 /-! A common opening interval and the endpoint test are
 phrased on the genuinely marked journal. -/

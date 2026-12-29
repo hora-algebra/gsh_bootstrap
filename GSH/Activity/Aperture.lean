@@ -1,7 +1,11 @@
-import GSH.Mixed.SlotGap
-import GSH.Service.Incoming
-import GSH.Mixed.Change
-import GSH.Orbit.Lantern
+module
+
+public import GSH.Mixed.SlotGap
+public import GSH.Service.Incoming
+public import GSH.Mixed.Change
+public import GSH.Orbit.Lantern
+
+@[expose] public section
 
 /-! The pilot at an opening can be tested on that declaration
 alone. The analogous fact holds for a finish. This matters when
@@ -54,7 +58,7 @@ theorem Own.pilots {t : Incidence.Program A M V D b Aux g.d}
   rcases e with ⟨_,rfl⟩|k
   ·
     cases r : a.kind <;> first | exact ⟨rfl,rfl,rfl,rfl⟩ | exact (u r).elim
-  simp only [k.roles.1,k.roles.2.2.2,if_true]
+  simp only [k.roles.1,k.roles.2.2.2,ite_true]
   exact ⟨rfl,rfl,rfl,rfl⟩
 
 end PortRef

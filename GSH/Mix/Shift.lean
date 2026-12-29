@@ -1,5 +1,9 @@
-import GSH.Mix.Angular
-import GSH.Mix.Fine
+module
+
+public import GSH.Mix.Angular
+public import GSH.Mix.Fine
+
+@[expose] public section
 
 /-!
 Translating a comparison of the angular readings at two positions by

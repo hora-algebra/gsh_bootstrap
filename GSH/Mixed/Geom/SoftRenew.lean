@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftRecipient
+module
+
+public import GSH.Mixed.Geom.SoftRecipient
+
+@[expose] public section
 
 /-! The recipient calculation applies to every true high donor
 on an arbitrary continuation licensed at that donor's right edge. -/

@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Key
+module
+
+public import GSH.Mixed.Core.Key
+
+@[expose] public section
 
 /-!
 Literal local minima as markers. Translates are handled by
@@ -115,7 +119,7 @@ theorem color (a : Across f i h j (20*s.g)) : score s C f i = score s C h j := b
   rw [e,(C.same).mpr a]
 
 theorem first (a : high s f i) : score s C f i = 0 := by
-  rw [score,if_pos a]
+  rw [score,ite_eq_left a]
 
 theorem top (a : Key s f i) (b : high s f i) : chosen s C f i :=
   ⟨a,fun _ _ _ _ => by rw [first C b]; omega⟩
@@ -161,10 +165,10 @@ theorem spacing (o : i < j) (a : chosen s C f i) (b : chosen s C f j) : i+s.g �
   by_cases l : high s f i
   · by_cases r : high s f j
     · exact priority_space o a.1 l r
-    · rw [if_pos l,if_neg r] at eq; omega
+    · rw [ite_eq_left l,ite_eq_right r] at eq; omega
   · by_cases r : high s f j
-    · rw [if_neg l,if_pos r] at eq; omega
-    · rw [if_neg l,if_neg r] at eq
+    · rw [ite_eq_right l,ite_eq_left r] at eq; omega
+    · rw [ite_eq_right l,ite_eq_right r] at eq
       exact ordinary_space C o a.1 (by omega)
 
 /-- Strict descent over the finite collection of scores. -/

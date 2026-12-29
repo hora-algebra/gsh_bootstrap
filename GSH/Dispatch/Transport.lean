@@ -1,4 +1,8 @@
-import GSH.Dispatch.Flight
+module
+
+public import GSH.Dispatch.Flight
+
+@[expose] public section
 
 /-!
 The numerical and unilateral proof for one whole remote

@@ -1,4 +1,8 @@
-import GSH.Counting
+module
+
+public import GSH.Counting
+
+@[expose] public section
 
 /-!
 Explicit size bounds for the binary word and table construction of §2.4.

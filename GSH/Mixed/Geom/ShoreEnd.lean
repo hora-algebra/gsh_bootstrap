@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.ShorePlay
-import GSH.Mixed.Geom.RestartHH
+module
+
+public import GSH.Mixed.Geom.ShorePlay
+public import GSH.Mixed.Geom.RestartHH
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

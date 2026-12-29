@@ -1,5 +1,9 @@
-import GSH.PortBasis.Fixed
-import GSH.PortStop.Receipt
+module
+
+public import GSH.PortBasis.Fixed
+public import GSH.PortStop.Receipt
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

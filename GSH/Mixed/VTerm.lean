@@ -1,4 +1,9 @@
-import GSH.Mixed.VCount
+module
+
+public import GSH.Mixed.VCount
+
+@[expose] public section
+
 /-! Bounds and terminal status at arbitrary interruption sites.
 The countdown to the reference site and the original posting cap
 are updated separately. -/
@@ -73,12 +78,12 @@ theorem Payable.adjust (h : Payable (.low π u goal) e)
       cases rank with
       | none =>
         have lt := ord _ rfl
-        rw [Goal.adjust,if_pos (by omega),Nat.zero_add]
+        rw [Goal.adjust,ite_eq_left (by omega),Nat.zero_add]
         rfl
       | some r =>
         have safe : p.L.k≤n.count.val-e := gen _ _ rfl
         have pos := p.L.reserve
-        rw [Goal.adjust,if_pos (by omega),Nat.zero_add]
+        rw [Goal.adjust,ite_eq_left (by omega),Nat.zero_add]
         rfl
   generalize ht : π.goal=b at old ⊢
   cases b with
@@ -92,7 +97,7 @@ theorem Payable.adjust (h : Payable (.low π u goal) e)
     · next first =>
       cases old
       have := ord _ rfl
-      rw [Goal.adjust,if_pos (by omega),Nat.sub_add_eq]
+      rw [Goal.adjust,ite_eq_left (by omega),Nat.sub_add_eq]
       rfl
     contradiction
   | general n r =>
@@ -102,7 +107,7 @@ theorem Payable.adjust (h : Payable (.low π u goal) e)
       cases old
       have safe : p.L.k≤n-u-e := gen _ _ rfl
       have pos := p.L.reserve
-      rw [Goal.adjust,if_pos (by omega),Nat.sub_add_eq]
+      rw [Goal.adjust,ite_eq_left (by omega),Nat.sub_add_eq]
       rfl
     contradiction
 

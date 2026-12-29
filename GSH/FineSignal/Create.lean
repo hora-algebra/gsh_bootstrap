@@ -1,4 +1,8 @@
-import GSH.FineSignal.Unique
+module
+
+public import GSH.FineSignal.Unique
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.FineSignal.Coupling

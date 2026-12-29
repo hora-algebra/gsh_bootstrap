@@ -1,4 +1,9 @@
-import GSH.Mixed.Restore
+module
+
+public import GSH.Mixed.Restore
+
+@[expose] public section
+
 /-!
 Only numerical readings after the installed prefix are charged.
 All geometric inquiries concern the full prefix.
@@ -29,7 +34,7 @@ theorem Earlier.now (early : A.restored.Earlier T q x y)
     (A.query legal).instant (p++x) y=some (A.restored.step q x y).charge := by
   rw [←List.append_assoc] at ok
   have seen := (early.seated positive origin).1
-  simpa only [query,if_pos ok] using seen
+  simpa only [query,ite_eq_left ok] using seen
 
 theorem Earlier.past (early : A.restored.Earlier T q x y)
     (origin : A.seat p (x++y)=q) (ok : legal (p++(x++y)))

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowPrefix
+module
+
+public import GSH.Mixed.Geom.LowPrefix
+
+@[expose] public section
 
 /-! A high sender into a low receiver sees the literal prefix.
 Any explicit alteration permitted by the test lies in the

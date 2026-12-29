@@ -1,4 +1,8 @@
-import GSH.Positive.Evidence
+module
+
+public import GSH.Positive.Evidence
+
+@[expose] public section
 
 /-! On a deep agreement a small-period directed start is
 ruled out by the actual count veto. -/

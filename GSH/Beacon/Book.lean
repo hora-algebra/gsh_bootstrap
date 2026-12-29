@@ -1,4 +1,8 @@
-import GSH.Beacon.Bank
+module
+
+public import GSH.Beacon.Bank
+
+@[expose] public section
 
 /-!
 Three-sum addresses at any fixed positive separation. Give each
@@ -37,10 +41,10 @@ theorem makeSpread (h : Listed A) (hg : 0≤g) : Generate (fun b : Spread A g =>
   have ok (i : Option A) (y : Option A) :
       Carry.Close (d i) (value a y) (if i=y then (if y=none then 0 else g+1) else 0) 0 := by
     cases y with
-    | none => simp only [value,if_true,ite_self]; exact Carry.Close.refl _ _
+    | none => simp only [value,ite_true,ite_self]; exact Carry.Close.refl _ _
     | some x =>
       apply Carry.Close.of_eq_mod
-      simp only [value,reduceCtorEq,if_false]
+      simp only [value,reduceCtorEq,ite_false]
       exact (step x).choose_spec i
   have ed : g<b.size := Int.lt_trans (by omega : g<4*(g+1))
     (lower (b:=b) none (b.pick none).property)
@@ -54,7 +58,7 @@ theorem makeSpread (h : Listed A) (hg : 0≤g) : Generate (fun b : Spread A g =>
   · exact Or.inr (Or.inr hl)
   have e := (((ok (some x) (some x)).add (ok (some x) u)).add (ok (some x) v)).symm
   have f := ((ok (some x) i).add (ok (some x) k)).add (ok (some x) l)
-  simp only [hi,hk,hl,if_true,if_false,reduceCtorEq,Int.add_zero,value] at e f
+  simp only [hi,hk,hl,ite_true,ite_false,reduceCtorEq,Int.add_zero,value] at e f
   have out := (e.trans (hits.reduce (b.divisor (some x)))).trans f
   simp only [Int.add_zero,Int.zero_add] at out
   apply False.elim

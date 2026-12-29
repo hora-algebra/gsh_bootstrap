@@ -1,6 +1,10 @@
-import GSH.Boundary.Reduce
-import GSH.CountClock.Kept
-import GSH.Counter.Control
+module
+
+public import GSH.Boundary.Reduce
+public import GSH.CountClock.Kept
+public import GSH.Counter.Control
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Boundary

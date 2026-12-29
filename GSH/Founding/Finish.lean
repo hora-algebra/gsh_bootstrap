@@ -1,5 +1,10 @@
-import GSH.Founding.Evaluate
-import GSH.Mixed.Geom.LedgerBasis
+module
+
+public import GSH.Founding.Evaluate
+public import GSH.Mixed.Geom.LedgerBasis
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

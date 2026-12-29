@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SharedSites
+module
+
+public import GSH.Mixed.Geom.SharedSites
+
+@[expose] public section
 
 /-!
 A true common tape suffix gives the shield automatically.

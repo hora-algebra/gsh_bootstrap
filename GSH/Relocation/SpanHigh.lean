@@ -1,5 +1,10 @@
-import GSH.Relocation.SpanLow
-import GSH.Later.Signs
+module
+
+public import GSH.Relocation.SpanLow
+public import GSH.Later.Signs
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

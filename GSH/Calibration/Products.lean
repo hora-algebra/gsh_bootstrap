@@ -1,5 +1,9 @@
-import GSH.Mainstay.Offer
-import GSH.Mixed.EarlyBound
+module
+
+public import GSH.Mainstay.Offer
+public import GSH.Mixed.EarlyBound
+
+@[expose] public section
 
 /-!
 The monoid threshold is fixed before the physical count

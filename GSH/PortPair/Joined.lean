@@ -1,4 +1,8 @@
-import GSH.PortPair.Edges
+module
+
+public import GSH.PortPair.Edges
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

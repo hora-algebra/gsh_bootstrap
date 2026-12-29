@@ -1,4 +1,8 @@
-import GSH.Activity.Old
+module
+
+public import GSH.Activity.Old
+
+@[expose] public section
 
 /-! Each label, each guarded site and the entire preceding
 search survive a change of the unobserved continuation. -/

@@ -1,4 +1,8 @@
-import GSH.Optics.Match
+module
+
+public import GSH.Optics.Match
+
+@[expose] public section
 
 /-!
 At every count above the low threshold both data names

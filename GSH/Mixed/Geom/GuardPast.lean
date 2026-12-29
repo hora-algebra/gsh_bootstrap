@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SpliceHigh
+module
+
+public import GSH.Mixed.Geom.SpliceHigh
+
+@[expose] public section
 
 /-! Extension past a seen right guard leaves a whole common
 ordered prefix. A possible partly seen support must begin

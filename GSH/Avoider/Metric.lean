@@ -1,4 +1,8 @@
-import GSH.Avoider.Sums
+module
+
+public import GSH.Avoider.Sums
+
+@[expose] public section
 
 /-!
 The density and the modified distance of §6.2. Site sets are

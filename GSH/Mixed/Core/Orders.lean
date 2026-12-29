@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 Opposition within one fixed episode, Sections 19.3–4 and 22.1–2.

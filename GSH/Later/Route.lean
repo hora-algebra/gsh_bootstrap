@@ -1,4 +1,8 @@
-import GSH.Later.Observation
+module
+
+public import GSH.Later.Observation
+
+@[expose] public section
 
 /-! A start obtained by looking for a first break translates even
 when the test fails and its default value is used. -/
@@ -73,7 +77,7 @@ theorem far (late : 0<n) (b q : Nat) (x : Int) :
     rw [Survey.far_at p,Survey.far_at (h.transfer late p)]
     have := p.size
     omega
-  rw [Survey.far,Survey.far,dif_neg a,dif_neg (h.absence late a)]
+  rw [Survey.far,Survey.far,dite_eq_right a,dite_eq_right (h.absence late a)]
   omega
 
 theorem route (late : 0<n) (v : Route s g) :

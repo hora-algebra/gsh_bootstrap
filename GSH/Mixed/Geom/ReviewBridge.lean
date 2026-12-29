@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReviewLow
+module
+
+public import GSH.Mixed.Geom.ReviewLow
+
+@[expose] public section
 
 /-! At two low halves the maximal extensions may or may
 not be the same. A pad path on a common support cannot

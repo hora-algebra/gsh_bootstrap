@@ -1,5 +1,10 @@
-import GSH.Decision.Verify
-import GSH.Aperiodic.SFStarFree
+module
+
+public import GSH.Decision.Verify
+public import GSH.Aperiodic.SFStarFree
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Decision
 variable {A Q : Type} {states : List Q} {alphabet : List A}

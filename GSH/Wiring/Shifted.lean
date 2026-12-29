@@ -1,4 +1,8 @@
-import GSH.Wiring.Position
+module
+
+public import GSH.Wiring.Position
+
+@[expose] public section
 
 /-!
 A simultaneous positive allocation, including the angular

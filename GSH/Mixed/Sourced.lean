@@ -1,4 +1,9 @@
-import GSH.Mixed.Incoming
+module
+
+public import GSH.Mixed.Incoming
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -36,7 +41,7 @@ theorem Granted.span_positive (h : S.Granted J E t i j d₀)
     (o : d₀.plan.mode≠Pay.Mode.terminalV) :
     0<S.span F t j := by
   have c := elapsed_pos (P:=F.changed (S.script t)) (h.ordinary o).2.1
-  rw [span,capElapsed,if_pos h.valid]
+  rw [span,capElapsed,ite_eq_left h.valid]
   have := p.L.window
   omega
 
@@ -49,7 +54,7 @@ theorem sourced_old (touched : S.aperture F t j d₀.plan m=some packet)
     (old : S.span F t j≤m) (h₀ : Sourced F v S) :
     Origin F v (S.position t j) m packet := by
   have read := (after_cut touched).2
-  rw [uncut,Pay.Tape.advance,if_neg (Nat.not_lt.mpr old)] at read
+  rw [uncut,Pay.Tape.advance,ite_eq_right (Nat.not_lt.mpr old)] at read
   have room := (registered touched).2
   have pos := a.1.span_positive o
   obtain ⟨r,z,att,le,wrote,ok,rfl,fresh⟩ := h₀ read

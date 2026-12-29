@@ -1,4 +1,8 @@
-import GSH.PortStop.Reserve
+module
+
+public import GSH.PortStop.Reserve
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -35,12 +39,12 @@ theorem hard_shape (positive : 0<L) (u : a.Known L t) (one : One t) (hard : a.ki
     apply Classical.byContradiction
     intro no
     apply one
-    exact ⟨_,_,m.1,by rw [seals_append,Frame.seals_emit,if_pos z];omega,no⟩
+    exact ⟨_,_,m.1,by rw [seals_append,Frame.seals_emit,ite_eq_left z];omega,no⟩
   have text : t=x++f.emit := by rw [m.1,eq,List.append_nil]
   have clear : headAt t=a.output := by
     rw [text,head_advance,←endAt]
     simp [headAt,Tape.endAt]
-  refine ⟨clear.symm,?_,by rw [text,seals_append,Frame.seals_emit,if_pos z];omega⟩
+  refine ⟨clear.symm,?_,by rw [text,seals_append,Frame.seals_emit,ite_eq_left z];omega⟩
   have active := m.3.pure m.2
   have nonempty : f.writing≠[] := by
     have := active.1

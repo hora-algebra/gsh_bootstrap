@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothInsert
+module
+
+public import GSH.Mixed.Geom.SmoothInsert
+
+@[expose] public section
+
 /-! Payment changes only the historical tags, preserving the
 literal line and the smooth prefix through the current site. -/
 set_option autoImplicit false

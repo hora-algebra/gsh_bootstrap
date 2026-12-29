@@ -1,7 +1,12 @@
-import GSH.Bridging.Team
-import GSH.Bridging.Examined
-import GSH.PortWest.Prompt
-import GSH.Mixed.SoundPrefix
+module
+
+public import GSH.Bridging.Team
+public import GSH.Bridging.Examined
+public import GSH.PortWest.Prompt
+public import GSH.Mixed.SoundPrefix
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

@@ -1,4 +1,8 @@
-import GSH.Wake.Assigned
+module
+
+public import GSH.Wake.Assigned
+
+@[expose] public section
 
 /-!
 The part already consumed, and the assigned display there,

@@ -1,5 +1,9 @@
-import GSH.PortRight.End
-import GSH.Mixed.VShape
+module
+
+public import GSH.PortRight.End
+public import GSH.Mixed.VShape
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -72,7 +76,7 @@ theorem move (address : VAddress F u₀ rest k q m name)
     rw [e.text];exact on
   refine e.toPortIssue.moveV e.writes target seen ?_ fresh enough
   change (F.line (u₁++rest)).pick c.output<(F.line (u₁++rest)).bound at on
-  rw [vstart,portPost,e.text,if_pos on,picked]
+  rw [vstart,portPost,e.text,ite_eq_left on,picked]
   exact address.there e.parallel site
 
 end Actual

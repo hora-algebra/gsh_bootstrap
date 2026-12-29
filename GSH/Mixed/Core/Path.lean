@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Naming
+module
+
+public import GSH.Mixed.Core.Naming
+
+@[expose] public section
 
 /-!
 Paths with arbitrary intervening general and on-orbit payments.
@@ -178,7 +182,7 @@ theorem Reachable.lookup {M : Type} {i j d a : Nat} (w : P.Reachable i j)
     P.peek entry d j a = entry (P.time (j-a)) := by
   have := w.accessible
   have := w.order
-  exact if_pos ⟨positive,young,by omega,by omega,w.regular⟩
+  exact ite_eq_left ⟨positive,young,by omega,by omega,w.regular⟩
 
 theorem Witness.lookup {M : Type} {R d i j : Nat} (w : P.Witness R d i j)
     (entry : Nat → Option M) :

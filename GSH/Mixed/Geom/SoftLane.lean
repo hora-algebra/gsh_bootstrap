@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SoftZone
-import GSH.Mixed.Geom.MemoryHigh
+module
+
+public import GSH.Mixed.Geom.SoftZone
+public import GSH.Mixed.Geom.MemoryHigh
+
+@[expose] public section
 
 /-! No hard output can occur strictly inside the right side
 of a selected high flight's protected literal window. -/

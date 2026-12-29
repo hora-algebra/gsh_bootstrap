@@ -1,4 +1,8 @@
-import GSH.Panes.Cells
+module
+
+public import GSH.Panes.Cells
+
+@[expose] public section
 
 /-!
 The canonical comparison digits are read from the actual
@@ -32,7 +36,7 @@ theorem exact (_J : p.J=a.J) (l : p.book.L i x) (w : p.book.Q i y)
     (el : p.enc x=ℓ.l) (er : p.enc y=q.l) (h : n=ℓ.sum a q u)
     (both : Face.Match a .ordinary ℓ q) :
     p.dec (a.comparison n)=valSum x y := by
-  rw [h,both.comp_tot,if_pos rfl,←el,←er,p.dec_sum l w]
+  rw [h,both.comp_tot,ite_eq_left rfl,←el,←er,p.dec_sum l w]
 
 def known (p : Frame D E G T) (c : Card D E G) (r : Compare.Report D E G) (b : Mode) :=
   if b=.ordinary then c.read r else p.book.read r (p.dec (p.J-1))
@@ -48,7 +52,7 @@ theorem correct (J : p.J=a.J) (l : p.Left i c r b x) (w : p.Right i c r b y)
     rw [p.exact J l.1 w.1 el er h both]
     exact (Book.verified l.1 w.1 (l.2.2.2.1 rfl) (w.2.2.2.1 rfl)).status
   · rename_i e
-    rw [h,both.comp_tot,if_neg e,J]
+    rw [h,both.comp_tot,ite_eq_right e,J]
 
 theorem maximal (J : p.J=a.J) (l : p.Left i c r .ordinary x) (w : p.Right i c r .ordinary y)
     (low : group (p.book.tag i)=none)
@@ -56,7 +60,7 @@ theorem maximal (J : p.J=a.J) (l : p.Left i c r .ordinary x) (w : p.Right i c r 
     (both : Face.Match a .ordinary ℓ q) :
     a.comparison n=a.J-1 ↔ fullCard c := by
   have v := Book.verified l.1 w.1 (l.2.2.2.1 rfl) (w.2.2.2.1 rfl)
-  rw [h,both.comp_tot,if_pos rfl,←el,←er,←J,←p.cells.add]
+  rw [h,both.comp_tot,ite_eq_left rfl,←el,←er,←J,←p.cells.add]
   exact (p.edge (p.ok l.1 w.1)).trans (v.edge low)
 
 theorem realize (J : p.J=a.J)
@@ -70,7 +74,7 @@ theorem realize (J : p.J=a.J)
   · obtain ⟨x,y,l,w,f,u,v,g,h⟩ := d.serve (p.cells.reading _) reserve paid
     refine ⟨x,y,⟨l,g,reserve,fun _ => u,by simp [e]⟩,
       ⟨w,h,reserve,fun _ => v,by simp [e]⟩,?_⟩
-    rw [←p.cells.add,f,Scale.ask,if_pos e]
+    rw [←p.cells.add,f,Scale.ask,ite_eq_left e]
     change p.enc (p.dec (a.comparison n))=_
     rw [p.reduced,J]
     exact Int.emod_emod _ _
@@ -80,7 +84,7 @@ theorem realize (J : p.J=a.J)
         reserve,fun a => (e a).elim,fun _ => rfl⟩,
       ⟨fun s => (Book.high_zero b s).2,(Book.free_high b (x:=fun _ => 0)).2,
         reserve,fun a => (e a).elim,fun _ => rfl⟩,?_⟩
-    rw [p.zero,Int.add_zero,Scale.ask,if_neg e]
+    rw [p.zero,Int.add_zero,Scale.ask,ite_eq_right e]
 
 end Frame
 end

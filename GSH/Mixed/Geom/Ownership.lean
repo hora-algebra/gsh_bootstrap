@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Records
+module
+
+public import GSH.Mixed.Geom.Records
+
+@[expose] public section
 
 /-! The packet owner used by the finite slot reader is exactly
 the one supplied by the physical incidence. -/

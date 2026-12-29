@@ -1,4 +1,8 @@
-import GSH.Tuning.Foundation
+module
+
+public import GSH.Tuning.Foundation
+
+@[expose] public section
 
 /-!
 The two coarse moduli can be chosen above all the thresholds

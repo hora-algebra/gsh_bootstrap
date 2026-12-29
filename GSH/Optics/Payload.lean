@@ -1,4 +1,8 @@
-import GSH.Optics.Pictures
+module
+
+public import GSH.Optics.Pictures
+
+@[expose] public section
 
 /-!
 The payload of a raw closing is available uniformly even when

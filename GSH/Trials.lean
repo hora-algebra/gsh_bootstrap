@@ -1,4 +1,8 @@
-import GSH.Intervals
+module
+
+public import GSH.Intervals
+
+@[expose] public section
 
 /-!
 Lemma 4.1. An instruction table for all input vectors, all stopping

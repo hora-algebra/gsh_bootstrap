@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Shapes
+module
+
+public import GSH.Mixed.Geom.Shapes
+
+@[expose] public section
 
 /-! The longer preview supplies at least 40C full copies, as
 well as the five-d margin needed for the virtual-past test. -/

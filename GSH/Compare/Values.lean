@@ -1,4 +1,8 @@
-import GSH.LowPulse.Address
+module
+
+public import GSH.LowPulse.Address
+
+@[expose] public section
 
 /-!
 A single nonnegative pair suffices for both comparisons.

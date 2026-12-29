@@ -1,5 +1,9 @@
-import GSH.Panes.Join
-import GSH.Ages.Readings
+module
+
+public import GSH.Panes.Join
+public import GSH.Ages.Readings
+
+@[expose] public section
 
 /-!
 On a low agreement the right can compute the tested initial
@@ -34,7 +38,7 @@ theorem initial_read (_J : p.J=a.J) (l : p.Left i c r .ordinary x)
     (both : Face.Match a .ordinary ℓ q) :
     a.comparison n%p.P=p.initial i c y := by
   unfold initial
-  rw [h,both.comp_tot,if_pos rfl,←el,←er,←p.cells.add]
+  rw [h,both.comp_tot,ite_eq_left rfl,←el,←er,←p.cells.add]
   apply p.pref
   intro s t
   obtain ⟨k,m,_⟩ := l.1.low low

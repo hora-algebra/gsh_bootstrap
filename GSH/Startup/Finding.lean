@@ -1,4 +1,8 @@
-import GSH.Startup.Desk
+module
+
+public import GSH.Startup.Desk
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup

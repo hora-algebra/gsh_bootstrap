@@ -1,4 +1,9 @@
-import GSH.Mixed.QueuePrefix
+module
+
+public import GSH.Mixed.QueuePrefix
+
+@[expose] public section
+
 /-!
 A nonterminal payment can be expressed in retained-letter
 coordinates. This version of the test has an explicit initial

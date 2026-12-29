@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Opposite
+module
+
+public import GSH.Mixed.Geom.Opposite
+
+@[expose] public section
 
 /-! Factor the projection at a raw gap before the next
 input, retaining its actual prior for the first future

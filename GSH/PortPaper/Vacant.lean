@@ -1,7 +1,11 @@
-import GSH.PortPaper.Low
-import GSH.PortSignal.Mixer
-import GSH.Mixed.Signaled
-import GSH.Mixed.Hazard
+module
+
+public import GSH.PortPaper.Low
+public import GSH.PortSignal.Mixer
+public import GSH.Mixed.Signaled
+public import GSH.Mixed.Hazard
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

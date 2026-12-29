@@ -1,5 +1,9 @@
-import GSH.Strip.Decode
-import GSH.Dispatch.Direct
+module
+
+public import GSH.Strip.Decode
+public import GSH.Dispatch.Direct
+
+@[expose] public section
 
 /-! A genuine contact anywhere in the short strip supplies
 both readings at the first mark. -/
@@ -51,7 +55,7 @@ theorem decode_eq (size : Sized S step w) (l : Left S step w α a) (q : Right S 
     decode S step w α β h=some (cross (S.read a) (S.read c) (some h)) := by
   have k := Exists.intro _ l
   have y := Exists.intro _ q
-  rw [decode,dif_pos k,dif_pos y,left_eq size k.choose_spec l,right_eq size y.choose_spec q]
+  rw [decode,dite_eq_left k,dite_eq_left y,left_eq size k.choose_spec l,right_eq size y.choose_spec q]
 
 end
 end GSH.Strip

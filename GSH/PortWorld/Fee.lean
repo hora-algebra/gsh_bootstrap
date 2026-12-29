@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyCampaign
-import GSH.PortRun.Bilateral
+module
+
+public import GSH.Mixed.Geom.EarlyCampaign
+public import GSH.PortRun.Bilateral
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,9 +1,14 @@
-import GSH.Mixed.Geom.LinkReads
-import GSH.Mixed.Geom.PairedClose
-import GSH.Mixed.Geom.PairedRoad
-import GSH.Mixed.Geom.ChapterPair
-import GSH.Mixed.Geom.PairedCuts
-import GSH.Mixed.Geom.PairedMatch
+module
+
+public import GSH.Mixed.Geom.LinkReads
+public import GSH.Mixed.Geom.PairedClose
+public import GSH.Mixed.Geom.PairedRoad
+public import GSH.Mixed.Geom.ChapterPair
+public import GSH.Mixed.Geom.PairedCuts
+public import GSH.Mixed.Geom.PairedMatch
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

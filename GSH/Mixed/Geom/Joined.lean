@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LaterSites
-import GSH.Joining.Span
+module
+
+public import GSH.Mixed.Geom.LaterSites
+public import GSH.Joining.Span
+
+@[expose] public section
 
 /-! On single episodes with a sufficiently late observation the
 initial pieces of a common readout cannot contain earlier seals. -/

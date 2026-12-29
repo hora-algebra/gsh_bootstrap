@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NearSeats
+module
+
+public import GSH.Mixed.Geom.NearSeats
+
+@[expose] public section
 
 /-! The upper margin on a positive displacement uses the
 actual aligned left age. This also covers long arms with

@@ -1,4 +1,8 @@
-import GSH.High.Words
+module
+
+public import GSH.High.Words
+
+@[expose] public section
 
 /-!
 Strict past selection. A long gap in the delayed markers can never

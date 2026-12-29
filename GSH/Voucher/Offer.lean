@@ -1,4 +1,8 @@
-import GSH.Voucher.Site
+module
+
+public import GSH.Voucher.Site
+
+@[expose] public section
 
 /-! Issue a full family of physical low pairs for any
 prescribed primaries and extras at the offered support. -/

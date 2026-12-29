@@ -1,4 +1,9 @@
-import GSH.Mixed.SuffixRows
+module
+
+public import GSH.Mixed.SuffixRows
+
+@[expose] public section
+
 /-!
 A warm transfer reproduces all notices and their visit clocks,
 up to the constant offset at the new origin. The nature of
@@ -62,12 +67,12 @@ theorem home (E : Ledger F) (i : Nat) :
       have b : S₁.position t _=E.closeAt (S₁.script t) (S₁.position t i) := e
 
       rw [b,Ledger.closeAt,Ledger.closeAt,h.pair.text,h.pair.valid]
-    rw [Ledger.untilAt,if_pos a]
+    rw [Ledger.untilAt,ite_eq_left a]
     change localAt S.past (x++t)
       (E.closeAt (S.script (x++t)) (S.position (x++t) (x.length+i)))=_
     rw [same]
     exact local_point _ c
-  rw [Ledger.untilAt,if_neg (mt (h.canonical i).mp good),Ledger.untilAt,if_neg good]
+  rw [Ledger.untilAt,ite_eq_right (mt (h.canonical i).mp good),Ledger.untilAt,ite_eq_right good]
 
 theorem messages (warm : Warm E S₁.first (S.script (x++t)) (S₁.script t))
     (pilot : Calibrated E) (i : Nat) :

@@ -1,4 +1,9 @@
-import GSH.Mixed.BlockLoad
+module
+
+public import GSH.Mixed.BlockLoad
+
+@[expose] public section
+
 /-!
 Accumulate each block's high forecast and all earlier raw low
 forecasts on the actual history. In particular a provisional

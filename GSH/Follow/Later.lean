@@ -1,5 +1,9 @@
-import GSH.Follow.Scan
-import GSH.Later.Retain
+module
+
+public import GSH.Follow.Scan
+public import GSH.Later.Retain
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

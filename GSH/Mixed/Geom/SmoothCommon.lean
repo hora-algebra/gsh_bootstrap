@@ -1,6 +1,10 @@
-import GSH.Service.Common
-import GSH.Mixed.Geom.SmoothInterval
-import GSH.Mixed.Geom.SmoothTimeline
+module
+
+public import GSH.Service.Common
+public import GSH.Mixed.Geom.SmoothInterval
+public import GSH.Mixed.Geom.SmoothTimeline
+
+@[expose] public section
 
 /-! Same prefix through a completed default step, ending at the
 first ordered incidence. This includes equality of the symbol
@@ -81,7 +85,7 @@ theorem compute_eq (laws : Laws T) (h : B.calls t i=B.calls t' i) :
 
 theorem data_eq (laws : Laws T) (h : B.calls t i=B.calls t' i) :
     F.highData S B t i=F.highData S B t' i := by
-  rw [highData,highData,if_pos k.ok,if_pos k.ok',k.compute_eq B laws h]
+  rw [highData,highData,ite_eq_left k.ok,ite_eq_left k.ok',k.compute_eq B laws h]
 
 end SmoothCommon
 end Almanac

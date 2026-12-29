@@ -1,4 +1,8 @@
-import GSH.Incidence.Side
+module
+
+public import GSH.Incidence.Side
+
+@[expose] public section
 
 /-!
 The order U.total suffices for every signed and weak comparison.

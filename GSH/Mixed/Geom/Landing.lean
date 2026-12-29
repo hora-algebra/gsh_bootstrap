@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Replacement
-import GSH.Shelter.Offer
+module
+
+public import GSH.Mixed.Geom.Replacement
+public import GSH.Shelter.Offer
+
+@[expose] public section
 
 /-! A positive or standby family is associated to the actual
 maximal raw support. Recording that support prevents any

@@ -1,4 +1,8 @@
-import GSH.Tether.Port
+module
+
+public import GSH.Tether.Port
+
+@[expose] public section
 
 /-!
 Read a same-tag receiver by one compatible support. The answer
@@ -75,7 +79,7 @@ theorem run (t : Agreed P N reserve letter w a₂ w₂ B₂ p₂ start)
       (B₁.run.frame K₀ w₁ p₁ T (Highlights.port N s f b R₀ w₁ B₁.run p₁)).emit =
     measure Y₀ door f readout w w₂ B₂ p₂ := by
   obtain ⟨Z,lead,step⟩ := ready.late
-  rw [←Y₀.lookup_correct door T ready.stable lead step _ _ h.ok h.large]
+  erw [←Y₀.lookup_correct door T ready.stable lead step _ _ h.ok h.large]
   exact h.replay t slide fits div
 
 end Agreed

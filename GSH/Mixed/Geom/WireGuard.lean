@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EpochGuard
-import GSH.Mixed.Wire
+module
+
+public import GSH.Mixed.Geom.EpochGuard
+public import GSH.Mixed.Wire
+
+@[expose] public section
 
 /-! Compatibility of bare protected tapes with cutting the external
 wire and then loading one common history. -/

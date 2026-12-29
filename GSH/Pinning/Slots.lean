@@ -1,4 +1,8 @@
-import GSH.Pinning.Difference
+module
+
+public import GSH.Pinning.Difference
+
+@[expose] public section
 
 /-!
 Choose the field for each ordered pair before inspecting the
@@ -17,7 +21,7 @@ noncomputable def key (u v : Int) :=
   if e : u≠v then (separate D e).choose else none
 
 theorem key_diff {u v : Int} (e : u≠v) : field D u (key D u v)≠field D v (key D u v) := by
-  rw [key,dif_pos e]
+  rw [key,dite_eq_left e]
   exact (separate D e).choose_spec
 
 def slot (p : Int → Prop) (i : Option (Pos G.part)) :=

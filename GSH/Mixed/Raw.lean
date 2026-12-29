@@ -1,5 +1,9 @@
-import GSH.Mixed.Regions
-import GSH.Avoider.High
+module
+
+public import GSH.Mixed.Regions
+public import GSH.Avoider.High
+
+@[expose] public section
 
 /-!
 Raw barriers from maximal words of period at most d. All data

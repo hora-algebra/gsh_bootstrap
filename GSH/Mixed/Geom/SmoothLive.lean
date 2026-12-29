@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothSite
+module
+
+public import GSH.Mixed.Geom.SmoothSite
+
+@[expose] public section
+
 /-!
 A live site of one completion is also live on every other
 completion with the same structural prefix. The only possible

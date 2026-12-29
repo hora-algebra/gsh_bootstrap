@@ -1,6 +1,11 @@
-import GSH.Mixed.Geom.Seals
-import GSH.Mixed.Cycle
-import GSH.Mixed.Geom.Decorated
+module
+
+public import GSH.Mixed.Geom.Seals
+public import GSH.Mixed.Cycle
+public import GSH.Mixed.Geom.Decorated
+
+@[expose] public section
+
 /-!
 Regular tests on the projected tape and on the decorated
 subsequence of its letters. In particular arbitrary stretches

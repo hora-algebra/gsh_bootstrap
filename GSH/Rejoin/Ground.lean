@@ -1,4 +1,8 @@
-import GSH.Rejoin.Paths
+module
+
+public import GSH.Rejoin.Paths
+
+@[expose] public section
 
 /-! A default start can also be read from the common suffix. -/
 set_option autoImplicit false

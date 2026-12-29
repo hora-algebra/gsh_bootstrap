@@ -1,5 +1,9 @@
-import GSH.PortEast.Offset
-import GSH.Bulletin.Agreement
+module
+
+public import GSH.PortEast.Offset
+public import GSH.Bulletin.Agreement
+
+@[expose] public section
 
 /-! West guards at the early reading point use only the normalized earlier
 rows, the installed history, and angular observations at earlier visits. -/

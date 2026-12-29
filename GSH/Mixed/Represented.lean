@@ -1,4 +1,9 @@
-import GSH.Mixed.OrbitSeat
+module
+
+public import GSH.Mixed.OrbitSeat
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -53,7 +58,7 @@ theorem represented (h : ValidV U S age letter price)
   let packet := Register.emit Content.target (.inl (loc,letter))
   let child := Pay.Owner.v packet age.val goal
   have read : Pay.Tape.lookup p.L S.table age.val=some packet := by
-    rw [Pay.Tape.lookup,if_pos ⟨min,age.isLt⟩];exact bank
+    rw [Pay.Tape.lookup,ite_eq_left ⟨min,age.isLt⟩];exact bank
   have own : z₀.order.prepare p.L S.table=some child := by
     have e : z₀.order=.recallV age.val := by rw [Mandate.order,request];rfl
     have a : packet.target.adjust p.L age.val=some goal := adj
@@ -63,13 +68,13 @@ theorem represented (h : ValidV U S age letter price)
 
   have seen : z₀.propose x child=some (Parent p age letter price,⟨letter.forecast,loc.shift x⟩) := by
     simp only [Mandate.propose,child,packet,Register.emit,Content.target,request,adj]
-    rw [if_pos (by simp)]
+    rw [ite_eq_left (by simp)]
     rfl
   have permit : z₀.admit x child=true :=
     decide_eq_true (show z₀.allowed x child from ⟨_,_,life,seen,hist.symm ▸ check,enough⟩)
   refine ⟨child,?_,?_,packet,goal,rfl⟩
   · change (z₀.command x).install _ _=_
-    simp only [Pay.Receipt.install,Mandate.command,may,if_true,own,permit]
+    simp only [Pay.Receipt.install,Mandate.command,may,ite_true,own,permit]
   change z₀.next x (some child)=_
   rw [Mandate.next]
   simp only [Option.bind_some,seen,Option.map_some,hist,←old]

@@ -1,4 +1,9 @@
-import GSH.Mixed.Lookup
+module
+
+public import GSH.Mixed.Lookup
+
+@[expose] public section
+
 /-!
 Choice of the common late multiple after the early deterministic
 readings. No low tape size enters the bound. The auxiliary cycle

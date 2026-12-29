@@ -1,4 +1,9 @@
-import GSH.Mixed.PastAt
+module
+
+public import GSH.Mixed.PastAt
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -43,21 +48,21 @@ theorem signal (i : Nat) :
     SignalAt U ((S₁.first:Int)-S.first)
       (E.signal S.past t i) (E.signal S₁.past t i) := by
   by_cases b : FirstGap t i
-  · rw [Ledger.signal,Ledger.signal,if_pos b,if_pos b]
+  · rw [Ledger.signal,Ledger.signal,ite_eq_left b,ite_eq_left b]
     exact h.actual.voice (gap t i)
-  rw [Ledger.signal,Ledger.signal,if_neg b,if_neg b]
+  rw [Ledger.signal,Ledger.signal,ite_eq_right b,ite_eq_right b]
   exact SignalAt.silent ..
 
 theorem last (i : Nat) :
     E.untilAt S.past t i=E.untilAt S₁.past t i := by
   by_cases b : FirstGap t i
-  · rw [Ledger.untilAt,Ledger.untilAt,if_pos b,if_pos b,localAt,localAt]
+  · rw [Ledger.untilAt,Ledger.untilAt,ite_eq_left b,ite_eq_left b,localAt,localAt]
     have z : E.closeAt (attach S.past t) (point S.past t i)+headAt S₁.past=
         E.closeAt (attach S₁.past t) (point S₁.past t i)+headAt S.past :=
       h.actual.last (gap t i)
     congr 1
     omega
-  rw [Ledger.untilAt,Ledger.untilAt,if_neg b,if_neg b]
+  rw [Ledger.untilAt,Ledger.untilAt,ite_eq_right b,ite_eq_right b]
 
 theorem beat (i : Nat) :
     E.beat S.past t i+E.beat S₁.past t 0=E.beat S₁.past t i+E.beat S.past t 0 := by

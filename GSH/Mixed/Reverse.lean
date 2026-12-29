@@ -1,4 +1,9 @@
-import GSH.Mixed.Search
+module
+
+public import GSH.Mixed.Search
+
+@[expose] public section
+
 /-! Reverse partial search. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold.Marked

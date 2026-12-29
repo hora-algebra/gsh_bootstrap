@@ -1,4 +1,9 @@
-import GSH.Mixed.Message
+module
+
+public import GSH.Mixed.Message
+
+@[expose] public section
+
 /-! Reach and end position of each occupied opening. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -73,13 +78,13 @@ theorem visit (h : ¬(E.announce w i).isSlot) :
       | none =>
         by_cases k : Attend (F.changed w) i
         · exact ⟨ok,k⟩
-        simp only [announce,ok,if_true,e,k,if_false] at h'
+        simp only [announce,ok,ite_true,e,k,ite_false] at h'
         exact False.elim h'
       | some pair =>
         obtain ⟨x,y⟩ := pair
         obtain ⟨x',y',k,rfl,_⟩ := PortRef.fold_ok e
         exact (h (E.slot.mpr ⟨ok,_,k.owned⟩)).elim
-    simp only [announce,ok,if_false] at h'
+    simp only [announce,ok,ite_false] at h'
     exact False.elim h'
   rintro ⟨ok,v⟩
   rw [E.high_at ok v]
@@ -89,12 +94,12 @@ theorem quiet (h : ¬(E.announce w i).isSlot) (n : ¬Attend (F.changed w) i) :
     E.announce w i=Message.absent p := by
   by_cases ok : permitted L w
   · cases e : PortRef.folded L (Journal.erase w) i with
-    | none => simp only [announce,ok,if_true,e,n,if_false]
+    | none => simp only [announce,ok,ite_true,e,n,ite_false]
     | some pair =>
       obtain ⟨x,y⟩ := pair
       obtain ⟨x',y',k,rfl,_⟩ := PortRef.fold_ok e
       exact (h (E.slot.mpr ⟨ok,_,k.owned⟩)).elim
-  simp only [announce,ok,if_false]
+  simp only [announce,ok,ite_false]
 
 theorem arc_slot :
     Arc (fun w i j => (E.announce w i).isSlot ∧ E.closeAt w i=j) := by

@@ -1,4 +1,9 @@
-import GSH.Mixed.VCarry
+module
+
+public import GSH.Mixed.VCarry
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -60,7 +65,7 @@ theorem relayColumn
       ColumnsAt U ((r':Int)-r) (E.announce w i).column (E.announce v i').column := by
   by_cases low : (E.announce w i).isSlot
   · obtain ⟨u,z,m⟩ := h.closing pos eq low
-    exact ⟨z,by simp only [Queue.kind,low,u,if_true],m⟩
+    exact ⟨z,by simp only [Queue.kind,low,u,ite_true],m⟩
   have a : Attend (F.changed w) i := Classical.byContradiction fun bad =>
     by rw [E.quiet low bad] at written;exact written
   have v₀ := (h.attend pos eq).mp a

@@ -1,4 +1,8 @@
-import GSH.Bidding.Citation
+module
+
+public import GSH.Bidding.Citation
+
+@[expose] public section
 
 /-! Actual raw lists for the two unilateral detectors. Each
 side tests its own observations. The two sets of partners are

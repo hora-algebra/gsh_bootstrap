@@ -1,4 +1,9 @@
-import GSH.Mixed.Elapsed
+module
+
+public import GSH.Mixed.Elapsed
+
+@[expose] public section
+
 /-!
 Past forecasts supplied by the last payment. A row entered
 unconditionally remains a comparison even when its old owner
@@ -63,7 +68,7 @@ theorem archive_arc : Arc (E.archive h origin) := by
   intro w r i _ _
   unfold archive capBlocks
   by_cases g : Almanac.permitted L w
-  · rw [if_pos g,archival_short]
+  · rw [ite_eq_left g,archival_short]
   simp only [g,false_and]
 
 variable {E}

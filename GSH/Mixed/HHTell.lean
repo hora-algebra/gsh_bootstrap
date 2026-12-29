@@ -1,4 +1,8 @@
-import GSH.Mixed.HHSignOff
+module
+
+public import GSH.Mixed.HHSignOff
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Beacon.Scan
+module
+
+public import GSH.Beacon.Scan
+
+@[expose] public section
 
 /-!
 Uniform spare budget on a family. Sites and observations may

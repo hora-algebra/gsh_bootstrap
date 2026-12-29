@@ -1,5 +1,9 @@
-import GSH.Startup.Enclosed
-import GSH.Mixed.Geom.HorizonSides
+module
+
+public import GSH.Startup.Enclosed
+public import GSH.Mixed.Geom.HorizonSides
+
+@[expose] public section
 
 /-! The literal right preserves all queried sites, including the
 possible adjustment before a compulsory visit. -/

@@ -1,4 +1,8 @@
-import GSH.Stitch.Receipt
+module
+
+public import GSH.Stitch.Receipt
+
+@[expose] public section
 
 /-!
 Unilateral chronology for a low proposal. The equality of

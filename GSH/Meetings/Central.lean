@@ -1,5 +1,9 @@
-import GSH.Inscription.Signal
-import GSH.Inscription.Offset
+module
+
+public import GSH.Inscription.Signal
+public import GSH.Inscription.Offset
+
+@[expose] public section
 
 /-! What is common across the cut in the agreement branch.
 The nontrivial case keeps both geometries and the count data. -/

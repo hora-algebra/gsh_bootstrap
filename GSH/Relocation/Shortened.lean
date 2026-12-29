@@ -1,7 +1,12 @@
-import GSH.Relocation.Cost
-import GSH.Settling.Authorize
-import GSH.Mixed.Geom.SmoothPrompt
-import GSH.Mixed.PacketPrefix
+module
+
+public import GSH.Relocation.Cost
+public import GSH.Settling.Authorize
+public import GSH.Mixed.Geom.SmoothPrompt
+public import GSH.Mixed.PacketPrefix
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

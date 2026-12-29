@@ -1,5 +1,9 @@
-import GSH.Mix.PureGrid
-import GSH.Mix.Patterns
+module
+
+public import GSH.Mix.PureGrid
+public import GSH.Mix.Patterns
+
+@[expose] public section
 
 /-!
 Alternative literal-key markers with strict neighboring minima and
@@ -138,7 +142,7 @@ theorem selected (a : eligible f g x) (special : priority f g x) : r.chosen f x 
   refine ⟨a,?_⟩
   intro y hy near
   have neq := r.no_tie a hy near
-  have h : r.value f x=0 := by rw [value,if_pos special]
+  have h : r.value f x=0 := by rw [value,ite_eq_left special]
   omega
 
 theorem spaced : Spaced (r.chosen f) g := by
@@ -223,8 +227,8 @@ theorem value_eq (a : MatchAt f h x y (20*g)) :
   unfold value
   rw [word]
   by_cases h₀ : priority f g x
-  · rw [if_pos h₀,if_pos (a.prio.mp h₀)]
-  · rw [if_neg h₀,if_neg (fun h => h₀ (a.prio.mpr h))]
+  · rw [ite_eq_left h₀,ite_eq_left (a.prio.mp h₀)]
+  · rw [ite_eq_right h₀,ite_eq_right (fun h => h₀ (a.prio.mpr h))]
 
 theorem transport (p : 0<g) (a : MatchAt f h (x-g) (y-g) (22*g))
     (selected : r.chosen f x) : r.chosen h y := by

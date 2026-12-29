@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HorizonPick
+module
+
+public import GSH.Mixed.Geom.HorizonPick
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

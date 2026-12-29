@@ -1,4 +1,8 @@
-import GSH.CountGate.Test
+module
+
+public import GSH.CountGate.Test
+
+@[expose] public section
 
 /-!
 The right counts of all extra positions remain legal after

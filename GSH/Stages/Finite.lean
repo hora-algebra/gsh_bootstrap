@@ -1,6 +1,10 @@
-import GSH.OneStage
-import GSH.Stages.Interface
-import GSH.Mix.FilterBook
+module
+
+public import GSH.OneStage
+public import GSH.Stages.Interface
+public import GSH.Mix.FilterBook
+
+@[expose] public section
 
 /-!
 Finite types, public history and the two conventions for cyclic tolerance.

@@ -1,4 +1,8 @@
-import GSH.Departing.Shift
+module
+
+public import GSH.Departing.Shift
+
+@[expose] public section
 
 /-! Detect the first departure and recover the actual onset. -/
 set_option autoImplicit false

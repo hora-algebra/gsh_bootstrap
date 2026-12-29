@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Receiver
+module
+
+public import GSH.Mixed.Geom.Receiver
+
+@[expose] public section
 
 /-!
 A probe and a default successor are addressable by the visible

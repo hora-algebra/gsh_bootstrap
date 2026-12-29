@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.ArriveCharge
-import GSH.Settling.Across
+module
+
+public import GSH.Mixed.Geom.ArriveCharge
+public import GSH.Settling.Across
+
+@[expose] public section
 
 /-! The universal right table stripped to what is needed at U.
 Its initial counting site need not be presented by the original

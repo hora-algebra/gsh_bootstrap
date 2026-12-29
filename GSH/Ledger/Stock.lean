@@ -1,4 +1,8 @@
-import GSH.Ledger.Outcome
+module
+
+public import GSH.Ledger.Outcome
+
+@[expose] public section
 
 /-!
 All finite auxiliary alphabets are supplied before the

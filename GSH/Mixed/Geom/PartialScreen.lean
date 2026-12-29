@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestRays
+module
+
+public import GSH.Mixed.Geom.WestRays
+
+@[expose] public section
 
 /-! Split the necessary rejection into a sender part, a
 receiver part, and a genuine central declaration. -/

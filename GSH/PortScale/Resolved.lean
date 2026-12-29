@@ -1,5 +1,9 @@
-import GSH.PortScale.Join
-import GSH.PortScale.Profile
+module
+
+public import GSH.PortScale.Join
+public import GSH.PortScale.Profile
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

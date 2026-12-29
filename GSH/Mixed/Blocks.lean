@@ -1,5 +1,10 @@
-import GSH.Mixed.Patterns
-import GSH.Mixed.Geom.Syntax
+module
+
+public import GSH.Mixed.Patterns
+public import GSH.Mixed.Geom.Syntax
+
+@[expose] public section
+
 /-!
 The pure part of a frame can have arbitrarily many copies.
 All the remaining data have finite domains before the late clock.

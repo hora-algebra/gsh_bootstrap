@@ -1,4 +1,8 @@
-import GSH.Dispatch.Detailed
+module
+
+public import GSH.Dispatch.Detailed
+
+@[expose] public section
 
 /-!
 §11.3, active placements with a calibrated coarse address.

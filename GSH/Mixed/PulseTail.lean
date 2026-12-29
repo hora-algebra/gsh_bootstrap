@@ -1,4 +1,9 @@
-import GSH.Mixed.MirrorDue
+module
+
+public import GSH.Mixed.MirrorDue
+
+@[expose] public section
+
 /-! Slicing a pulse after an arbitrary prefix, and literal
 cancellation at a canonical boundary. -/
 set_option autoImplicit false

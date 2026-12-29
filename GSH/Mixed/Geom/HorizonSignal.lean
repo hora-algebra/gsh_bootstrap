@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.HorizonPilot
+module
+
+public import GSH.Mixed.Geom.HorizonPilot
+
+@[expose] public section
+
 /-! At a translated low slot, the actual announcement has the
 shifted meaning, for both normalized names and the weak flag. -/
 set_option autoImplicit false

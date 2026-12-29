@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothTrials
+module
+
+public import GSH.Mixed.Geom.SmoothTrials
+
+@[expose] public section
+
 /-! All records required by a left reading depend only on the
 smooth prefix and the visits already paid there. -/
 set_option autoImplicit false

@@ -1,4 +1,9 @@
-import GSH.Mixed.Dossier
+module
+
+public import GSH.Mixed.Dossier
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -51,12 +56,12 @@ theorem applies (ok : S.admitted F t j z₀) :
     (z₀.notify F S.past A t j).run p.L S.table=some (S.outcome A F t j z₀) := by
   let c := z₀.publish A (A.read (S.advance F t j z₀).past) (S.place t j)
   change c.act p.L (S.span F t j) (S.aperture F t j z₀)=_
-  rw [Pay.Receipt.act,if_pos (show c.mode.ready p.L _ _ from ok)]
+  rw [Pay.Receipt.act,ite_eq_left (show c.mode.ready p.L _ _ from ok)]
   unfold outcome
   by_cases k : z₀.mode=Pay.Mode.terminalV
-  · rw [if_pos k,if_pos (show c.mode=Pay.Mode.terminalV from k)]
+  · rw [ite_eq_left k,ite_eq_left (show c.mode=Pay.Mode.terminalV from k)]
     rfl
-  rw [if_neg k,if_neg (show c.mode≠Pay.Mode.terminalV from k)]
+  rw [ite_eq_right k,ite_eq_right (show c.mode≠Pay.Mode.terminalV from k)]
   rfl
 
 theorem obtained (ok : (z₀.notify F S.past A t j).run p.L S.table=some r₀) :
@@ -65,7 +70,7 @@ theorem obtained (ok : (z₀.notify F S.past A t j).run p.L S.table=some r₀) :
 
 theorem restart_outcome (ok : z₀.mode≠Pay.Mode.terminalV) :
     restart p.L (S.outcome A F t j z₀)=(S.advance F t j z₀).written A := by
-  rw [outcome,if_neg ok]
+  rw [outcome,ite_eq_right ok]
   rfl
 
 @[simp] theorem advance_erase :

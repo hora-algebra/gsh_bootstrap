@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Smooth
-import GSH.Incidence.Literal
+module
+
+public import GSH.Mixed.Geom.Smooth
+public import GSH.Incidence.Literal
+
+@[expose] public section
 
 /-! Traces measured at letter cuts. Administrative symbols
 without presence do not influence products, regardless of

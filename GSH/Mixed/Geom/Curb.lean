@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BatchText
+module
+
+public import GSH.Mixed.Geom.BatchText
+
+@[expose] public section
 
 /-! The guard limits the first unknown input. Only a
 run without deletion can have its input moved by that

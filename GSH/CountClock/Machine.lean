@@ -1,4 +1,8 @@
-import GSH.CountClock.Ticket
+module
+
+public import GSH.CountClock.Ticket
+
+@[expose] public section
 
 /-!
 Construction order for all physical parameters. There is no

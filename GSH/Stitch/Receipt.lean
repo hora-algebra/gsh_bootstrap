@@ -1,4 +1,8 @@
-import GSH.Stitch.Applied
+module
+
+public import GSH.Stitch.Applied
+
+@[expose] public section
 
 /-! Incoming state at a preceding low offer. -/
 set_option autoImplicit false

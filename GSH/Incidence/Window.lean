@@ -1,5 +1,9 @@
-import GSH.Incidence.Literal
-import GSH.Mixed.Marked
+module
+
+public import GSH.Incidence.Literal
+public import GSH.Mixed.Marked
+
+@[expose] public section
 
 /-! Read a fixed prefix followed by any finite-state test. -/
 set_option autoImplicit false

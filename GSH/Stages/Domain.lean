@@ -1,4 +1,8 @@
-import GSH.Stages.Finite
+module
+
+public import GSH.Stages.Finite
+
+@[expose] public section
 
 /-!
 The external alphabet for stage i. Earlier stages are indexed by their

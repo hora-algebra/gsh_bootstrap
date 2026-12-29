@@ -1,4 +1,8 @@
-import GSH.Counter.Mask
+module
+
+public import GSH.Counter.Mask
+
+@[expose] public section
 
 /-!
 The core receives the same integer on an exposed count and

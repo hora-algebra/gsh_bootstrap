@@ -1,4 +1,8 @@
-import GSH.Mixed.Capsule
+module
+
+public import GSH.Mixed.Capsule
+
+@[expose] public section
 
 /-!
 Existential marking of a gap. The empty prefix is handled

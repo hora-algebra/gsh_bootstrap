@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelMove
+module
+
+public import GSH.Mixed.Geom.PanelMove
+
+@[expose] public section
 
 /-! The short families supply direct mixed count readings
 at their actual raw contacts. -/

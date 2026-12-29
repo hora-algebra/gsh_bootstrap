@@ -1,4 +1,8 @@
-import GSH.PortSignal.Claims
+module
+
+public import GSH.PortSignal.Claims
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

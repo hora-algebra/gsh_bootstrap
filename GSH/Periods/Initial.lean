@@ -1,4 +1,8 @@
-import GSH.Periods.Criterion
+module
+
+public import GSH.Periods.Criterion
+
+@[expose] public section
 
 /-! The phase at the launch site can be evaluated from the
 beginning of the probe. Its index need never be transported

@@ -1,5 +1,10 @@
-import GSH.Mixed.SiteProbe
-import GSH.Mixed.Geom.FiniteSchedule
+module
+
+public import GSH.Mixed.SiteProbe
+public import GSH.Mixed.Geom.FiniteSchedule
+
+@[expose] public section
+
 /-!
 The cost at a step tests a future live site, including at
 that step. It never asks where the next site is if too far

@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Key
+module
+
+public import GSH.Mixed.Core.Key
+
+@[expose] public section
 
 /-!
 The successive decisions of Chapter 13.3 through an exposed past.
@@ -70,7 +74,7 @@ theorem next {i j : Nat} (q : Seen x i j) : Seen x (P.next i) (Q.next j) := by
     subst j
     have := h.live
     have := h.other
-    rw [Line.next, Line.next, if_pos (show i < P.bound by omega), if_pos (show i < Q.bound by omega)]
+    rw [Line.next, Line.next, ite_eq_left (show i < P.bound by omega), ite_eq_left (show i < Q.bound by omega)]
     exact (h.ordinary i).meet (h.force i)
   · have := P.next_adv i
     have := Q.next_adv j

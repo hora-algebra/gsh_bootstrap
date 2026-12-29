@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Backup
+module
+
+public import GSH.Mixed.Geom.Backup
+
+@[expose] public section
 
 /-! One ordinary loss suffices either to request a long
 placement, or to supply every near placement on the short

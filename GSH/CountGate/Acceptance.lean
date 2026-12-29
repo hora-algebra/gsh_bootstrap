@@ -1,5 +1,9 @@
-import GSH.CountGate.Loss
-import GSH.Mix.Addresses
+module
+
+public import GSH.CountGate.Loss
+public import GSH.Mix.Addresses
+
+@[expose] public section
 
 /-!
 Small and large earlier-right prohibitions, with one budget

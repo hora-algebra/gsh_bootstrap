@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PairedFirst
-import GSH.Boundary.Force
+module
+
+public import GSH.Mixed.Geom.PairedFirst
+public import GSH.Boundary.Force
+
+@[expose] public section
 
 /-! An aligned active output has the same forced status and place
 because its end trim and its literal remaining tape are fixed. -/

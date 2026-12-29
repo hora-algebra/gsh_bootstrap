@@ -1,5 +1,9 @@
-import GSH.Orbit.Late
-import GSH.PowerTrials.Packed
+module
+
+public import GSH.Orbit.Late
+public import GSH.PowerTrials.Packed
+
+@[expose] public section
 
 /-!
 Compatibility of the microscopic placement parameters with

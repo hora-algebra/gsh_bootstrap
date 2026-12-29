@@ -1,7 +1,11 @@
-import GSH.Mixed.Placement
-import GSH.Mixed.Census
-import GSH.Mixed.Engine
-import GSH.Factors
+module
+
+public import GSH.Mixed.Placement
+public import GSH.Mixed.Census
+public import GSH.Mixed.Engine
+public import GSH.Factors
+
+@[expose] public section
 
 /-!
 One-sided public predicates. L and R are possible physical arms,

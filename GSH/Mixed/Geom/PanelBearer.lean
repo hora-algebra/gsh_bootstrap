@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PanelRoute
-import GSH.Mixed.Geom.WestActual
+module
+
+public import GSH.Mixed.Geom.PanelRoute
+public import GSH.Mixed.Geom.WestActual
+
+@[expose] public section
 
 /-! Retain the actual issuing high tag. At a long V exposure the entire
 issuing count arm comes from this tag, while at a short exposure the same

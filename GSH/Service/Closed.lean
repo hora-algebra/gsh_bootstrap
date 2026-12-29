@@ -1,4 +1,8 @@
-import GSH.Service.Launch
+module
+
+public import GSH.Service.Launch
+
+@[expose] public section
 
 /-!
 Every active output strictly before a common letter gap is

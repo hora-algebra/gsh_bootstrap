@@ -1,4 +1,8 @@
-import GSH.Activity.Arrival
+module
+
+public import GSH.Activity.Arrival
+
+@[expose] public section
 
 /-! Opening announcements, including the address test at the
 last actual visit before a right-only declaration. -/

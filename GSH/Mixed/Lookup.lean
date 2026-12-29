@@ -1,4 +1,9 @@
-import GSH.Mixed.Lens
+module
+
+public import GSH.Mixed.Lens
+
+@[expose] public section
+
 /-!
 Compile a finite table of low transitions by choosing one
 representative per nonempty index. The represented raw word
@@ -54,7 +59,7 @@ theorem lookup_correct (sat : Geom.Stable T K) {Z : Cycle c.Display}
     Y.lookup H T (Y.index A w p) z u=H.walk T z (A.frame K w p T u).emit := by
   let a : Y.Sample (Y.index A w p) := ⟨A,w,p,ok,full,rfl⟩
   have instances : Nonempty (Y.Sample (Y.index A w p)) := ⟨a⟩
-  rw [lookup,dif_pos instances]
+  rw [lookup,dite_eq_left instances]
   exact (Sample.matching (Classical.choice instances) a).transition H sat lead step z u
 
 theorem issued (sat : Geom.Stable T K) {Z : Cycle c.Display}

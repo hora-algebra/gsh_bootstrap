@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SideOrder
+module
+
+public import GSH.Mixed.Geom.SideOrder
+
+@[expose] public section
 
 /-! Complete exposure trichotomy of §20.2. On an actual high
 meeting, every nonempty panel has both endpoints observable

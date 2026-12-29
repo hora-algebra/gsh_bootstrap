@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.QuietInterval
-import GSH.Mixed.Geom.SameFuture
-import GSH.Mixed.Geom.StripBounds
+module
+
+public import GSH.Mixed.Geom.QuietInterval
+public import GSH.Mixed.Geom.SameFuture
+public import GSH.Mixed.Geom.StripBounds
+
+@[expose] public section
 
 /-! Separate the short unstamped scan from the ordered
 product after it. Positive distance from the seam matters. -/

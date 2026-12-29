@@ -1,4 +1,8 @@
-import GSH.PortDraw.Draw
+module
+
+public import GSH.PortDraw.Draw
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

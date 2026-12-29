@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Resolved
+module
+
+public import GSH.Mixed.Core.Resolved
+
+@[expose] public section
 
 /-!
 Targets from a shared right suffix on two different lines.
@@ -59,7 +63,7 @@ theorem inside_rank (m : P.Measured δ g) (m' : Q.Measured δ g)
         · have := m'.gap (by omega) room ok ((k.tail _ past live).symm.trans site)
           have := m'.positive
           omega
-      rw [if_neg none,if_neg none']
+      rw [ite_eq_right none,ite_eq_right none']
 
 theorem visible (past : P.theta s ≤ x) (old : P.Visible δ x y) :
     Q.Visible δ x y := by

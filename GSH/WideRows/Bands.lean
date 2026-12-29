@@ -1,4 +1,8 @@
-import GSH.RowBounds.Products
+module
+
+public import GSH.RowBounds.Products
+
+@[expose] public section
 
 /-!
 Ordinary physical rows for the mixed construction. The source

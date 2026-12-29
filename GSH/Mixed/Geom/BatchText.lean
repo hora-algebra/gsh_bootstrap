@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Batch
+module
+
+public import GSH.Mixed.Geom.Batch
+
+@[expose] public section
 
 /-! Any payload invariant on translated strict supports
 produces exactly the same continuation after the first

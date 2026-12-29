@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.BuildFrame
-import GSH.Mixed.Geom.Syntax
+module
+
+public import GSH.Mixed.Geom.BuildFrame
+public import GSH.Mixed.Geom.Syntax
+
+@[expose] public section
 
 /-!
 Projection of the raw word and of raw intervals between

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PastRank
+module
+
+public import GSH.Mixed.Geom.PastRank
+
+@[expose] public section
 
 /-! Move a finite chart to the origin of a receiving suffix.
 No hypothesis on the earlier clock, earlier scalar positions, or

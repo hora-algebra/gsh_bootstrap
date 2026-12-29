@@ -1,4 +1,8 @@
-import GSH.Inscription.Position
+module
+
+public import GSH.Inscription.Position
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

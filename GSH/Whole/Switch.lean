@@ -1,5 +1,10 @@
-import GSH.Mixed.Walk
-import GSH.Whole.Choices
+module
+
+public import GSH.Mixed.Walk
+public import GSH.Whole.Choices
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Whole
 open GSH.Avoider GSH.Pay GSH.Mixed GSH.Mixed.Trial

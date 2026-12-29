@@ -1,5 +1,9 @@
-import GSH.Inscription.Phases
-import GSH.Rejoin.Standby
+module
+
+public import GSH.Inscription.Phases
+public import GSH.Rejoin.Standby
+
+@[expose] public section
 
 /-! The onset bit and a freely chosen label can be recorded
 together, for either short backup role. -/

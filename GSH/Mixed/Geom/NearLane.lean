@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaneAngles
+module
+
+public import GSH.Mixed.Geom.LaneAngles
+
+@[expose] public section
 
 /-! Filling the placement predicate for an actual spare. The
 ordinary case uses the projected negative prefix test. -/

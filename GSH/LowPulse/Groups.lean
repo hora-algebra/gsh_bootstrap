@@ -1,4 +1,8 @@
-import GSH.LowPulse.Main
+module
+
+public import GSH.LowPulse.Main
+
+@[expose] public section
 
 /-!
 Labels, groups and colors of the supplementary test. The
@@ -34,7 +38,7 @@ def role (t : a.T) : Option H :=
   if e : t.1=0 then p.target (cast (congrArg (fun i => (a.P i).T) e) t.2) else none
 
 theorem active (t : a.A) : p.role (a.onA t)=p.target t := by
-  simp [role,Ready.onA]
+  simp [role,Ready.onA] <;> rfl
 
 theorem passive (t : a.F) : p.role (a.onF t)=none := by
   simp [role,Ready.onF]
@@ -51,7 +55,7 @@ def orient (_ : Keys a H G C) (t : a.T) (j : a.Z) :=
 
 theorem first (t : a.A) (j : a.Z) :
     p.orient (a.onA t) j=a.bits t j := by
-  simp [orient,Ready.onA]
+  simp [orient,Ready.onA] <;> rfl
 
 abbrev I (_ : Keys a H G C) := G × a.Z
 abbrev X (p : Keys a H G C) := Vec p.I

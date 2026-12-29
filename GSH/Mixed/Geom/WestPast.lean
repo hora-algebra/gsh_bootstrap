@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PendingRead
+module
+
+public import GSH.Mixed.Geom.PendingRead
+
+@[expose] public section
 
 /-! Literal prefix persistence through any key. The region
 after that key up to the cut has the weaker semantic agreement. -/

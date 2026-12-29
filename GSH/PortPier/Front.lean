@@ -1,8 +1,12 @@
-import GSH.PortDesk.Cleared
-import GSH.PortInventory.Grant
-import GSH.PortPier.Freedom
-import GSH.Mixed.Geom.FramePanel
-import GSH.Mixed.Geom.RegisteredV
+module
+
+public import GSH.PortDesk.Cleared
+public import GSH.PortInventory.Grant
+public import GSH.PortPier.Freedom
+public import GSH.Mixed.Geom.FramePanel
+public import GSH.Mixed.Geom.RegisteredV
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

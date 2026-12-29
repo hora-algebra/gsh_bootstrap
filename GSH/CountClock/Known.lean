@@ -1,4 +1,8 @@
-import GSH.CountClock.Table
+module
+
+public import GSH.CountClock.Table
+
+@[expose] public section
 
 /-!
 On every low agreement all the observations of §9.8 are
@@ -72,7 +76,7 @@ theorem stage_le (v : M.shifted w.tag) (ordinary : M.mode w.tag=.ordinary) :
   obtain ⟨h,f⟩ := v
   have u := r.left.high h (by rw [r.same];exact f)
   rw [r.same] at u
-  rw [eq,r.legal.high_top u (r.right.high _ f),if_pos ordinary]
+  rw [eq,r.legal.high_top u (r.right.high _ f),ite_eq_left ordinary]
 
 end Pair
 end Machine

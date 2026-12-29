@@ -1,4 +1,8 @@
-import GSH.Pulse.Inner
+module
+
+public import GSH.Pulse.Inner
+
+@[expose] public section
 
 /-!
 Independent movements of two endpoints in the same periodic strip.

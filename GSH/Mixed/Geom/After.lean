@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelEnd
+module
+
+public import GSH.Mixed.Geom.PanelEnd
+
+@[expose] public section
 
 /-!
 An active output has no residual explicit stamp. A subsequent

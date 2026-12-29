@@ -1,5 +1,9 @@
-import GSH.Scaled.Records
-import GSH.Scaled.Bridge
+module
+
+public import GSH.Scaled.Records
+public import GSH.Scaled.Bridge
+
+@[expose] public section
 
 /-!
 The abstract dispatch supplies all module dimensions. The

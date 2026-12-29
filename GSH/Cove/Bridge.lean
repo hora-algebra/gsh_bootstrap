@@ -1,4 +1,8 @@
-import GSH.Cove.Close
+module
+
+public import GSH.Cove.Close
+
+@[expose] public section
 
 /-!
 An actual mate always lies on the continuation strictly

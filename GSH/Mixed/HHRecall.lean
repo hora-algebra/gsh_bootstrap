@@ -1,5 +1,10 @@
-import GSH.Mixed.HHExpect
-import GSH.Mixed.HHAged
+module
+
+public import GSH.Mixed.HHExpect
+public import GSH.Mixed.HHAged
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

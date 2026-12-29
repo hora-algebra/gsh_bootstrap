@@ -1,5 +1,9 @@
-import GSH.FineSignal.Active
-import GSH.Coarse.Unique
+module
+
+public import GSH.FineSignal.Active
+public import GSH.Coarse.Unique
+
+@[expose] public section
 
 /-!
 Two-scale physical arms with one choice of tag at each scale.

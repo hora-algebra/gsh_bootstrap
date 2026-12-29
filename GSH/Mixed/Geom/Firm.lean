@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialLow
+module
+
+public import GSH.Mixed.Geom.TrialLow
+
+@[expose] public section
 
 /-! A strict pair of future supports. Each of the two
 previews consists entirely of further strict supports. -/

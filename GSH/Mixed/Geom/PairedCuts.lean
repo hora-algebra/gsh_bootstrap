@@ -1,5 +1,9 @@
-import GSH.Relocation.Posts
-import GSH.Mixed.Geom.FrameHead
+module
+
+public import GSH.Relocation.Posts
+public import GSH.Mixed.Geom.FrameHead
+
+@[expose] public section
 
 /-! Whether the held point splits an owner is invariant under a
 restart on either side of a sufficiently wide charged strip. -/

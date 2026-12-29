@@ -1,4 +1,8 @@
-import GSH.Cove.Bridge
+module
+
+public import GSH.Cove.Bridge
+
+@[expose] public section
 
 /-!
 A left-only closing cannot acquire a new mate if a suffix

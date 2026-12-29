@@ -1,5 +1,9 @@
-import GSH.Ordinary.Mechanism
-import GSH.Physical.Frame
+module
+
+public import GSH.Ordinary.Mechanism
+public import GSH.Physical.Frame
+
+@[expose] public section
 
 /-!
 Use the physical unit for every marker scale and every bound in

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleSeam
+module
+
+public import GSH.Mixed.Geom.RoleSeam
+
+@[expose] public section
 
 /-! Exact translation of all contacts strictly following a
 central port. An incoming mate can be the central port itself. -/

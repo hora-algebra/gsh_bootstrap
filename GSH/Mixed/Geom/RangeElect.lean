@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RangeRegion
+module
+
+public import GSH.Mixed.Geom.RangeRegion
+
+@[expose] public section
 
 /-! Elect the latest paid target if one occurs, otherwise
 compare two separated groups of clean points. This argument

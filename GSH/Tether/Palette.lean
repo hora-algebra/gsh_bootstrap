@@ -1,4 +1,8 @@
-import GSH.Tether.External
+module
+
+public import GSH.Tether.External
+
+@[expose] public section
 
 /-!
 If the actual closing has no right assignment, the same external
@@ -54,7 +58,7 @@ def palette (a : k.Spacious h) (i : k.post) : Motif A h :=
 
 theorem recover_pattern (a : k.Spacious h) (x : Motif A h) :
     k.palette a (k.paint x)=x := by
-  rw [paint,dif_pos a]
+  rw [paint,dite_eq_left a]
   exact a.choose_spec.choose_spec _
 
 end First

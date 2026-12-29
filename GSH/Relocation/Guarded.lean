@@ -1,4 +1,8 @@
-import GSH.Relocation.Beam
+module
+
+public import GSH.Relocation.Beam
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

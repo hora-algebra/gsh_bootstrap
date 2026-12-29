@@ -1,6 +1,10 @@
-import GSH.PortBridge.HingeV
-import GSH.PortBridge.Selection
-import GSH.PortBridge.Walk
+module
+
+public import GSH.PortBridge.HingeV
+public import GSH.PortBridge.Selection
+public import GSH.PortBridge.Walk
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

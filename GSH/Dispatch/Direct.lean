@@ -1,4 +1,8 @@
-import GSH.Dispatch.Station
+module
+
+public import GSH.Dispatch.Station
+
+@[expose] public section
 
 /-!
 The four direct uses of a high order. The conclusion in all

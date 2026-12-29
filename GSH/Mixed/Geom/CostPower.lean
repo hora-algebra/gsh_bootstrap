@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Fulfilled
-import GSH.Mixed.Core.GuardCounts
+module
+
+public import GSH.Mixed.Geom.Fulfilled
+public import GSH.Mixed.Core.GuardCounts
+
+@[expose] public section
 
 /-! The raw arm guard implies a no-power assertion on the
 observed tape. Projection to the first component discards

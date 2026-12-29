@@ -1,5 +1,10 @@
-import GSH.Mixed.LateRoad
-import GSH.Mixed.Names
+module
+
+public import GSH.Mixed.LateRoad
+public import GSH.Mixed.Names
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

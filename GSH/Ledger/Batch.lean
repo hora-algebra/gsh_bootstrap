@@ -1,4 +1,8 @@
-import GSH.Ledger.Stock
+module
+
+public import GSH.Ledger.Stock
+
+@[expose] public section
 
 /-!
 Copy indices can now be used for every later collection

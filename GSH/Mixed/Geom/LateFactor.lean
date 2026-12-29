@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LateSight
-import GSH.Mixed.Geom.LowProbe
+module
+
+public import GSH.Mixed.Geom.LateSight
+public import GSH.Mixed.Geom.LowProbe
+
+@[expose] public section
 
 /-! Availability of the longer preview in a literal factor.
 The high case uses the full thickness of the protected strip.

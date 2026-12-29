@@ -1,4 +1,9 @@
-import GSH.Mixed.VSource
+module
+
+public import GSH.Mixed.VSource
+
+@[expose] public section
+
 /-!
 Combination of the three fresh actions. A high on an actual
 visit is distinct from every low opening. On the other gaps
@@ -85,10 +90,10 @@ theorem low_unique (h : J.low w i j=some o) (h' : J.low w i k=some o') : j=k := 
   split at h
   · contradiction
   next no =>
-    rw [if_neg no] at h'
+    rw [ite_eq_right no] at h'
     split at h
-    · next yes => rw [if_pos yes] at h';exact Almanac.v_unique u h h'
-    next bad => rw [if_neg bad] at h';exact Almanac.u_unique h h'
+    · next yes => rw [ite_eq_left yes] at h';exact Almanac.v_unique u h h'
+    next bad => rw [ite_eq_right bad] at h';exact Almanac.u_unique h h'
 
 theorem low_stable (h : CommonSite F r w v q) (after : r≤i)
     (old : block (F.changed w) i+22≤block (F.changed w) q)
@@ -100,13 +105,13 @@ theorem low_stable (h : CommonSite F r w v q) (after : r≤i)
   split at x
   · contradiction
   next no =>
-    rw [if_neg no]
+    rw [ite_eq_right no]
     split at x
     · next yes =>
-      rw [if_pos yes]
+      rw [ite_eq_left yes]
       exact Almanac.v_transfer J.ready h u after old lo (Nat.le_of_lt le) x
     next bad =>
-      rw [if_neg bad]
+      rw [ite_eq_right bad]
       exact Almanac.u_transfer J.ready h u.start.1 (Nat.le_of_lt le) x
 
 variable (J)
@@ -123,11 +128,11 @@ theorem all_arc : Arc J.all := by
   unfold all;split <;> rfl
 
 theorem high_visit (ok : Almanac.permitted L w) (e : Attend (F.changed w) i) :
-    J.all w i j=F.askHigh J.S J.B w i j := by rw [all,if_pos ⟨ok,e⟩]
+    J.all w i j=F.askHigh J.S J.B w i j := by rw [all,ite_eq_left ⟨ok,e⟩]
 
 theorem low_visit (u : a.Known L (erase w)) :
     J.all w a.output j=J.low w a.output j := by
-  rw [all,if_neg]
+  rw [all,ite_eq_right]
   intro e
   exact u.void (F:=F) e.1 (Nat.sub_le _ _) (Nat.le_refl _) e.2.alive.2
 
@@ -139,16 +144,16 @@ def source (early : 22≤m) : Source F p m where
     unfold all at x y
     split at x
     · next h =>
-      rw [if_pos h] at y
+      rw [ite_eq_left h] at y
       exact (Almanac.h_valid.mp x).2.1.symm.trans (Almanac.h_valid.mp y).2.1
-    next h => rw [if_neg h] at y;exact low_unique x y
+    next h => rw [ite_eq_right h] at y;exact low_unique x y
   stable := by
     intro r w v q i j o h after old lo le x
     by_cases att : Attend (F.changed w) i
     · rw [J.high_visit h.first att] at x
       rw [J.high_visit h.second ((h.same_visit (by omega)).mp att)]
       exact (Almanac.highSource J.prompt (m:=m) (by omega)).stable h after old lo le x
-    simp only [all,att,←h.same_visit (show i≤q by omega),and_false,if_false] at x ⊢
+    simp only [all,att,←h.same_visit (show i≤q by omega),and_false,ite_false] at x ⊢
     exact low_stable h after (by omega) lo le x
 
 end Dispatching

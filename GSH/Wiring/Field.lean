@@ -1,4 +1,8 @@
-import GSH.Wiring.Record
+module
+
+public import GSH.Wiring.Record
+
+@[expose] public section
 
 /-!
 Bounds on the initial position, end and onset of a genuine

@@ -1,5 +1,9 @@
-import GSH.Mix.Relative
-import GSH.Mix.AngularDecision
+module
+
+public import GSH.Mix.Relative
+public import GSH.Mix.AngularDecision
+
+@[expose] public section
 
 /-!
 The ordinary angular decision on a physical contact. An arbitrary

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Exterior
+module
+
+public import GSH.Mixed.Geom.Exterior
+
+@[expose] public section
 
 /-!
 A long support cannot enter an inner strip from outside its

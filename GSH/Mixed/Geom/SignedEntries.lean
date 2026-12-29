@@ -1,4 +1,8 @@
-import GSH.Bidding.Pass
+module
+
+public import GSH.Bidding.Pass
+
+@[expose] public section
 
 /-! Signed changes of projected coordinates. All weak-channel
 observations retain their payloads and translate the locations. -/

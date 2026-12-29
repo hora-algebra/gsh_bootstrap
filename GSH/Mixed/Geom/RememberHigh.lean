@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Remembered
+module
+
+public import GSH.Mixed.Geom.Remembered
+
+@[expose] public section
 
 /-! Every continued high receipt supplies the unshifted
 splicing data and a literal comparison back to its original. -/

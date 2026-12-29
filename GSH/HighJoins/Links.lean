@@ -1,4 +1,8 @@
-import GSH.HighJoins.Dates
+module
+
+public import GSH.HighJoins.Dates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighJoins

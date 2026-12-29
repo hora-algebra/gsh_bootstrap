@@ -1,5 +1,9 @@
-import GSH.Departing.Direct
-import GSH.Mixed.Geom.DeepMemory
+module
+
+public import GSH.Departing.Direct
+public import GSH.Mixed.Geom.DeepMemory
+
+@[expose] public section
 
 /-! A sufficiently long common phase determines the right
 endpoint exactly, even when copies have been erased. -/

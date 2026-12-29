@@ -1,4 +1,9 @@
-import GSH.Mixed.BrinkSeat
+module
+
+public import GSH.Mixed.BrinkSeat
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -50,8 +55,8 @@ theorem usable
   have len := br.time atQ h.inside
   have b := AtAge.strict old br.other
     (by have := h.inside;omega : r'≤S₁.position t' j)
-  rw [elapsed,if_pos alive] at b
-  rw [span,capElapsed,if_pos br.suffix.new]
+  rw [elapsed,ite_eq_left alive] at b
+  rw [span,capElapsed,ite_eq_left br.suffix.new]
   exact Nat.lt_min.mpr ⟨age.isLt,by have := h.length;omega⟩
 
 theorem settled
@@ -68,8 +73,8 @@ theorem settled
   simp only [Pay.Tape.cut]
   split
   · next lo =>
-    rw [aperture,Pay.Tape.cut,if_pos (by have := z.width;omega),uncut,
-      Pay.Tape.advance,if_pos (by omega)]
+    rw [aperture,Pay.Tape.cut,ite_eq_left (by have := z.width;omega),uncut,
+      Pay.Tape.advance,ite_eq_left (by omega)]
   rfl
 
 theorem joined
@@ -88,7 +93,7 @@ theorem joined
   obtain ⟨i,i',a⟩ := h.warm br atQ long
   refine ⟨award.ready,i,i',?_,award.state,award.money⟩
   have same : (S₁.advance F (y++t) y.length z₀).script t=S₁.script (y++t) := by
-    simp only [script,advance,Mandate.entered,if_neg z.ordinary,attach,
+    simp only [script,advance,Mandate.entered,ite_eq_right z.ordinary,attach,
       List.append_assoc,List.take_left,plain_add]
   rw [same,advance_first]
   exact a

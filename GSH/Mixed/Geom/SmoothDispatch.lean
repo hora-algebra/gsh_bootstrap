@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothCount
+module
+
+public import GSH.Mixed.Geom.SmoothCount
+
+@[expose] public section
+
 /-! Every ticket requested before a common high cut, possibly
 at the cut itself, is transferable once its slot is settled. -/
 set_option autoImplicit false
@@ -37,8 +42,8 @@ theorem smooth_u (laws : Laws T) (ready : West.Ready S s step) (h : SmoothSite F
   have early := Nat.lt_of_lt_of_le e.bounds.1 (Nat.le_trans e.bounds.2 le)
   have eq := h.same.prod_eq laws
     (Nat.le_trans (Nat.le_of_lt e.bounds.1) e.bounds.2) le
-  rw [askU,if_pos e,h.debit (reg:=reg) ready u early,eq,k.same,e.smooth_rank h le] at x
-  rw [askU,if_pos (e.smooth_transfer h le)]
+  rw [askU,ite_eq_left e,h.debit (reg:=reg) ready u early,eq,k.same,e.smooth_rank h le] at x
+  rw [askU,ite_eq_left (e.smooth_transfer h le)]
   exact x
 
 theorem smooth_v (laws : Laws T) (ready : West.Ready S s step) (h : SmoothSite F r w v q)
@@ -82,13 +87,13 @@ theorem smooth_low (laws : Laws T) (h : SmoothSite F r w v q) (after : r≤i)
   split at x
   · contradiction
   next no =>
-    rw [if_neg no]
+    rw [ite_eq_right no]
     split at x
     · next yes =>
-      rw [if_pos yes]
+      rw [ite_eq_left yes]
       exact Almanac.smooth_v laws J.ready h u after old lo le x
     next bad =>
-      rw [if_neg bad]
+      rw [ite_eq_right bad]
       exact Almanac.smooth_u laws J.ready h u.start.1 le x
 
 
@@ -113,8 +118,8 @@ theorem through (laws : Laws T) (prompt : F.SmoothPrompt J.S J.B)
     (lo : i≤k) (le : k≤q) (yes : J.all w i k=some o) : J.all v i k=some o := by
   simp only [Dispatching.all,←h.same_visit (Nat.le_trans lo le),h.first,h.second,true_and] at yes ⊢
   split at yes
-  next a => rw [if_pos a];exact h.high (J:=J) prompt after (by omega) lo le yes
-  next a => rw [if_neg a];exact Dispatching.smooth_low laws h after old lo le yes
+  next a => rw [ite_eq_left a];exact h.high (J:=J) prompt after (by omega) lo le yes
+  next a => rw [ite_eq_right a];exact Dispatching.smooth_low laws h after old lo le yes
 
 theorem candidate (laws : Laws T) (prompt : F.SmoothPrompt J.S J.B)
     (after : r≤i) (old : block (F.changed w) i+22≤block (F.changed w) q)

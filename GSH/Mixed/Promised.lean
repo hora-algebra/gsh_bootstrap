@@ -1,4 +1,9 @@
-import GSH.Mixed.Verified
+module
+
+public import GSH.Mixed.Verified
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -88,21 +93,22 @@ theorem endorsed (s₀ : One t) (k : J.applyFor E w u t i j d₀)
   have legal : ((J.record E A w u t).page E.times U).legal t i := by
     unfold Page.legal Page.ends Booklet.page Booklet.board
     dsimp only
-    rw [charge k]
-    change 0<j ∧ j≤t.length ∧ @ite Prop (d₀.plan.mode=Pay.Mode.terminalV)
-       (Classical.propDecidable _) (j=t.length ∧ Through t) (seals (t.take j)=0)
+    simp only [charge k]
+    change 0<j ∧ j≤t.length ∧
+      (if d₀.plan.mode=Pay.Mode.terminalV then j=t.length ∧ Through t else seals (t.take j)=0)
     obtain ⟨a,o,_,m,rfl⟩ := k
-    simp only [Almanac.payoff]
+    change 0<j ∧ j≤t.length ∧
+      (if o.plan.mode=Pay.Mode.terminalV then j=t.length ∧ Through t else seals (t.take j)=0)
     have last := m.within.2
     by_cases term : o.plan.mode=Pay.Mode.terminalV
     · obtain ⟨e,z,_⟩ := m.term term
       have pos : 0<t.length := by
         rcases z with ⟨_,_,_,_,rfl,_⟩;simp
-      exact ⟨by omega,last,by rw [if_pos term];exact ⟨e,z⟩⟩
+      exact ⟨by omega,last,by rw [ite_eq_left term];exact ⟨e,z⟩⟩
     have g := m.ord term
     have y : 0<j := Nat.lt_of_not_ge fun bad =>
       Nat.not_le_of_gt g.2.2.1 (point_order _ _ (Nat.le_trans bad (Nat.zero_le _)))
-    exact ⟨y,last,by rw [if_neg term];exact g.1.clear s₀⟩
+    exact ⟨y,last,by rw [ite_eq_right term];exact g.1.clear s₀⟩
   refine ⟨h.1,?_,legal,?_,?_,h.2,?_⟩
   · rw [charge k];exact v₀
   · rw [charge k];exact Mandate.immutable _ _

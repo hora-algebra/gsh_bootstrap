@@ -1,6 +1,10 @@
-import GSH.Inscription.Issue
-import GSH.Later.Agreement
-import GSH.Later.Signs
+module
+
+public import GSH.Inscription.Issue
+public import GSH.Later.Agreement
+public import GSH.Later.Signs
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

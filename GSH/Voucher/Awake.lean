@@ -1,4 +1,8 @@
-import GSH.Voucher.View
+module
+
+public import GSH.Voucher.View
+
+@[expose] public section
 
 /-! The supplied right display is exactly the one
 after executing the original low term. -/

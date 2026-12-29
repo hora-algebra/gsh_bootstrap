@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Stop
+module
+
+public import GSH.EqualEnd.Stop
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture
@@ -51,11 +55,13 @@ theorem suffix (last : Boundary.AtLast F) (fin : F.Final)
   · intro z late _ pos
     obtain ⟨l,atCut,bit⟩ := m.port left (by omega) (i:=i+z) (j:=j+z)
       (by omega) (by omega) pos
-    exact .inl ⟨l,by omega,bit⟩
+    rw [← Nat.add_assoc, ← Nat.add_assoc] at atCut
+    exact .inl ⟨l,Nat.add_right_cancel atCut,bit⟩
   · intro z late _ pos
     obtain ⟨l,atCut,bit⟩ := m.symm.port right (by omega) (i:=j+z) (j:=i+z)
       (by omega) (by omega) pos
-    exact .inl ⟨l,by omega,bit⟩
+    rw [← Nat.add_assoc, ← Nat.add_assoc] at atCut
+    exact .inl ⟨l,Nat.add_right_cancel atCut,bit⟩
 
 end Matched
 

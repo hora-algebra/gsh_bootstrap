@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Timeline
+module
+
+public import GSH.Mixed.Geom.Timeline
+
+@[expose] public section
 
 /-! The same strictly increasing signals are used for delayed
 tiling and for sites. Prefix and suffix arguments concern the full

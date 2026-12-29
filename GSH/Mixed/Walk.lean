@@ -1,5 +1,10 @@
-import GSH.Mixed.Wire
-import GSH.Mixed.Geom.Frames
+module
+
+public import GSH.Mixed.Wire
+public import GSH.Mixed.Geom.Frames
+
+@[expose] public section
+
 /-!
 Through the first seal the numerical action is independent of
 every extra assignment. A subsequent continuation is read in

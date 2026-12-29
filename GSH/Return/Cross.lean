@@ -1,4 +1,8 @@
-import GSH.Return.Static
+module
+
+public import GSH.Return.Static
+
+@[expose] public section
 
 /-! The two physical witnesses to be combined on a high agreement.
 The left-hand witness uses no data from the donor's prefix. -/

@@ -1,5 +1,9 @@
-import GSH.Compete.Direct
-import GSH.Dispatch.Trials
+module
+
+public import GSH.Compete.Direct
+public import GSH.Dispatch.Trials
+
+@[expose] public section
 
 /-!
 Retain the complete numerical name, including the rejected

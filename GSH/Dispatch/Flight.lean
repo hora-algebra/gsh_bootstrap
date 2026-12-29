@@ -1,4 +1,8 @@
-import GSH.Dispatch.Far
+module
+
+public import GSH.Dispatch.Far
+
+@[expose] public section
 
 /-!
 Supply spares from exact or displaced remote arms. Use only

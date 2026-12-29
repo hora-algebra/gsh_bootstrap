@@ -1,4 +1,8 @@
-import GSH.Pilot.Registry
+module
+
+public import GSH.Pilot.Registry
+
+@[expose] public section
 
 /-!
 A single stronger joint modulus is sufficient for all shifted

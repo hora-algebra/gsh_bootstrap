@@ -1,4 +1,8 @@
-import GSH.Reservoir.Signed
+module
+
+public import GSH.Reservoir.Signed
+
+@[expose] public section
 
 /-!
 Every integer has a unique canonical form modulo the core

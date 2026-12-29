@@ -1,8 +1,13 @@
-import GSH.Mixed.HHReach
-import GSH.Mixed.Geom.HorizonMove
-import GSH.Mixed.WatchFree
-import GSH.Mixed.OfferedSeat
-import GSH.PortInk.Reading
+module
+
+public import GSH.Mixed.HHReach
+public import GSH.Mixed.Geom.HorizonMove
+public import GSH.Mixed.WatchFree
+public import GSH.Mixed.OfferedSeat
+public import GSH.PortInk.Reading
+
+@[expose] public section
+
 /-!
 The chronological assertion needed on the agreement alternative.
 The two scripts are allowed to have entirely different histories.

@@ -1,4 +1,9 @@
-import GSH.Mixed.Link
+module
+
+public import GSH.Mixed.Link
+
+@[expose] public section
+
 /-!
 Unbounded histories, including chains of unrelated adjacent
 zero-width ports. Induction is on the remaining ordered
@@ -36,11 +41,13 @@ theorem realizes (test : q.Tests) (laws : Laws T)
     have t := F.idle T choice
     by_cases clear : Geom.Tape.seals s.unread=0
     · have e : ((F.engine T).turn ⟨s,a⟩).after=none := by
-        rw [t,Rules.fallback,if_pos clear]
-      rw [Engine.result,e,t]
+        rw [t,Rules.fallback,ite_eq_left clear]
+      rw [Engine.result]
+      simp only [e]
+      rw [t]
       exact (L.afterNone test laws here choice clear x).symm
     · have e : ((F.engine T).turn ⟨s,a⟩).after=some (F.continuation s) := by
-        rw [t,Rules.fallback,if_neg clear]
+        rw [t,Rules.fallback,ite_eq_right clear]
       obtain ⟨u,y,z⟩ := L.afterHard test laws here (Nat.pos_of_ne_zero clear) (L.idle here choice) x
       rw [valid.later e,realizes test laws y,t]
       exact congrArg Prod.snd z.symm

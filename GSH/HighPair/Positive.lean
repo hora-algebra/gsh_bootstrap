@@ -1,5 +1,9 @@
-import GSH.HighPair.Decision
-import GSH.Across.Pair
+module
+
+public import GSH.HighPair.Decision
+public import GSH.Across.Pair
+
+@[expose] public section
 
 /-! A positive tag supplies either a direct instruction or a
 replay on the actual suffix. The two low names on the splice

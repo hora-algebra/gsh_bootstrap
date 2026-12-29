@@ -1,5 +1,10 @@
-import GSH.HighGate.Assigned
-import GSH.HighGate.Elect
+module
+
+public import GSH.HighGate.Assigned
+public import GSH.HighGate.Elect
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

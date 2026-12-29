@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalDue
+module
+
+public import GSH.Mixed.Geom.ArrivalDue
+
+@[expose] public section
 
 /-! Moving from an eligible high origin on the original tape to
 the actual high-to-V payment through that same starting history. -/

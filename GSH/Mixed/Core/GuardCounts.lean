@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Band
-import GSH.Mixed.Core.Literals
+module
+
+public import GSH.Mixed.Core.Band
+public import GSH.Mixed.Core.Literals
+
+@[expose] public section
 
 /-!
 From literal stretches to cost and to actual visits. No lower

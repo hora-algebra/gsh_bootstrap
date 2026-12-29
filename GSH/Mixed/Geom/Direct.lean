@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Crossing
+module
+
+public import GSH.Mixed.Geom.Crossing
+
+@[expose] public section
 
 /-!
 Two protected literal strips meeting at a raw seam with no pads.

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ThroughPoint
+module
+
+public import GSH.Mixed.Geom.ThroughPoint
+
+@[expose] public section
 
 /-! Three actual spellings for an ordinary high transfer.
 The attached register's word is u', u is the corresponding donor

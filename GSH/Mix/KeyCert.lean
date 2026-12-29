@@ -1,5 +1,9 @@
-import GSH.Mix.Markers
-import GSH.Mix.Moving
+module
+
+public import GSH.Mix.Markers
+public import GSH.Mix.Moving
+
+@[expose] public section
 
 /-!
 Periodic certificates and visible raw answers of §§3.2, 4.4, 4.5, 4.7.

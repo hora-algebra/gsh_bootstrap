@@ -1,4 +1,9 @@
-import GSH.Mixed.Quad
+module
+
+public import GSH.Mixed.Quad
+
+@[expose] public section
+
 /-!
 Extract a winning step by a marked search on one uninterrupted
 page. Each raw proposal is tested even if its row will be

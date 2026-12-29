@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.ClockPast
+module
+
+public import GSH.Mixed.Core.ClockPast
+
+@[expose] public section
 
 /-!
 Checking the two disjuncts in Section 13.3. A low trial may run
@@ -137,7 +141,7 @@ theorem next_ok (large : 1000000000*s.R ≤ s.δ)
   have after := T.line.next_adv p
   have live : p < T.line.bound := Nat.lt_trans after inside
   have form : T.line.next p = T.line.ordinary p ∨ T.line.next p = T.line.force p := by
-    rw [Line.next,if_pos live]
+    rw [Line.next,ite_eq_left live]
     omega
   rcases form with eq|eq
   · rw [eq] at inside ⊢

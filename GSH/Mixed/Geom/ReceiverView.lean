@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EarlierSlot
+module
+
+public import GSH.Mixed.Geom.EarlierSlot
+
+@[expose] public section
 
 /-! Exact high-left to V displacement and the entire usable
 terminal test on a positive motion. -/

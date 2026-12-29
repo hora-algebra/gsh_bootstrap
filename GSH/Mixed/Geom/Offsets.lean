@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Criterion
+module
+
+public import GSH.Mixed.Geom.Criterion
+
+@[expose] public section
 
 /-! Exact signed count corrections and the pair of bounds required
 in the second arithmetic test and in the small-period terminal test. -/

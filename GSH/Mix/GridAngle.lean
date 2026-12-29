@@ -1,5 +1,9 @@
-import GSH.Mix.Causal
-import GSH.Mix.Distinguish
+module
+
+public import GSH.Mix.Causal
+public import GSH.Mix.Distinguish
+
+@[expose] public section
 
 /-!
 Angular readings on the constructed tiles. The extra position uses

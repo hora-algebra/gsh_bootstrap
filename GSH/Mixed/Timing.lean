@@ -1,4 +1,9 @@
-import GSH.Mixed.Arc
+module
+
+public import GSH.Mixed.Arc
+
+@[expose] public section
+
 /-!
 Actual relative cost between marked points. A request for
 a cutoff or bounded count is a finite-state test even across

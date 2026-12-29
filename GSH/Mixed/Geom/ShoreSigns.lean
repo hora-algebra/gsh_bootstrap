@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Shore
+module
+
+public import GSH.Mixed.Geom.Shore
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

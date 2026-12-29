@@ -1,5 +1,9 @@
-import GSH.Mix.Relative
-import GSH.Mix.Markers
+module
+
+public import GSH.Mix.Relative
+public import GSH.Mix.Markers
+
+@[expose] public section
 
 /-!
 Candidate sorting of §14.3 on an actual delayed angular grid.
@@ -38,7 +42,7 @@ theorem centered (pad : a.Padding) (p : Int) :
     unfold center
     rw [a.anchor_eq]
     have shifted := congrArg (fun z => z*a.D) value
-    dsimp at shifted
+    try dsimp at shifted
     rw [Int.add_mul] at shifted
     omega
   rw [atCenter]

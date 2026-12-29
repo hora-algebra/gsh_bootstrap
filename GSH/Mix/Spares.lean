@@ -1,4 +1,8 @@
-import GSH.Mix.Budgets
+module
+
+public import GSH.Mix.Budgets
+
+@[expose] public section
 
 /-!
 Choosing many spare positions. A request can have its own tag pool,

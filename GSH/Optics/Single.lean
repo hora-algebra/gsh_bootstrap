@@ -1,4 +1,8 @@
-import GSH.Optics.Sides
+module
+
+public import GSH.Optics.Sides
+
+@[expose] public section
 
 /-!
 Complete single-arm certificates at arbitrary true counts.
@@ -51,7 +55,7 @@ theorem x_short (cnt : N.Contact m z (.short x) (.long w))
   change Incidence.Record.mk _ _ _
     (if (direct N m).signed=some (-1) ∨
       ((direct N m).signed=none ∧ (direct N m).issued=none) then none else some _) ((direct N m).issued.map _) _=_
-  rw [if_neg (by rw [p];rintro (d|⟨d,_⟩);have := Option.some.inj d;omega;cases d),p,u]
+  rw [ite_eq_right (by rw [p];rintro (d|⟨d,_⟩);have := Option.some.inj d;omega;cases d),p,u]
   rfl
 
 

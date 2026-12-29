@@ -1,5 +1,9 @@
-import GSH.Mix.Terminal
-import GSH.Mix.Shift
+module
+
+public import GSH.Mix.Terminal
+public import GSH.Mix.Shift
+
+@[expose] public section
 
 /-!
 Pairwise scalar digit tests from §14.3. The set of positions to

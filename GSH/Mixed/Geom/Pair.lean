@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ExitChain
+module
+
+public import GSH.Mixed.Geom.ExitChain
+
+@[expose] public section
 
 /-!
 The unlike low-to-low case of (12.5), including exact chronology

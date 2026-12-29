@@ -1,5 +1,9 @@
-import GSH.Intervals.Lift
-import GSH.Mixed.SpotRead
+module
+
+public import GSH.Intervals.Lift
+public import GSH.Mixed.SpotRead
+
+@[expose] public section
 
 /-! A complete positive-length frame, without any condition
 on the low incidence or the number of passive neighbors. -/

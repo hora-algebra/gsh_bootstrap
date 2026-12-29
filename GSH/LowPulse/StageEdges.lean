@@ -1,4 +1,8 @@
-import GSH.LowPulse.Permit
+module
+
+public import GSH.LowPulse.Permit
+
+@[expose] public section
 
 /-! Four requests verify both extreme bits at both stages. -/
 set_option autoImplicit false

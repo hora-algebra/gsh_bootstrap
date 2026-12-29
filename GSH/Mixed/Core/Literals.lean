@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Window
+module
+
+public import GSH.Mixed.Core.Window
+
+@[expose] public section
 
 /-!
 Making the domination radius harmless in §28.3. A literal strip

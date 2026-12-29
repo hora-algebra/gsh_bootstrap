@@ -1,4 +1,9 @@
-import GSH.Mixed.Installed
+module
+
+public import GSH.Mixed.Installed
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -55,7 +60,7 @@ theorem checked_V (a : (S.advance F t j z₀).start.owner=some (Parent p age let
     rw [k] at a
     obtain ⟨r,place,life,goal,b,c,d,e,f⟩ := installed_V k a
     refine ⟨r,place,life,goal,?_,d,by rw [advance_first];exact e,f⟩
-    rw [installed_table,k,c,carry,Pay.Tape.cut,if_pos (Nat.lt_succ_self _)]
+    rw [installed_table,k,c,carry,Pay.Tape.cut,ite_eq_left (Nat.lt_succ_self _)]
     exact b
 
 theorem Arrived.valid_V (h : Arrived J E S t)

@@ -1,5 +1,10 @@
-import GSH.Mixed.Canonical
-import GSH.Service.Closed
+module
+
+public import GSH.Mixed.Canonical
+public import GSH.Service.Closed
+
+@[expose] public section
+
 /-!
 Coding a low issue at the gap before its actual closing
 symbol instead of inside the long void preserves both

@@ -1,4 +1,8 @@
-import GSH.Survey.Report
+module
+
+public import GSH.Survey.Report
+
+@[expose] public section
 
 /-! Register the first departure at each candidate period. -/
 set_option autoImplicit false
@@ -35,7 +39,7 @@ def input (t : Tape A M Y g.d) (i : Nat) : Input A M X s g where
 theorem found (v : Departure T R t i b q r) :
     J.report n cap m b q t i = some (J.item n cap m b q t i r) := by
   have a : ∃ r, Departure T R t i b q r := ⟨_,v⟩
-  rw [report,dif_pos a,←v.unique a.choose_spec]
+  rw [report,dite_eq_left a,←v.unique a.choose_spec]
 
 theorem read {y : Report A M X} :
     J.report n cap m b q t i=some y ↔

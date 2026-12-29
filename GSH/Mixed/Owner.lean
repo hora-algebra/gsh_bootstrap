@@ -1,4 +1,9 @@
-import GSH.Mixed.PortRef
+module
+
+public import GSH.Mixed.PortRef
+
+@[expose] public section
+
 /-!
 The actual low slots. All nonempty outputs stay in the raw
 list. The owned slots are obtained by replacing each unlike pair
@@ -90,9 +95,9 @@ theorem partners (pos : 0<L) :
       (a.item c).goal.ahead=a.saved.ahead a.kind a.left := by
   unfold item
   rcases h with ⟨x,rfl⟩|m
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
     exact a.saved.partners x.1.1.long.2.2 _ _
-  rw [if_neg (Nat.ne_of_lt (m.order pos))]
+  rw [ite_eq_right (Nat.ne_of_lt (m.order pos))]
   exact a.saved.unlike c.saved m.roles.1 m.roles.2.2.2 _ _
 
 end Own

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LedgerBounds
+module
+
+public import GSH.Mixed.Geom.LedgerBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

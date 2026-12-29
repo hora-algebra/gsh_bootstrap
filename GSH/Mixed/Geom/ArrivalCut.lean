@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalShift
+module
+
+public import GSH.Mixed.Geom.ArrivalShift
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

@@ -1,4 +1,8 @@
-import GSH.Voucher.Awake
+module
+
+public import GSH.Voucher.Awake
+
+@[expose] public section
 
 /-!
 All low testing fields are physically available. This includes

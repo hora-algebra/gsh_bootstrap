@@ -1,4 +1,8 @@
-import GSH.Strip.Band
+module
+
+public import GSH.Strip.Band
+
+@[expose] public section
 
 /-! The marked priority needs no comparison of the two
 angular names and no knowledge of the continuation product. -/

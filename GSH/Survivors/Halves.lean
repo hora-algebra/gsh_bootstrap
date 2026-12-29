@@ -1,4 +1,8 @@
-import GSH.Survivors.Slice
+module
+
+public import GSH.Survivors.Slice
+
+@[expose] public section
 
 /-!
 One-sided arithmetic at a visible low group. The name on

@@ -1,4 +1,8 @@
-import GSH.Strip.Physical
+module
+
+public import GSH.Strip.Physical
+
+@[expose] public section
 
 /-! Near and distant marked branches. A directed address
 can be interpreted even if more than one tested period

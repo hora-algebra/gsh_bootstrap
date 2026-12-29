@@ -1,4 +1,8 @@
-import GSH.Pulse.Extra
+module
+
+public import GSH.Pulse.Extra
+
+@[expose] public section
 
 /-!
 All data for an extra sweep can be chosen before its individual

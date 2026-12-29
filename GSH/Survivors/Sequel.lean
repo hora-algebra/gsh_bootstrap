@@ -1,4 +1,8 @@
-import GSH.Survivors.Coupled
+module
+
+public import GSH.Survivors.Coupled
+
+@[expose] public section
 
 /-!
 The real future read by an agreed receiver, including the

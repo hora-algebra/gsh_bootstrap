@@ -1,4 +1,8 @@
-import GSH.Dispatch.Transport
+module
+
+public import GSH.Dispatch.Transport
+
+@[expose] public section
 
 /-!
 Width requirements for all lifted phases at once.

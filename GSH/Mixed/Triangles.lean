@@ -1,4 +1,9 @@
-import GSH.Mixed.Measure
+module
+
+public import GSH.Mixed.Measure
+
+@[expose] public section
+
 /-!
 Ordered observations supported by two integer marks. Relations
 can be composed through arbitrary intermediate marks. Movement
@@ -74,7 +79,7 @@ theorem split_letters (t : Tape α M D d) (i : Nat) (le : i≤Tape.headAt t) :
     by_cases z : i=0
     · exact ⟨[],_,rfl,z.symm⟩
     have h := head_advance [a] t
-    have n : Tape.headAt [a] ≤ 1 := by cases a <;> simp [Tape.headAt,Tape.letters,Symbol.literal]
+    have n : Tape.headAt [a] ≤ 1 := by cases a <;> simp [Tape.headAt,Tape.letters,List.filterMap_cons,Symbol.literal]
 
     change i≤Tape.headAt ([a]++t) at le
     obtain ⟨x,y,e,pos⟩ := ih (i-Tape.headAt [a]) (by omega)

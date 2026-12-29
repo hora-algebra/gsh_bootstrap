@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.FinalPanel
-import GSH.Mixed.Geom.SmoothLive
+module
+
+public import GSH.Mixed.Geom.FinalPanel
+public import GSH.Mixed.Geom.SmoothLive
+
+@[expose] public section
 
 /-! The official last-bound rule supplies the aligned live
 horizons for both sides. The projection of the west arm may

@@ -1,4 +1,8 @@
-import GSH.Forecast.Inspect
+module
+
+public import GSH.Forecast.Inspect
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

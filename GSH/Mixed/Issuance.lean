@@ -1,4 +1,9 @@
-import GSH.Mixed.Offers
+module
+
+public import GSH.Mixed.Offers
+
+@[expose] public section
+
 /-!
 The actual ledger supplies all the comparisons, including all
 probes made at zero-width steps and at the installation. It
@@ -80,7 +85,7 @@ theorem Ledger.available {K Y : Type} (E : Ledger F)
         if eq then some val else none)).congr
       intro t i j _ _
       by_cases a : (r t (Hot.Agenda.key b i)).pos=j <;>
-        simp only [submitted,book,a,if_true,if_false],fin⟩
+        simp only [submitted,book,a,ite_true,ite_false],fin⟩
 
 end
 end GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.Activity.Genuine
+module
+
+public import GSH.Activity.Genuine
+
+@[expose] public section
 
 /-! An ordinary key in the interior of the protected right
 makes a genuine microscopic marker available in time. -/

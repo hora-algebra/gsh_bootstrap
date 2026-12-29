@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WindowOffer
+module
+
+public import GSH.Mixed.Geom.WindowOffer
+
+@[expose] public section
 
 /-! Transport all visible offer ranks from one compressed center
 to another via a common post and site suffix. -/

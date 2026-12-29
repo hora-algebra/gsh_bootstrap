@@ -1,4 +1,8 @@
-import GSH.Rejoin.Ordinary
+module
+
+public import GSH.Rejoin.Ordinary
+
+@[expose] public section
 
 /-! The same physical effect for the other three angular families.
 The key that indexes construction is erased in the two arm checks. -/

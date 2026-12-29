@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleRead
+module
+
+public import GSH.Mixed.Geom.RoleRead
+
+@[expose] public section
 
 /-! Each still-unseen output, including the central one when
 applicable, has the same closing packet, address and core

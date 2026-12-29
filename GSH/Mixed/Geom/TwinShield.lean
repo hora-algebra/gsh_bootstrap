@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.HiddenPort
-import GSH.Mixed.Geom.SharedSuffix
+module
+
+public import GSH.Mixed.Geom.HiddenPort
+public import GSH.Mixed.Geom.SharedSuffix
+
+@[expose] public section
 
 /-! Full suffix comparison for arbitrary actual tapes.
 A hidden active endpoint is covered by the ordinary rule;

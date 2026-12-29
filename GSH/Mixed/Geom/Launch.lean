@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Introductions
+module
+
+public import GSH.Mixed.Geom.Introductions
+
+@[expose] public section
 
 /-! Starting an index from a U slot and identifying exactly
 the possible suppressed endpoint of an angular trial. -/

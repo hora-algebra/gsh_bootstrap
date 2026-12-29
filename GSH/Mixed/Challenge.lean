@@ -1,4 +1,9 @@
-import GSH.Mixed.Booklet
+module
+
+public import GSH.Mixed.Booklet
+
+@[expose] public section
+
 /-!
 The three tests of an individual application. The real checks
 only use actually occupied positions. This remains true for an

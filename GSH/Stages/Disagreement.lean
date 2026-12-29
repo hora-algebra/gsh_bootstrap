@@ -1,4 +1,8 @@
-import GSH.Stages.Verification
+module
+
+public import GSH.Stages.Verification
+
+@[expose] public section
 
 /-!
 All disagreements are read correctly. Within a single stage the later
@@ -16,7 +20,7 @@ theorem same_stage {v w : (a.p i).T} (n : v≠w)
     a.result z i=some (a.label ⟨i,v⟩,a.label ⟨i,w⟩) := by
   obtain ⟨x',g',c⟩ := r.2.2.2
   have off := err.at_active g g' i rfl
-  rw [role,if_pos rfl,c.1] at off
+  rw [role,ite_eq_left rfl,c.1] at off
   have loc : (a.Z i).book.near δ ((a.Z i).box.coord (a.point i z))
       ((a.Z i).box.coord ((a.stage i).ext w)) := by
     intro j

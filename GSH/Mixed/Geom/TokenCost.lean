@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MeetLate
+module
+
+public import GSH.Mixed.Geom.MeetLate
+
+@[expose] public section
 
 /-! A projected frame, even a passive one, has a pure open
 interior. Consequently a cut avoiding every such frame may be

@@ -1,4 +1,8 @@
-import GSH.Ledger.Allowed
+module
+
+public import GSH.Ledger.Allowed
+
+@[expose] public section
 
 /-!
 The ordinary report, the exact upper and lower extrema

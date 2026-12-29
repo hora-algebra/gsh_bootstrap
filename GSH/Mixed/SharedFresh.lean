@@ -1,4 +1,9 @@
-import GSH.Mixed.WarmEast
+module
+
+public import GSH.Mixed.WarmEast
+
+@[expose] public section
+
 /-!
 A coupled itinerary preserves the entire fresh source, including
 the directed rank of a pending U. These statements require only

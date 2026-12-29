@@ -1,4 +1,9 @@
-import GSH.Mixed.Travel
+module
+
+public import GSH.Mixed.Travel
+
+@[expose] public section
+
 /-!
 Possible openings and their unique counting anchors. A draw
 can have arbitrarily many candidate positions to inspect but
@@ -85,7 +90,7 @@ theorem graph :
   rw [exact]
   constructor
   · rintro ⟨a,o,e,h,rfl⟩
-    exact ⟨_,S.order e,h.within.1,by rw [e,deliver];simp only [Option.bind_some,h,if_true]⟩
+    exact ⟨_,S.order e,h.within.1,by rw [e,deliver];simp only [Option.bind_some,h,ite_true]⟩
   rintro ⟨a,_,_,p⟩
   unfold deliver at p
   cases l : S.draw x i a with
@@ -114,13 +119,13 @@ theorem old_test : Pos (fun x j => S.submitted F w x 0 j) := by
     apply h.forward (F.delivers w)
     intro x i j b _ _
     by_cases l : 0<i
-    · simp only [l,Nat.ne_of_gt l,if_false,if_true,deliver,Option.bind_none,
+    · simp only [l,Nat.ne_of_gt l,ite_false,ite_true,deliver,Option.bind_none,
         reduceCtorEq,and_false,exists_false]
     have r := Nat.eq_zero_of_le_zero (Nat.le_of_not_gt l)
     subst i
-    simp only [if_true,Nat.lt_irrefl,if_false]
+    simp only [ite_true,Nat.lt_irrefl,ite_false]
     exact graph
-  simpa only [if_true] using v.initial
+  simpa only [ite_true] using v.initial
 
 end Shots
 end

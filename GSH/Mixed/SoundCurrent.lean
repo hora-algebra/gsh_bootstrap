@@ -1,4 +1,9 @@
-import GSH.Mixed.SoundPrefix
+module
+
+public import GSH.Mixed.SoundPrefix
+
+@[expose] public section
+
 /-! Old comparisons and nearby pilot tests through a true payment. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

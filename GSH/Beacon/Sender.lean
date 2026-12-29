@@ -1,5 +1,9 @@
-import GSH.Beacon.Packing
-import GSH.Mixed.Core.Selection
+module
+
+public import GSH.Beacon.Packing
+public import GSH.Mixed.Core.Selection
+
+@[expose] public section
 
 /-!
 Select the sender before the physical attempts. Exclude from

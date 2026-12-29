@@ -1,4 +1,9 @@
-import GSH.Mixed.Realized
+module
+
+public import GSH.Mixed.Realized
+
+@[expose] public section
+
 /-!
 From pulse primitives to the final one-star reduction. The
 unassigned finite reader and budget are selected before the

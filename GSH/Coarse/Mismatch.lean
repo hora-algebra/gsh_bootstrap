@@ -1,4 +1,8 @@
-import GSH.Coarse.Agreement
+module
+
+public import GSH.Coarse.Agreement
+
+@[expose] public section
 
 /-!
 A mismatch is read at the true scalar with tolerance r. At the

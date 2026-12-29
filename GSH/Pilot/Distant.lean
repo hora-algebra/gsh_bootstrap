@@ -1,4 +1,8 @@
-import GSH.Pilot.Late
+module
+
+public import GSH.Pilot.Late
+
+@[expose] public section
 
 /-!
 The extra sweep can be fixed before trial data. Its first

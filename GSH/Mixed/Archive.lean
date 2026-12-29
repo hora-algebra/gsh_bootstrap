@@ -1,4 +1,9 @@
-import GSH.Mixed.Open
+module
+
+public import GSH.Mixed.Open
+
+@[expose] public section
+
 /-!
 Relate possible episode beginnings and compare their local
 readings. A marked beginning can carry an old unresolved past.

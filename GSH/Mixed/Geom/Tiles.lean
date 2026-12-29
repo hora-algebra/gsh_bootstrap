@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SignalList
-import GSH.Mix.GridAngle
+module
+
+public import GSH.Mixed.Geom.SignalList
+public import GSH.Mix.GridAngle
+
+@[expose] public section
 
 /-! Delayed tiling and the actual scalar ruler. The origin in
 the reset-free zone may be set at the right endpoint. The program
@@ -65,7 +69,7 @@ def ruler : Ruler s where
 theorem at_point {v : List Int} {o' : Int}
     (same : P.grid o l x = P.grid o' v x) :
     P.scalar o l x = P.scalar o' v x := by
-  simp only [scalar,anchor,distance,mode,top,same]
+  simp only [scalar,anchor,distance,mode,top,same] <;> rfl
 
 theorem fixed {u r r' : List Int} {o' y : Int}
     (apart : ∀ z, z ∈ u → z + s.g ≤ y)

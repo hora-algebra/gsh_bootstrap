@@ -1,4 +1,9 @@
-import GSH.Mixed.VCollect
+module
+
+public import GSH.Mixed.VCollect
+
+@[expose] public section
+
 /-! Additional jumps may shorten the individual visits but cannot
 decrease the count at the end of the occupied interval. -/
 set_option autoImplicit false

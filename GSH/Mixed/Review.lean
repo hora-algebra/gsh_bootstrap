@@ -1,4 +1,9 @@
-import GSH.Mixed.Expires
+module
+
+public import GSH.Mixed.Expires
+
+@[expose] public section
+
 /-!
 Only current and later columns can veto an installed residual.
 This formula is also used when comparing starts with equal command.

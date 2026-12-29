@@ -1,4 +1,8 @@
-import GSH.Avoider.Targets
+module
+
+public import GSH.Avoider.Targets
+
+@[expose] public section
 
 /-!
 Literal windows. The infinite extension by artificial sites starts

@@ -1,4 +1,8 @@
-import GSH.Pilot.Distant
+module
+
+public import GSH.Pilot.Distant
+
+@[expose] public section
 
 /-!
 A family of identical queries and rows works for all the

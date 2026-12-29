@@ -1,5 +1,9 @@
-import GSH.Mix.Carry
-import GSH.Mix.Phases
+module
+
+public import GSH.Mix.Carry
+public import GSH.Mix.Phases
+
+@[expose] public section
 
 /-!
 Exact omission test, simultaneous reporting witness and integer bottom
@@ -34,8 +38,8 @@ theorem Clock.omitted (c : Clock) (skip : c.skip j = 1)
   have same : ∀ i, i<j → forbidden c j i=f i := by
     intro i lt
     by_cases z : i=0
-    · rw [z,forbidden,if_pos rfl]; omega
-    rw [forbidden,if_neg z,hi i (by omega) lt]
+    · rw [z,forbidden,ite_eq_left rfl]; omega
+    rw [forbidden,ite_eq_right z,hi i (by omega) lt]
   refine ⟨⟨?_,?_⟩,(val_eq same).trans eq,?_⟩
   · intro i lt
     rw [same i lt]
@@ -43,7 +47,7 @@ theorem Clock.omitted (c : Clock) (skip : c.skip j = 1)
   · intro k hk
     rw [val_eq (d:=forbidden c j) (f:=f) (fun i h => same i (by omega))]
     exact canon.range k hk
-  rw [forbidden,if_neg (by omega)]
+  rw [forbidden,ite_eq_right (by omega)]
 
 def Pass (c : Clock) (d : Nat → Int) (m : Nat) (visible : Nat → Prop) :=
   ∀ j, j < m → c.skip j = 1 →
@@ -127,12 +131,12 @@ theorem Canonical.one_request (canon : Canonical C d m) (room : C.lost m < C.b 0
   by_cases seen : visible i
   · exact ⟨i,ij,Or.inl seen,diff⟩
   have nz : i ≠ 0 := fun h => seen (h.symm ▸ bottom)
-  rw [forbidden,if_neg nz] at diff
+  rw [forbidden,ite_eq_right nz] at diff
   have ki := first i (by omega) ⟨seen,diff⟩
   obtain ⟨hidden,ne⟩ := request (by omega)
   have nz' : k ≠ 0 := fun h => hidden (h.symm ▸ bottom)
   refine ⟨k,by omega,Or.inr rfl,?_⟩
-  rw [forbidden,if_neg nz']
+  rw [forbidden,ite_eq_right nz']
   exact ne
 
 /-- Any digit with a rectangular range of valid decompositions has

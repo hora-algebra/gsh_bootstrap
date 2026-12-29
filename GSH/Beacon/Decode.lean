@@ -1,4 +1,8 @@
-import GSH.Beacon.View
+module
+
+public import GSH.Beacon.View
+
+@[expose] public section
 
 /-!
 Counting erroneous identifications of a comparison answer.

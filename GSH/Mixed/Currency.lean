@@ -1,5 +1,10 @@
-import GSH.Mixed.ReceiptShift
-import GSH.Mixed.Sounding
+module
+
+public import GSH.Mixed.ReceiptShift
+public import GSH.Mixed.Sounding
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

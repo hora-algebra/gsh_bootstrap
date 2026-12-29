@@ -1,6 +1,10 @@
-import GSH.Boundary.Counted
-import GSH.Mixed.Geom.SourceInterval
-import GSH.Mixed.Geom.Deep
+module
+
+public import GSH.Boundary.Counted
+public import GSH.Mixed.Geom.SourceInterval
+public import GSH.Mixed.Geom.Deep
+
+@[expose] public section
 
 /-! A literal observation at a high right cannot outlast the
 unmodified strip. This also applies to a large least period

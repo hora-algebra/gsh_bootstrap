@@ -1,5 +1,10 @@
-import GSH.HighGate.Stays
-import GSH.Mixed.Geom.BroadFlight
+module
+
+public import GSH.HighGate.Stays
+public import GSH.Mixed.Geom.BroadFlight
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

@@ -1,4 +1,8 @@
-import GSH.Ages.Edge
+module
+
+public import GSH.Ages.Edge
+
+@[expose] public section
 
 /-!
 The neutral digit, the two extreme checks and the bottom

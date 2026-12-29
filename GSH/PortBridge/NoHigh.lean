@@ -1,5 +1,9 @@
-import GSH.PortBridge.Narrow
-import GSH.Mooring.OneSided
+module
+
+public import GSH.PortBridge.Narrow
+public import GSH.Mooring.OneSided
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.FineSignal.Scale
+module
+
+public import GSH.FineSignal.Scale
+
+@[expose] public section
 
 /-!
 Physical arithmetic in the fine block. The two reserved end

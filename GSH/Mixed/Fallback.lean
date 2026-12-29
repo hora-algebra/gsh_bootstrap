@@ -1,4 +1,9 @@
-import GSH.Mixed.Combined
+module
+
+public import GSH.Mixed.Combined
+
+@[expose] public section
+
 /-!
 Final debit and the hard payment. In an unlike pair the
 full product from the original debit is used even when the
@@ -113,7 +118,7 @@ theorem balance_exact (z : Through t) (u : a.Own c L (erase (attach w t)))
     J.balance w t=J.K.B.correct
       (T.act (F.debit J.S J.reg J.step (erase (attach w t)) a.output)
         (prod T (between (erase (attach w t)) a.output c.output))) (c.gain T) := by
-  rw [balance,if_pos z,←l]
+  rw [balance,ite_eq_left z,←l]
   exact J.fallback_exact u
 
 end Dispatching

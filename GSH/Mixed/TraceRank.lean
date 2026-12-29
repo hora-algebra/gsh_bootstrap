@@ -1,4 +1,9 @@
-import GSH.Mixed.BeforeHit
+module
+
+public import GSH.Mixed.BeforeHit
+
+@[expose] public section
+
 /-!
 Two positions on the current unspent piece determine the
 proposed recent history, with genuine intervening visit times

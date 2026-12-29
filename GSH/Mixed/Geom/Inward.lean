@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.HeldPrefix
+module
+
+public import GSH.Mixed.Geom.HeldPrefix
+
+@[expose] public section
 
 /-! Obtain a simultaneous live site beyond an arbitrary specified cost.
 The site is proved using the extended chart, so that the proof also

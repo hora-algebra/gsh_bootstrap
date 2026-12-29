@@ -1,5 +1,9 @@
-import GSH.PortWorld.Fee
-import GSH.Mixed.Geom.LedgerRates
+module
+
+public import GSH.PortWorld.Fee
+public import GSH.Mixed.Geom.LedgerRates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Positive.Veto
+module
+
+public import GSH.Positive.Veto
+
+@[expose] public section
 
 /-! Different low tags in the informed case. -/
 set_option autoImplicit false

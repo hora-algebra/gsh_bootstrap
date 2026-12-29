@@ -1,5 +1,9 @@
-import GSH.Counter.Install
-import GSH.Mixed.Placement
+module
+
+public import GSH.Counter.Install
+public import GSH.Mixed.Placement
+
+@[expose] public section
 
 /-!
 The integer counts include signed short exposures and are

@@ -1,4 +1,9 @@
-import GSH.Mixed.Concord
+module
+
+public import GSH.Mixed.Concord
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Hot.Booklet
 open GSH.Pay GSH.Control GSH.Beacon PacketSpec

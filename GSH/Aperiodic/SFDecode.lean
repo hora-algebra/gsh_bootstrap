@@ -1,4 +1,8 @@
-import GSH.Aperiodic.SFCode
+module
+
+public import GSH.Aperiodic.SFCode
+
+@[expose] public section
 
 /-!
 Lifting star-free expressions through the complete-block coding.

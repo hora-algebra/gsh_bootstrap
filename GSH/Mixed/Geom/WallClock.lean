@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaterSites
+module
+
+public import GSH.Mixed.Geom.LaterSites
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Boundary

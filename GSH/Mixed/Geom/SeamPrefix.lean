@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.SeamCost
-import GSH.Mixed.Geom.SmoothLive
-import GSH.Incidence.Literal
-import GSH.Mixed.Geom.SmoothTrans
+module
+
+public import GSH.Mixed.Geom.SeamCost
+public import GSH.Mixed.Geom.SmoothLive
+public import GSH.Incidence.Literal
+public import GSH.Mixed.Geom.SmoothTrans
+
+@[expose] public section
 
 /-! All uses of a fixed physical west share the raw seam
 coordinate and literal entry letters. Their structural prefixes

@@ -1,5 +1,9 @@
-import GSH.EqualEnd.Suffix
-import GSH.Service.Genuine
+module
+
+public import GSH.EqualEnd.Suffix
+public import GSH.Service.Genuine
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

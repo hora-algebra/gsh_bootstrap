@@ -1,4 +1,8 @@
-import GSH.Follow.Strict
+module
+
+public import GSH.Follow.Strict
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

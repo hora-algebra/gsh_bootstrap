@@ -1,4 +1,8 @@
-import GSH.Beacon.Opening
+module
+
+public import GSH.Beacon.Opening
+
+@[expose] public section
 
 /-!
 A cut may hide the window of a microscopic marker in its last

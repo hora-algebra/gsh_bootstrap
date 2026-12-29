@@ -1,4 +1,8 @@
-import GSH.Orbit.Selection
+module
+
+public import GSH.Orbit.Selection
+
+@[expose] public section
 
 /-!
 The actual sparse tests and the one-copy obstruction. A right

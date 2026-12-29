@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaterRoute
+module
+
+public import GSH.Mixed.Geom.LaterRoute
+
+@[expose] public section
 
 /-! No unintended mate through a high receipt, with the
 receiving arithmetic isolated in QuietRight. -/

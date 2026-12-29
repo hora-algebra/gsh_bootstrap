@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.VisibleRuns
+module
+
+public import GSH.Mixed.Geom.VisibleRuns
+
+@[expose] public section
 
 /-! Canonical ordered lists of records from the true tape.
 The order is the raw one, including consecutive zero-length

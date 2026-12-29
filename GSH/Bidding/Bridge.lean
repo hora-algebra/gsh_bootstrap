@@ -1,4 +1,8 @@
-import GSH.Bidding.Across
+module
+
+public import GSH.Bidding.Across
+
+@[expose] public section
 
 /-! Literal side classification of an actual low target.
 Neither cost reference depends on which spare is inspected. -/

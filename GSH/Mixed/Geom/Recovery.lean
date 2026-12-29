@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SightBan
+module
+
+public import GSH.Mixed.Geom.SightBan
+
+@[expose] public section
 
 /-! Each ordinary loss provides one concrete on-lane family,
 with the same natural endpoint and the same table detection

@@ -1,4 +1,8 @@
-import GSH.Pinning.Passive
+module
+
+public import GSH.Pinning.Passive
+
+@[expose] public section
 
 /-!
 The fixed fine phase and calibrated least guard digit supply
@@ -64,7 +68,7 @@ theorem low_phase {t : B.F.Tag} {x : Int} (l : B.F.L t x) {j : High.Family n}
     x%(B.F.lev (j.h.val+1)).T=B.F.offset t := by
   obtain ⟨a,lo,_,d,_⟩ := (B.F.left l).2.2 j e
   unfold High.Frame.band at d
-  rw [if_pos late] at d
+  rw [ite_eq_left late] at d
   have small : B.F.offset t<B.F.a := by
     obtain ⟨w,rfl,rfl,u⟩ := l
     have ne : w.t.1≠inner n := by
@@ -83,7 +87,7 @@ theorem low_phase {t : B.F.Tag} {x : Int} (l : B.F.L t x) {j : High.Family n}
     rw [Aphase,v] at lph
     change B.offset w.t<B.F.a
     rw [offset,tag,v]
-    simp only [late,if_true]
+    simp only [late,ite_true]
     have hit := (B.offset_range u.1.1).2
     rw [lph,B.locked u.1.1.1.1 ne] at hit
     exact Int.lt_trans hit B.below_initial

@@ -1,4 +1,8 @@
-import GSH.Optics.Payload
+module
+
+public import GSH.Optics.Payload
+
+@[expose] public section
 
 /-!
 A true occurrence with just one low offer can never have the

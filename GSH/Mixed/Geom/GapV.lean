@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.RampV
-import GSH.Activity.Arrival
+module
+
+public import GSH.Mixed.Geom.RampV
+public import GSH.Activity.Arrival
+
+@[expose] public section
+
 /-! The registered payment path cannot insert another unshortened
 visit before the output of the single V on the same panel. -/
 set_option autoImplicit false

@@ -1,4 +1,9 @@
-import GSH.Mixed.Marked
+module
+
+public import GSH.Mixed.Marked
+
+@[expose] public section
+
 /-!
 Ordered signal lists with a regular mark predicate. At a
 letter gap take the first member strictly beyond a fixed

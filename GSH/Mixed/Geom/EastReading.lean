@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastSight
+module
+
+public import GSH.Mixed.Geom.EastSight
+
+@[expose] public section
 
 /-! The reference receiver and the actual receiver have
 the same numerical readings at strict future outputs. -/

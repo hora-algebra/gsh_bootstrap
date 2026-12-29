@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Ramp
+module
+
+public import GSH.Mixed.Geom.Ramp
+
+@[expose] public section
 
 /-! A compulsory post earlier than the receiving V would have
 to be the post of a later slot. This controls the force branch
@@ -55,7 +59,7 @@ theorem force : min (post s u f v) A.stop≤A.line.force j := by
   exact h.no_post (i:=A.line.force j) (by omega) (by omega) (first.yes (by omega))
 
 theorem reached : min (post s u f v) A.stop≤A.line.next j := by
-  rw [Line.next,if_pos (show j<A.line.bound from h.live)]
+  rw [Line.next,ite_eq_left (show j<A.line.bound from h.live)]
   exact Nat.le_min.mpr ⟨h.ordinary,h.force⟩
 
 theorem crossed (earlier : i≤post s u f v) :

@@ -1,6 +1,10 @@
-import GSH.Mix.Residues
-import GSH.Mix.Addresses
-import GSH.Fields
+module
+
+public import GSH.Mix.Residues
+public import GSH.Mix.Addresses
+public import GSH.Fields
+
+@[expose] public section
 
 /-!
 Residue sets on finite indices. At every step the only restriction
@@ -56,8 +60,8 @@ theorem bank (h : Listed A) (gen : Generate N) (hp : 0<P) :
     · intro i hi
       dsimp only
       by_cases eq : i=x
-      · rw [if_pos eq];exact Int.dvd_mul_right _ _
-      · rw [if_neg eq]
+      · rw [ite_eq_left eq];exact Int.dvd_mul_right _ _
+      · rw [ite_eq_right eq]
         exact Int.dvd_trans (div i ((List.mem_cons.mp hi).resolve_left eq)) (Int.dvd_mul_left _ _)
     · intro f
       obtain ⟨v,old⟩ := sol f
@@ -66,8 +70,8 @@ theorem bank (h : Listed A) (gen : Generate N) (hp : 0<P) :
       intro i hi
       dsimp only
       by_cases eq : i=x
-      · subst i; rw [if_pos rfl]; exact here
-      · rw [if_neg eq]
+      · subst i; rw [ite_eq_left rfl]; exact here
+      · rw [ite_eq_right eq]
         have mem := (List.mem_cons.mp hi).resolve_left eq
         exact (down there (div i mem)).trans (old i mem)
 

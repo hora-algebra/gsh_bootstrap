@@ -1,4 +1,8 @@
-import GSH.PortPaper.Vacant
+module
+
+public import GSH.PortPaper.Vacant
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -71,7 +75,7 @@ theorem earnedV (wait : Waiting J E u y S x) (can : Canonical u)
       empty_interval (F:=F) charge.opening.start.1 wait.arrived.valid
         (Nat.le_of_lt h) (Nat.le_of_lt visit.late) arr.1.alive.2
   have left : ¬a.data.val.kind.left := Bool.eq_false_iff.mp ex.angle.1
-  rw [wait.head,wait.script,F.debit_known _ _ _ alone.1.1,Almanac.incoming,if_neg left,pay]
+  rw [wait.head,wait.script,F.debit_known _ _ _ alone.1.1,Almanac.incoming,ite_eq_right left,pay]
   rw [between_prod laws _ lo (alone.1.1.halt F.space).2]
   exact T.action _ _ _
 

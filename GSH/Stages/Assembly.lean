@@ -1,4 +1,8 @@
-import GSH.Stages.Candidate
+module
+
+public import GSH.Stages.Candidate
+
+@[expose] public section
 
 /-!
 The complete tuple construction of §2.6. The split at a desired total is
@@ -25,8 +29,11 @@ theorem available (t : Bin s → a.T) (bin : ∀ j, a.bin (t j)=j) (z : a.X) :
     · exact fun _ h => h
     · exact fun r v _ _ h => (bin r).symm.trans ((ident_bin h).trans (bin v))
   have bound := Mix.Small.overList (r:=bad) (List.finRange s) (fun i _ => cost i)
-  obtain ⟨r,_,no⟩ := bound.avoid (Count.fin_nd (bins s))
-    (by simp only [List.length_finRange,bins]; omega)
+  have long : (List.finRange s).length * 69 < (List.finRange (bins s)).length := by
+    rw [List.length_finRange (n:=s), List.length_finRange (n:=bins s)]
+    unfold bins
+    omega
+  obtain ⟨r,_,no⟩ := bound.avoid (Count.fin_nd (bins s)) long
   exact ⟨r,fun i _ g => no ⟨i,Count.fin_mem i,g⟩⟩
 
 theorem cover (z : a.X) (ok : ∀ j, Digit ((base a.p).B j) (z j))

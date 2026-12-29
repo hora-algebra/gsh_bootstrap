@@ -1,4 +1,8 @@
-import GSH.CountSignal.Range
+module
+
+public import GSH.CountSignal.Range
+
+@[expose] public section
 
 /-!
 On genuine active agreements the right arm sees the exact

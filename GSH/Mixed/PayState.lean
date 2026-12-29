@@ -1,4 +1,9 @@
-import GSH.Mixed.Keeper
+module
+
+public import GSH.Mixed.Keeper
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -76,7 +81,7 @@ theorem notify_stable {z : Incidence.Program α M V D₀ b Aux g.d}
     (h : Crossing F w x y z) :
     notify F w A d₀ (x++y) x.length=notify F w A d₀ (x++z) x.length := by
   unfold notify capElapsed
-  simp only [List.take_left,List.drop_left,cut,if_pos h.first,if_pos h.second]
+  simp only [List.take_left,List.drop_left,cut,ite_eq_left h.first,ite_eq_left h.second]
   rw [entered_stable F w d₀ h,h.same_newer,
     h.same_elapsed (Nat.le_add_right _ _) (Nat.le_refl _)]
 

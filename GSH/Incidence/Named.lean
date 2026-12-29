@@ -1,4 +1,8 @@
-import GSH.Incidence.Inspection
+module
+
+public import GSH.Incidence.Inspection
+
+@[expose] public section
 
 /-!
 A local test can use names of possible starts without reading

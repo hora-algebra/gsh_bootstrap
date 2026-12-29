@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LowMemory
+module
+
+public import GSH.Mixed.Geom.LowMemory
+
+@[expose] public section
 
 /-! A protected narrow low right. Its surviving suffix carries the
 same cost guarantee independently of the incoming history type,

@@ -1,4 +1,9 @@
-import GSH.Mixed.Residual
+module
+
+public import GSH.Mixed.Residual
+
+@[expose] public section
+
 /-!
 The whole-state transition at an agreeing low on actual
 projected frames. Frame data need no knowledge of the number
@@ -66,7 +71,7 @@ theorem before (sat : Geom.Stable T K) (u : D) :
   have same := h.phase
   have first := (h.stamps sat).1
   have extra := h.pair.extra
-  simp only [Frame.before,Frame.opening,Run.frame,first,extra,start,h.qty,same]
+  simp only [Frame.before,Frame.opening,Run.frame,first,extra,start,h.qty,same] <;> rfl
 
 theorem closing (u : D) :
     (A.frame K w p T u).closing=(B.frame K z r T u).closing := by

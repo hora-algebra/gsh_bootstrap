@@ -1,5 +1,9 @@
-import GSH.Follow.Look
-import GSH.Later.Route
+module
+
+public import GSH.Follow.Look
+public import GSH.Later.Route
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow
@@ -73,7 +77,7 @@ theorem far (late : 0<n) (b q : Nat) (x : Int) :
     rw [Survey.far_at p,Survey.far_at (h.transfer late p)]
     have := p.size
     omega
-  rw [Survey.far,Survey.far,dif_neg a,dif_neg (h.absence late a)]
+  rw [Survey.far,Survey.far,dite_eq_right a,dite_eq_right (h.absence late a)]
   omega
 
 theorem route (late : 0<n) (v : Route s g) :

@@ -1,4 +1,9 @@
-import GSH.Mixed.Suffix
+module
+
+public import GSH.Mixed.Suffix
+
+@[expose] public section
+
 /-!
 The effective fields used for comparison are regular in
 the two marked cuts. No upper bound on the numerical index of
@@ -41,17 +46,17 @@ theorem final_span : Span (fun t i j => E.untilAt w t i=j) := by
   intro t i j _ _
   by_cases a : (E.signal w t i).isSlot
   · have f := E.isGap a
-    rw [if_pos a]
-    rw [signal,if_pos f] at a
-    rw [untilAt,if_pos f]
+    rw [ite_eq_left a]
+    rw [signal,ite_eq_left f] at a
+    rw [untilAt,ite_eq_left f]
     constructor
     · rintro ⟨k,_,u⟩
       rw [u,local_point w k]
     · rintro rfl
       obtain ⟨k,e⟩ := E.settles (w:=w) f
-      rw [untilAt,if_pos f] at k e
+      rw [untilAt,ite_eq_left f] at k e
       exact ⟨k,a,e.symm⟩
-  rw [if_neg a,E.straight a]
+  rw [ite_eq_right a,E.straight a]
 
 theorem late_span (m : Nat) : Span (fun t i j => E.beat w t i+m≤E.beat w t j) := by
   have e := F.recorded.regular
@@ -60,8 +65,8 @@ theorem late_span (m : Nat) : Span (fun t i j => E.beat w t i+m≤E.beat w t j) 
     (fun a b => a ∨ (¬b ∧ m=0))).iff
   intro t i j _ _
   by_cases b : permitted L (attach w t)
-  · simp only [beat,b,if_true,true_and,not_true_eq_false,false_and,or_false]
-  simp only [beat,b,if_false,false_and,not_false_eq_true,true_and,false_or,Nat.zero_add]
+  · simp only [beat,b,ite_true,true_and,not_true_eq_false,false_and,or_false]
+  simp only [beat,b,ite_false,false_and,not_false_eq_true,true_and,false_or,Nat.zero_add]
   omega
 
 theorem near_span (m : Nat) : Span (fun t i j => E.beat w t j≤E.beat w t i+m) :=

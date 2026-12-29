@@ -1,5 +1,10 @@
-import GSH.Mixed.Issued
-import GSH.Dispatch.Checkpoint
+module
+
+public import GSH.Mixed.Issued
+public import GSH.Dispatch.Checkpoint
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

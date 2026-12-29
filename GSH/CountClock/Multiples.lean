@@ -1,5 +1,9 @@
-import GSH.Panes.Gate
-import GSH.Ledger.Batch
+module
+
+public import GSH.Panes.Gate
+public import GSH.Ledger.Batch
+
+@[expose] public section
 
 /-!
 Primary parameters of the count clock. H denotes the record

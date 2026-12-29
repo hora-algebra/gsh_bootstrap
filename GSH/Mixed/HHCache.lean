@@ -1,4 +1,8 @@
-import GSH.Mixed.HHAccount
+module
+
+public import GSH.Mixed.HHAccount
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -73,7 +77,6 @@ theorem restore (h : EqAt U δ i i')
       refine Prod.ext ?_ e.2.symm
       have r := congrArg (fun a : Position p => a.shift (-(i':Int)))
         (e.1.symm.trans (shift_eq h x.1).symm)
-      dsimp only at r
       rw [Position.twice U.channel z.1,Position.twice U.channel (x.1.shift _),
         show (i':Int) + -(i':Int)=0 by omega,shift_zero U,shift_zero U] at r
       exact r

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialSupply
+module
+
+public import GSH.Mixed.Geom.TrialSupply
+
+@[expose] public section
 
 /-! Concatenating arbitrary legal words at one trial contact.
 The earlier interpretation is evaluated with its original

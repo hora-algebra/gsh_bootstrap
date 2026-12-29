@@ -1,5 +1,9 @@
-import GSH.PortFront.Run
-import GSH.Wake.Gates
+module
+
+public import GSH.PortFront.Run
+public import GSH.Wake.Gates
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

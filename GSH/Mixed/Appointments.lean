@@ -1,4 +1,9 @@
-import GSH.Mixed.Windows
+module
+
+public import GSH.Mixed.Windows
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -64,7 +69,7 @@ theorem Won.prior (h : Won J E v r₁) (old : r₁.issued q) :
   · rfl
   next g =>
     obtain ⟨_,f⟩ := e.granted.earlier_h g
-    rw [if_pos (no_follow f).1] at k
+    rw [ite_eq_left (no_follow f).1] at k
     contradiction
 
 def terms (J : Dispatching F) (E : Ledger F)

@@ -1,4 +1,8 @@
-import GSH.PortPier.Payable
+module
+
+public import GSH.PortPier.Payable
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

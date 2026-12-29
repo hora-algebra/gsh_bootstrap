@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelBadge
+module
+
+public import GSH.Mixed.Geom.PanelBadge
+
+@[expose] public section
 
 /-! Identify the high origin recovered by a V record. For the long
 case its signed offset is exact. For a brief count the genuine origin
@@ -60,9 +64,12 @@ theorem names (west : PhysicalWest N pin word s base a₀ tag)
   | moved phase _ onset _ _ _ _ _ arm expo cut lift =>
     have := port.strict
     have := port.far
+    have origin : (i₀:Int)+a₀=Z.fromRight B.x+base := by
+      rw [actual.atCut]
+      omega
     exact West.shifted (B:=A₀.actual t port.new) (i:=base)
       actual.receiver link actual.actual actual.run port.site port.live
-      (by have := actual.atCut;omega) actual.atCut arm phase band.cover
+      origin actual.atCut arm phase band.cover
       (by omega) onset small expo cut (by omega) ⟨_,lift⟩
 
 theorem offset (read : Almanac.ExposedV k.lens Z.ref c₀ B.x B.run.q i brief)

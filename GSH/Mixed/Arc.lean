@@ -1,4 +1,9 @@
-import GSH.Mixed.Triangles
+module
+
+public import GSH.Mixed.Triangles
+
+@[expose] public section
+
 /-!
 A test at two ordered letter coordinates. The original marks
 are tape cuts, so they may contain arbitrarily many delimiter

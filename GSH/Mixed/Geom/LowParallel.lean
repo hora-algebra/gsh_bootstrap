@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ParallelStop
+module
+
+public import GSH.Mixed.Geom.ParallelStop
+
+@[expose] public section
 
 /-! The two geometric prefixes permitted at a low receipt. The
 physical displacement supplies a single common upper bound for

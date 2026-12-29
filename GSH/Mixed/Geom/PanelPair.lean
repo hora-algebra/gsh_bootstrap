@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelMotion
+module
+
+public import GSH.Mixed.Geom.PanelMotion
+
+@[expose] public section
 
 /-! Two low arms on the same natural support but with
 different physical names. Both claimed incidences survive,

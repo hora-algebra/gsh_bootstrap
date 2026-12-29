@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothApproach
+module
+
+public import GSH.Mixed.Geom.SmoothApproach
+
+@[expose] public section
+
 /-! Resolved weak eligibility with arbitrary suffix responses. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

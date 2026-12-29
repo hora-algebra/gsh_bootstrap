@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Slide
+module
+
+public import GSH.Mixed.Geom.Slide
+
+@[expose] public section
 
 /-! A unilateral predicate may use an unbounded mathematical
 witness for membership in a bounded set of ordinary words.

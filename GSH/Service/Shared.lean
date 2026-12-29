@@ -1,4 +1,8 @@
-import GSH.Service.Right
+module
+
+public import GSH.Service.Right
+
+@[expose] public section
 
 /-!
 Appearance of earlier sites on two prefixes through the same

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Handoff
+module
+
+public import GSH.Mixed.Geom.Handoff
+
+@[expose] public section
 
 /-! An immediate onset needs no record of preceding active
 supports. Their end gaps already bound their slots. -/

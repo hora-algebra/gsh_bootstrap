@@ -1,4 +1,8 @@
-import GSH.Coarse.Diagonals
+module
+
+public import GSH.Coarse.Diagonals
+
+@[expose] public section
 
 /-!
 Reading exact relative caps, and projecting upper caps to a phase

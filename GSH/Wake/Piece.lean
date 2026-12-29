@@ -1,4 +1,8 @@
-import GSH.Wake.Berth
+module
+
+public import GSH.Wake.Berth
+
+@[expose] public section
 
 /-!
 The governing history length is in letters. In particular

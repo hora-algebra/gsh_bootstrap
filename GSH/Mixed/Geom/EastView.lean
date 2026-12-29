@@ -1,4 +1,8 @@
-import GSH.PortCharts.Offset
+module
+
+public import GSH.PortCharts.Offset
+
+@[expose] public section
 
 /-! A future list only needs the advertised east and column values.
 Equality of the whole port descriptor would demand an exact copy

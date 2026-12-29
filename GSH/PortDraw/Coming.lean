@@ -1,5 +1,9 @@
-import GSH.PortDraw.File
-import GSH.PortPair.Fresh
+module
+
+public import GSH.PortDraw.File
+public import GSH.PortPair.Fresh
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

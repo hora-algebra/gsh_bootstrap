@@ -1,5 +1,9 @@
-import GSH.Fixture.Clock
-import GSH.Periods.Criterion
+module
+
+public import GSH.Fixture.Clock
+public import GSH.Periods.Criterion
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

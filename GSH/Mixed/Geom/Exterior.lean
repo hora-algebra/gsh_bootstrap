@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Immediate
+module
+
+public import GSH.Mixed.Geom.Immediate
+
+@[expose] public section
 
 /-!
 Unilateral exterior guards. These tests concern only a literal

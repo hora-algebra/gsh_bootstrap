@@ -1,4 +1,8 @@
-import GSH.Beacon.Book
+module
+
+public import GSH.Beacon.Book
+
+@[expose] public section
 
 /-!
 Deterministic simultaneous shift tables for §19.2. In the first
@@ -55,8 +59,10 @@ theorem cap (t : Int) : Small (colors b t) B := by
   have one (i : Fin B) (_ : True) :
       Small (fun x : Fin c => t%(b.pick i).val=(x.val:Int)) 1 :=
     Small.unique fun _ _ e d => Fin.ext (by omega)
-  simpa [colors] using (finSmall B).bind (r:=fun i (x : Fin c) =>
-    t%(b.pick i).val=(x.val:Int)) one
+  unfold colors
+  simpa only [true_and, Nat.mul_one] using
+    (finSmall B).bind (r:=fun i (x : Fin c) =>
+      t%(b.pick i).val=(x.val:Int)) one
 
 theorem realize (w : Fin B → Need (Fin c)) :
     ∃ t, ∀ i, colors b ((w i).atCut t%b.size) (w i).val := by
@@ -73,11 +79,11 @@ theorem realize (w : Fin B → Need (Fin c)) :
   unfold z at eq
   split
   · rename_i h
-    rw [if_pos h] at eq
+    rw [ite_eq_left h] at eq
     rw [congr_add (x:=(w i).base) rfl eq,show (w i).base+
         (((w i).val.val:Int)-(w i).base)=(w i).val.val by omega,ok]
   · rename_i h
-    rw [if_neg h] at eq
+    rw [ite_eq_right h] at eq
     rw [congr_sub (x:=(w i).base) rfl eq,show (w i).base-
         ((w i).base-((w i).val.val:Int))=(w i).val.val by omega,ok]
 
@@ -139,7 +145,7 @@ theorem solve (a : Fin B → Int) : ∃ t, ∀ j,
     have h := (hit i).add (Carry.Close.of_eq_mod r)
     rw [show a i-t+(t-a j)=a i-a j by omega] at h
     apply (ok i).choose_spec j
-    exact ⟨some y,none,by simp,by simpa only [Book.atOpt,value,Int.sub_zero] using h⟩
+    exact ⟨some y,none,by simp,by simpa only [Book.atOpt,value,Int.sub_zero,Int.zero_add,x] using h⟩
 
 theorem generate (B : Nat) : Generate (@order B) := by
   intro p hp

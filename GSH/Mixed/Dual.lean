@@ -1,4 +1,9 @@
-import GSH.Mixed.Press
+module
+
+public import GSH.Mixed.Press
+
+@[expose] public section
+
 /-!
 Regular equality conditions on two earlier words. The capsule
 remembers a complete transformation, so that the same property
@@ -29,7 +34,7 @@ namespace Recallable
 variable {R S : List A → List A → Prop}
 
 theorem of_view (Q : Capsule A) : Recallable Q.View :=
-  ⟨Q.capture, fun _ _ e => by simpa only [Capsule.capture_read] using e⟩
+  ⟨Q.capture, fun _ _ e => by simpa only [Capsule.capture_read] using! e⟩
 
 theorem keep (h : Recallable R) : Recallable (fun x y => ∀ z, R (x++z) (y++z)) := by
   obtain ⟨C,e⟩ := h

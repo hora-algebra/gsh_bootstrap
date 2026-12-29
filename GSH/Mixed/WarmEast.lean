@@ -1,4 +1,9 @@
-import GSH.Mixed.WarmWest
+module
+
+public import GSH.Mixed.WarmWest
+
+@[expose] public section
+
 /-!
 When the current checkpoint retains the required margin,
 the raw slot qualification including all pilot, weak and

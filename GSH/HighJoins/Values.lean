@@ -1,5 +1,10 @@
-import GSH.HighJoins.Aligned
-import GSH.PortIssue.Local
+module
+
+public import GSH.HighJoins.Aligned
+public import GSH.PortIssue.Local
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate

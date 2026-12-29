@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.BroadFlight
-import GSH.Mixed.Geom.RoleSigns
-import GSH.Mixed.Geom.SmoothSpot
+module
+
+public import GSH.Mixed.Geom.BroadFlight
+public import GSH.Mixed.Geom.RoleSigns
+public import GSH.Mixed.Geom.SmoothSpot
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

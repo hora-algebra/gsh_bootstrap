@@ -1,6 +1,10 @@
-import GSH.Inscription.Clear
-import GSH.Mixed.Geom.DeepPort
-import GSH.Mixed.Geom.DeepMemory
+module
+
+public import GSH.Inscription.Clear
+public import GSH.Mixed.Geom.DeepPort
+public import GSH.Mixed.Geom.DeepMemory
+
+@[expose] public section
 
 /-! All three types of winning high tags have the same interface.
 The indexed label and call are read directly from the tag. -/

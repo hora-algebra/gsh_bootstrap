@@ -1,4 +1,8 @@
-import GSH.PortBridge.Price
+module
+
+public import GSH.PortBridge.Price
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

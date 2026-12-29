@@ -1,4 +1,8 @@
-import GSH.PortPack.Direction
+module
+
+public import GSH.PortPack.Direction
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

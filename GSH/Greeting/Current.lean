@@ -1,4 +1,8 @@
-import GSH.Greeting.Finish
+module
+
+public import GSH.Greeting.Finish
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

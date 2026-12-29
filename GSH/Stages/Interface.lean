@@ -1,4 +1,8 @@
-import GSH.Report
+module
+
+public import GSH.Report
+
+@[expose] public section
 
 /-!
 Tuple interface for §2.6. The input D i sees each earlier public module

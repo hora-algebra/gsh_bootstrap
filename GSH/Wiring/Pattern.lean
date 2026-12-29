@@ -1,4 +1,8 @@
-import GSH.Wiring.Field
+module
+
+public import GSH.Wiring.Field
+
+@[expose] public section
 
 /-!
 Only one small phase name or a bounded large offset is

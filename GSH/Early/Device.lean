@@ -1,4 +1,8 @@
-import GSH.Early.Docket
+module
+
+public import GSH.Early.Docket
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

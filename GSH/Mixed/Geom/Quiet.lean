@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NoEarlier
+module
+
+public import GSH.Mixed.Geom.NoEarlier
+
+@[expose] public section
 
 /-! The only numerical fact needed in excluding an unintended
 mate to the right. An extra arm, with a checked receiving age,

@@ -1,4 +1,8 @@
-import GSH.Dispatch.Resting
+module
+
+public import GSH.Dispatch.Resting
+
+@[expose] public section
 
 /-!
 Obtain a whole array of separated physical spares before

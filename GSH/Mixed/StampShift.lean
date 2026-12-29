@@ -1,4 +1,9 @@
-import GSH.Mixed.Scope
+module
+
+public import GSH.Mixed.Scope
+
+@[expose] public section
+
 /-!
 Every issued rewrite through a common target has the same
 symbols on the new epoch. The proof uses the genuine reserve

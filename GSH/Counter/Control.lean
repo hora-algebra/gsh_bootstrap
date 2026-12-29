@@ -1,4 +1,8 @@
-import GSH.Counter.Geometry
+module
+
+public import GSH.Counter.Geometry
+
+@[expose] public section
 
 /-! Instantiating Geom.Control, including exact top reduction. -/
 set_option autoImplicit false

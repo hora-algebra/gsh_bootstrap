@@ -1,4 +1,9 @@
-import GSH.Mixed.OrdinaryHit
+module
+
+public import GSH.Mixed.OrdinaryHit
+
+@[expose] public section
+
 /-!
 Through the same prefix, a single ordinary appointment has the
 same instruction, arrival and payment. A second ending earlier
@@ -88,7 +93,7 @@ theorem next (v : W.pointAt l (x++y) i x.length) (clear : seals x=0) :
       rw [W.mode n.launch]
       exact n.normal
     unfold Page.legal
-    rw [if_neg no]
+    rw [ite_eq_right no]
     change 0<(G.request i).pos ∧ (G.request i).pos≤_ ∧ seals ((x++z').take (G.request i).pos)=0
     have u : 0<(B.request i).pos := (W.agenda.placed _ _ i v.1).1
     have f : (B.request i).pos=x.length := v.2

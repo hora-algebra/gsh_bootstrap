@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SoftShift
-import GSH.Relocation.Link
+module
+
+public import GSH.Mixed.Geom.SoftShift
+public import GSH.Relocation.Link
+
+@[expose] public section
 
 /-! A two-sided interval around a winning physical flight.
 The margin on the left supplies the clock cost after a previous hard,

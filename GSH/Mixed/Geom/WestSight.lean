@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WestList
-import GSH.Mixed.Geom.SingleSeam
+module
+
+public import GSH.Mixed.Geom.WestList
+public import GSH.Mixed.Geom.SingleSeam
+
+@[expose] public section
 
 /-! Availability of the short preview at a genuine sending
 edge. For any missing longer preview the turn count is zero
@@ -85,7 +89,7 @@ theorem WestSight.fixed (see : WestSight K w a) (u : Fragment R w w' 0 a)
   have ends (p : Prior) : (F.plan K w p).v K=(F.plan K w' p).v K := by
     unfold Plan.v Plan.chosen
     rw [zero,zero]
-    simp only [Run.plan,short,if_true]
+    simp only [Run.plan,short,ite_true]
   refine ⟨fun p => by simp only [Run.after,Run.output,ends p],?_,fun p => by rw [zero,zero]⟩
   intro p M V D T z
   simp only [Run.frame,Run.initial,Run.terminal,Run.deleted,Plan.extra,Plan.stamp,Plan.copies,

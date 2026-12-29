@@ -1,4 +1,9 @@
-import GSH.Mixed.Meter
+module
+
+public import GSH.Mixed.Meter
+
+@[expose] public section
+
 /-!
 On a long frame a hidden deletion count can affect only the
 number of plain blocks past the common transient. When a short
@@ -54,7 +59,7 @@ theorem end_diff (known : p.n-p.chosen K=r.n-r.chosen K) :
     have := h.left.trim
     simp only [Plan.v,←e,a,true_and]
     split <;> split <;> omega
-  · simp only [Plan.v,←e,a,Bool.false_eq_true,false_and,if_false,known]
+  · simp only [Plan.v,←e,a,Bool.false_eq_true,false_and,ite_false,known]
 
 theorem after_short (s : Short K p r) :
     p.n-p.e K=r.n-r.e K ∧ p.n-p.cap K=r.n-r.cap K ∧ p.m K=r.m K := by
@@ -85,7 +90,7 @@ theorem chosen (s : Short K p r) : p.n-p.chosen K=r.n-r.chosen K := by
   have := h.left.del_ends
   have := h.right.del_ends
   unfold Plan.chosen
-  rw [if_neg (Nat.ne_of_gt s.del), if_neg (Nat.ne_of_gt s.other),m]
+  rw [ite_eq_right (Nat.ne_of_gt s.del), ite_eq_right (Nat.ne_of_gt s.other),m]
   split <;> omega
 
 theorem trim : p.n-p.v K=r.n-r.v K := by

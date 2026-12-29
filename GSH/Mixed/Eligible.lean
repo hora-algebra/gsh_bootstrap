@@ -1,4 +1,9 @@
-import GSH.Mixed.Outlook
+module
+
+public import GSH.Mixed.Outlook
+
+@[expose] public section
+
 /-!
 Transporting an actual request, not a vote about an owner.
 Products begin at the common counting point and include the

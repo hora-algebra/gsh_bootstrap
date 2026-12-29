@@ -1,7 +1,12 @@
-import GSH.Bridging.TenderAt
-import GSH.Bridging.Inputs
-import GSH.Mixed.Geom.BroadWire
-import GSH.Whole.Wire
+module
+
+public import GSH.Bridging.TenderAt
+public import GSH.Bridging.Inputs
+public import GSH.Mixed.Geom.BroadWire
+public import GSH.Whole.Wire
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

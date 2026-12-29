@@ -1,4 +1,8 @@
-import GSH.Avoider.Commands
+module
+
+public import GSH.Avoider.Commands
+
+@[expose] public section
 
 /-!
 The actual (nonvirtual) deterministic orbit. There is no restriction
@@ -16,10 +20,10 @@ def leap (P : Probe V) : Probe V :=
 
 theorem paid (h : C.jump P q) : C.leap T P=C.pay T P q := by
   have ex : ∃ q, C.jump P q := ⟨q,h⟩
-  rw [leap,dif_pos ex,C.only (Classical.choose_spec ex) h]
+  rw [leap,dite_eq_left ex,C.only (Classical.choose_spec ex) h]
 
 theorem usual (h : ∀ q, ¬C.jump P q) : C.leap T P=C.regular T P := by
-  rw [leap,dif_neg (by rintro ⟨q,t⟩; exact h _ t)]
+  rw [leap,dite_eq_right (by rintro ⟨q,t⟩; exact h _ t)]
 
 theorem alternatives (P : Probe V) :
     (∃ q, C.jump P q ∧ C.leap T P=C.pay T P q) ∨
@@ -30,9 +34,9 @@ theorem alternatives (P : Probe V) :
   have no : ∀ q, ¬C.jump P q := fun _ h => present ⟨_,h⟩
   exact Or.inr ⟨no,C.usual T no⟩
 
-inductive Reach : Probe V → Probe V → Prop
-  | same (P) : Reach P P
-  | more {P Q} : Reach (C.leap T P) Q → Reach P Q
+inductive Reach (C : Chart d M V) (T : Action α M V) : Probe V → Probe V → Prop
+  | same (P : Probe V) : Reach C T P P
+  | more {P Q : Probe V} : Reach C T (C.leap T P) Q → Reach C T P Q
 
 variable {C T} in
 theorem Reach.trans (left : C.Reach T P Q) (right : C.Reach T Q F) : C.Reach T P F := by

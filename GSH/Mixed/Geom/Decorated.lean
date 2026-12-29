@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Symbol
+module
+
+public import GSH.Mixed.Geom.Symbol
+
+@[expose] public section
 
 /-!
 Read the ordered explicit operations at a letter coordinate,
@@ -88,7 +92,7 @@ theorem lastGap_append (T : Action α M V) (u v : Tape α M D d) :
   induction u generalizing s with
   | nil => rfl
   | cons a u ih =>
-    cases a <;> simp_all [letters,scan,Symbol.literal]
+    cases a <;> simp_all [letters,scan,List.filterMap_cons,Symbol.literal]
 
 @[simp] theorem scan_length (T : Action α M V) (s : Option M) (u : Tape α M D d) :
     (scan T s u).1.length = (letters u).length := by

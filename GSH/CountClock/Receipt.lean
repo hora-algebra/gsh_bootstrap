@@ -1,4 +1,8 @@
-import GSH.CountClock.Known
+module
+
+public import GSH.CountClock.Known
+
+@[expose] public section
 
 /-!
 The two opposite-age projections. These formulas have no

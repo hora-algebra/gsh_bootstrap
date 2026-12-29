@@ -1,4 +1,9 @@
-import GSH.Mixed.Qualified
+module
+
+public import GSH.Mixed.Qualified
+
+@[expose] public section
+
 /-!
 Disclosure of weak readings at a possible payment. Neither
 another low's own qualification nor any future application of

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.SoftPaid
-import GSH.Mixed.PacketPrefix
-import GSH.Settling.Address
+module
+
+public import GSH.Mixed.Geom.SoftPaid
+public import GSH.Mixed.PacketPrefix
+public import GSH.Settling.Address
+
+@[expose] public section
 
 /-! A first high offer and its clearance are determined before
 the later comparison site. The same is true for the complete

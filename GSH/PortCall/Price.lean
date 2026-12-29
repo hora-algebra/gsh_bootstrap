@@ -1,6 +1,10 @@
-import GSH.PortLists.Singles
-import GSH.Mixed.Value
-import GSH.Mixed.RoadAim
+module
+
+public import GSH.PortLists.Singles
+public import GSH.Mixed.Value
+public import GSH.Mixed.RoadAim
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

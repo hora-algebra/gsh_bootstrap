@@ -1,4 +1,9 @@
-import GSH.Mixed.BreakProbe
+module
+
+public import GSH.Mixed.BreakProbe
+
+@[expose] public section
+
 /-!
 On syntactic histories the active output in the preceding
 collar is unique. We compare its relative displacement, avoiding
@@ -52,7 +57,7 @@ theorem offset (i : Nat) :
       · intro e
         exact .inl ⟨a,by rw [←a.adjust_eq syn w.facts.2.2.2.1 T R s]; exact e⟩
     have no : ¬ NearPort (fun _ n => n=i) t b := fun ⟨a,_⟩ => ex ⟨a⟩
-    rw [or_iff_right no,and_iff_right ex,Tape.adjust,dif_neg ex]
+    rw [or_iff_right no,and_iff_right ex,Tape.adjust,dite_eq_right ex]
     have := ordinary_small R (Tape.observed T R t) b (100*s.R)
     omega
   simp [syn]

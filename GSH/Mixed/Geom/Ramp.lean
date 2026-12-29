@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MateSlot
+module
+
+public import GSH.Mixed.Geom.MateSlot
+
+@[expose] public section
 
 /-! A literal approach to a V, either beginning immediately
 or over a preceding clean low interval. The first two-search

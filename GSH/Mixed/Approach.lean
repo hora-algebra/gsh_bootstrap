@@ -1,4 +1,8 @@
-import GSH.Mixed.Hard
+module
+
+public import GSH.Mixed.Hard
+
+@[expose] public section
 
 /-!
 From a physical reading to its ordered position. There may be no

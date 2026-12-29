@@ -1,4 +1,8 @@
-import GSH.Compete.Clash
+module
+
+public import GSH.Compete.Clash
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

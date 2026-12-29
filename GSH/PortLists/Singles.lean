@@ -1,4 +1,8 @@
-import GSH.PortLists.Counterparty
+module
+
+public import GSH.PortLists.Counterparty
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,9 @@
-import GSH.Mixed.Segments
+module
+
+public import GSH.Mixed.Segments
+
+@[expose] public section
+
 /-!
 Local conditions on a single board. The finite origin label
 may keep the actual recorded history on the incoming segment.

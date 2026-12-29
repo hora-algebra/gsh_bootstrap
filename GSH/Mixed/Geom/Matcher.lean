@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.MateSlot
-import GSH.Incidence.Mate
+module
+
+public import GSH.Mixed.Geom.MateSlot
+public import GSH.Incidence.Mate
+
+@[expose] public section
 
 /-! Identification of the finite mate test with the actual
 displacements at both kinds of mixed contact. This adapter takes

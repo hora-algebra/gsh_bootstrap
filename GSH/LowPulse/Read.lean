@@ -1,5 +1,9 @@
-import GSH.LowPulse.Groups
-import GSH.Multiple.Both
+module
+
+public import GSH.LowPulse.Groups
+public import GSH.Multiple.Both
+
+@[expose] public section
 
 /-!
 The only use of foreign supplementary masks is through

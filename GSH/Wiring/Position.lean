@@ -1,4 +1,8 @@
-import GSH.Wiring.Request
+module
+
+public import GSH.Wiring.Request
+
+@[expose] public section
 
 /-!
 The local assertions on an issued position. The sheet of

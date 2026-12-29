@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.RoleShift
-import GSH.Mixed.Geom.SeenAs
-import GSH.Mixed.Geom.RoleHorizon
+module
+
+public import GSH.Mixed.Geom.RoleShift
+public import GSH.Mixed.Geom.SeenAs
+public import GSH.Mixed.Geom.RoleHorizon
+
+@[expose] public section
 
 /-! Strict suffix comparison of two tapes. Offset is measured
 at the physical contact, while the cutoff for included ports

@@ -1,4 +1,8 @@
-import GSH.Calibration.Products
+module
+
+public import GSH.Calibration.Products
+
+@[expose] public section
 
 /-!
 The remaining width is divisible by the whole late

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SamePhase
+module
+
+public import GSH.Mixed.Geom.SamePhase
+
+@[expose] public section
 
 /-! Exact complementary rounded ages (8.1), including the
 negative unit on a partial first copy. -/

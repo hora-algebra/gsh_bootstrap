@@ -1,4 +1,9 @@
-import GSH.Mixed.Crossing
+module
+
+public import GSH.Mixed.Crossing
+
+@[expose] public section
+
 /-!
 Assembly of the raw projection, chronological engine, finite
 reader, unilateral arm tests and common star. The low agreement

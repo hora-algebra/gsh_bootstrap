@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Symbol
+module
+
+public import GSH.Mixed.Geom.Symbol
+
+@[expose] public section
 
 /-!
 A segment ends immediately after its first hard output.
@@ -92,12 +96,12 @@ theorem through_or_clear (t : Tape α M D d) :
     cases he : a.isSeal with
     | true =>
       left
-      rw [cutSeal,if_pos he]
+      rw [cutSeal,ite_eq_left he]
       cases a with
       | output j k x => exact ⟨[],j,k,x,rfl,rfl,he⟩
       | _ => contradiction
     | false =>
-      rw [cutSeal,if_neg (by simp [he])]
+      rw [cutSeal,ite_eq_right (by simp [he])]
       rcases ih with yes | none
       · obtain ⟨s,j,k,x,eq,n,y⟩ := yes
         exact .inl ⟨a::s,j,k,x,by simp [eq],by simp [he,n],y⟩

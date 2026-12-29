@@ -1,4 +1,8 @@
-import GSH.Shelter.Harbor
+module
+
+public import GSH.Shelter.Harbor
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,8 @@
-import GSH.Reservoir.Bits
+module
+
+public import GSH.Reservoir.Bits
+
+@[expose] public section
 
 /-!
 There is only one nonordinary transfer: the carry into

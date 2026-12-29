@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Reinstate
+module
+
+public import GSH.Mixed.Core.Reinstate
+
+@[expose] public section
 
 /-! Section 24.3, the reverse band and the common post appointment.
 General hits may be arbitrarily close in these statements. The

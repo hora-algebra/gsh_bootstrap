@@ -1,6 +1,11 @@
-import GSH.Bridging.Votes
-import GSH.Mixed.Geom.RenewWinner
-import GSH.Mixed.Geom.ArmReadings
+module
+
+public import GSH.Bridging.Votes
+public import GSH.Mixed.Geom.RenewWinner
+public import GSH.Mixed.Geom.ArmReadings
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

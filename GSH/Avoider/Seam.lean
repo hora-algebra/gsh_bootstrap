@@ -1,4 +1,8 @@
-import GSH.Avoider.Alignment
+module
+
+public import GSH.Avoider.Alignment
+
+@[expose] public section
 
 /-!
 At a seam the receiving chart uses a fictitious origin. The true

@@ -1,4 +1,8 @@
-import GSH.RowBounds.Witness
+module
+
+public import GSH.RowBounds.Witness
+
+@[expose] public section
 
 /-!
 Equal sectors give equal scalars in fixed coordinates. The first

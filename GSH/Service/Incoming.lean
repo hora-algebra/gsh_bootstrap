@@ -1,4 +1,8 @@
-import GSH.Service.Source
+module
+
+public import GSH.Service.Source
+
+@[expose] public section
 
 /-!
 A right exposure also retains the ordinary, weak, and microscopic

@@ -1,5 +1,9 @@
-import GSH.Dispatch.Plan
-import GSH.Dispatch.Honesty
+module
+
+public import GSH.Dispatch.Plan
+public import GSH.Dispatch.Honesty
+
+@[expose] public section
 
 /-!
 Unilateral tests and agreement verification by the actual

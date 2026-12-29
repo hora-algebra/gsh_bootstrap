@@ -1,4 +1,8 @@
-import GSH.GuardScale.Distinct
+module
+
+public import GSH.GuardScale.Distinct
+
+@[expose] public section
 
 /-!
 Strip off the two lower physical fields around the policy.

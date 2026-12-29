@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastScreen
+module
+
+public import GSH.Mixed.Geom.EastScreen
+
+@[expose] public section
 
 /-! Relative costs and visibility agree throughout the right
 uncut region. No spacing congruence for the next action is used

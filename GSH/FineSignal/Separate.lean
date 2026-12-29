@@ -1,4 +1,8 @@
-import GSH.FineSignal.Decision
+module
+
+public import GSH.FineSignal.Decision
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.FineSignal.Coupling

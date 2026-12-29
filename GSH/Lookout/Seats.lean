@@ -1,4 +1,8 @@
-import GSH.Lookout.Tests
+module
+
+public import GSH.Lookout.Tests
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Dispatch.Clock

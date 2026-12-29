@@ -1,4 +1,9 @@
-import GSH.Mixed.Evidence
+module
+
+public import GSH.Mixed.Evidence
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -31,13 +36,13 @@ def rebuild (F : Almanac T R s C L D) (w : Journal α M D g.d) (h : Recent p)
 theorem rebuild_yes (k : Evidence F w h a b c y) :
     F.rebuild w h (a++b++c) y=w++finish a++finish b++finish c := by
   have r : F.rewriteable w h (a++b++c) y := ⟨a,b,c,rfl,k⟩
-  rw [rebuild,dif_pos r]
+  rw [rebuild,dite_eq_left r]
   obtain ⟨e,u⟩ := r.choose_spec.choose_spec.choose_spec
   obtain ⟨m,n,l⟩ := k.unique u e
   rw [←l,←n,←m]
 
 theorem rebuild_no (k : ¬F.rewriteable w h x y) :
-    F.rebuild w h x y=w++finish x := dif_neg k
+    F.rebuild w h x y=w++finish x := dite_eq_right k
 
 theorem erase_rebuild (F : Almanac T R s C L D) (w : Journal α M D g.d)
     (h : Recent p) (x y : Tape α M D g.d) :

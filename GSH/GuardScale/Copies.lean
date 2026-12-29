@@ -1,4 +1,8 @@
-import GSH.GuardScale.Reserve
+module
+
+public import GSH.GuardScale.Reserve
+
+@[expose] public section
 
 /-!
 Each forbidden inner address costs a single actual copy number.
@@ -36,11 +40,11 @@ theorem state (e : unshifted B q) :
     (H.key B q.1).lamp=(H.cmd B q.1).lamp ∧
     (H.key B q.1).knob=some (H.cmd B q.1).knob := by
   rcases e with v|v
-  · rw [key,dif_pos ((B.is_inner _).mpr v)]
+  · rw [key,dite_eq_left ((B.is_inner _).mpr v)]
     exact ⟨rfl,rfl⟩
   · have i : B.typeOf q.1=.outer := v
     have no : q.1.1≠Scaled.inner n := fun h => by cases i.symm.trans ((B.is_inner _).mp h)
-    rw [key,dif_neg no,i]
+    rw [key,dite_eq_right no,i]
     exact ⟨rfl,rfl⟩
 
 theorem issued (d : req.Issued i q x y) :

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MoveGuard
+module
+
+public import GSH.Mixed.Geom.MoveGuard
+
+@[expose] public section
 
 /-! The raw high exterior guard implies the exception needed
 in SharedSites. A receiving suffix may be missing an active
@@ -46,7 +50,6 @@ theorem covered (phase : OffsetCovariant R)
   have e := hit.separate look.broken A.space (by omega) (by omega)
   constructor
   · have off := congrArg (fun z => ordinaryOffset R A.observed z (100*s.R)) e
-    dsimp only at off
     rw [off,look.ordinary phase]
     unfold Port.place
     rw [h.atStop,h.offset,h.after,Nat.min_eq_left literal.delay]

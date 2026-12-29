@@ -1,5 +1,9 @@
-import GSH.Delivery.Docket
-import GSH.Delivery.Static
+module
+
+public import GSH.Delivery.Docket
+public import GSH.Delivery.Static
+
+@[expose] public section
 
 /-! Transport a static receipt to the actual donor tape, without
 assuming identical projections beyond the preserved window. -/

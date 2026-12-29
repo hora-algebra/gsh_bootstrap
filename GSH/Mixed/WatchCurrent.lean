@@ -1,4 +1,9 @@
-import GSH.Mixed.Watch
+module
+
+public import GSH.Mixed.Watch
+
+@[expose] public section
+
 /-! Stability of the conservative opening and all its past tests. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

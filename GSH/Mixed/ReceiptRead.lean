@@ -1,4 +1,9 @@
-import GSH.Mixed.Reach
+module
+
+public import GSH.Mixed.Reach
+
+@[expose] public section
+
 /-!
 The notice at any letter gap before a possible current application.
 At an open port the initial column is already disclosed even when

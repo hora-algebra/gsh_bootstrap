@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CancelFrame
+module
+
+public import GSH.Mixed.Geom.CancelFrame
+
+@[expose] public section
 
 /-! An exact shared ending after independently stripping prefixes
 from the two full descriptions. -/

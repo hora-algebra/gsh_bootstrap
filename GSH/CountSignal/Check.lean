@@ -1,4 +1,8 @@
-import GSH.CountSignal.Lists
+module
+
+public import GSH.CountSignal.Lists
+
+@[expose] public section
 
 /-!
 Rules imposed on a pair of physical names. The two screens

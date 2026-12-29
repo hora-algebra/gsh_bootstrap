@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WindowBirth
-import GSH.Mixed.Geom.SoftPaid
+module
+
+public import GSH.Mixed.Geom.WindowBirth
+public import GSH.Mixed.Geom.SoftPaid
+
+@[expose] public section
 
 /-! On an actual low-to-high join the public announcement
 addresses the high donor's options on the original tape. -/

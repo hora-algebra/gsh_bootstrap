@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FrameHead
+module
+
+public import GSH.Mixed.Geom.FrameHead
+
+@[expose] public section
 
 /-! The restart changes the initial history of the frame. Its exact
 emission and its following symbols through the first seal are retained. -/

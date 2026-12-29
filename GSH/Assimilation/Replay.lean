@@ -1,4 +1,8 @@
-import GSH.Assimilation.Agreement
+module
+
+public import GSH.Assimilation.Agreement
+
+@[expose] public section
 
 /-! Agreement of physical offers implies payment or exact comparison
 at the true next endpoint, once the earlier probes have been

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FirstSpend
+module
+
+public import GSH.Mixed.Geom.FirstSpend
+
+@[expose] public section
 
 /-! The exact announcement survives restriction even when the first offered
 gap lies beyond the next visit. A bound on its charged distance is enough. -/

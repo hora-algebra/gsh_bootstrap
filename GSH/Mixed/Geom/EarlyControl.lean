@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.EarlyStage
-import GSH.Mixed.Geom.Seated
-import GSH.Return.Cross
+module
+
+public import GSH.Mixed.Geom.EarlyStage
+public import GSH.Mixed.Geom.Seated
+public import GSH.Return.Cross
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

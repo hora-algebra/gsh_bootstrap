@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Spelling
+module
+
+public import GSH.Mixed.Geom.Spelling
+
+@[expose] public section
 
 /-! Actual emitted frame, with trims in letters. Clamping
 totalizes the definition away from verified raw supports. -/
@@ -83,7 +87,7 @@ theorem admissible (a : A.Ready K w p) :
   · change A.initial K w p T = none ∨ A.terminal K w p T = none
     unfold initial terminal
     split
-    next h => exact Or.inr (if_neg (fun z => Nat.not_lt.mpr h.2 z.2))
+    next h => exact Or.inr (ite_eq_right (fun z => Nat.not_lt.mpr h.2 z.2))
     next _ => exact Or.inl rfl
   · intro active
     obtain ⟨large,no,extra⟩ := a.good.retained active
@@ -130,13 +134,13 @@ theorem frame_prod (a : A.Ready K w p) (laws : Laws T) (sat : Stable T K) :
   by_cases s : (A.plan K w p).stamp K = true
   · by_cases q : A.q ≤ K.Q₀
     · have nq := Nat.not_lt.mpr q
-      simp only [initial,terminal,s,q,nq,and_self,true_and,if_true,if_false,
+      simp only [initial,terminal,s,q,nq,and_self,true_and,ite_true,ite_false,
         Frame.value,laws.right,T.append]
     · have nq := Nat.lt_of_not_ge q
-      simp only [initial,terminal,s,q,nq,and_self,true_and,if_true,if_false,
+      simp only [initial,terminal,s,q,nq,and_self,true_and,ite_true,ite_false,
         Frame.value,laws.left,←T.append]
       exact congrArg T.prod (power_comm (A.template R) _ _)
-  · simp only [initial,terminal,s,Bool.false_eq_true,false_and,if_false,Frame.value,laws.left,laws.right]
+  · simp only [initial,terminal,s,Bool.false_eq_true,false_and,ite_false,Frame.value,laws.left,laws.right]
     unfold deleted
     rw [←power_add]
     by_cases zero : (A.plan K w p).del K = 0

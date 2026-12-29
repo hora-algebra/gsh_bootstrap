@@ -1,4 +1,8 @@
-import GSH.Late.RightEnds
+module
+
+public import GSH.Late.RightEnds
+
+@[expose] public section
 
 /-!
 Every tape entry is the product of a checked left piece and a

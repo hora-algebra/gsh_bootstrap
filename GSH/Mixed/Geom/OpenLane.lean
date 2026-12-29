@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Corridor
+module
+
+public import GSH.Mixed.Geom.Corridor
+
+@[expose] public section
 
 /-! Literal indices and silence throughout the protected
 part of the high window. All widths here are in letters. -/

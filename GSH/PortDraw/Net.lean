@@ -1,5 +1,9 @@
-import GSH.PortDraw.Endpoint
-import GSH.Bridging.Team
+module
+
+public import GSH.PortDraw.Endpoint
+public import GSH.Bridging.Team
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

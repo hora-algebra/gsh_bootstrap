@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EarlyAllowance
+module
+
+public import GSH.Mixed.Geom.EarlyAllowance
+
+@[expose] public section
 
 /-! The leading piece of a count run reserves δ letters for
 site clearance. This is decided before the low machine. -/

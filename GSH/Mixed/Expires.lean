@@ -1,4 +1,9 @@
-import GSH.Mixed.Composition
+module
+
+public import GSH.Mixed.Composition
+
+@[expose] public section
+
 /-!
 The first position inspected by a general rewrite is after the
 checkpoint when the successful grant is fresh in the resumed episode.

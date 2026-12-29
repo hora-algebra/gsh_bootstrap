@@ -1,6 +1,10 @@
-import GSH.Late.Segments
-import GSH.High.Late
-import GSH.Stages.Finite
+module
+
+public import GSH.Late.Segments
+public import GSH.High.Late
+public import GSH.Stages.Finite
+
+@[expose] public section
 
 /-!
 The last slot in the finite record is for a product ending at the
@@ -41,14 +45,14 @@ theorem prefix_bit {g : Line A} {b : Path}
     (data : record T j f w x=record T j g b y) (lo : i≤j.h.val+1) :
     (w i).bit=(b i).bit := by
   have ne := congrArg Prod.snd (congrFun data ⟨i,by omega⟩)
-  simpa only [record,if_pos lo] using ne
+  simpa only [record,ite_eq_left lo] using ne
 
 theorem prefix_edge {g : Line A} {b : Path}
     (data : record T j f w x=record T j g b y) (hi : i<n) :
     block T f (min (w i).rep x) (min (w (i+1)).rep x)=
       block T g (min (b i).rep y) (min (b (i+1)).rep y) := by
   have ne := congrArg Prod.fst (congrFun data ⟨i,by omega⟩)
-  simpa only [record,point,if_pos (show i≤n by omega),if_pos (show i+1≤n by omega)] using ne
+  simpa only [record,point,ite_eq_left (show i≤n by omega),ite_eq_left (show i+1≤n by omega)] using ne
 
 theorem prefix_last {g : Line A} {b : Path}
     (data : record T j f w x=record T j g b y) :

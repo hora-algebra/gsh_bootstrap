@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestLetter
+module
+
+public import GSH.Mixed.Geom.WestLetter
+
+@[expose] public section
 
 /-! The sender can test for the existence of a fully readable
 microscopic marker, and read its address, using literal letters

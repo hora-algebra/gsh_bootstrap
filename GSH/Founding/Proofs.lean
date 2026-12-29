@@ -1,4 +1,8 @@
-import GSH.Founding.Marks
+module
+
+public import GSH.Founding.Marks
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding
@@ -36,8 +40,7 @@ theorem cloned_notice :
   cases i with
   | zero => rfl
   | succ i =>
-    rw [Ledger.notice,Ledger.notice]
-    unfold Ledger.signal
+    unfold Ledger.notice Ledger.signal
     rw [cloned_announce]; rfl
 
 theorem same_shots {W : Type} {a b : Shots W p M V} (h : a.draw=b.draw) : a=b := by
@@ -57,6 +60,7 @@ theorem cloned_pages :
   | succ i =>
     simp only [Dispatching.pages,Screening.filter,Screening.test,Screening.passAt,
       Ledger.gate,cloned_starts,Source.shots,Source.draw,Dispatching.source,cloned_all]
+    rfl
 
 end
 end GSH.Founding

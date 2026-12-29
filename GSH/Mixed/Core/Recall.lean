@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 The order lemmas behind §§13.5, 21.3, 26.1 and 26.3–26.5.

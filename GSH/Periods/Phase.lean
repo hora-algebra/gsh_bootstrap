@@ -1,4 +1,8 @@
-import GSH.Periods.Broken
+module
+
+public import GSH.Periods.Broken
+
+@[expose] public section
 
 /-! Recover the entire old phase from the last q letters
 before the break, even when the new letter bears a mark. -/
@@ -32,7 +36,7 @@ theorem phase_end (fit : q≤n) (lo : i+q≥r) (hi : i<r) :
   have p : (i-r:Int)%q=(i-r:Int)+q := by
     rw [←Int.add_emod_right _ (q:Int),Int.emod_eq_of_lt (by omega) (by omega)]
   unfold phase unfoldAt rawWindow restrict
-  rw [p,Int.add_sub_cancel,if_pos (by omega)]
+  rw [p,Int.add_sub_cancel,ite_eq_left (by omega)]
   simp only [show r+(i-r:Int)=(i:Int) by omega,Int.toNat_natCast]
 
 theorem phase_eq (dep : Departure T R t i b q r) (pos : 0<q) (fit : q≤n)

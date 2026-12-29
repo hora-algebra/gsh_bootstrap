@@ -1,4 +1,8 @@
-import GSH.Delivery.Inlet
+module
+
+public import GSH.Delivery.Inlet
+
+@[expose] public section
 
 /-! The age on the arriving side, including the floor convention at
 an unaligned cut, is unchanged in the genuine receiver episode. -/

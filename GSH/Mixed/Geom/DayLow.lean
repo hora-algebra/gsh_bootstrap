@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.DayHigh
-import GSH.Mixed.Geom.RoleSigns
+module
+
+public import GSH.Mixed.Geom.DayHigh
+public import GSH.Mixed.Geom.RoleSigns
+
+@[expose] public section
 
 /-! Low slots strictly beyond the sender's block are anchored to
 fully transmitted panels of the completed donor, then recalled

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SmoothPort
+module
+
+public import GSH.Mixed.Geom.SmoothPort
+
+@[expose] public section
 
 /-! Prefix locality of the actual center policy, including
 the next-delimiter truncation and the long-period deletion case. -/

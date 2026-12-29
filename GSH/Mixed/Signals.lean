@@ -1,4 +1,9 @@
-import GSH.Mixed.Neighborhood
+module
+
+public import GSH.Mixed.Neighborhood
+
+@[expose] public section
+
 /-!
 The last-displacement rule is a marked observation. The bit
 and the chosen center displacement can be read jointly. A

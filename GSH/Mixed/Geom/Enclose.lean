@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Lift
-import GSH.Mixed.Geom.Saturate
+module
+
+public import GSH.Mixed.Geom.Lift
+public import GSH.Mixed.Geom.Saturate
+
+@[expose] public section
 
 /-! Locating an unmarked small-period interval in a single
 actual support, with both nominal endpoint estimates. -/

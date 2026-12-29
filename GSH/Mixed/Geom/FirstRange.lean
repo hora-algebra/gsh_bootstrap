@@ -1,5 +1,10 @@
-import GSH.Meetings.Future
-import GSH.Relocation.Shortened
+module
+
+public import GSH.Meetings.Future
+public import GSH.Relocation.Shortened
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

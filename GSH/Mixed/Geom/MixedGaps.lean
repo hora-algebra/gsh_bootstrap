@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MixedEnds
+module
+
+public import GSH.Mixed.Geom.MixedEnds
+
+@[expose] public section
 
 /-!
 Equations (12.5) on the actual ordered projection. The estimates

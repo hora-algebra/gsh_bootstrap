@@ -1,4 +1,8 @@
-import GSH.Incidence.Age
+module
+
+public import GSH.Incidence.Age
+
+@[expose] public section
 
 /-! Conversion from copy ages to signed positions in letters. -/
 set_option autoImplicit false

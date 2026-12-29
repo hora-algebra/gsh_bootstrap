@@ -1,4 +1,8 @@
-import GSH.Rejoin.Flag
+module
+
+public import GSH.Rejoin.Flag
+
+@[expose] public section
 
 /-! Detection on a short standby arm. -/
 set_option autoImplicit false

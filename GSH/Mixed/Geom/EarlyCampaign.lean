@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlySettings
-import GSH.HighGate.Slate
+module
+
+public import GSH.Mixed.Geom.EarlySettings
+public import GSH.HighGate.Slate
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

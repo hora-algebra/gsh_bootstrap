@@ -1,4 +1,8 @@
-import GSH.Compare.Kinds
+module
+
+public import GSH.Compare.Kinds
+
+@[expose] public section
 
 /-!
 The short signatures A, B, F, G (here named A, R, F, Z),

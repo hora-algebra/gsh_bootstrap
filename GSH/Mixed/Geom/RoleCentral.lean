@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleTail
-import GSH.Mixed.PartedPost
+module
+
+public import GSH.Mixed.Geom.RoleTail
+public import GSH.Mixed.PartedPost
+
+@[expose] public section
 
 /-! Data of the central active port of an aligned high flight.
 The auxiliary table of unrelated J calls is deliberately

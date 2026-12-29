@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RenewPilot
+module
+
+public import GSH.Mixed.Geom.RenewPilot
+
+@[expose] public section
 
 /-! The old and new offers have a common endpoint and therefore
 a common charged screening prefix. -/

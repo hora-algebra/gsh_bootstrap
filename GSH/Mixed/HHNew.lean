@@ -1,4 +1,9 @@
-import GSH.Mixed.HHCall
+module
+
+public import GSH.Mixed.HHCall
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -64,7 +69,7 @@ theorem freshHearing (ok : Equipped J E)
       · exact ⟨_,y.2.1 ▸ p⟩
       exact (Dossier.kind_fresh _ (y.1.trans old)).elim
     have yes := d.source
-    rw [Notice.sender,if_neg old] at yes
+    rw [Notice.sender,ite_eq_right old] at yes
     obtain ⟨i',e,_⟩ := h.active ok now yes
     exact ⟨i',e⟩
   obtain ⟨i',e⟩ := choice

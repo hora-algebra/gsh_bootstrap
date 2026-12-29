@@ -1,4 +1,9 @@
-import GSH.Mixed.RearLow
+module
+
+public import GSH.Mixed.RearLow
+
+@[expose] public section
+
 /-! The precise local behavior needed of a stationary apparatus.
 These properties depend only on the uncancelled physical board,
 not on the candidate registers or the actual elected paths. -/

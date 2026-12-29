@@ -1,4 +1,8 @@
-import GSH.Departing.Extend
+module
+
+public import GSH.Departing.Extend
+
+@[expose] public section
 
 /-! A positive low name is an actual long face. This discharges
 the minimum length for locating the small-period information. -/

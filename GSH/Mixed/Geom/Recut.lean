@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Joined
+module
+
+public import GSH.Mixed.Geom.Joined
+
+@[expose] public section
 
 /-! To bound the price of a span after replacing an arbitrary
 initial history and truncating the end, compare work at the
@@ -66,7 +70,7 @@ theorem rate (lo : 2*s.δ≤i) :
       (by rw [same];exact e.yes b)
     rw [(F.line t).tick_one s.δ (y:=x+q) (by omega) existsOn hit (by omega)]
     exact (F.line u).unit _ _
-  rw [Line.tick,if_neg live];omega
+  rw [Line.tick,ite_eq_right live];omega
 
 end Carries
 

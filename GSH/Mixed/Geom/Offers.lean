@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FittedSpare
+module
+
+public import GSH.Mixed.Geom.FittedSpare
+
+@[expose] public section
 
 /-! Request the spare addresses before the angle and particular
 point have been chosen. A failed ordinary family is charged

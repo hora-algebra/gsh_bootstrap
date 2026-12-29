@@ -1,6 +1,11 @@
-import GSH.Mixed.Geom.SmoothArchive
-import GSH.Mixed.Geom.SmoothAnnounced
-import GSH.Mixed.Geom.SmoothExact
+module
+
+public import GSH.Mixed.Geom.SmoothArchive
+public import GSH.Mixed.Geom.SmoothAnnounced
+public import GSH.Mixed.Geom.SmoothExact
+
+@[expose] public section
+
 /-! Angular addresses and genuine observer debits are fixed by
 the exposed side before a high site. -/
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem smooth_rank (h : SmoothSite F r w v q) (le : j≤q) :
     F.uRank S (erase w) i j=F.uRank S (erase v) i j := by
   have x := e.smooth_shared h le
   unfold uRank requestedRank
-  rw [if_pos x.ok,if_pos x.ready,←x.first]
+  rw [ite_eq_left x.ok,ite_eq_left x.ready,←x.first]
   exact lineRank_stable p h.raw h.here.2 (Nat.le_trans e.bounds.2 le) le
 
 end uTimely
@@ -69,8 +74,8 @@ theorem same_post (h : SmoothSite F r w v q) (e : i≤q) :
   change (F.line (erase w)).pick i≤q at l
   have a := (h.raw.pick i).eq l
   unfold portPost
-  rw [if_pos (Nat.lt_of_le_of_lt l (show q<(F.line (erase w)).bound from h.here.1)),
-    ←a,if_pos (Nat.lt_of_le_of_lt l (show q<(F.line (erase v)).bound from h.later))]
+  rw [ite_eq_left (Nat.lt_of_le_of_lt l (show q<(F.line (erase w)).bound from h.here.1)),
+    ←a,ite_eq_left (Nat.lt_of_le_of_lt l (show q<(F.line (erase v)).bound from h.later))]
 
 theorem same_arrival (h : SmoothSite F r w v q) (x : a.Own c L (erase w))
     (after : r≤a.output)

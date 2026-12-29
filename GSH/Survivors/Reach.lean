@@ -1,4 +1,8 @@
-import GSH.Survivors.Joint
+module
+
+public import GSH.Survivors.Joint
+
+@[expose] public section
 
 /-! The physical closing displacement agrees upon re-evaluation. -/
 set_option autoImplicit false

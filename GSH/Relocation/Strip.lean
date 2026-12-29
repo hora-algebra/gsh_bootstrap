@@ -1,4 +1,8 @@
-import GSH.Relocation.Cost
+module
+
+public import GSH.Relocation.Cost
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

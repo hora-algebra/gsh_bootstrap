@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LitSuffix
+module
+
+public import GSH.Mixed.Geom.LitSuffix
+
+@[expose] public section
 
 /-! Equality of the entire far tape, and of all observed
 symbols strictly following the physical contact. -/

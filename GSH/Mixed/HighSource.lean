@@ -1,4 +1,9 @@
-import GSH.Mixed.Source
+module
+
+public import GSH.Mixed.Source
+
+@[expose] public section
+
 /-!
 The high proposal, viewed from the actual start, using a
 directed entry for enumeration and the actual default successor
@@ -65,7 +70,7 @@ theorem h_valid :
     simp
   rintro ⟨att,rfl,a,s₁,s₂⟩
   have ok := (rank_valid.mp s₁).1.1
-  rw [if_pos ⟨⟨ok.1,att⟩,ok.1,ok.2.2.2.1,rfl⟩,s₁]
+  rw [ite_eq_left ⟨⟨ok.1,att⟩,ok.1,ok.2.2.2.1,rfl⟩,s₁]
   exact s₂
 
 theorem h_next (prompt : F.Prompt S B) (h : CommonSite F r w v q)

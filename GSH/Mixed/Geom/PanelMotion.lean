@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelBackup
+module
+
+public import GSH.Mixed.Geom.PanelBackup
+
+@[expose] public section
 
 /-! On a moving pair, the actual lamp phase, the actual
 maximal support and both count arms agree at the raw cut. -/

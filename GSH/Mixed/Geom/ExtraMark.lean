@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.StampCap
+module
+
+public import GSH.Mixed.Geom.StampCap
+
+@[expose] public section
 
 /-! Position of the first supplementary mark. If the predecessor
 is a high arm we use either its key and the true prior support or

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleRemainder
+module
+
+public import GSH.Mixed.Geom.RoleRemainder
+
+@[expose] public section
 
 /-! Congruence of the two nominal starts. The terminal
 translation is exact even when the lengths differ. -/

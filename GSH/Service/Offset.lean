@@ -1,5 +1,9 @@
-import GSH.Service.Tile
-import GSH.Mixed.PortSlot
+module
+
+public import GSH.Service.Tile
+public import GSH.Mixed.PortSlot
+
+@[expose] public section
 
 /-!
 Finite observations at a signed offset from an arbitrary gap.
@@ -33,7 +37,7 @@ theorem relative_marked (a : Marked v) (k : Int) : Marked (relative v k) := by
       simp
     · rintro ⟨j,_,r,q,h⟩
       dsimp only at q h
-      rw [if_pos (by omega),show (i+k:Int).toNat=j by omega,h]
+      rw [ite_eq_left (by omega),show (i+k:Int).toNat=j by omega,h]
   · apply retro (Arc.delta (-k).toNat) a.left
     intro t i y l
     rw [relative]
@@ -43,7 +47,7 @@ theorem relative_marked (a : Marked v) (k : Int) : Marked (relative v k) := by
       simp
     · rintro ⟨j,_,q,h⟩
       dsimp only at q h
-      rw [if_pos (by omega),show (i+k:Int).toNat=j by omega,h]
+      rw [ite_eq_left (by omega),show (i+k:Int).toNat=j by omega,h]
 
 end Marked
 end

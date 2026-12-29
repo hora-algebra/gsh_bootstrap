@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RoleAppears
-import GSH.Mixed.Geom.PanelRead
+module
+
+public import GSH.Mixed.Geom.RoleAppears
+public import GSH.Mixed.Geom.PanelRead
+
+@[expose] public section
 
 /-! The actual high service supplies all fields of the middle
 comparison. No additional hypothesis about low announcements

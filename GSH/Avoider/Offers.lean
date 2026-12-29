@@ -1,4 +1,8 @@
-import GSH.Avoider.Local
+module
+
+public import GSH.Avoider.Local
+
+@[expose] public section
 
 /-!
 The quantifier order of the fixed bound before the exponent.

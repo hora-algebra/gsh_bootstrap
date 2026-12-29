@@ -1,4 +1,8 @@
-import GSH.Activity.Circle
+module
+
+public import GSH.Activity.Circle
+
+@[expose] public section
 
 /-! Full position period and its action on the true exposed
 left incidence. The age stored in the record need not be exact. -/

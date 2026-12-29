@@ -1,4 +1,8 @@
-import GSH.Dispatch.Agreements
+module
+
+public import GSH.Dispatch.Agreements
+
+@[expose] public section
 
 /-!
 Agreement tests for every physical realization of the planned

@@ -1,5 +1,9 @@
-import GSH.Cinder.Start
-import GSH.Mixed.Debit
+module
+
+public import GSH.Cinder.Start
+public import GSH.Mixed.Debit
+
+@[expose] public section
 
 /-!
 Only the end of the left frame and the beginning of the

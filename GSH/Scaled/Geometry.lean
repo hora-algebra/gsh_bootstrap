@@ -1,4 +1,8 @@
-import GSH.Scaled.Positions
+module
+
+public import GSH.Scaled.Positions
+
+@[expose] public section
 
 /-!
 Use n growth stages on the actual trial path. Three further

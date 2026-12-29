@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NearStrip
+module
+
+public import GSH.Mixed.Geom.NearStrip
+
+@[expose] public section
 
 /-!
 If no deleting raw support starts before the inspected endpoint,

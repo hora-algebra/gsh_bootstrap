@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialGuards
+module
+
+public import GSH.Mixed.Geom.TrialGuards
+
+@[expose] public section
 
 /-! Recover the actual raw geometry for every literal
 concatenation of independently selected trial names. The

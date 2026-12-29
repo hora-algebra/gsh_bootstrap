@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MixedJoin
+module
+
+public import GSH.Mixed.Geom.MixedJoin
+
+@[expose] public section
 
 /-! Extend literal periodic substrings to actual maximal raw
 supports. The initial witness need not contain an aligned gap.

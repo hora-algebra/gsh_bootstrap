@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-! Integer counting on intervals [a,a+n) for the local and veto
 losses. No reliance on a finset library. -/

@@ -1,5 +1,9 @@
-import GSH.Beacon.Calibrate
-import GSH.Mixed.PacketListed
+module
+
+public import GSH.Beacon.Calibrate
+public import GSH.Mixed.PacketListed
+
+@[expose] public section
 
 /-!
 Encode the earlier and later partner sets of §20.1 by their

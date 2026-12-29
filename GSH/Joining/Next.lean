@@ -1,4 +1,8 @@
-import GSH.Joining.Cap
+module
+
+public import GSH.Joining.Cap
+
+@[expose] public section
 
 /-! When the next support may depend on the old alignment, the
 first common suffix can instead be taken just after its frame. -/

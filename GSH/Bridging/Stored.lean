@@ -1,5 +1,10 @@
-import GSH.Bridging.Filed
-import GSH.Vetting.Page
+module
+
+public import GSH.Bridging.Filed
+public import GSH.Vetting.Page
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

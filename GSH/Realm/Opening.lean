@@ -1,5 +1,9 @@
-import GSH.Realm.Places
-import GSH.Mixed.Geom.TrialLow
+module
+
+public import GSH.Realm.Places
+public import GSH.Mixed.Geom.TrialLow
+
+@[expose] public section
 
 /-!
 Both exposed integers in a physical low agreement have

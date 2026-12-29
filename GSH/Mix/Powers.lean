@@ -1,4 +1,8 @@
-import GSH.Mix.Addresses
+module
+
+public import GSH.Mix.Addresses
+
+@[expose] public section
 
 /-!
 A power-of-ten realization of the separated three-sum support required

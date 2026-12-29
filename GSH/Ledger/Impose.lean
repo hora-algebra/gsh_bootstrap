@@ -1,4 +1,8 @@
-import GSH.Ledger.Signal
+module
+
+public import GSH.Ledger.Signal
+
+@[expose] public section
 
 /-!
 An active mismatch with the same complete informed high
@@ -37,7 +41,7 @@ theorem from_active {t u : a.A} {h : H} (different : t≠u)
     change p.matchTag (a.parse _)=_
     rw [projection,c,LowPulse.Keys.matchTag]
     unfold LowPulse.Keys.target at first last
-    rw [first,last,if_pos rfl]
+    rw [first,last,ite_eq_left rfl]
   · have neq : a.onA t≠a.onA u := by
       intro eq
       have k : HEq t u := (Sigma.mk.inj eq).2

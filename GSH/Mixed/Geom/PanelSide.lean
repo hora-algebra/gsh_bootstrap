@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelExact
+module
+
+public import GSH.Mixed.Geom.PanelExact
+
+@[expose] public section
 
 /-! A mixed contact supplies either a lone U with a protected
 east line or a lone V with the physical departure from its

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ClearEnd
+module
+
+public import GSH.Mixed.Geom.ClearEnd
+
+@[expose] public section
 
 /-! Bind a panel to its unique position in the complete raw
 enumeration. Both directions use the actual list, so adjacent

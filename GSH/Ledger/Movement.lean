@@ -1,4 +1,8 @@
-import GSH.Ledger.Weights
+module
+
+public import GSH.Ledger.Weights
+
+@[expose] public section
 
 /-!
 The actual shift may be arbitrarily long. The only data
@@ -67,7 +71,7 @@ theorem short (d : Driver L.sizes (q*s.W))
   have eq : w-0=w-0+d.bank.Q*0+0+0*d.bank.B := by simp
   have n : 0<d.bank.N := L.sizes.np
   have z : -d.bank.N<0 ∧ 0<d.bank.N := by omega
-  have u := d.bank.terminal eq z (by simpa using small)
+  have u := d.bank.terminal eq z (by simpa only [Int.sub_zero,Int.add_zero] using! small)
   rw [Int.sub_zero] at u
   exact L.excludes_zero (tolerance u.symm)
 

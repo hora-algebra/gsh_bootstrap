@@ -1,4 +1,8 @@
-import GSH.Positive.Answer
+module
+
+public import GSH.Positive.Answer
+
+@[expose] public section
 
 /-! The complete suffix fixes both the end relative to the cut
 and the phase at that end. No low name equality is used here. -/

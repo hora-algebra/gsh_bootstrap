@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.TrialLow
-import GSH.Mixed.Geom.OriginSlots
-import GSH.Strip.Contact
+module
+
+public import GSH.Mixed.Geom.TrialLow
+public import GSH.Mixed.Geom.OriginSlots
+public import GSH.Strip.Contact
+
+@[expose] public section
 
 /-! A distant strip hit cannot traverse the protected
 high interval: that would require too many aligned copies

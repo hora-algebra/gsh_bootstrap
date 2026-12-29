@@ -1,4 +1,9 @@
-import GSH.Mixed.PartedV
+module
+
+public import GSH.Mixed.PartedV
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

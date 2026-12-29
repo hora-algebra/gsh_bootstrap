@@ -1,4 +1,8 @@
-import GSH.PortSignal.Supply
+module
+
+public import GSH.PortSignal.Supply
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Endorse

@@ -1,4 +1,8 @@
-import GSH.Rejoin.Rename
+module
+
+public import GSH.Rejoin.Rename
+
+@[expose] public section
 
 /-! Coincidence of unshifted observation intervals including
 the absence case. -/

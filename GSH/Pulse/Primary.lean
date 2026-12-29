@@ -1,4 +1,8 @@
-import GSH.Pulse.Budget
+module
+
+public import GSH.Pulse.Budget
+
+@[expose] public section
 
 /-!
 Projected information available even in a fine label. The row budget
@@ -82,7 +86,7 @@ theorem filter_small (l : List (Letters M)) (all : ∀ z, z∈l)
   have h (v z) (used : filter j a b d v z≠none) : gate j a b v z := by
     by_cases e : gate j a b v z
     · exact e
-    · exact (used (if_neg e)).elim
+    · exact (used (ite_eq_right e)).elim
   cases j with
   | ordinary j =>
     exact (Controlled.byCenters (few l all j a b) h).mono (by omega)

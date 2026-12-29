@@ -1,8 +1,12 @@
-import GSH.Mixed.Geom.EarlyReserve
-import GSH.Mixed.Geom.SectorRange
-import GSH.Bridging.Team
-import GSH.Mixed.LedgerAt
-import GSH.PortRight.Cover
+module
+
+public import GSH.Mixed.Geom.EarlyReserve
+public import GSH.Mixed.Geom.SectorRange
+public import GSH.Bridging.Team
+public import GSH.Mixed.LedgerAt
+public import GSH.PortRight.Cover
+
+@[expose] public section
 
 /-! Uniform bounds independent of the agenda and the eventual
 raw width. They use only the numerical times of the ledger. -/

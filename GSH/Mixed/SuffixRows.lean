@@ -1,4 +1,9 @@
-import GSH.Mixed.SameRows
+module
+
+public import GSH.Mixed.SameRows
+
+@[expose] public section
+
 /-!
 Preservation of all tests except those on the newly supplied
 past rows. Only the application at i needs to know its goal.

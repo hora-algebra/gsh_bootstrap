@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Disclosure
-import GSH.Mixed.Core.Transfer
+module
+
+public import GSH.Mixed.Core.Disclosure
+public import GSH.Mixed.Core.Transfer
+
+@[expose] public section
 
 /-!
 Local chronology on ordinary arrivals. Two continuations may order
@@ -137,7 +141,7 @@ theorem no_earlier {L : Limits} {A : Tape α} {i : I} {r : Answer α S}
       obtain ⟨before,sorted⟩ := List.pairwise_cons.mp ordered
       by_cases eq : k=j
       · subst k
-        rw [pending,if_pos ⟨wins,valid⟩,first,pay] at winner
+        rw [pending,ite_eq_left ⟨wins,valid⟩,first,pay] at winner
         cases winner; omega
       have still := (List.mem_cons.mp member).resolve_left (Ne.symm eq)
       rw [pending] at winner
@@ -168,7 +172,7 @@ theorem absent {L : Limits} {A : Tape α} (noneLeft : first L A D.queue = none) 
     | cons k tail ih =>
       by_cases eq : k=j
       · subst k
-        rw [pending,if_pos ⟨wins,valid⟩,first,pay] at noneLeft
+        rw [pending,ite_eq_left ⟨wins,valid⟩,first,pay] at noneLeft
         contradiction
       have still := (List.mem_cons.mp member).resolve_left (Ne.symm eq)
       rw [pending] at noneLeft

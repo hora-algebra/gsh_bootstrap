@@ -1,4 +1,8 @@
-import GSH.Joining.Cost
+module
+
+public import GSH.Joining.Cost
+
+@[expose] public section
 
 /-! A common projected continuation starts before a bounded cost
 increment. The coordinate displacement itself may be large. -/

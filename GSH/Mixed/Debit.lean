@@ -1,6 +1,11 @@
-import GSH.Mixed.HighSource
-import GSH.Service.Announced
-import GSH.Service.Both
+module
+
+public import GSH.Mixed.HighSource
+public import GSH.Service.Announced
+public import GSH.Service.Both
+
+@[expose] public section
+
 /-!
 Transport of the incoming debit into a frame's output gap.
 The product includes every administrative stamp beginning at
@@ -70,7 +75,7 @@ theorem effective (h : a.Known L t) (left : a.kind.left) :
     F.debit S reg step t a.output=T.act a.saved.left.claim
       (prod T (between t (a.haltAt s) a.output)) := by
   unfold PortRef.kind at left
-  rw [F.debit_known S reg step h,incoming,if_pos left];rfl
+  rw [F.debit_known S reg step h,incoming,ite_eq_left left];rfl
 
 variable {F S reg step}
 

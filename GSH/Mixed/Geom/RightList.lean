@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SuffixRank
+module
+
+public import GSH.Mixed.Geom.SuffixRank
+
+@[expose] public section
 
 /-!
 A right sees the whole list, even with an unknown compulsory
@@ -69,7 +73,7 @@ theorem ranks (a : P.Measured δ g) (b : Q.Measured δ g)
         · have := b.gap (by omega) right fy ((same.read x past live).symm.trans fx)
           have := b.positive
           omega
-      rw [if_neg l,if_neg r]
+      rw [ite_eq_right l,ite_eq_right r]
 
 theorem ordinal (a : P.Measured δ g) (b : Q.Measured δ g)
     (v : P.Visible δ (P.pick t) x) :

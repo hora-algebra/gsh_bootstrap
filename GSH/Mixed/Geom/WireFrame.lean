@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WireMeet
+module
+
+public import GSH.Mixed.Geom.WireMeet
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Joining

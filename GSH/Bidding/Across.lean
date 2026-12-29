@@ -1,5 +1,9 @@
-import GSH.Bidding.Field
-import GSH.Mixed.Geom.RecordPair
+module
+
+public import GSH.Bidding.Field
+public import GSH.Mixed.Geom.RecordPair
+
+@[expose] public section
 
 /-! On a physical high contact only a crossing active
 declaration is missing from the raw comparison lists. -/

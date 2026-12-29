@@ -1,6 +1,11 @@
-import GSH.Bridging.Collision
-import GSH.Bridging.Departure
-import GSH.Vetting.Transfer
+module
+
+public import GSH.Bridging.Collision
+public import GSH.Bridging.Departure
+public import GSH.Vetting.Transfer
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

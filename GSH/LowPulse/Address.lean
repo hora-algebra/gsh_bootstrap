@@ -1,6 +1,10 @@
-import GSH.LowPulse.Meta
-import GSH.Mix.Powers
-import GSH.Mix.Keys
+module
+
+public import GSH.LowPulse.Meta
+public import GSH.Mix.Powers
+public import GSH.Mix.Keys
+
+@[expose] public section
 
 /-!
 One separated address is assigned to every concrete low

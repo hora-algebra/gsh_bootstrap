@@ -1,5 +1,9 @@
-import GSH.Departing.Store
-import GSH.Arrivals.Pay
+module
+
+public import GSH.Departing.Store
+public import GSH.Arrivals.Pay
+
+@[expose] public section
 
 /-! The positive occurrence seen from its left endpoint. -/
 set_option autoImplicit false

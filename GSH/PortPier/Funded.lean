@@ -1,4 +1,8 @@
-import GSH.PortPier.Settled
+module
+
+public import GSH.PortPier.Settled
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

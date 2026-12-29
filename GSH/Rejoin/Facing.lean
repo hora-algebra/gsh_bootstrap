@@ -1,4 +1,8 @@
-import GSH.Rejoin.Later
+module
+
+public import GSH.Rejoin.Later
+
+@[expose] public section
 
 /-! Comparisons of source and target windows in the two copies. -/
 set_option autoImplicit false

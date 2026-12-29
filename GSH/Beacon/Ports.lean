@@ -1,4 +1,8 @@
-import GSH.Beacon.Detect
+module
+
+public import GSH.Beacon.Detect
+
+@[expose] public section
 
 /-!
 The two exact address systems. The coarse Y address is chosen

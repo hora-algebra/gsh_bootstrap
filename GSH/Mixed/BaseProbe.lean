@@ -1,4 +1,9 @@
-import GSH.Mixed.Samples
+module
+
+public import GSH.Mixed.Samples
+
+@[expose] public section
+
 /-!
 A base decorated letter at any fixed offset from a query.
 Zero-width operations at a boundary can be on either side.
@@ -36,8 +41,11 @@ theorem base : Probe (Tape.base (D:=D) (d:=d) T a) := by
   intro j
   cases j with
   | ofNat n =>
-    simpa only [Tape.width,←Int.natCast_add,Int.toNat_natCast] using
-      (forward T a ha hm (D:=D) (d:=d) n)
+    have index (x : Tape α M D d) : (Tape.width x + Int.ofNat n).toNat =
+        (Tape.letters x).length + n := by
+      change ((↑(Tape.letters x).length : Int) + (n : Int)).toNat = _
+      rw [←Int.natCast_add,Int.toNat_natCast]
+    simpa only [index] using (forward T a ha hm (D:=D) (d:=d) n)
 
   | negSucc n =>
     have past : Observable (fun x : Tape α M D d =>

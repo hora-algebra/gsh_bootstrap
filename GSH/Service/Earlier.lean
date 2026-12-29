@@ -1,4 +1,8 @@
-import GSH.Service.Second
+module
+
+public import GSH.Service.Second
+
+@[expose] public section
 
 /-!
 A partial observation transported from an earlier letter gap.
@@ -50,7 +54,7 @@ theorem marked (here : Arc p) (price : Arc v) (uniq : Unique p) : Marked (value 
     · rintro ⟨i,lo,⟨a,k⟩,e⟩
       have yes : ∃ i, i≤j ∧ ∃ a, p t i j a := ⟨_,lo,_,k⟩
       obtain ⟨b,r⟩ := yes.choose_spec.2
-      rw [dif_pos yes,(uniq yes.choose_spec.1 lo r k).1]
+      rw [dite_eq_left yes,(uniq yes.choose_spec.1 lo r k).1]
       exact congrArg some e
   exact b.map Option.join
 
@@ -60,7 +64,7 @@ theorem known {a : J} (uniq : Unique p) (v : Tape A M Y d → Nat → Nat → J 
   have yes : ∃ i, i≤j ∧ ∃ a, p t i j a := ⟨_,lo,_,use⟩
   obtain ⟨b,r⟩ := yes.choose_spec.2
   have x : ∃ a, p t i j a := ⟨_,use⟩
-  rw [value,observe,dif_pos yes,(uniq yes.choose_spec.1 lo r use).1,one,dif_pos x,
+  rw [value,observe,dite_eq_left yes,(uniq yes.choose_spec.1 lo r use).1,one,dite_eq_left x,
     (uniq lo lo x.choose_spec use).2]
   rfl
 
@@ -69,7 +73,7 @@ theorem used {z : V} (ok : value p v t j=some z) :
   unfold value observe at ok
   split at ok
   next h =>
-    rw [one,dif_pos h.choose_spec.2] at ok
+    rw [one,dite_eq_left h.choose_spec.2] at ok
     exact ⟨_,_,h.choose_spec.1,h.choose_spec.2.choose_spec,Option.some.inj ok⟩
   contradiction
 

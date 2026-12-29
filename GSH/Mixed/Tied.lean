@@ -1,4 +1,9 @@
-import GSH.Mixed.Oriented
+module
+
+public import GSH.Mixed.Oriented
+
+@[expose] public section
+
 /-!
 The origin reached by the first payment, with the exact
 retained cache, is a genuine ordinary origin. In particular
@@ -44,7 +49,7 @@ theorem issued (h : G.sound ⟨s,a⟩)
   obtain ⟨u,result,rfl⟩ := G.recovering W h k
   have next (u : U) :
       ((G.real W).later s i (Sum.inl u)).origin=.inl u := by
-    rw [Rules.later,if_neg o]
+    rw [Rules.later,ite_eq_right o]
   rw [G.undo]
   cases u with
   | next u b => exact G.ordinary (G.carry result) (next u)

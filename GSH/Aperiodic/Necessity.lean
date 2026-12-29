@@ -1,4 +1,8 @@
-import GSH.Language
+module
+
+public import GSH.Language
+
+@[expose] public section
 
 /-!
 Star-free expressions admit a uniform stabilization exponent for word powers

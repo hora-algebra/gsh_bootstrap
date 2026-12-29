@@ -1,4 +1,8 @@
-import GSH.Across.Found
+module
+
+public import GSH.Across.Found
+
+@[expose] public section
 
 /-! The signed ages used in the two declarations are exactly
 the two raw ages. The erased copies give the period multiple. -/

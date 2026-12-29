@@ -1,4 +1,8 @@
-import GSH.High.Thin
+module
+
+public import GSH.High.Thin
+
+@[expose] public section
 
 /-!
 Changing the origin of the grid computation commutes with resetting

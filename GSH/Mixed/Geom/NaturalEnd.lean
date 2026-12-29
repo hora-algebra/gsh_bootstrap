@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FiniteSchedule
+module
+
+public import GSH.Mixed.Geom.FiniteSchedule
+
+@[expose] public section
 
 /-!
 A terminal collar retaining the natural end. The certificate is
@@ -79,7 +83,7 @@ theorem same (lo : lastGap R F x j-100*s.R ≤ i) (hi : i≤lastGap R F x j) :
   change signal T R.letter A.text i=_
   by_cases eq : i=x
   · subst i
-    exact if_neg h.no_mark
+    exact ite_eq_right h.no_mark
   apply signal_ext
   intro other
   have := h.bounds

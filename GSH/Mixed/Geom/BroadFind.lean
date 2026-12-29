@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BroadStart
+module
+
+public import GSH.Mixed.Geom.BroadStart
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

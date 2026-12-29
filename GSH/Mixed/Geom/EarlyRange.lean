@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EarlyCosts
+module
+
+public import GSH.Mixed.Geom.EarlyCosts
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

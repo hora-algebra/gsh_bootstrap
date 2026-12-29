@@ -1,5 +1,10 @@
-import GSH.Mixed.Untagged
-import GSH.Mixed.Core.BlockShift
+module
+
+public import GSH.Mixed.Untagged
+public import GSH.Mixed.Core.BlockShift
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

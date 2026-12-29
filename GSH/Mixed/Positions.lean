@@ -1,4 +1,9 @@
-import GSH.Mixed.Across
+module
+
+public import GSH.Mixed.Across
+
+@[expose] public section
+
 /-!
 A regular relation on ordered *symbol* cuts. In contrast to a
 relation on retained letters, all zero-width operations are
@@ -95,6 +100,7 @@ theorem finalAt (h : Span f) : Pos (fun t i => f t i t.length) := by
   simpa only [List.append_nil] using (v (c:=[]) (z:=[]) x y rfl)
 
 theorem same (h : Span f) : Pos (fun t i => f t i i) := by
+  unfold Pos
   simpa only [List.append_nil] using h.raw.unpair
 
 theorem cap (k : Nat) :

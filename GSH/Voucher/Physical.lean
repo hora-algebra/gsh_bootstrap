@@ -1,4 +1,8 @@
-import GSH.Voucher.Offer
+module
+
+public import GSH.Voucher.Offer
+
+@[expose] public section
 
 /-! The corresponding original trial and its two halves. -/
 set_option autoImplicit false

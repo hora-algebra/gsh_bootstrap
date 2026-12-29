@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReadStream
+module
+
+public import GSH.Mixed.Geom.ReadStream
+
+@[expose] public section
 
 /-! The literal front of a possible nonempty occurrence.
 All information used here precedes its undecided declaration. -/

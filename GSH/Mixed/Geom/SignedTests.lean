@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.EastMarker
+module
+
+public import GSH.Mixed.Geom.EastMarker
+
+@[expose] public section
 
 /-! The pilot query uses relative coordinates only. Translation
 preserves both the compressed response table and the detector. -/

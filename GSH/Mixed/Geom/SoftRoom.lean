@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SoftLane
-import GSH.Mixed.Geom.PastRank
+module
+
+public import GSH.Mixed.Geom.SoftLane
+public import GSH.Mixed.Geom.PastRank
+
+@[expose] public section
 
 /-! The arrival, finite ruler and first-hard guarantees of a
 canonical high donor survive every legal continuation. -/

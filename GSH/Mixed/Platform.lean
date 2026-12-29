@@ -1,5 +1,10 @@
-import GSH.Mixed.Install
-import GSH.Mixed.Geom.Syntax
+module
+
+public import GSH.Mixed.Install
+public import GSH.Mixed.Geom.Syntax
+
+@[expose] public section
+
 /-!
 Physical fields carry finite controls, not historical tapes.
 Choose one historical witness per admissible control, independently

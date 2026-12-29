@@ -1,4 +1,8 @@
-import GSH.Startup.Sweep
+module
+
+public import GSH.Startup.Sweep
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup

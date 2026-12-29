@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BankSplit
+module
+
+public import GSH.Mixed.Geom.BankSplit
+
+@[expose] public section
 
 /-! Recover the ordered strict prehistory of a selected
 visible panel in either presentation. -/

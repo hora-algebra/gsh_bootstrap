@@ -1,4 +1,8 @@
-import GSH.Shelter.Interrupt
+module
+
+public import GSH.Shelter.Interrupt
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -94,7 +98,7 @@ theorem clip (k : Inner S family f g x)
     split at a
     · assumption
     · omega
-  rw [opening,if_pos h] at a
+  rw [opening,ite_eq_left h] at a
   exact k h i (by omega) (by omega)
 
 theorem narrower (family : High.Family K.n) (x ℓ : Int) :

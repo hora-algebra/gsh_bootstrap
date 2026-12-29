@@ -1,4 +1,8 @@
-import GSH.Exceptions
+module
+
+public import GSH.Exceptions
+
+@[expose] public section
 
 /-!
 The simultaneous choice for all agreeing ordinary A-trials.

@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyArea
-import GSH.Rightward.Window
+module
+
+public import GSH.Mixed.Geom.EarlyArea
+public import GSH.Rightward.Window
+
+@[expose] public section
 
 /-! A final choice of the raw window half-width. The footprint
 does not depend on that width, so one upper bound serves every

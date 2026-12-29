@@ -1,4 +1,8 @@
-import GSH.Activity.Arrival
+module
+
+public import GSH.Activity.Arrival
+
+@[expose] public section
 
 /-! Use the actual recorded upper endpoint, including the case
 of a shortened step. A missed successor contributes all the

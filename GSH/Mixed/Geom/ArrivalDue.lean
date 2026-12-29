@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalCut
+module
+
+public import GSH.Mixed.Geom.ArrivalCut
+
+@[expose] public section
 
 /-! A high sender reaches the same V on the retained episode. The
 proof transports both the nominal charge and the literal interval. -/

@@ -1,4 +1,8 @@
-import GSH.Decision.Growth
+module
+
+public import GSH.Decision.Growth
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Decision

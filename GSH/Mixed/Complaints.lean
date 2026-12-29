@@ -1,4 +1,9 @@
-import GSH.Mixed.Partner
+module
+
+public import GSH.Mixed.Partner
+
+@[expose] public section
+
 /-!
 Every raw active end remains a comparison partner, regardless
 of ownership or later payment. The two tests are bounded

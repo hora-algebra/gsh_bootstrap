@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LiteralSight
+module
+
+public import GSH.Mixed.Geom.LiteralSight
+
+@[expose] public section
 
 /-! Precise raw onset and lower support bounds for the first
 ordinary prohibition. -/

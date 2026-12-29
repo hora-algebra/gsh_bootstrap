@@ -1,4 +1,9 @@
-import GSH.Mixed.Newer
+module
+
+public import GSH.Mixed.Newer
+
+@[expose] public section
+
 /-!
 An explicit remaining high appointment or a low appointment
 obtained from an actual ordinal. No receipt can name an

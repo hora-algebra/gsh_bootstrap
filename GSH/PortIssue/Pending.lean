@@ -1,4 +1,8 @@
-import GSH.PortIssue.Local
+module
+
+public import GSH.PortIssue.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -67,7 +71,7 @@ theorem notice :
         a.norm c.norm).notice (localAt S.past t c.output+1) := by
   obtain ⟨q,r⟩ := E.low_at h.valid h.opening
   change (E.signal S.past t i).notice (E.untilAt S.past t i+1)=_
-  rw [Ledger.signal,Ledger.untilAt,if_pos h.mark,if_pos h.mark]
+  rw [Ledger.signal,Ledger.untilAt,ite_eq_left h.mark,ite_eq_left h.mark]
   have eq : point S.past t i=a.output := h.launch
   unfold script at q r
   rw [eq,q,r]
@@ -76,7 +80,7 @@ theorem notice :
 theorem pending : S.Pending J E t (i+1) := by
   apply h.quiet.no_visit
   change (S.sample J E t).kind (i+1)≠_
-  rw [Booklet.kind,if_neg (Nat.succ_ne_zero _),h.notice,if_pos (by exact True.intro)]
+  rw [Booklet.kind,ite_eq_right (Nat.succ_ne_zero _),h.notice,ite_eq_left (by exact True.intro)]
   exact fun h => by cases h
 
 end PortIssue

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelPlace
+module
+
+public import GSH.Mixed.Geom.LabelPlace
+
+@[expose] public section
 
 /-! Lifting a geometric chart to a larger finite output
 alphabet. The actual clock and all sites on legal tapes are

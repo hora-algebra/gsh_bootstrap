@@ -1,4 +1,8 @@
-import GSH.Service.Brief
+module
+
+public import GSH.Service.Brief
+
+@[expose] public section
 
 /-!
 The common evaluation gap for left and right numerical claims.

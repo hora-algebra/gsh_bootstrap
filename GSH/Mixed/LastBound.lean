@@ -1,5 +1,10 @@
-import GSH.Mixed.Around
-import GSH.Mixed.Geom.Slots
+module
+
+public import GSH.Mixed.Around
+public import GSH.Mixed.Geom.Slots
+
+@[expose] public section
+
 /-!
 The exclusive stop is read at any letter gap, from the last hard
 frame or from the end. No tag or external assignment at a

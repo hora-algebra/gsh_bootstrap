@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.SourceInterval
-import GSH.Orbit.Restrictions
+module
+
+public import GSH.Mixed.Geom.SourceInterval
+public import GSH.Orbit.Restrictions
+
+@[expose] public section
 
 /-! Instantiate the raw alignment controls with the circular
 lamp construction. Both one-copy exclusions and the virtual

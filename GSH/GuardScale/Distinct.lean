@@ -1,4 +1,8 @@
-import GSH.GuardScale.Transfer
+module
+
+public import GSH.GuardScale.Transfer
+
+@[expose] public section
 
 /-!
 The guard may have some signed summands. Within a fixed key

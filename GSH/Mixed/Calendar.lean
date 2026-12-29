@@ -1,4 +1,9 @@
-import GSH.Mixed.ActualSpan
+module
+
+public import GSH.Mixed.ActualSpan
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -18,7 +23,7 @@ theorem route_earlier (live : i<P.bound) : (route P π).next i≤P.next i := by
       exact (search _ _ _).least _ (by omega) e
         ((post P _).mpr (.inl ((search _ _ _).yes e)))
     exact Nat.le_trans (search _ _ _).upper (Nat.le_of_not_gt e)
-  rw [Line.next,Line.next,if_pos live,if_pos (show i<(route P π).bound from live)]
+  rw [Line.next,Line.next,ite_eq_left live,ite_eq_left (show i<(route P π).bound from live)]
   change min (P.ordinary i) _≤min (P.ordinary i) _
   omega
 
@@ -27,13 +32,13 @@ theorem route_same (live : i<P.bound) (later : ¬Paid π ((route P π).next i)) 
   apply Nat.le_antisymm (route_earlier live)
   by_cases k : P.ordinary i≤(route P π).force i
   · have e : (route P π).next i=P.ordinary i := by
-      rw [Line.next,if_pos (show i<(route P π).bound from live)]
+      rw [Line.next,ite_eq_left (show i<(route P π).bound from live)]
       exact Nat.min_eq_left k
-    rw [e,Line.next,if_pos live]
+    rw [e,Line.next,ite_eq_left live]
     exact Nat.min_le_left _ _
 
   have e : (route P π).next i=(route P π).force i := by
-    rw [Line.next,if_pos (show i<(route P π).bound from live)]
+    rw [Line.next,ite_eq_left (show i<(route P π).bound from live)]
     exact Nat.min_eq_right (Nat.le_of_lt (Nat.lt_of_not_ge k))
   have old : i<(route P π).force i := by rw [←e];exact Line.next_adv _ _
   have hi : (route P π).force i<P.bound :=
@@ -77,7 +82,7 @@ theorem barrier_le : barrier f i≤i := by
 theorem barrier_mark (m : f i) : barrier f i=i := by
   cases i with
   | zero => rfl
-  | succ => rw [barrier,if_pos m]
+  | succ => rw [barrier,ite_eq_left m]
 
 theorem barrier_next : barrier f i≤barrier f (i+1) := by
   have e := barrier_le (f:=f) (i:=i)

@@ -1,4 +1,8 @@
-import GSH.Counter.Obtain
+module
+
+public import GSH.Counter.Obtain
+
+@[expose] public section
 
 /-!
 Far top coefficients. A single assignment to the finite tag
@@ -39,7 +43,7 @@ theorem marks (h : Listed I) :
       (Close.rep ..).sub (Close.rep ..)
     have u := (d i j).trans (close.trans (d k l).symm)
     have v := b.hit (x:=i) (i:=none) (j:=some j) (y:=k) (k:=none) (l:=some l)
-      (by simpa only [Addresses.Book.atOpt,Addresses.value,Int.add_zero,space] using u)
+      (by simpa only [Addresses.Book.atOpt,Addresses.value,Int.add_zero,Int.zero_add,space] using u)
     simpa [neq] using v
 
 namespace Marks

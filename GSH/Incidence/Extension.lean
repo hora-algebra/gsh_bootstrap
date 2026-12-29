@@ -1,5 +1,9 @@
-import GSH.Incidence.Window
-import GSH.Dispatch.Honesty
+module
+
+public import GSH.Incidence.Window
+public import GSH.Dispatch.Honesty
+
+@[expose] public section
 
 /-!
 Extension of the last product at a high investigation,

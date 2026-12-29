@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.InLane
+module
+
+public import GSH.Mixed.Geom.InLane
+
+@[expose] public section
 
 /-! A concrete raw flight records just the arm-specific
 conditions not already supplied by the pilot sweep. -/

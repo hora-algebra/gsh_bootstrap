@@ -1,5 +1,9 @@
-import GSH.Mixed.Correction
-import GSH.Mixed.Recall
+module
+
+public import GSH.Mixed.Correction
+public import GSH.Mixed.Recall
+
+@[expose] public section
 
 /-!
 Comparing continuations on one actual suffix, §§24–26.
@@ -76,8 +80,8 @@ theorem Carried.equal (h : E.Carried T P Q p i j a t w) (ok : E.Valid T) :
 inductive Checkpoint (E : Engine I K S M V) (T : Action α M V)
     (P Q : Mark K S V) : Prop
   | identical (same : P=Q)
-  | clear {p keep t} (fresh : E.Free T P Q p keep t)
-  | install {p i j a t w} (carry : E.Carried T P Q p i j a t w)
+  | clear {p : M} {keep : I → Prop} {t : Nat} (fresh : E.Free T P Q p keep t)
+  | install {p : M} {i j : I} {a : Answer K S} {t w : Nat} (carry : E.Carried T P Q p i j a t w)
 
 theorem Checkpoint.equal (h : E.Checkpoint T P Q) (ok : E.Valid T) :
     E.answer T P=E.answer T Q := by

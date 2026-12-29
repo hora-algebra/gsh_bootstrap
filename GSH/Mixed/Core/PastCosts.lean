@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Recent
+module
+
+public import GSH.Mixed.Core.Recent
+
+@[expose] public section
 
 /-!
 Cost and rank budgets for an operative history. Its single short

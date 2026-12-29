@@ -1,5 +1,9 @@
-import GSH.Follow.Later
-import GSH.Later.Signs
+module
+
+public import GSH.Follow.Later
+public import GSH.Later.Signs
+
+@[expose] public section
 
 /-! Later visit on two high continuations without an agreement of the
 first high labels. A hidden edge can create different compulsory posts

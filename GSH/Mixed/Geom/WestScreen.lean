@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.SeenAs
-import GSH.Mixed.Geom.SmoothSite
-import GSH.Mixed.Geom.SmoothSpot
+module
+
+public import GSH.Mixed.Geom.SeenAs
+public import GSH.Mixed.Geom.SmoothSite
+public import GSH.Mixed.Geom.SmoothSpot
+
+@[expose] public section
 
 /-! The sender's half is obtained from any continued tape
 agreeing up to the departure site. Central records cannot be

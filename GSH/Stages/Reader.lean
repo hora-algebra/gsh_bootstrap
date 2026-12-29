@@ -1,4 +1,8 @@
-import GSH.Stages.Domain
+module
+
+public import GSH.Stages.Domain
+
+@[expose] public section
 
 /-!
 A single reader of the staged report. Its preliminary table comes from
@@ -124,8 +128,8 @@ theorem screen_same (h : b.L u x) (p : Answer C) (m : omits p (b.G.lab u)) :
     have v := accept_same (y:=y) h n
     simp only [screen]
     split
-    · next h => rw [if_pos (v.mp h)]
-    · next h => rw [if_neg (fun g => h (v.mpr g))]
+    · next h => rw [ite_eq_left (v.mp h)]
+    · next h => rw [ite_eq_right (fun g => h (v.mpr g))]
 
 theorem screen_omits (p : Answer C) (m : omits p a) :
     omits (b.screen l z p) a := by

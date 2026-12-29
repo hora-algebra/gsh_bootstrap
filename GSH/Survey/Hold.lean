@@ -1,4 +1,8 @@
-import GSH.Survey.Post
+module
+
+public import GSH.Survey.Post
+
+@[expose] public section
 
 /-! Exact correspondence with the post which would curtail
 a terminal inquiry. In both cases the break itself and the

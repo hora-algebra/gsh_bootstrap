@@ -1,4 +1,8 @@
-import GSH.Mix.GridAngle
+module
+
+public import GSH.Mix.GridAngle
+
+@[expose] public section
 
 /-!
 Deep translations and near-origin queries on a program with the

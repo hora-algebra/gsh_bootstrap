@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.LinkRetains
-import GSH.Joining.Span
+module
+
+public import GSH.Mixed.Geom.LinkRetains
+public import GSH.Joining.Span
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

@@ -1,4 +1,8 @@
-import GSH.Changes
+module
+
+public import GSH.Changes
+
+@[expose] public section
 
 /-!
 Uniform success of one trial block. Prefix stops are handled all at once
@@ -43,7 +47,13 @@ theorem success_uses (n M w a : Nat) :
   intro x y e
   suffices h : ∀ t, t ≤ M*w → ∀ k, R.good z c (a+2*t) k x ↔ R.good z c (a+2*t) k y by
     unfold success
-    grind
+    constructor
+    · intro accepts k lo hi
+      obtain ⟨t, ht, before, good⟩ := accepts k lo hi
+      exact ⟨t, ht, before, (h t ht k).mp good⟩
+    · intro accepts k lo hi
+      obtain ⟨t, ht, before, good⟩ := accepts k lo hi
+      exact ⟨t, ht, before, (h t ht k).mpr good⟩
   exact fun t ht k => R.good_uses z c _ k x y (fun _ p => e _ ⟨t,ht,p⟩)
 
 theorem block_sep {a b : Nat} (le : a+span M w ≤ b)

@@ -1,4 +1,8 @@
-import GSH.Reduction
+module
+
+public import GSH.Reduction
+
+@[expose] public section
 
 /-!
 The lower bound is independent of any construction hypothesis.
@@ -120,12 +124,12 @@ theorem regular_pairs : Regular (pairs ()) := by
   rw [flip]
   constructor
   · intro h
-    rw [if_pos (pairs_even () h)]
+    rw [ite_eq_left (pairs_even () h)]
   · intro h
     have ev : w.length % 2 = 0 := by
       by_cases h' : w.length % 2 = 0
       · exact h'
-      rw [if_neg h'] at h
+      rw [ite_eq_right h'] at h
       contradiction
     have eq : w = List.replicate (2 * (w.length / 2)) () := by
       rw [show 2 * (w.length/2) = w.length by omega]

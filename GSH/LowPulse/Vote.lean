@@ -1,4 +1,8 @@
-import GSH.LowPulse.Panels
+module
+
+public import GSH.LowPulse.Panels
+
+@[expose] public section
 
 /-! The combined signal survives three arbitrary zero-left requests. -/
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import GSH.Calibration.Products
-import GSH.Inscription.Names
-import GSH.Mixed.Ink
-import GSH.Fixture.Inventory
+module
+
+public import GSH.Calibration.Products
+public import GSH.Inscription.Names
+public import GSH.Mixed.Ink
+public import GSH.Fixture.Inventory
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

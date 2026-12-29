@@ -1,4 +1,8 @@
-import GSH.Vantage.Receiver
+module
+
+public import GSH.Vantage.Receiver
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -76,9 +80,9 @@ theorem agree (a : Receiver S screen c₀ t y) (b : S.F.L t v)
   unfold top at d
   by_cases flag : m=1
   · have a := e (f flag).1;rw [flag,Int.mul_one] at d
-    rw [if_pos (by omega),Int.one_mul];omega
+    rw [ite_eq_left (by omega),Int.one_mul];omega
   · rw [show m=0 by omega,Int.mul_zero] at d
-    rw [if_neg (by omega),Int.zero_mul];omega
+    rw [ite_eq_right (by omega),Int.zero_mul];omega
 
 theorem intended (b : S.F.L t v) (g : S.F.R t y)
     (place : c₀=x+v) (sum : v+y=piece S screen x)

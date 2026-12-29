@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CommonCut
+module
+
+public import GSH.Mixed.Geom.CommonCut
+
+@[expose] public section
 
 /-! The chosen cut survives any extension through the indicated
 clock horizon. Every true paired completion then supplies exactly

@@ -1,5 +1,9 @@
-import GSH.Ashore.Truthful
-import GSH.Mixed.Geom.PanelRoute
+module
+
+public import GSH.Ashore.Truthful
+public import GSH.Mixed.Geom.PanelRoute
+
+@[expose] public section
 
 /-!
 The two typed unilateral incidence claims of a physical low

@@ -1,6 +1,10 @@
-import GSH.Rejoin.First
-import GSH.Boundary.Meeting
-import GSH.Service.Signs
+module
+
+public import GSH.Rejoin.First
+public import GSH.Boundary.Meeting
+public import GSH.Service.Signs
+
+@[expose] public section
 
 /-! Late visits after a splice. A literal common tail discharges the
 two directions of the forced-site comparison once the cuts are past. -/

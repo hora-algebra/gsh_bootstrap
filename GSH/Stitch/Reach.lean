@@ -1,4 +1,8 @@
-import GSH.Stitch.Used
+module
+
+public import GSH.Stitch.Used
+
+@[expose] public section
 
 /-! A receiver on a strictly earlier support leaves a
 well-formed tape through the next low header, excluding

@@ -1,8 +1,12 @@
-import GSH.Inscription.Ordinary
-import GSH.Inscription.Backup
-import GSH.Inscription.Lifted
-import GSH.Delivery.Genuine
-import GSH.Delivery.Passage
+module
+
+public import GSH.Inscription.Ordinary
+public import GSH.Inscription.Backup
+public import GSH.Inscription.Lifted
+public import GSH.Delivery.Genuine
+public import GSH.Delivery.Passage
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

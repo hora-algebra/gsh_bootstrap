@@ -1,4 +1,8 @@
-import GSH.Necklaces.Equipment
+module
+
+public import GSH.Necklaces.Equipment
+
+@[expose] public section
 
 /-!
 All the masked small-period extra spare positions, with a

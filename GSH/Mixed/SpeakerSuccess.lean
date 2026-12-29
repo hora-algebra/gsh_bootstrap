@@ -1,4 +1,9 @@
-import GSH.Mixed.SpeakerRelease
+module
+
+public import GSH.Mixed.SpeakerRelease
+
+@[expose] public section
+
 /-! Read an actual nonterminal payment in the absolute coordinates of its journal. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

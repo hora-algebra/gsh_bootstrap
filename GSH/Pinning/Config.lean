@@ -1,4 +1,8 @@
-import GSH.Pinning.Screen
+module
+
+public import GSH.Pinning.Screen
+
+@[expose] public section
 
 /-!
 Fix the fine labels before deciding any coarse widths. A policy

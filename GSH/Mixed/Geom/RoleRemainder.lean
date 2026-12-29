@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleMiddle
+module
+
+public import GSH.Mixed.Geom.RoleMiddle
+
+@[expose] public section
 
 /-! Aligned central outputs have identical full subsequent
 syntax. The proof includes intervening passive declarations

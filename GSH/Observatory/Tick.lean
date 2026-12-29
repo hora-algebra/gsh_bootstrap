@@ -1,4 +1,8 @@
-import GSH.Observatory.Recovered
+module
+
+public import GSH.Observatory.Recovered
+
+@[expose] public section
 
 /-!
 One packet sufficient for the projected tape. The final tick

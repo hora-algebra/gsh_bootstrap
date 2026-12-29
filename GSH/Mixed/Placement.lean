@@ -1,4 +1,8 @@
-import GSH.Mixed.Pads
+module
+
+public import GSH.Mixed.Pads
+
+@[expose] public section
 
 /-!
 Geometric consequences of the count split and of a placement

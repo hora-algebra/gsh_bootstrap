@@ -1,4 +1,9 @@
-import GSH.Mixed.Duration
+module
+
+public import GSH.Mixed.Duration
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -82,7 +87,7 @@ theorem Phase.span_edge (h : Phase J E v S w t) (a : S.Due J E t i j d₀)
     (o : d₀.plan.mode≠Pay.Mode.terminalV) :
     S.span F t j=min p.L.d
       (block (F.changed v) (S.position t j)-block (F.changed v) S.first) := by
-  rw [span,capElapsed,if_pos a.1.valid,h.span_count a o]
+  rw [span,capElapsed,ite_eq_left a.1.valid,h.span_count a o]
 
 end Dossier
 end

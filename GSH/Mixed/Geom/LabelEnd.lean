@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelSight
+module
+
+public import GSH.Mixed.Geom.LabelSight
+
+@[expose] public section
 
 /-! The exclusive upper bound depends on the last hard seal
 but not on any of its payload fields. -/

@@ -1,5 +1,9 @@
-import GSH.Mixed.AtTime
-import GSH.Mixed.Records
+module
+
+public import GSH.Mixed.AtTime
+public import GSH.Mixed.Records
+
+@[expose] public section
 
 /-! From the physical landing through the low issue, there
 is no intervening viable payment. No factual assumption on

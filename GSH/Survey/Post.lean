@@ -1,4 +1,8 @@
-import GSH.Survey.Departure
+module
+
+public import GSH.Survey.Departure
+
+@[expose] public section
 
 /-! Deciding the suppression of a terminal instruction by the
 presence of a compulsory center close to the break. -/
@@ -42,7 +46,7 @@ theorem immediate (trial : Trial s W.observed W.stop i r)
   have after := W.line.next_adv i
   have inside : i<W.line.bound := Nat.lt_trans after live
   have form : W.line.next i=W.line.ordinary i ∨ W.line.next i=W.line.force i := by
-    rw [Line.next,if_pos inside]
+    rw [Line.next,ite_eq_left inside]
     omega
   have := W.space.facts
   have := W.space.large

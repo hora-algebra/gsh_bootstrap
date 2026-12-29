@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.LowTail
-import GSH.Boundary.Right
-import GSH.Mixed.Domain
+module
+
+public import GSH.Mixed.Geom.LowTail
+public import GSH.Boundary.Right
+public import GSH.Mixed.Domain
+
+@[expose] public section
 
 /-! A well-formed receiving suffix computes its exact stopping gap
 relative to any preceding open history. This is valid if there are
@@ -27,7 +31,7 @@ theorem Closes.drop (h : Closes L (v++t) u f)
   have out := finish_here (w:=v++t) (u:=u) (v:=[]) (f:=f)
     (by rw [List.append_nil];exact h.ending)
   rcases out.split with ⟨_,⟨_,eq,_⟩,_⟩|seen
-  · rw [eq,seals_append,seals_cons,Symbol.isSeal,if_pos h.hard] at empty
+  · rw [eq,seals_append,seals_cons,Symbol.isSeal,ite_eq_left h.hard] at empty
     omega
   obtain ⟨d⟩ := seen.display wf
   exact ⟨d.pre,d.frame,d.eq.trans (List.append_nil _),d.valid,by rw [←d.kind];exact h.hard⟩

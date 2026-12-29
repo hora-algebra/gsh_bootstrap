@@ -1,4 +1,8 @@
-import GSH.Vetting.West
+module
+
+public import GSH.Vetting.West
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting

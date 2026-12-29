@@ -1,4 +1,8 @@
-import GSH.Service.Designation
+module
+
+public import GSH.Service.Designation
+
+@[expose] public section
 
 /-!
 The two scalar values at an actual letter gap. The high

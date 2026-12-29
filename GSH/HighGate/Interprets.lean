@@ -1,6 +1,11 @@
-import GSH.HighGate.Choices
-import GSH.Mixed.Surplus
-import GSH.Wake.Reach
+module
+
+public import GSH.HighGate.Choices
+public import GSH.Mixed.Surplus
+public import GSH.Wake.Reach
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

@@ -1,5 +1,9 @@
-import GSH.Remains.Deleted
-import GSH.Observatory.RecoveredTick
+module
+
+public import GSH.Remains.Deleted
+public import GSH.Observatory.RecoveredTick
+
+@[expose] public section
 
 /-! The top and remainder hypotheses of the comparison lemma
 follow from the two compatible low holdings. -/

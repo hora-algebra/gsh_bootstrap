@@ -1,6 +1,10 @@
-import GSH.Startup.Inspect
-import GSH.Boundary.Length
-import GSH.CountGate.Views
+module
+
+public import GSH.Startup.Inspect
+public import GSH.Boundary.Length
+public import GSH.CountGate.Views
+
+@[expose] public section
 
 /-! On a short observation the two branches needing a genuine
 interval both fail, regardless of whether an interval was saved. -/

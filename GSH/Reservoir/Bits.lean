@@ -1,4 +1,8 @@
-import GSH.Reservoir.Canonical
+module
+
+public import GSH.Reservoir.Canonical
+
+@[expose] public section
 
 /-!
 Only a bounded profile of the large blocks is used in the

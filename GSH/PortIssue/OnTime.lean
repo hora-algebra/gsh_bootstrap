@@ -1,4 +1,8 @@
-import GSH.PortIssue.Approved
+module
+
+public import GSH.PortIssue.Approved
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

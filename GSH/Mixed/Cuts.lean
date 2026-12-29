@@ -1,4 +1,9 @@
-import GSH.Mixed.Pulse
+module
+
+public import GSH.Mixed.Pulse
+
+@[expose] public section
+
 /-!
 One-segment comparison between the board engine and the finite
 reader. A receipt for a successful terminal uses the same restart
@@ -80,7 +85,7 @@ theorem terminal (win : F.localChoice s a=some (i,v))
     split at run
     next =>
       cases run
-      simp only [issue,GSH.Pay.Answer.rename,later,if_pos last]
+      simp only [issue,GSH.Pay.Answer.rename,later,ite_eq_left last]
       rfl
     next => contradiction
 
@@ -93,7 +98,7 @@ theorem inside (win : F.localChoice s a=some (i,v)) :
 theorem ordinary (win : F.localChoice s a=some (i,v))
     (notLast : ¬(F.page s).ends i) : Geom.Tape.seals (F.frontCut s i)=0 := by
   have e := (F.local_valid win).2.2.2
-  rw [if_neg notLast] at e
+  rw [ite_eq_right notLast] at e
   rw [F.inside win,←Wire.bare_seals]
   simpa only [Wire.bare,Geom.Tape.mapPayload,List.map_take] using e
 

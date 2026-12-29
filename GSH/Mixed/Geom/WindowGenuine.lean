@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WindowMoved
-import GSH.Mixed.Geom.WindowNew
+module
+
+public import GSH.Mixed.Geom.WindowMoved
+public import GSH.Mixed.Geom.WindowNew
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

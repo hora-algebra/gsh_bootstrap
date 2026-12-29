@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Saturate
+module
+
+public import GSH.Mixed.Geom.Saturate
+
+@[expose] public section
 
 /-! Exact dependence on a raw interval.  The endpoints at
 which a letter is needed are explicit in the hypotheses. -/

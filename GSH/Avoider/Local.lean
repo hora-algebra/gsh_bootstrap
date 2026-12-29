@@ -1,4 +1,8 @@
-import GSH.Language
+module
+
+public import GSH.Language
+
+@[expose] public section
 
 /-!
 Interface from Chapters 3–5 to Chapter 6. Relative windows contain

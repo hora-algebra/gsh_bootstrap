@@ -1,4 +1,9 @@
-import GSH.Mixed.Split
+module
+
+public import GSH.Mixed.Split
+
+@[expose] public section
+
 /-!
 A closure argument for admissible histories. The set of
 unfinished initial factors is kept simultaneously, with no

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BitAvailability
+module
+
+public import GSH.Mixed.Geom.BitAvailability
+
+@[expose] public section
 
 /-! All displaced replacements have a common pure interval.
 Ordinary and standby spares fit the initial finite neighborhood. -/

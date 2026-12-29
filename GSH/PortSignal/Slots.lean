@@ -1,4 +1,8 @@
-import GSH.PortSignal.Permit
+module
+
+public import GSH.PortSignal.Permit
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

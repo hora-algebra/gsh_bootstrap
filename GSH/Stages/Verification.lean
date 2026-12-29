@@ -1,4 +1,8 @@
-import GSH.Stages.Priority
+module
+
+public import GSH.Stages.Priority
+
+@[expose] public section
 
 /-!
 The right checks the active point, the passive vetoes and the reported
@@ -95,7 +99,7 @@ theorem silent (g : a.L t x) (r : a.R u y) (err : a.Near x y z)
   have veto := c.2.1 i n
   rw [passive g' y n] at veto
   have off := err.at_passive g g' i (Ne.symm n)
-  rw [role,if_neg (Ne.symm f)] at off
+  rw [role,ite_eq_right (Ne.symm f)] at off
   have close (j : (a.p i).I) :
       Close ((a.p i).base.B j) δ (block y i j) (block z i j) := by
     have h := err ⟨i,j⟩
@@ -110,7 +114,7 @@ theorem distinct_left (g : a.L t x) (r : a.R u y) (err : a.Near x y z)
   have veto := c.2.1 t.1 n
   rw [passive g' y n] at veto
   have off := err.at_passive g g' t.1 (Ne.symm n)
-  rw [role,if_pos rfl] at off
+  rw [role,ite_eq_left rfl] at off
   have k := (a.stage t.1).only_left g.1 veto off (z:=block z t.1) (fun j => err ⟨_,j⟩)
   rw [result,k]
   rfl
@@ -119,7 +123,7 @@ theorem distinct_right (g : a.L t x) (r : a.R u y) (err : a.Near x y z)
     (n : t.1≠u.1) : a.result z u.1=none := by
   obtain ⟨x',g',c⟩ := r.2.2.2
   have off := err.at_active g g' u.1 rfl
-  rw [role,if_neg n,c.1] at off
+  rw [role,ite_eq_right n,c.1] at off
   have close (j : (a.p u.1).I) :
       Close ((a.p u.1).base.B j) δ (block y u.1 j) (block z u.1 j) := by
     have h := err ⟨u.1,j⟩

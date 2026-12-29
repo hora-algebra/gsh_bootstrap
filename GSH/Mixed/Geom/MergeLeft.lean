@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.MixedGaps
+module
+
+public import GSH.Mixed.Geom.MixedGaps
+
+@[expose] public section
 
 /-!
 Join all adjacent pads on the same left-low support before

@@ -1,4 +1,8 @@
-import GSH.Mix.Vicinity
+module
+
+public import GSH.Mix.Vicinity
+
+@[expose] public section
 
 /-!
 Blocking and loss at a passive right in §2.6. A single separated-family

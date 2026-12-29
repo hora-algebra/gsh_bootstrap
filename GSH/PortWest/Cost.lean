@@ -1,7 +1,11 @@
-import GSH.PortPack.Supply
-import GSH.Mixed.Geom.SmoothLive
-import GSH.Mixed.Geom.SmoothSpot
-import GSH.Mixed.Geom.SmoothVoices
+module
+
+public import GSH.PortPack.Supply
+public import GSH.Mixed.Geom.SmoothLive
+public import GSH.Mixed.Geom.SmoothSpot
+public import GSH.Mixed.Geom.SmoothVoices
+
+@[expose] public section
 
 /-! Truncating a raw spelling through a non-site can change the
 earlier cost by at most the look-ahead of a single tick. -/
@@ -54,7 +58,7 @@ theorem one (P Q : GSH.Recall.Line) (d : Nat) (same : ∀ j, j≤k → Alive P j
       have e := Q.tick_one d (i:=i) (by omega) live yes paid.2
       have := P.unit d i
       omega
-    have e : P.tick d i=0 := if_neg paid
+    have e : P.tick d i=0 := ite_eq_right paid
     omega
 
 theorem approximate (P Q : GSH.Recall.Line) (d : Nat)

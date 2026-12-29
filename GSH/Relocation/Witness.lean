@@ -1,4 +1,8 @@
-import GSH.Relocation.Reader
+module
+
+public import GSH.Relocation.Reader
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

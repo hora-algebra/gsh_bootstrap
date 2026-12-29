@@ -1,4 +1,8 @@
-import GSH.CountSignal.Placement
+module
+
+public import GSH.CountSignal.Placement
+
+@[expose] public section
 
 /-!
 Bounded name lists. Each reported pair can suppress two

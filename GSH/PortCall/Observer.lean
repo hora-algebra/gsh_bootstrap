@@ -1,4 +1,8 @@
-import GSH.PortCall.Price
+module
+
+public import GSH.PortCall.Price
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,5 +1,9 @@
-import GSH.Activity.Radial
-import GSH.Activity.Displacements
+module
+
+public import GSH.Activity.Radial
+public import GSH.Activity.Displacements
+
+@[expose] public section
 
 /-! A future address can only be used once its deciding
 window has ended. This test includes the coarse address when

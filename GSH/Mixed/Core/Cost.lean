@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.FiniteChart
+module
+
+public import GSH.Mixed.Core.FiniteChart
+
+@[expose] public section
 
 /-!
 Direct verification of the integer cost in Chapter 13. Here δ denotes
@@ -38,7 +42,7 @@ theorem at_most {x y : Nat} (h : x ≤ y) : A.clock δ y ≤ A.clock δ x + (y-x
 theorem tick_one {i y : Nat} (h : i ≤ y) (live : y < A.bound)
     (fy : A.site y) (near : y ≤ i+40*δ) : A.tick δ i = 1 := by
   have u : A.pick i ≤ y := (search _ _ _).least y h live fy
-  exact if_pos ⟨Nat.lt_of_le_of_lt u live,Nat.le_trans u near⟩
+  exact ite_eq_left ⟨Nat.lt_of_le_of_lt u live,Nat.le_trans u near⟩
 
 theorem near_clock {x y : Nat} (h : x ≤ y) (live : y < A.bound)
     (fy : A.site y) (near : y ≤ x+40*δ) :
@@ -63,7 +67,7 @@ theorem wait_flat {x t : Nat} (h : x ≤ t) (long : t+40*δ ≤ A.pick x) :
   | refl => rfl
   | @step t h ih =>
     have seen : A.pick x ≤ A.pick t := search_mono _ _ h
-    have z : A.tick δ t = 0 := if_neg (by omega)
+    have z : A.tick δ t = 0 := ite_eq_right (by omega)
     rw [clock_succ,z,Nat.add_zero,ih (by omega)]
 
 theorem wait_cost (x : Nat) : A.clock δ (A.pick x) ≤ A.clock δ x + 40*δ := by
@@ -129,7 +133,7 @@ theorem gap {x y : Nat} (order : x < y) (live : y < A.bound)
 theorem cost_high {p : Nat} (live : p < A.bound) :
     A.clock δ (A.next p) ≤ A.clock δ p + 100*δ := by
   have ord : A.next p ≤ A.ordinary p := by
-    rw [next,if_pos live]; exact Nat.min_le_left _ _
+    rw [next,ite_eq_left live]; exact Nat.min_le_left _ _
   have a := A.ordered δ ord
   have b : A.clock δ (A.ordinary p) ≤ A.clock δ (A.probe p+A.delay)+40*δ :=
     A.wait_cost δ _
@@ -146,11 +150,11 @@ theorem steps_long {p : Nat} (a : A.site p) (live : A.next p < A.bound) :
   have p0 := Nat.lt_trans (A.next_adv p) live
   have adv := A.next_adv p
   by_cases c : A.force p ≤ A.ordinary p
-  · have eq : A.next p = A.force p := by rw [next,if_pos p0,Nat.min_eq_right c]
+  · have eq : A.next p = A.force p := by rw [next,ite_eq_left p0,Nat.min_eq_right c]
     apply h.huge p _ adv live a
     rw [eq] at live ⊢
     exact (search _ _ _).yes live
-  · have eq : A.next p = A.ordinary p := by rw [next,if_pos p0,Nat.min_eq_left (by omega)]
+  · have eq : A.next p = A.ordinary p := by rw [next,ite_eq_left p0,Nat.min_eq_left (by omega)]
     have f : min (A.theta p) A.bound ≤ A.probe p := (search _ _ _).lower
     have s : min (A.probe p + A.delay) A.bound ≤ A.ordinary p := (search _ _ _).lower
     have := h.delay
@@ -230,7 +234,7 @@ theorem rank_strict {T x y : Nat} (order : x < y)
     (start : A.site x) (ok : T ≤ A.clock δ x) : A.rank δ T x < A.rank δ T y := by
   have later := A.rank_mono δ T order
   change A.rank δ T (x+1) ≤ _ at later
-  rw [rank_succ,if_pos ⟨start,ok⟩] at later
+  rw [rank_succ,ite_eq_left ⟨start,ok⟩] at later
   exact later
 
 theorem rank_unique {T x y : Nat} (fx : A.site x) (fy : A.site y)

@@ -1,4 +1,8 @@
-import GSH.Branch
+module
+
+public import GSH.Branch
+
+@[expose] public section
 
 /-!
 Chapters 4.5 and 4.6. This file bounds actual sets of rows,

@@ -1,4 +1,8 @@
-import GSH.Relocation.Gather
+module
+
+public import GSH.Relocation.Gather
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

@@ -1,5 +1,9 @@
-import GSH.Cinder.Refinement
-import GSH.Ashore.Policy
+module
+
+public import GSH.Cinder.Refinement
+public import GSH.Ashore.Policy
+
+@[expose] public section
 
 /-!
 A hard left-only receipt supplies the exact synthetic history,
@@ -85,7 +89,7 @@ theorem script_restored (r : Range k s b) (u : Geom.Kind) (no : u.right=false)
   have atSlot : (restore strong).request r.trim u r.record
       (φ.enlarged.paint r.pattern)=φ.step.read.C.act (r.script T length) := by
     change φ.policy (germ strong) _ _ _ _=_
-    rw [policy,if_neg (by simp [no]),germ,First.recover_pattern]
+    rw [policy,ite_eq_right (by simp [no]),germ,First.recover_pattern]
   have legal : (restore strong).ad.Admits φ.step.read r.trim
       ((restore strong).request r.trim u r.record (φ.enlarged.paint r.pattern)) :=
     ⟨r.script T length,r.legal T length ok,atSlot.symm⟩

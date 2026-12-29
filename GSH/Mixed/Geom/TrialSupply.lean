@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Trial
+module
+
+public import GSH.Mixed.Geom.Trial
+
+@[expose] public section
 
 /-! The existence induction follows only genuine placements
 on the actual word. In particular the previous right may be

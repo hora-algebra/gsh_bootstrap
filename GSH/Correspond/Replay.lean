@@ -1,5 +1,9 @@
-import GSH.Correspond.Narrow
-import GSH.Early.Board
+module
+
+public import GSH.Correspond.Narrow
+public import GSH.Early.Board
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -82,7 +86,7 @@ theorem Broad.fixed {W : Circuit L C₀ N} (b : W.Broad o₀ o₁ z z')
 
 theorem vacantBallot (no : o₀.later=false) :
     W.selected (some o₀) z=none := by
-  apply dif_neg
+  apply dite_eq_right
   rintro ⟨a,v,e,h⟩
   cases Option.some.inj e
   rcases h with ⟨_,_,_,s,_⟩ | ⟨_,_,_,_,_,s,_⟩

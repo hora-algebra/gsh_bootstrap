@@ -1,4 +1,8 @@
-import GSH.Return.Grade
+module
+
+public import GSH.Return.Grade
+
+@[expose] public section
 
 /-! Equal unshifted tags at a physical high seam. -/
 set_option autoImplicit false

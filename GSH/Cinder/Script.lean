@@ -1,4 +1,8 @@
-import GSH.Cinder.Isolate
+module
+
+public import GSH.Cinder.Isolate
+
+@[expose] public section
 
 /-!
 At a hard left-only restart, the previous numerical account

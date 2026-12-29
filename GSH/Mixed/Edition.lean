@@ -1,5 +1,10 @@
-import GSH.Mixed.Disclosure
-import GSH.Mixed.EarlyBound
+module
+
+public import GSH.Mixed.Disclosure
+public import GSH.Mixed.EarlyBound
+
+@[expose] public section
+
 /-!
 The actual hot agenda associated to a literal ledger. These
 parameters do not contain any affine observer value from the

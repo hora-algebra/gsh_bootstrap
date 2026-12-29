@@ -1,4 +1,8 @@
-import GSH.Avoider.Survivor
+module
+
+public import GSH.Avoider.Survivor
+
+@[expose] public section
 
 /-!
 Reconstruct the deterministic future from a settled strict prefix,

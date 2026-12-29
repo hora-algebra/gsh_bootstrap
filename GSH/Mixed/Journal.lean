@@ -1,6 +1,11 @@
-import GSH.Mixed.Trail
-import GSH.Mixed.PortSlot
-import GSH.Incidence.Index
+module
+
+public import GSH.Mixed.Trail
+public import GSH.Mixed.PortSlot
+public import GSH.Incidence.Index
+
+@[expose] public section
+
 /-!
 The chronological history records the final letter of each
 paid prefix. All geometric and angular probes use the same
@@ -28,7 +33,7 @@ theorem relabel_letters (f : α → β) (x : Tape α M D d) :
   | nil => rfl
   | cons s x ih =>
     unfold letters at *
-    cases s <;> simp [relabel,Symbol.literal,ih]
+    cases s <;> simp [relabel,List.filterMap_cons,Symbol.literal,ih]
 
 @[simp] theorem relabel_head (f : α → β) (x : Tape α M D d) :
     headAt (x.map (relabel f))=headAt x := by simp [headAt,relabel_letters]

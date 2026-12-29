@@ -1,4 +1,9 @@
-import GSH.Mixed.SameBid
+module
+
+public import GSH.Mixed.SameBid
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Hot.Booklet
 open GSH.Pay GSH.Control GSH.Beacon PacketSpec GSH.Avoider
@@ -66,7 +71,15 @@ theorem wins (p : (B.notice i).present) (h : (B.episode F U).Timely i) :
 theorem legal : (B.page F U).legal t i ↔ (C.page F U).legal t i := by
   unfold Page.legal Page.ends page board
   dsimp only
-  rw [e.position,e.offer]
+  rw [e.position]
+  have mode : (B.request i).order.command.mode=(C.request i).order.command.mode := by
+    rw [e.offer]
+  by_cases ending : (C.request i).order.command.mode=Mode.terminalV
+  · have first := mode.trans ending
+    simp only [first,ending,ite_true]
+  · have first : (B.request i).order.command.mode≠Mode.terminalV :=
+      fun yes => ending (mode.symm.trans yes)
+    simp only [first,ending,ite_false]
 
 end Twin
 

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Landing
+module
+
+public import GSH.Mixed.Geom.Landing
+
+@[expose] public section
 
 /-! Exact origin, right count and nominal aligned entry of
 a genuine on-lane phase. -/

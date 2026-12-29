@@ -1,4 +1,8 @@
-import GSH.Mixed.Jump
+module
+
+public import GSH.Mixed.Jump
+
+@[expose] public section
 
 /-!
 One step of a chronological episode. Branch predicates are
@@ -22,7 +26,7 @@ def applyTo (C : Capsule A) (w : C.State) : List A :=
 
 theorem on_read (x : List A) : C.read (C.applyTo (C.read x))=C.read x := by
   unfold applyTo
-  rw [dif_pos (show ∃ y, C.read y=C.read x from ⟨x,rfl⟩)]
+  rw [dite_eq_left (show ∃ y, C.read y=C.read x from ⟨x,rfl⟩)]
   exact Classical.choose_spec (show ∃ y, C.read y=C.read x from ⟨x,rfl⟩)
 
 theorem evaluate (h : C.Holds p) (x : List A) : p (C.applyTo (C.read x))=p x :=

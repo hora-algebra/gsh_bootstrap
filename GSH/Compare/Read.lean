@@ -1,5 +1,9 @@
-import GSH.Compare.Notes
-import GSH.Counter.Status
+module
+
+public import GSH.Compare.Notes
+public import GSH.Counter.Status
+
+@[expose] public section
 
 /-!
 All provisional decisions, including the preference of a passing
@@ -72,7 +76,7 @@ theorem empty (l : ∀ s, permitted s (x s)) (u : a.passes y 100) (r : Report D 
   split
   · rename_i b
     exact (b.choose_spec.1.notF h.1).elim
-  rw [if_pos (Or.inl h)]
+  rw [ite_eq_left (Or.inl h)]
 
 theorem empty_right (l : ∀ s, x s=0) (w : a.Q j y) (m : a.tag j=.inr g) (r : Report D E G) :
     a.read r z=.blank := by
@@ -84,7 +88,7 @@ theorem empty_right (l : ∀ s, x s=0) (w : a.Q j y) (m : a.tag j=.inr g) (r : R
   split
   · rename_i b
     exact (b.choose_spec.1.notZ h.1).elim
-  rw [if_pos (Or.inr ⟨⟨g,h.1⟩,h.2⟩)]
+  rw [ite_eq_left (Or.inr ⟨⟨g,h.1⟩,h.2⟩)]
 
 
 theorem low_high (l : a.L i x) (m : a.tag i=.inl (d,e))

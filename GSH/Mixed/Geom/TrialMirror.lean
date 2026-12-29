@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.TwinShield
-import GSH.Mixed.Geom.TrialLow
+module
+
+public import GSH.Mixed.Geom.TwinShield
+public import GSH.Mixed.Geom.TrialLow
+
+@[expose] public section
 
 /-! The reference-word reading at a legal high receiver is
 itself a genuine bilateral reading. The comparison can

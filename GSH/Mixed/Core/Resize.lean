@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Transfer
+module
+
+public import GSH.Mixed.Core.Transfer
+
+@[expose] public section
 
 /-!
 Move an active issue point to an interior checkpoint. The win on
@@ -80,16 +84,16 @@ theorem Aperture.incoming (s : Aperture L A B e f t w) :
   · rename_i bound
     unfold Tape.advance
     by_cases newEntry : a < f.span
-    · rw [if_pos (by have := s.splitAt; omega : a < e.span),if_pos newEntry]
+    · rw [ite_eq_left (by have := s.splitAt; omega : a < e.span),ite_eq_left newEntry]
       exact s.later a newEntry bound
     · have width : f.command.mode.width L ≤ f.span+w := s.width
-      rw [if_neg newEntry,←s.common (a-f.span) (by omega)]
+      rw [ite_eq_right newEntry,←s.common (a-f.span) (by omega)]
       unfold view Tape.advance
       have len := s.splitAt
       by_cases lately : a < e.span
-      · rw [if_pos lately,if_pos (by omega : a-f.span < t)]
+      · rw [ite_eq_left lately,ite_eq_left (by omega : a-f.span < t)]
         simp [Nat.add_sub_of_le (by omega : f.span ≤ a)]
-      · rw [if_neg lately,if_neg (by omega : ¬a-f.span < t)]
+      · rw [ite_eq_right lately,ite_eq_right (by omega : ¬a-f.span < t)]
         simp [show a-e.span=a-f.span-t by omega]
   · rfl
 

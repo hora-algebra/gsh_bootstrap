@@ -1,5 +1,9 @@
-import GSH.Inscription.Positive
-import GSH.Shelter.Motion
+module
+
+public import GSH.Inscription.Positive
+public import GSH.Shelter.Motion
+
+@[expose] public section
 
 /-! A displaced offer with a separately prescribed early label. -/
 set_option autoImplicit false

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SectorVisit
+module
+
+public import GSH.Mixed.Geom.SectorVisit
+
+@[expose] public section
 
 /-! A literal high region has a straight quiet central part. The
 proof uses only the original projection and the barrier condition. -/

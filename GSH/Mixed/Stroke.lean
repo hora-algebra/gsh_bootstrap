@@ -1,4 +1,9 @@
-import GSH.Mixed.Common
+module
+
+public import GSH.Mixed.Common
+
+@[expose] public section
+
 /-!
 Local comparisons before the winning application suffice to
 fix its ordered numerical pulse and the origin of the next
@@ -57,7 +62,7 @@ theorem Earlier.quiet (early : A.Earlier T q x y) (h : A.Opens p (x++y) q)
   have good : legal (p++l++((r++z)++y)) := by
     rw [List.append_assoc,←List.append_assoc l,←ee]
     exact ok
-  exact ⟨(r++z)++y,by simp only [query,if_pos good,data,Option.map_some,value]⟩
+  exact ⟨(r++z)++y,by simp only [query,ite_eq_left good,data,Option.map_some,value]⟩
 
 theorem Visible.pulse {v : V} (matchSite : A.Visible T q x y v)
     (h : A.Opens p (x++y) q) (ok : legal (p++(x++y))) :
@@ -67,7 +72,7 @@ theorem Visible.pulse {v : V} (matchSite : A.Visible T q x y v)
   have seen := (early.finish ne h).1
   have valid : legal ((p++x)++y) := by rw [List.append_assoc]; exact ok
   have result : (A.query legal).instant (p++x) y=some v := by
-    simp only [query,if_pos valid,seen,Option.map_some,charge]
+    simp only [query,ite_eq_left valid,seen,Option.map_some,charge]
 
   induction x using snoc with
   | nil => contradiction

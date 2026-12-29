@@ -1,4 +1,8 @@
-import GSH.Pilot.Orders
+module
+
+public import GSH.Pilot.Orders
+
+@[expose] public section
 
 /-!
 Reduction of the actual shifted-position and address demands

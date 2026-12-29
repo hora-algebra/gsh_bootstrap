@@ -1,4 +1,8 @@
-import GSH.TrialBlock
+module
+
+public import GSH.TrialBlock
+
+@[expose] public section
 
 /-!
 Size choices for the trial lemma. The block count and the width are

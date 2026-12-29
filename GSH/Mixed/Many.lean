@@ -1,4 +1,9 @@
-import GSH.Mixed.Paired
+module
+
+public import GSH.Mixed.Paired
+
+@[expose] public section
+
 /-!
 Projection of ordered marks, allowing coincident marks. These
 closures concern recognizers of auxiliary histories only.

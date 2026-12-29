@@ -1,4 +1,8 @@
-import GSH.Survey.Policy
+module
+
+public import GSH.Survey.Policy
+
+@[expose] public section
 
 /-! Two independent symbol cuts at the specified letter
 coordinates. This includes passive frames and coincident

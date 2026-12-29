@@ -1,4 +1,9 @@
-import GSH.Mixed.Cuts
+module
+
+public import GSH.Mixed.Cuts
+
+@[expose] public section
+
 /-!
 The segment interface includes no prediction of the value
 after a future payment. An unfolded episode certifies just its

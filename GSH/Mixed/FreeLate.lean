@@ -1,4 +1,9 @@
-import GSH.Mixed.CarryTrace
+module
+
+public import GSH.Mixed.CarryTrace
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

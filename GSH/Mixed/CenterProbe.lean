@@ -1,4 +1,9 @@
-import GSH.Mixed.Offset
+module
+
+public import GSH.Mixed.Offset
+
+@[expose] public section
+
 /-!
 The output center and its compulsory flag are both tested at
 the actual letter gap. The relative position of its underlying

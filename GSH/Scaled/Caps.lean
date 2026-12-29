@@ -1,4 +1,8 @@
-import GSH.Scaled.Answer
+module
+
+public import GSH.Scaled.Answer
+
+@[expose] public section
 
 /-!
 Any cap length divisible by the physical upper edge of the
@@ -31,7 +35,7 @@ theorem fixed_q (u : P.left x) (u' : P.left x') (v : P.right y)
   have hx : P.A.L x.t x'.g x'.a := (e'.1.trans e.1.symm) ▸ u'.1
   have hy : P.A.R x.t y.g y.a := e.1.symm ▸ v.1
   apply upper (Int.mul_pos P.dp (P.A.W.top_pos _)) pos div
-  rw [←Int.ediv_ediv (Int.le_of_lt P.dp),←Int.ediv_ediv (Int.le_of_lt P.dp),
+  rw [←Int.ediv_ediv_of_nonneg (Int.le_of_lt P.dp),←Int.ediv_ediv_of_nonneg (Int.le_of_lt P.dp),
     (Coupling.legal u v e).2.1,(Coupling.legal u' v e').2.1]
   exact quotient (P:=P) u.1 hx hy
 

@@ -1,5 +1,10 @@
-import GSH.Mixed.Frontier
-import GSH.Mixed.Geom.RoleSigns
+module
+
+public import GSH.Mixed.Frontier
+public import GSH.Mixed.Geom.RoleSigns
+
+@[expose] public section
+
 /-!
 Geometry consumed in verifying one agreement. Only the
 coordinates of the first visit can differ by a displacement

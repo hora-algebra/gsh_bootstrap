@@ -1,4 +1,9 @@
-import GSH.Mixed.Calendar
+module
+
+public import GSH.Mixed.Calendar
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -38,7 +43,7 @@ def path (P : Line) (π : Journal α M D d) (ok : 0<count (route P π))
   drop _ _ yes := barrier_mark yes
   recent := recollect P π history
   newest _ _ := by rw [recollect]
-  older i _ no a := by rw [recollect,no,if_neg (by decide)]
+  older i _ no a := by rw [recollect,no,ite_eq_right (by decide)]
 
 namespace path
 variable {ok : 0<count (route P π)} {history : Nat → Nat → Option Nat}

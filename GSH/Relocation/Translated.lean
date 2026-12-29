@@ -1,7 +1,12 @@
-import GSH.Relocation.Shortened
-import GSH.Mixed.PartedHigh
-import GSH.Later.Signs
-import GSH.Mixed.RoadAim
+module
+
+public import GSH.Relocation.Shortened
+public import GSH.Mixed.PartedHigh
+public import GSH.Later.Signs
+public import GSH.Mixed.RoadAim
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold
@@ -50,8 +55,8 @@ theorem translated (ok : Authorized F₀ S G₀ t₀ i x q ψ φ post msg)
     cases post <;> cases post' <;> cases ep : msg.goal <;>
       simp [Dossier.OnTarget,ep] at code g₀ ⊢
   · unfold Almanac.hRank requestedRank at rank ⊢
-    rw [if_pos good] at rank
-    rw [if_pos other]
+    rw [ite_eq_left good] at rank
+    rw [ite_eq_left other]
     have first := out.first
     have now := F₀.le_visit _ _ good
     have eq := road.lineRank (p:=p) m₀ m₁ (F₀.first_bounds _ _ good).1 (Nat.le_of_lt later)

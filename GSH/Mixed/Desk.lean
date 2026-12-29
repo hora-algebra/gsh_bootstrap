@@ -1,4 +1,9 @@
-import GSH.Mixed.Model
+module
+
+public import GSH.Mixed.Model
+
+@[expose] public section
+
 /-!
 Read a single marked location. An inquiry checks only payments
 geometrically due at that location. The global election is

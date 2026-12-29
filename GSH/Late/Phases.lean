@@ -1,4 +1,8 @@
-import GSH.Late.Intended
+module
+
+public import GSH.Late.Intended
+
+@[expose] public section
 
 /-!
 All allowed late displacements have the same lifted phase. Each

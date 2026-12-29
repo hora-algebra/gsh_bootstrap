@@ -1,5 +1,10 @@
-import GSH.Mixed.Drafting
-import GSH.Mixed.Compiled
+module
+
+public import GSH.Mixed.Drafting
+public import GSH.Mixed.Compiled
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

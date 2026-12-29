@@ -1,5 +1,9 @@
-import GSH.Rightward.Sight
-import GSH.Mixed.Geom.MemorySpan
+module
+
+public import GSH.Rightward.Sight
+public import GSH.Mixed.Geom.MemorySpan
+
+@[expose] public section
 
 /-! The high suffix can come from a fresh continuation of the same arm.
 This may change the length of the word and all later marker data. -/

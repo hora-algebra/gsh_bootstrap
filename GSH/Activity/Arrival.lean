@@ -1,4 +1,8 @@
-import GSH.Activity.AtPort
+module
+
+public import GSH.Activity.AtPort
+
+@[expose] public section
 
 /-! An unshortened arrival is detected on the actual recorded
 route using the ordinary endpoint of its preceding step. -/

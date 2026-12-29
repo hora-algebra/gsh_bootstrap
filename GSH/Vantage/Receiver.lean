@@ -1,4 +1,8 @@
-import GSH.Vantage.Switch
+module
+
+public import GSH.Vantage.Switch
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.VisitBlocks
+module
+
+public import GSH.Mixed.Core.VisitBlocks
+
+@[expose] public section
 
 /-!
 Location of a proposed hit on a default trajectory, with the

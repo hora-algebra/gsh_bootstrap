@@ -1,5 +1,9 @@
-import GSH.Activity.Aperture
-import GSH.Incidence.Window
+module
+
+public import GSH.Activity.Aperture
+public import GSH.Incidence.Window
+
+@[expose] public section
 
 /-! Reading the first microscopic future marker at or after
 an arbitrary gap. The window must be present on the tape in

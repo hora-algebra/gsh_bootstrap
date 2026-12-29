@@ -1,4 +1,8 @@
-import GSH.Strip.Distant
+module
+
+public import GSH.Strip.Distant
+
+@[expose] public section
 
 /-! The actual first marked branch. Its name does not have
 to select a canonical period. The physical position is
@@ -32,12 +36,15 @@ theorem near_yes (wide : len≤n) (lo : i≤r) (hi : r≤i+len) (endAt : r≤hea
     change MarkedAt T R t i (i+(r-i))
     rwa [Nat.add_sub_of_le lo]
   have eq := d.unique ((near_iff wide).mp ex.choose_spec) lo (by omega)
-  rw [locate,dif_pos ex]
-  simp only [Reading.input,bare_at (F:=F) (t:=t) (i:=i) (k:=ex.choose.val)
-    (n:=n) (by omega) (by omega),←eq]
-  refine ⟨_,_,rfl,?_,?_⟩
+  rw [locate,dite_eq_left ex]
+  have atSeam : (pocket F n t i).bare (ex.choose.val : Int)=F.seam t r := by
+    rw [bare_at (F:=F) (t:=t) (i:=i) (k:=ex.choose.val)
+      (n:=n) (by omega) (by omega),←eq]
+  refine ⟨.inl ex.choose,(ex.choose.val : Int),?_,?_,?_⟩
+  · exact congrArg (fun c => some ((.inl ex.choose : Point s g len), (ex.choose.val : Int), c)) atSeam
   · rw [show (ex.choose.val:Int)=(r:Int)-i by omega]
-  simp only [route,path];omega
+  · simp only [route,path]
+    omega
 
 theorem far_yes (wide : len≤n) (pre : Geom.Unmarked (Tape.observed T R t) i (i+len+1))
     (large : step≤2*(cap:Int)) (early : b≤s.R) (pos : 0<q) (small : q≤g.d)
@@ -50,7 +57,7 @@ theorem far_yes (wide : len≤n) (pre : Geom.Unmarked (Tape.observed T R t) i (i
     refine ⟨(y,((r:Int)-i)%m,F.seam t r),far_found large rfl ?_⟩
     change Distant F t i b (q-1+1) r step
     rwa [Nat.sub_add_cancel pos]
-  rw [locate,dif_neg (not_exists.mpr (near_no wide pre)),dif_pos ex]
+  rw [locate,dite_eq_right (not_exists.mpr (near_no wide pre)),dite_eq_left ex]
   obtain ⟨r',v,e,h,k⟩ := far_true ex.choose_spec
   cases d.unique v
   refine ⟨_,_,congrArg some (Prod.ext rfl (Prod.ext rfl k)),?_,?_⟩

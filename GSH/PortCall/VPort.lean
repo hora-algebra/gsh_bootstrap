@@ -1,4 +1,8 @@
-import GSH.PortCall.Booked
+module
+
+public import GSH.PortCall.Booked
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -48,8 +52,8 @@ theorem asksV (right : c.Writes) (yes : c.saved.right.packet.plan.fresh J.minV) 
     J.low (S.script t) a.output (vstart F (S.script t) c)=
       some (expected J (S.script t) a (vstart F (S.script t) c) (taskV c)
         c.saved.right.packet.y) := by
-  rw [J.low_own e.opening,if_neg (by rw [right.2];decide),if_pos right.1,
-    Almanac.askV,billV,if_pos ⟨(Almanac.v_spec e.opening).mpr ⟨e.valid,rfl⟩,yes⟩]
+  rw [J.low_own e.opening,ite_eq_right (by rw [right.2];decide),ite_eq_left right.1,
+    Almanac.askV,billV,ite_eq_left ⟨(Almanac.v_spec e.opening).mpr ⟨e.valid,rfl⟩,yes⟩]
   rfl
 
 theorem bookV (bt : Balance J S t a i v₀)
@@ -68,7 +72,7 @@ theorem post_visit (right : c.Writes)
   have marker := ((search _ _ c.output).yes bound)
   have post : (F.changed (S.script t)).post (P.pick c.output) :=
     (Journal.post P _).mpr (.inl ((e.opening.end_known.post e.valid bound).2.2 right))
-  rw [vstart,portPost,if_pos bound]
+  rw [vstart,portPost,ite_eq_left bound]
   apply Orbit.post ⟨on,marker⟩ post
   exact (search _ _ _).least _ (Nat.zero_le _) bound marker
 

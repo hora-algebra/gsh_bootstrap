@@ -1,4 +1,8 @@
-import GSH.Mix.External
+module
+
+public import GSH.Mix.External
+
+@[expose] public section
 
 /-!
 The standard product neighborhoods have bounded size independent of
@@ -27,8 +31,8 @@ def near (m : I → Int) (δ : Int) (x y : Λ) :=
 theorem spread (δ : Int) : Small (fun z : Int => -δ≤z ∧ z≤δ) (2*δ+1).toNat := by
   have u : Small (fun i : Nat => i<(2*δ+1).toNat) (2*δ+1).toNat :=
     ⟨List.range _,by simp,fun _ h => List.mem_range.mpr h⟩
-  exact u.inverse (fun z => (z+δ).toNat) (fun _ h => by dsimp;omega)
-    (fun _ _ a b eq => by dsimp at eq;omega)
+  exact u.inverse (fun z => (z+δ).toNat) (fun _ h => by omega)
+    (fun _ _ a b eq => by omega)
 
 theorem width (h : b.inside m) (l : List I) (all : ∀ i, i ∈ l)
     (x : Λ) (δ : Int) : Small (b.near m δ x) ((2*δ+1).toNat ^ l.length) := by

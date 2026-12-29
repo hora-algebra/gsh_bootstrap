@@ -1,4 +1,8 @@
-import GSH.Lifted.Report
+module
+
+public import GSH.Lifted.Report
+
+@[expose] public section
 
 /-!
 Input from one delayed probe. Coordinates at the head are

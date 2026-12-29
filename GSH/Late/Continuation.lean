@@ -1,4 +1,8 @@
-import GSH.Late.Records
+module
+
+public import GSH.Late.Records
+
+@[expose] public section
 
 /-!
 With right text and relative caps fixed, even the first late raw

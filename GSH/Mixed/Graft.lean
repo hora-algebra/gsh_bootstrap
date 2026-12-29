@@ -1,4 +1,9 @@
-import GSH.Mixed.Portion
+module
+
+public import GSH.Mixed.Portion
+
+@[expose] public section
+
 /-!
 The election after restoration. Positive application times
 are local to the suffix. Both successful and missing outcomes

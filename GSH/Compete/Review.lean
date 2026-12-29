@@ -1,4 +1,8 @@
-import GSH.Compete.Measurement
+module
+
+public import GSH.Compete.Measurement
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -101,7 +105,7 @@ theorem small (u : W.Review o₀ j screen r c₀ y i t' opt)
 theorem no_hit (u : W.Review o₀ j screen r c₀ y i t' opt)
     (pos : S.F.N≤W.reach) (size : 2*π.d≤π.Z) (ne : i≠t') :
     W.selected (some o₀) z=none := by
-  apply dif_neg
+  apply dite_eq_right
   rintro ⟨a,v,e,h⟩
   cases Option.some.inj e
   rcases h with f|m

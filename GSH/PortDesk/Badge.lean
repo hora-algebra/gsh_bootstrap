@@ -1,6 +1,10 @@
-import GSH.PortDesk.Common
-import GSH.Mixed.Geom.PanelBadge
-import GSH.Mixed.Geom.PanelMotion
+module
+
+public import GSH.PortDesk.Common
+public import GSH.Mixed.Geom.PanelBadge
+public import GSH.Mixed.Geom.PanelMotion
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

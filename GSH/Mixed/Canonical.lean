@@ -1,5 +1,10 @@
-import GSH.Mixed.Change
-import GSH.Incidence.Between
+module
+
+public import GSH.Mixed.Change
+public import GSH.Incidence.Between
+
+@[expose] public section
+
 /-!
 Canonical cuts for a single retained-letter position. A fresh
 query can be made only before the zero operations in its gap.

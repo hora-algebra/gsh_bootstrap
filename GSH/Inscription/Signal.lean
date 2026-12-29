@@ -1,6 +1,10 @@
-import GSH.Inscription.Donor
-import GSH.Inscription.Travel
-import GSH.Return.Decision
+module
+
+public import GSH.Inscription.Donor
+public import GSH.Inscription.Travel
+public import GSH.Return.Decision
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

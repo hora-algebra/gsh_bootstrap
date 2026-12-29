@@ -1,4 +1,9 @@
-import GSH.Mixed.PriorRows
+module
+
+public import GSH.Mixed.PriorRows
+
+@[expose] public section
+
 /-!
 Exact past tests on the occupied canonical letters of a real
 ledger. Unlike slots use the closing row at the closing time,
@@ -48,7 +53,7 @@ theorem settled (typed : Typed E) (h : FirstGap t j) (ok : Almanac.permitted L (
         slotRole (E.signal w t j).row.kind) ∧
       (E.signal w t j).life=capacity p := by
   rw [(E.settles h).2]
-  rw [Ledger.signal,if_pos h] at on ⊢
+  rw [Ledger.signal,ite_eq_left h] at on ⊢
   by_cases low : (E.announce (attach w t) (point w t j)).isSlot
   · obtain ⟨_,_,u⟩ := E.slot.mp low
     obtain ⟨a,c,own,eq,_⟩ := PortRef.Owned.spots u
@@ -63,14 +68,14 @@ theorem heard (h : ((S.sample J E t).notice (j+1)).present) : FirstGap t j := by
   change (E.signal S.past t j).present at h
   apply Classical.byContradiction
   intro no
-  rw [Ledger.signal,if_neg no] at h
+  rw [Ledger.signal,ite_eq_right no] at h
   exact False.elim h
 
 theorem query (h : FirstGap t i) :
     (S.sample J E t).notice (i+1)=
     (E.announce (S.script t) (S.position t i)).notice (E.untilAt S.past t i+1) := by
   change (E.signal S.past t i).notice _=_
-  rw [Ledger.signal,if_pos h];rfl
+  rw [Ledger.signal,ite_eq_left h];rfl
 
 theorem time (ok : Almanac.permitted L (S.script t)) (J : Dispatching F)
     (E : Ledger F) (i : Nat) :

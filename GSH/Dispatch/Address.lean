@@ -1,4 +1,8 @@
-import GSH.Dispatch.Plans
+module
+
+public import GSH.Dispatch.Plans
+
+@[expose] public section
 
 /-!
 The case of the paying installed V in §24.3 supplies the

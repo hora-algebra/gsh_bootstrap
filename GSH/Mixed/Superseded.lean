@@ -1,4 +1,9 @@
-import GSH.Mixed.Resumed
+module
+
+public import GSH.Mixed.Resumed
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -57,7 +62,7 @@ theorem settle (op : Operating J E) (k : Arriving F v q S₁ (t++y) j l l')
     S₁.resume J E t y a'=S.resume J E x (rest v q) a := by
   have ord : d₀.plan.mode≠Pay.Mode.terminalV := by
     rw [cmd];cases goal <;> simp [Mandate.mode]
-  rw [paid.resumed op.laws le,if_neg ord,claim,cmd,h.resume op k target]
+  rw [paid.resumed op.laws le,ite_eq_right ord,claim,cmd,h.resume op k target]
 
 end Checkpoint
 

@@ -1,5 +1,10 @@
-import GSH.Mixed.Hinge
-import GSH.Mixed.Calendar
+module
+
+public import GSH.Mixed.Hinge
+public import GSH.Mixed.Calendar
+
+@[expose] public section
+
 /-!
 An ordinary chart followed as far as possible before a marked end.
 The end itself is reached in the tagged chart. No short final edge

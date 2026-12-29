@@ -1,4 +1,8 @@
-import GSH.Settling.Prospect
+module
+
+public import GSH.Settling.Prospect
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

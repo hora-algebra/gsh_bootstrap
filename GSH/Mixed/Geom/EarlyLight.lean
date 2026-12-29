@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyControl
-import GSH.Activity.Illumination
+module
+
+public import GSH.Mixed.Geom.EarlyControl
+public import GSH.Activity.Illumination
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

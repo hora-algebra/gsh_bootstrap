@@ -1,4 +1,8 @@
-import GSH.Correspond.Shifted
+module
+
+public import GSH.Correspond.Shifted
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

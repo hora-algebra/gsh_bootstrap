@@ -1,5 +1,9 @@
-import GSH.Counter.Top
-import GSH.Mixed.Geom.Control
+module
+
+public import GSH.Counter.Top
+public import GSH.Mixed.Geom.Control
+
+@[expose] public section
 
 /-!
 An incidence carries its direct left and right data, if any.

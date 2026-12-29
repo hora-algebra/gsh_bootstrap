@@ -1,4 +1,8 @@
-import GSH.Meetings.Advance
+module
+
+public import GSH.Meetings.Advance
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

@@ -1,4 +1,9 @@
-import GSH.Mixed.Bands
+module
+
+public import GSH.Mixed.Bands
+
+@[expose] public section
+
 /-!
 General counting over a marked interval in a projected tape.
 The count ranges over literal coordinates only. In particular,
@@ -33,7 +38,7 @@ def shade (x : Tape α M D d) (a : Symbol α M D d) (z : Tape α M D d) :=
 theorem measure_step (x : Tape α M D d) (a : Symbol α M D d) (z : Tape α M D d) :
     measure p (x++a::z) (Tape.letters (x++[a])).length =
       measure p (x++a::z) (Tape.letters x).length+(shade p x a z).length := by
-  cases a <;> simp [Tape.letters,Symbol.literal,measure,shade]
+  cases a <;> simp [Tape.letters,List.filterMap_cons,Symbol.literal,measure,shade]
   split <;> rfl
 
 theorem measure_between (x y z : Tape α M D d) :

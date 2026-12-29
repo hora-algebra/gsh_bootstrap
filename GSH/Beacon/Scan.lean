@@ -1,4 +1,8 @@
-import GSH.Beacon.Signals
+module
+
+public import GSH.Beacon.Signals
+
+@[expose] public section
 
 /-!
 Necessity of the two detectors. A genuine opening or finish

@@ -1,6 +1,11 @@
-import GSH.PortLook.Sweep
-import GSH.PortSignal.Survey
-import GSH.Founding.Equipment
+module
+
+public import GSH.PortLook.Sweep
+public import GSH.PortSignal.Survey
+public import GSH.Founding.Equipment
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Founding
 open GSH.Avoider GSH.Mix.Residues

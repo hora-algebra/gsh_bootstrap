@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WirePayment
+module
+
+public import GSH.Mixed.Geom.WirePayment
+
+@[expose] public section
 
 /-! Physical hard events preceding the billed position of an episode
 are impossible past that episode's retained base. -/
@@ -40,7 +44,9 @@ theorem finish_not_hard {a : Geom.Kind} {j : Fin (3*g.d+1)} {z : Record D M V b 
     omega
   have := blank_before less
   simp [b₀,Symbol.isSeal] at this
-  exact this.2
+  cases h : a.hard with
+  | false => rfl
+  | true => simp [h] at this
 
 theorem soft_prefix (early : q≤headAt l+headAt (cutSeal v).1) :
     SoftZone L (l++v) (headAt l) q := by

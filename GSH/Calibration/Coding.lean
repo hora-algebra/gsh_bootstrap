@@ -1,5 +1,9 @@
-import GSH.Realm.Ground
-import GSH.Mixed.Move
+module
+
+public import GSH.Realm.Ground
+public import GSH.Mixed.Move
+
+@[expose] public section
 
 /-!
 An external hard-reset state can be supplied after the control
@@ -63,7 +67,7 @@ theorem coding (h : Listed X) (fallback : X) : Nonempty (Coding X) := by
   refine ⟨⟨l.length,put,read,?_⟩⟩
   intro x
   unfold read
-  rw [dif_pos (show (put x).val < l.length from (occ x).choose.isLt)]
+  rw [dite_eq_left (show (put x).val < l.length from (occ x).choose.isLt)]
   exact (occ x).choose_spec
 
 theorem posts (C₀ : Cold.Capsule X) : Nonempty (Coding C₀.Prefix) :=

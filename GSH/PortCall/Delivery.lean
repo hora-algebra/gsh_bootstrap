@@ -1,4 +1,8 @@
-import GSH.PortCall.Span
+module
+
+public import GSH.PortCall.Span
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

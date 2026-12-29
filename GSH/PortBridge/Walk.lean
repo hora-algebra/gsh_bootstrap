@@ -1,4 +1,8 @@
-import GSH.PortBridge.Prepared
+module
+
+public import GSH.PortBridge.Prepared
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture
@@ -95,6 +99,7 @@ theorem west (test : (G₀.queries length).Tests) (laws : Laws T)
   let tail : Wire A M (Highlights.Alphabet k s b) k.post e.early.d.toNat := a.right T o
   have eq : m₀.state.unread=before++mid++tail := path
   rw [eq,List.append_assoc,(door).gate.walk_append,state]
+  rfl
 
 theorem east (test : (G₀.queries length).Tests) (laws : Laws T) (tail : Word A) :
     (engine₀).answer T (h.birth ask f feed tail)=

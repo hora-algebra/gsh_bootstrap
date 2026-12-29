@@ -1,4 +1,8 @@
-import GSH.Boundary.Right
+module
+
+public import GSH.Boundary.Right
+
+@[expose] public section
 
 /-! The special data on a support crossing the seam need only
 identify a forced output and its position for the next visit. -/

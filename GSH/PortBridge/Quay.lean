@@ -1,5 +1,9 @@
-import GSH.PortBridge.Dock
-import GSH.PortFront.Run
+module
+
+public import GSH.PortBridge.Dock
+public import GSH.PortFront.Run
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

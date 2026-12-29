@@ -1,5 +1,9 @@
-import GSH.Bidding.Screen
-import GSH.Dispatch.Plan
+module
+
+public import GSH.Bidding.Screen
+public import GSH.Dispatch.Plan
+
+@[expose] public section
 
 /-! A rejection with the right addresses costs one of the
 opportunities already excluded in the choice of sender. -/

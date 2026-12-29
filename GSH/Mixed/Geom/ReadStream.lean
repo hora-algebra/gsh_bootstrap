@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RawOrder
+module
+
+public import GSH.Mixed.Geom.RawOrder
+
+@[expose] public section
 
 /-! Arbitrary payloads on completed panels.  If the actual
 payloads are shared up to a pending position, the whole

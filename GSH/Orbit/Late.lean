@@ -1,4 +1,8 @@
-import GSH.Orbit.Token
+module
+
+public import GSH.Orbit.Token
+
+@[expose] public section
 
 /-!
 Use of a reference copy with markers. The token can be

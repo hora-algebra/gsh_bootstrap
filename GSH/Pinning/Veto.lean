@@ -1,4 +1,8 @@
-import GSH.Pinning.Separation
+module
+
+public import GSH.Pinning.Separation
+
+@[expose] public section
 
 /-!
 The priority comparisons use both unprojected readings. A

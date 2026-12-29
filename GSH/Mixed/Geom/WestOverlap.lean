@@ -1,6 +1,10 @@
-import GSH.Boundary.Reduce
-import GSH.Mixed.Geom.BalancePivot
-import GSH.Mixed.Geom.WestBuild
+module
+
+public import GSH.Boundary.Reduce
+public import GSH.Mixed.Geom.BalancePivot
+public import GSH.Mixed.Geom.WestBuild
+
+@[expose] public section
 
 /-! On two possible right continuations, a support crossing
 the same shifted left edge has the same starting phase and the

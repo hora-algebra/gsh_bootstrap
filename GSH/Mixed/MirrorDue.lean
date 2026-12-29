@@ -1,4 +1,9 @@
-import GSH.Mixed.Mirror
+module
+
+public import GSH.Mixed.Mirror
+
+@[expose] public section
+
 /-! Continuity of the first hit through a spelling change. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

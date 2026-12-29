@@ -1,11 +1,4 @@
-import GSH.Reduction
-import GSH.Unary
-import GSH.OneStage
+module
 
-import GSH.Trials
-
-import GSH.LocalChoice
-import GSH.Rows
-import GSH.Avoidance
-
-import GSH.Solution
+public import GSH.Solution
+public import GSH.PositiveForm.Bits

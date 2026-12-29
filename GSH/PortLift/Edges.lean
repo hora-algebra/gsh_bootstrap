@@ -1,4 +1,8 @@
-import GSH.PortLift.Offer
+module
+
+public import GSH.PortLift.Offer
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

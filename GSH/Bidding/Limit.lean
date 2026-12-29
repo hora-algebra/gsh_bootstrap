@@ -1,4 +1,8 @@
-import GSH.Bidding.Size
+module
+
+public import GSH.Bidding.Size
+
+@[expose] public section
 
 /-! Quantitative bound across every spare simultaneously.
 One last endpoint can be included even if the chart has stopped. -/

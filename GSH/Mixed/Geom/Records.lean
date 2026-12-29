@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Matcher
-import GSH.Mixed.PortSlot
+module
+
+public import GSH.Mixed.Geom.Matcher
+public import GSH.Mixed.PortSlot
+
+@[expose] public section
 
 /-! A real panel presents precisely the finite code read by
 the compiler, and every nonempty reading on a true projection

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SameFuture
+module
+
+public import GSH.Mixed.Geom.SameFuture
+
+@[expose] public section
 
 /-! The genuine output and nominal addresses of each strict
 panel are determined by the right. Only its first physical

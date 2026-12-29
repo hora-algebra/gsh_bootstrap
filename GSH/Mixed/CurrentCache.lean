@@ -1,4 +1,9 @@
-import GSH.Mixed.Filled
+module
+
+public import GSH.Mixed.Filled
+
+@[expose] public section
+
 /-!
 Exact description of a V-owner's initial table by the positions on
 the actual trajectory. This also controls the younger entries when
@@ -42,7 +47,7 @@ variable {age : Age p} {letter : RightPacket p M V} {price : M → V}
 theorem captured (S : RegisterState α M V D₀ b Aux g.d) :
     Register.capture p.L S.table=S.cache := by
   funext a
-  rw [table,Register.capture,Register.reveal,dif_pos a.isLt]
+  rw [table,Register.capture,Register.reveal,dite_eq_left a.isLt]
   cases h : S.cache a <;> rfl
 
 theorem trimmed_after
@@ -73,7 +78,7 @@ theorem actual (ok : Almanac.permitted L v) (atQ : Attend (F.changed v) q)
   have k : AtAge (F.changed v) r q m := by
     rcases Nat.eq_or_lt_of_le le with rfl|lt
     · exact .inl ⟨rfl,by omega⟩
-    exact .inr ⟨lt,vr,by rw [elapsed,if_pos atQ];omega⟩
+    exact .inr ⟨lt,vr,by rw [elapsed,ite_eq_left atQ];omega⟩
   rw [Almanac.newer_visit ok le k room,post];rfl
 
 theorem younger (atQ : Attend (F.changed v) q)
@@ -88,12 +93,12 @@ theorem younger (atQ : Attend (F.changed v) q)
     intro bad
     have gap := AtAge.strict bad vr pre
     rw [elapsed'] at gap
-    unfold elapsed at gap;rw [if_pos atQ] at gap
+    unfold elapsed at gap;rw [ite_eq_left atQ] at gap
     omega
   refine ⟨i,z,vi,le,?_,post,rfl,fun j a => intact j (Nat.lt_of_le_of_lt ordered a)⟩
   have h₁ : block (F.changed v) i≤block (F.changed v) q :=
     Line.label_mono _ le
-  rw [elapsed,if_pos atQ] at elapsed'
+  rw [elapsed,ite_eq_left atQ] at elapsed'
   omega
 
 end Origin
@@ -109,7 +114,7 @@ theorem initial_table (arr : Arrived J E S t) (valid : Almanac.permitted L v)
   constructor
   · intro e
     have le := arr.trimmed a e
-    rw [Pay.Tape.cut,if_pos (Nat.lt_succ_of_le le)]
+    rw [Pay.Tape.cut,ite_eq_left (Nat.lt_succ_of_le le)]
     exact Origin.actual valid live (src e) (Nat.lt_of_le_of_lt le age.isLt)
   intro inner
   obtain ⟨l,g⟩ := after_cut inner

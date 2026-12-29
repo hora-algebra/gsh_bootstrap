@@ -1,4 +1,9 @@
-import GSH.Mixed.MirrorWaiting
+module
+
+public import GSH.Mixed.MirrorWaiting
+
+@[expose] public section
+
 /-! The conservative test at a visit. A matching future target need
 not exist on this spelling. The test only asks for preconditions,
 the reference and ordinary predictions strictly before a cutoff. -/

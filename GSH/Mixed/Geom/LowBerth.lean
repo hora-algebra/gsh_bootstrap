@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.WireGuard
-import GSH.Ashore.Landing
-import GSH.Voucher.Projection
+module
+
+public import GSH.Mixed.Geom.WireGuard
+public import GSH.Ashore.Landing
+public import GSH.Voucher.Projection
+
+@[expose] public section
 
 /-! Bare histories after a small low occurrence. These include the
 actual history and any alternative history installed after a hard.

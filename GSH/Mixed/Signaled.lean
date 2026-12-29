@@ -1,4 +1,9 @@
-import GSH.Mixed.Held
+module
+
+public import GSH.Mixed.Held
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -63,14 +68,14 @@ theorem applies_hit :
   have live := (h.ordinary o).2.2
   by_cases gen : d₀.plan.aim.general
   · have a : Paid ((S.advance F t j d₀.plan).script (t.drop j)) (S.position t j) := by
-      rw [script,attach,full,advance,Mandate.entered,if_pos gen]
+      rw [script,attach,full,advance,Mandate.entered,ite_eq_left gen]
       exact Almanac.paid_rebuild _ (h.ordinary o).1.2 (h.grows o)
     have l : Alive (F.line (erase ((S.advance F t j d₀.plan).script (t.drop j)))) (S.position t j) :=
       by rw [advance_full];exact live
     exact ⟨l.1,paid_site _ l a⟩
   obtain ⟨_,_,_,_,u,m⟩ := h.motion o
   have e : (S.advance F t j d₀.plan).script (t.drop j)=S.script t := by
-    simp only [script,advance,Mandate.entered,if_neg gen,attach,
+    simp only [script,advance,Mandate.entered,ite_eq_right gen,attach,
       List.append_assoc,←plain_add,List.take_append_drop]
   rw [e]
   exact m.ordinary u (Bool.eq_false_iff.mpr gen)

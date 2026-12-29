@@ -1,4 +1,9 @@
-import GSH.Mixed.Hot
+module
+
+public import GSH.Mixed.Hot
+
+@[expose] public section
+
 /-!
 Progress and product splitting for the actual chronological
 engine. No success certificates or activation assumptions are
@@ -22,7 +27,7 @@ theorem pos (ok : (F.board s).valid i) :
 theorem ends (ok : (F.board s).valid i) (term : (F.page s).ends i) :
     (F.page s).pos i=s.front.length ∧ 0<Geom.Tape.seals s.unread := by
   have e := ok.2.2.2
-  rw [if_pos term] at e
+  rw [ite_eq_left term] at e
   have t := e.2.count
   rw [Wire.bare_seals] at t
   have a := congrArg Geom.Tape.seals s.combined
@@ -54,8 +59,8 @@ theorem valid (laws : Laws T) : (F.engine T).Valid T := by
   · intro b
     simp only [Engine.Proper,engine,fallback]
     by_cases h : Geom.Tape.seals b.unread=0
-    · rw [if_pos h,(State.all h).1]
-    · rw [if_neg h]
+    · rw [ite_eq_left h,(State.all h).1]
+    · rw [ite_eq_right h]
       exact ⟨State.after (Nat.pos_of_ne_zero h),Geom.Tape.split_prod laws _⟩
   · rintro ⟨b,a⟩ i v _ ok run
     have eq := F.outcome (T:=T) (s:=b) (i:=i) ok a run

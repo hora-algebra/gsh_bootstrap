@@ -1,4 +1,8 @@
-import GSH.Lifted.Centers
+module
+
+public import GSH.Lifted.Centers
+
+@[expose] public section
 
 /-!
 An assertion at a putative later site does not carry the

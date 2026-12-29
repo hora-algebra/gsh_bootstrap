@@ -1,4 +1,8 @@
-import GSH.Multiple.Enhanced
+module
+
+public import GSH.Multiple.Enhanced
+
+@[expose] public section
 
 /-!
 The two bit tests of §7.6. They use the same word of bits, with two

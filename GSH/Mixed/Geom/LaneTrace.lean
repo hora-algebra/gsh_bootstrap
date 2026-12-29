@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaneBound
+module
+
+public import GSH.Mixed.Geom.LaneBound
+
+@[expose] public section
 
 /-! The first mismatch detected on the visible tape is the
 natural right endpoint in the original word. -/

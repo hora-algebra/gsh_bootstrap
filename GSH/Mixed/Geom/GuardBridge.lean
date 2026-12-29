@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.AlignedStrip
+module
+
+public import GSH.Mixed.Geom.AlignedStrip
+
+@[expose] public section
 
 /-! Left-side natural breaks before the physical cut use only the
 literal representative. On the right side the raw guard alone

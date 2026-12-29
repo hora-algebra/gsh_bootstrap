@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.PairedCuts
-import GSH.Mixed.Geom.RoleSigns
+module
+
+public import GSH.Mixed.Geom.PairedCuts
+public import GSH.Mixed.Geom.RoleSigns
+
+@[expose] public section
 
 /-! At a high/high meeting, active outputs retain the same episode
 suffix, even if the opening of the first one occurs on the other

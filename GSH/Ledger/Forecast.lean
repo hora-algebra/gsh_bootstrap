@@ -1,4 +1,8 @@
-import GSH.Ledger.Lists
+module
+
+public import GSH.Ledger.Lists
+
+@[expose] public section
 
 /-!
 Exact right-only computation in a matching active pair.

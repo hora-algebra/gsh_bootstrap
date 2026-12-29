@@ -1,6 +1,10 @@
-import GSH.Startup.Window
-import GSH.Mixed.Geom.SightScope
-import GSH.Greeting.Current
+module
+
+public import GSH.Startup.Window
+public import GSH.Mixed.Geom.SightScope
+public import GSH.Greeting.Current
+
+@[expose] public section
 
 /-! Extraction of the actual observations required by the terminal
 priority tests. The phase field is at the departure, not the site. -/

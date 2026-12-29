@@ -1,5 +1,9 @@
-import GSH.GuardScale.Strip
-import GSH.Pinning.Scalar
+module
+
+public import GSH.GuardScale.Strip
+public import GSH.Pinning.Scalar
+
+@[expose] public section
 
 /-!
 A binding records the interfaces of both high layers to the
@@ -56,10 +60,10 @@ theorem readL {t : B.T} {x : Int} (u : (B.protection t).L x) :
   unfold Assembly.protection at u
   unfold key
   split <;> rename_i e
-  · rw [dif_pos e] at u
+  · rw [dite_eq_left e] at u
     obtain ⟨l,a,b,q⟩ := H.firstL _ _ _ _ _ _ u
     exact ⟨l,a,q,fun _ => b⟩
-  · rw [dif_neg e] at u
+  · rw [dite_eq_right e] at u
     obtain ⟨l,a,q⟩ := H.laterL _ _ _ _ _ u
     exact ⟨l,a,q,fun h => False.elim (e h)⟩
 
@@ -68,9 +72,9 @@ theorem readR {t : B.T} {x : Int} (u : (B.protection t).R x) :
   unfold Assembly.protection at u
   unfold key
   split <;> rename_i e
-  · rw [dif_pos e] at u
+  · rw [dite_eq_left e] at u
     exact H.firstR _ _ _ _ _ _ u
-  · rw [dif_neg e] at u
+  · rw [dite_eq_right e] at u
     exact H.laterR _ _ _ _ _ u
 
 end Binding

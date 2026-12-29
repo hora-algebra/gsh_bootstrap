@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.StripGuard
+module
+
+public import GSH.Mixed.Geom.StripGuard
+
+@[expose] public section
 
 /-! A distant mark on the sending side cannot be
 suppressed. An active western output has already been

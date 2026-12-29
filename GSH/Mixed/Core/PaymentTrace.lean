@@ -1,6 +1,10 @@
-import GSH.Mixed.Core.IntervalsTrace
-import GSH.Mixed.Core.Calendar
-import GSH.Mixed.Core.Interior
+module
+
+public import GSH.Mixed.Core.IntervalsTrace
+public import GSH.Mixed.Core.Calendar
+public import GSH.Mixed.Core.Interior
+
+@[expose] public section
 
 /-!
 Dating actual successful transactions in a finite run. A candidate

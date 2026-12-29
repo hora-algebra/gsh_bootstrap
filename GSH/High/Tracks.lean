@@ -1,8 +1,12 @@
-import GSH.High.Sectors
-import GSH.High.Bounds
-import GSH.High.Thin
-import GSH.Mix.Products
-import GSH.Rows
+module
+
+public import GSH.High.Sectors
+public import GSH.High.Bounds
+public import GSH.High.Thin
+public import GSH.Mix.Products
+public import GSH.Rows
+
+@[expose] public section
 
 /-!
 Paths are expressed in coordinates from the proposed origin.

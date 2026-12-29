@@ -1,5 +1,9 @@
-import GSH.Activity.Daybreak
-import GSH.Activity.Anchor
+module
+
+public import GSH.Activity.Daybreak
+public import GSH.Activity.Anchor
+
+@[expose] public section
 
 /-! All possible effective anchors after the finish are covered.
 The one-sided microscopic label must have a genuine witness

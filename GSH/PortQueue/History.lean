@@ -1,5 +1,9 @@
-import GSH.PortEcho.Arrival
-import GSH.Mixed.Queue
+module
+
+public import GSH.PortEcho.Arrival
+public import GSH.Mixed.Queue
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -75,7 +79,7 @@ theorem archiveRecord (E : Ledger F) (h : Replacement p) :
   by_cases ok : Almanac.permitted L w
   · have change : EqAt U 0 ((r:Int)%U.total) r :=
       EqAt.zero.mpr (Int.emod_emod _ _)
-    rw [if_pos ok,archival_short]
+    rw [ite_eq_left ok,archival_short]
     simp only [archival,move_offer change (show ColumnsAt U 0 (E.announce w i).column _
       from rfl)]
   simp only [ok,false_and]

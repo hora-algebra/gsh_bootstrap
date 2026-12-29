@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.BalancePivot
-import GSH.Mixed.Geom.Contacts
+module
+
+public import GSH.Mixed.Geom.BalancePivot
+public import GSH.Mixed.Geom.Contacts
+
+@[expose] public section
 
 /-! Both possible right neighbors of a high departure give
 the same completed-prefix construction. -/

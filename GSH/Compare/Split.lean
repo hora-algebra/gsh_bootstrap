@@ -1,4 +1,8 @@
-import GSH.Compare.Claim
+module
+
+public import GSH.Compare.Claim
+
+@[expose] public section
 
 /-!
 The pre-core choices are made before selecting a concrete name.

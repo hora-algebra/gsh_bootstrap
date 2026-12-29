@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReceiverView
+module
+
+public import GSH.Mixed.Geom.ReceiverView
+
+@[expose] public section
 
 /-! The nonintervention conclusion of §18.5 on genuine
 high-left to V contacts. The actual incoming visit is used,

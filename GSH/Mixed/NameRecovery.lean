@@ -1,5 +1,10 @@
-import GSH.Mixed.TaggedJourney
-import GSH.Mixed.Scope
+module
+
+public import GSH.Mixed.TaggedJourney
+public import GSH.Mixed.Scope
+
+@[expose] public section
+
 /-!
 Reading a rank certificate at a canonical payment cut writes
 the exact operative path, including coincident terminal ranks.

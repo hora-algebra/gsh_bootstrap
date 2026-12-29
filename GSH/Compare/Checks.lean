@@ -1,4 +1,8 @@
-import GSH.Compare.Split
+module
+
+public import GSH.Compare.Split
+
+@[expose] public section
 
 /-! On reserved names the unilateral tests can always be passed. -/
 set_option autoImplicit false

@@ -1,4 +1,9 @@
-import GSH.Mixed.Superseded
+module
+
+public import GSH.Mixed.Superseded
+
+@[expose] public section
+
 /-!
 An earliest actual payment before a shared cut is determined
 together with its issuing index. The argument appeals to the

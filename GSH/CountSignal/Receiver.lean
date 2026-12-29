@@ -1,4 +1,8 @@
-import GSH.CountSignal.Names
+module
+
+public import GSH.CountSignal.Names
+
+@[expose] public section
 
 /-!
 A receiver uses just the actual period and physical length

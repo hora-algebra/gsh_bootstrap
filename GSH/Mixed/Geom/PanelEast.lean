@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelSide
+module
+
+public import GSH.Mixed.Geom.PanelSide
+
+@[expose] public section
 
 /-! Lone V at an actual arrival from a long or a short
 high sender. A short sender is always nonnegative here,

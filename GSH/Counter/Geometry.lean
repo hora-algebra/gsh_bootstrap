@@ -1,4 +1,8 @@
-import GSH.Counter.Status
+module
+
+public import GSH.Counter.Status
+
+@[expose] public section
 
 /-!
 Realization of the top and status fields used by the raw

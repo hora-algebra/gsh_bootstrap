@@ -1,4 +1,8 @@
-import GSH.High.Primary
+module
+
+public import GSH.High.Primary
+
+@[expose] public section
 
 /-!
 Direct instructions and fallback tables. A mismatched report overrides
@@ -34,7 +38,7 @@ theorem accum_tape (T : Action A M V) (a : Track Z f t w) (b : i≤n) :
     have hi : i<n := by omega
     have := a.bounds i (by omega)
     have := a.step_bounds hi
-    rw [accum,dif_pos hi,ih (by omega)]
+    rw [accum,dite_eq_left hi,ih (by omega)]
     simp only [tape,edge,block]
     rw [cut_add (i:=(w i).rep) (l:=0) (r:=(w (i+1)).rep) (by omega) (by omega),
       T.append]
@@ -89,7 +93,7 @@ theorem direct_of_report (b : Table T n) (R : Report M V D n m)
     {l r : Info n (Primary M V D n m)} (v : Vector M n) (z : Letters M)
     (eq : R=some (l,r)) (ap : Applies (l,r) v) :
     Direct T l.2.claim r.2.claim (signal b R v z) := by
-  rw [eq,signal,if_pos ap]
+  rw [eq,signal,ite_eq_left ap]
   exact ⟨rfl,fun _ => b.cancels _ _⟩
 
 theorem unused (b : Table T n) (R : Report M V D n m)
@@ -97,7 +101,7 @@ theorem unused (b : Table T n) (R : Report M V D n m)
     (un : ¬Prescribed R v) : signal b R v z=fallback T b v z := by
   cases R with
   | none => rfl
-  | some e => rw [signal,if_neg (fun h => un ⟨_,rfl,h⟩)]
+  | some e => rw [signal,ite_eq_right (fun h => un ⟨_,rfl,h⟩)]
 
 theorem full_direct (b : Table T n) (c : Claim M V) (v : Vector M n) (z : Letters M)
     (lab : b.label v=c.want)

@@ -1,4 +1,8 @@
-import GSH.Pack
+module
+
+public import GSH.Pack
+
+@[expose] public section
 
 /-!
 An interface at the level of digit tuples and the signed integer interface

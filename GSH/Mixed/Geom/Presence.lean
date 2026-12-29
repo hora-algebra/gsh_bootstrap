@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Purity
+module
+
+public import GSH.Mixed.Geom.Purity
+
+@[expose] public section
 
 /-! The second presence mark uses the undecided, pre-addition
 text. It is needed exactly when a full unmarked short period
@@ -77,14 +81,14 @@ def signal (T : Action α M V) (a : α) (t : Tape α M D d) (x : Nat) : Decorate
   if bridge T a t x then ((base T a t x).1,some T.unit) else base T a t x
 
 theorem signal_ext (off : ¬Active t x) : signal T a t x = base T a t x :=
-  if_neg (fun h => off h.1)
+  ite_eq_right (fun h => off h.1)
 
 theorem signal_unmarked (h : (signal T a t x).2=none) :
     signal T a t x=base T a t x ∧ (base T a t x).2=none := by
   unfold signal at *
   split at h
   · contradiction
-  next e => rw [if_neg e]; exact ⟨rfl,h⟩
+  next e => rw [ite_eq_right e]; exact ⟨rfl,h⟩
 
 theorem signal_end (h : (letters t).length ≤ x) : (signal T a t x).2 ≠ none := by
   intro c

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelArms
+module
+
+public import GSH.Mixed.Geom.PanelArms
+
+@[expose] public section
 
 /-! The real panel in the ordered tape has exactly the
 display, incidence and participant read by the compiler.

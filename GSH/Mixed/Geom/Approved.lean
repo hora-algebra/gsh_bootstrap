@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Admission
+module
+
+public import GSH.Mixed.Geom.Admission
+
+@[expose] public section
 
 /-! Emergency replacement preserves the choice of commands,
 including the left's extra onset bit. -/

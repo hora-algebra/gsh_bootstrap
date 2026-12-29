@@ -1,4 +1,8 @@
-import GSH.Fixture.Inventory
+module
+
+public import GSH.Fixture.Inventory
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

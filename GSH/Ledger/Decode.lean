@@ -1,4 +1,8 @@
-import GSH.Ledger.Base
+module
+
+public import GSH.Ledger.Base
+
+@[expose] public section
 
 /-!
 Conversion between words, the two separate stages and

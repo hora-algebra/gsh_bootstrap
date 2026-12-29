@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SideDisplace
+module
+
+public import GSH.Mixed.Geom.SideDisplace
+
+@[expose] public section
 
 /-! Retained aligned coordinates and the literal phase on the
 guarded part of a complete arm. -/

@@ -1,4 +1,8 @@
-import GSH.Incidence.Weak
+module
+
+public import GSH.Incidence.Weak
+
+@[expose] public section
 
 /-! Formulas at completed ports. -/
 set_option autoImplicit false

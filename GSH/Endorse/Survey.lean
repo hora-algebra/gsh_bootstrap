@@ -1,4 +1,8 @@
-import GSH.Endorse.Permission
+module
+
+public import GSH.Endorse.Permission
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Endorse

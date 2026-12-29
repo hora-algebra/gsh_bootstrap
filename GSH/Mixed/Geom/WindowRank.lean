@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WindowShift
-import GSH.Mixed.Geom.ThresholdRoom
+module
+
+public import GSH.Mixed.Geom.WindowShift
+public import GSH.Mixed.Geom.ThresholdRoom
+
+@[expose] public section
 
 /-! At the first actual counting visit after a U announcement
 we use precisely the visible rank of the unchanged table. -/

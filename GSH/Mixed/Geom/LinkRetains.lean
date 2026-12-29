@@ -1,6 +1,11 @@
-import GSH.Mixed.Geom.FirstPaid
-import GSH.Relocation.Steps
-import GSH.Later.Agreement
+module
+
+public import GSH.Mixed.Geom.FirstPaid
+public import GSH.Relocation.Steps
+public import GSH.Later.Agreement
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall

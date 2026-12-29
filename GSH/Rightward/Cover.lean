@@ -1,4 +1,8 @@
-import GSH.Rightward.Ordinary
+module
+
+public import GSH.Rightward.Ordinary
+
+@[expose] public section
 
 /-! The shield at an unshifted extra right uses the angular grid
 near the present cut and near the first break. -/

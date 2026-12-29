@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Remote
-import GSH.Mixed.Geom.StripBounds
+module
+
+public import GSH.Mixed.Geom.Remote
+public import GSH.Mixed.Geom.StripBounds
+
+@[expose] public section
 
 /-! Each legal high right leaves a common literal interval
 beyond the furthest uncertain input. It can face a high or

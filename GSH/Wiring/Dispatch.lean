@@ -1,4 +1,8 @@
-import GSH.Wiring.Pattern
+module
+
+public import GSH.Wiring.Pattern
+
+@[expose] public section
 
 /-!
 All preliminary color choices are made before any numerical

@@ -1,4 +1,9 @@
-import GSH.Mixed.Register
+module
+
+public import GSH.Mixed.Register
+
+@[expose] public section
+
 /-!
 An episode parameterization common to the chronological and
 finite readings. The validity restriction is a local check of
@@ -46,7 +51,7 @@ theorem placed (u : U) (t : Geom.Tape α M D d) :
   fun _ h => h.2.1.2.1
 
 theorem clear (u : U) (t : Geom.Tape α M D d) (h : Geom.Tape.seals t=0) :
-    (G.poll u t).defaultCharge=T.zero := if_pos h
+    (G.poll u t).defaultCharge=T.zero := ite_eq_left h
 
 def focus (q : Entry p.L K U) (t : Geom.Tape α M D d) (b : Nat) :=
   first p.L (G.fresh q) (((G.poll q.1 t).board G.times G.table).focus (applyAt b)).queue

@@ -1,4 +1,8 @@
-import GSH.Fixture.Names
+module
+
+public import GSH.Fixture.Names
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

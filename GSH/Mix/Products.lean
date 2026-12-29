@@ -1,5 +1,9 @@
-import GSH.Mix.KeyCert
-import GSH.Mix.Omissions
+module
+
+public import GSH.Mix.KeyCert
+public import GSH.Mix.Omissions
+
+@[expose] public section
 
 /-!
 Products split at positions of an equal lifted phase in a pure
@@ -100,7 +104,7 @@ theorem repeat_left (small : Small (fun _ : M => True) n)
   have hi1 := Int.mul_le_mul_of_nonneg_right (show i+1≤y by omega) (Int.le_of_lt pq)
   have hi2 := Int.mul_le_mul_of_nonneg_right (show j+1≤y by omega) (Int.le_of_lt pq)
   rw [Int.add_mul,Int.one_mul] at hi1 hi2
-  dsimp at eq ⊢
+  try dsimp at eq ⊢
   rw [Int.add_mul,Int.one_mul,Int.add_mul,Int.one_mul,
       ←Int.add_assoc,←Int.add_assoc,
       m.cat c (a+i*q) _ (by omega) (by omega),m.cat c (a+j*q) (a+j*q+q)
@@ -123,7 +127,7 @@ theorem repeat_right (small : Small (fun _ : M => True) n)
   have hi1 := Int.mul_le_mul_of_nonneg_right (show i+1≤y by omega) (Int.le_of_lt pq)
   have hi2 := Int.mul_le_mul_of_nonneg_right (show j+1≤y by omega) (Int.le_of_lt pq)
   rw [Int.add_mul,Int.one_mul] at hi1 hi2
-  dsimp at eq ⊢
+  try dsimp at eq ⊢
   rw [Int.add_mul,Int.one_mul,Int.add_mul,Int.one_mul,
       m.cat (a-(i*q+q)) (a-i*q) _ (by omega) (by omega),
       m.cat (a-(j*q+q)) (a-j*q) _ (by omega) (by omega),eq]

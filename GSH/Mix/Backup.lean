@@ -1,5 +1,9 @@
-import GSH.Mix.Gates
-import GSH.Mix.Addresses
+module
+
+public import GSH.Mix.Gates
+public import GSH.Mix.Addresses
+
+@[expose] public section
 
 /-!
 The exceptional-center argument for the positive prohibition (§15.5).

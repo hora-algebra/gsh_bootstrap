@@ -1,4 +1,8 @@
-import GSH.Beacon.Weak
+module
+
+public import GSH.Beacon.Weak
+
+@[expose] public section
 
 /-!
 A simultaneous shift in all ordinary and weak comparisons. The

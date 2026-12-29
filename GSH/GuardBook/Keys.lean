@@ -1,4 +1,8 @@
-import GSH.GuardBook.Shape
+module
+
+public import GSH.GuardBook.Shape
+
+@[expose] public section
 
 /-!
 R is exactly the projection of a right primary used in the

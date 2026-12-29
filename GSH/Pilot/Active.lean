@@ -1,4 +1,8 @@
-import GSH.Pilot.Tune
+module
+
+public import GSH.Pilot.Tune
+
+@[expose] public section
 
 /-!
 Once the ordinary apertures are known to lie in one narrow

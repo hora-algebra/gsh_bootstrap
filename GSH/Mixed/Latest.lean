@@ -1,4 +1,9 @@
-import GSH.Mixed.ActualPaid
+module
+
+public import GSH.Mixed.ActualPaid
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -43,7 +48,7 @@ theorem Enrolled.pending (h : Enrolled J E S w t) :
       · rw [advance_first];exact Nat.le_refl _
       · rw [actual_paid e.1.2 (k.1.grows o),l]
         exact .inr ⟨rfl,g⟩
-      · rw [advance,Mandate.entered,if_pos g]
+      · rw [advance,Mandate.entered,ite_eq_left g]
         exact Almanac.paid_rebuild _ e.1.2 (k.1.grows o)
       · intro u late p
         have f : u≤(S.advance F t j d.plan).first := p.bounds.2
@@ -58,13 +63,13 @@ theorem Enrolled.pending (h : Enrolled J E S w t) :
       obtain ⟨r,b,h,n,m⟩ := ih
       refine ⟨r,?_,?_,?_,?_⟩
       · rw [advance_first];exact Nat.le_trans b (Nat.le_of_lt e.2.1)
-      · simp only [advance,Mandate.entered,actual,g,if_false,Bool.false_eq_true,attach,full]
+      · simp only [advance,Mandate.entered,actual,g,ite_false,Bool.false_eq_true,attach,full]
         exact h
       · intro u z
-        simp only [advance,Mandate.entered,g,if_false,Bool.false_eq_true,attach,full]
+        simp only [advance,Mandate.entered,g,ite_false,Bool.false_eq_true,attach,full]
         exact n _ z
       · intro u z
-        simp only [actual,g,if_false,Bool.false_eq_true,attach,full]
+        simp only [actual,g,ite_false,Bool.false_eq_true,attach,full]
         exact m _ z
 
 theorem Located.last_marker (h : Located J E v q S w x) :

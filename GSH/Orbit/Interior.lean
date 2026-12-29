@@ -1,4 +1,8 @@
-import GSH.Orbit.Demand
+module
+
+public import GSH.Orbit.Demand
+
+@[expose] public section
 
 /-!
 The unmarked case. If one point in the interior sees external

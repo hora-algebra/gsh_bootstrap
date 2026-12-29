@@ -1,4 +1,8 @@
-import GSH.PortWest.Cost
+module
+
+public import GSH.PortWest.Cost
+
+@[expose] public section
 
 /-! Independence of a completed high report under a change of all
 syntax after a (possibly unresolved) later header. -/
@@ -65,7 +69,7 @@ theorem causal {H Y : Type} {K : Dispatch.Service T p}
     rw [same] at ample
     have no₂ : ¬ F.highOK S v j := fun e => ample e.2.2.1
     simp only [Almanac.steady,Almanac.highData,Almanac.anchor,
-      Almanac.okHigh,no₁,no₂,false_and,if_false,and_self]
+      Almanac.okHigh,no₁,no₂,false_and,ite_false,and_self]
   rw [issued]
   simp only [Almanac.voices,Almanac.highRowAt,eq.1,eq.2]
 

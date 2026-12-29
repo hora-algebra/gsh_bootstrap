@@ -1,6 +1,11 @@
-import GSH.HighJoins.Reject
-import GSH.Mixed.Geom.ShoreEnd
-import GSH.Mixed.HHAt
+module
+
+public import GSH.HighJoins.Reject
+public import GSH.Mixed.Geom.ShoreEnd
+public import GSH.Mixed.HHAt
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighJoins
 open GSH.HighGate

@@ -1,4 +1,9 @@
-import GSH.Mixed.Signaled
+module
+
+public import GSH.Mixed.Signaled
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -54,9 +59,11 @@ inductive Enrolled (J : Dispatching F) (E : Ledger F) :
     RegisterState α M V D₀ b Aux g.d →
     Journal α M (Record D₀ M V b Aux) g.d →
     Incidence.Program α M V D₀ b Aux g.d → Prop where
-  | start {t} : Segment L t → Enrolled J E (initial α M V _ _ p) [] t
-
-  | paid {S w t i j d₀} : Enrolled J E S w t → S.Due J E t i j d₀ →
+  | start {t : Incidence.Program α M V D₀ b Aux g.d} :
+      Segment L t → Enrolled J E (initial α M V _ _ p) [] t
+  | paid {S : RegisterState α M V D₀ b Aux g.d} {w : Journal α M (Record D₀ M V b Aux) g.d}
+      {t : Incidence.Program α M V D₀ b Aux g.d} {i j : Nat} {d₀ : Bid p M V} :
+      Enrolled J E S w t → S.Due J E t i j d₀ →
       d₀.plan.mode≠Pay.Mode.terminalV →
       Enrolled J E (S.advance F t j d₀.plan) (actual w (t.take j) d₀.plan) (t.drop j)
 

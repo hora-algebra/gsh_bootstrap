@@ -1,4 +1,8 @@
-import GSH.Orbit.Orientation
+module
+
+public import GSH.Orbit.Orientation
+
+@[expose] public section
 
 /-!
 One circular alignment and one packet of permitted offsets.
@@ -24,7 +28,7 @@ theorem good (u : Least q f) (large : L.Q<q) :
     L.Orientation f q (L.pick q f).1 (L.pick q f).2 := by
   obtain ⟨c,d,e⟩ := L.find u large
   have a : ∃ h : Int × Int, L.Orientation f q h.1 h.2 := ⟨(c,d),e⟩
-  rw [pick,dif_pos a]
+  rw [pick,dite_eq_left a]
   exact Classical.choose_spec a
 
 def start (q : Int) (f : Line A) := (L.pick q f).1

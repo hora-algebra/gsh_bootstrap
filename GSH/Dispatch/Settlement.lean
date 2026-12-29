@@ -1,4 +1,8 @@
-import GSH.Dispatch.Plans
+module
+
+public import GSH.Dispatch.Plans
+
+@[expose] public section
 
 /-!
 §17.2 and §25.4. On a forced command use the actual product
@@ -59,7 +63,7 @@ theorem direct {i : In p V} {o : Out p M V} {h : Option H}
     rw [e]
     exact ⟨e,rfl,y⟩
   refine ⟨e,a,fun g => ?_⟩
-  simp only [Steady.before,settle,if_pos forced,e,request,pair,K.B.cancels]
+  simp only [Steady.before,settle,ite_eq_left forced,e,request,pair,K.B.cancels]
 
 theorem plus_unique {x y z : V} (law : Laws T)
     (eq : T.plus x y=T.plus x z) : y=z := by

@@ -1,5 +1,9 @@
-import GSH.Mix.Holes
-import GSH.Mix.Patterns
+module
+
+public import GSH.Mix.Holes
+public import GSH.Mix.Patterns
+
+@[expose] public section
 
 /-!
 A deterministic realization of §16.2. It permits references to any
@@ -49,7 +53,7 @@ theorem sparseCore (pos : 0<R) (space : 100*R<d) (code : Codes A B)
   have yes : ∀ x, P x → conflict d R code Z x (f x) := by
     intro x h
     unfold f
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact Classical.choose_spec h
   have proper : ∀ x, P x → f x ≠ some x := fun x h => (yes x h).1
   obtain ⟨l,free⟩ := fourteen proper small

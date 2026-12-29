@@ -1,4 +1,8 @@
-import GSH.PortLamps.Template
+module
+
+public import GSH.PortLamps.Template
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

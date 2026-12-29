@@ -1,4 +1,8 @@
-import GSH.Pulse.Family
+module
+
+public import GSH.Pulse.Family
+
+@[expose] public section
 
 /-!
 Order of quantifiers in §§7, 15 and 17. One early choice yields

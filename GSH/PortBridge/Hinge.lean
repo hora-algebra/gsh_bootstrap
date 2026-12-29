@@ -1,4 +1,8 @@
-import GSH.Wake.Berth
+module
+
+public import GSH.Wake.Berth
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -45,7 +49,7 @@ theorem hinge (H : Interface read P) (a : seals x=0)
         (i:=f.endTrim) (u:=f.payload) (by simp [a]) hard)).trans (control hard)
     rw [result]
   · next soft =>
-    have plain : seals (x++f.emit)=0 := by rw [seals_append,a,f.seals_emit,if_neg soft]
+    have plain : seals (x++f.emit)=0 := by rw [seals_append,a,f.seals_emit,ite_eq_right soft]
     have first := H.first T z (x++f.emit++w)
     rw [Tape.clear plain] at first
     change (H.walk T z ((x++f.emit)++(cutSeal w).1)).2=_ at first

@@ -1,5 +1,10 @@
-import GSH.Mixed.SpeakerAdmit
-import GSH.Mixed.Geom.SmoothRecords
+module
+
+public import GSH.Mixed.SpeakerAdmit
+public import GSH.Mixed.Geom.SmoothRecords
+
+@[expose] public section
+
 /-! Prefix transport up to a genuine visit through a neutral change of spelling. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

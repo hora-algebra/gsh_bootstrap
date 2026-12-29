@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SingleSeam
+module
+
+public import GSH.Mixed.Geom.SingleSeam
+
+@[expose] public section
 
 /-! A displacement with an optional intervening chain. The two
 outer arms may come from different services. Internal proofs use

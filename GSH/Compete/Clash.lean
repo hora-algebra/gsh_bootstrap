@@ -1,4 +1,8 @@
-import GSH.Compete.Distances
+module
+
+public import GSH.Compete.Distances
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

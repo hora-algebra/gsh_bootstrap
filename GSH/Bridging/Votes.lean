@@ -1,7 +1,12 @@
-import GSH.Bridging.Settled
-import GSH.Endorse.Survey
-import GSH.Mixed.Geom.DayWitness
-import GSH.Settling.Dates
+module
+
+public import GSH.Bridging.Settled
+public import GSH.Endorse.Survey
+public import GSH.Mixed.Geom.DayWitness
+public import GSH.Settling.Dates
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

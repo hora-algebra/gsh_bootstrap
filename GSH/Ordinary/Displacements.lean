@@ -1,4 +1,8 @@
-import GSH.Ordinary.Scale
+module
+
+public import GSH.Ordinary.Scale
+
+@[expose] public section
 
 /-!
 The two families of left displacements. The A block may select any

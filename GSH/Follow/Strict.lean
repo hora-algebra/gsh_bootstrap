@@ -1,8 +1,12 @@
-import GSH.Later.Input
-import GSH.Mixed.Geom.Criterion
-import GSH.Mixed.Geom.RawOrder
-import GSH.Mixed.Geom.AlignedStrip
-import GSH.Mixed.Geom.TwinPanel
+module
+
+public import GSH.Later.Input
+public import GSH.Mixed.Geom.Criterion
+public import GSH.Mixed.Geom.RawOrder
+public import GSH.Mixed.Geom.AlignedStrip
+public import GSH.Mixed.Geom.TwinPanel
+
+@[expose] public section
 
 /-! A long periodic piece meeting a later genuine site cannot start
 on or before the earlier splice. The same exclusion will apply to

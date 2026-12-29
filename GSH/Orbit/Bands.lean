@@ -1,4 +1,8 @@
-import GSH.Orbit.Extra
+module
+
+public import GSH.Orbit.Extra
+
+@[expose] public section
 
 /-!
 A geometric sweep can be used on either a literal aperture or

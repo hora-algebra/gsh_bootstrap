@@ -1,4 +1,9 @@
-import GSH.Mixed.SoundCurrent
+module
+
+public import GSH.Mixed.SoundCurrent
+
+@[expose] public section
+
 /-! A future challenge through the hit needs a low column at
 an opening, or a completed high call. In the single exceptional
 orbit block the latter is exempt by definition. -/

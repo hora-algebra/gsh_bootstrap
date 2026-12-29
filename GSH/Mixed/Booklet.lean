@@ -1,5 +1,10 @@
-import GSH.Mixed.LastBound
-import GSH.Beacon.Ordinary
+module
+
+public import GSH.Mixed.LastBound
+public import GSH.Beacon.Ordinary
+
+@[expose] public section
+
 /-!
 Chapter 22. Actual enumeration of an episode. Index zero
 is the installed place, occupied or absent. Each subsequent
@@ -74,7 +79,7 @@ variable (B : Booklet p K U V) (A : FrameTimes) (T : Beacon.Tables p)
 def kind (i : Nat) :=
   if i=0 then Role.old else if (B.notice i).isSlot then .slot else .visit
 
-@[simp] theorem kind_zero : B.kind 0=.old := if_pos rfl
+@[simp] theorem kind_zero : B.kind 0=.old := ite_eq_left rfl
 
 @[simp] theorem old {i : Nat} : B.kind i=.old ↔ i=0 := by
   unfold kind
@@ -166,7 +171,7 @@ def board : Board Nat K U where
   E := B.episode A T
   keys := B.names
   order := by
-    apply (List.sorted_mergeSort (le:=B.contest) ?_ ?_ _).imp
+    apply (List.pairwise_mergeSort (le:=B.contest) ?_ ?_ _).imp
     · intro i j h
       change applyAt _ ≤ applyAt _
       have : (B.request i).pos ≤ (B.request j).pos := of_decide_eq_true h

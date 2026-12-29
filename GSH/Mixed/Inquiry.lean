@@ -1,4 +1,9 @@
-import GSH.Mixed.Track
+module
+
+public import GSH.Mixed.Track
+
+@[expose] public section
+
 /-!
 A deterministic state at a prefix. Keep the action of every
 unmarked prefix on the joint right scan, including marked
@@ -91,12 +96,13 @@ variable {q}
 theorem Tests.asked (t : q.Tests) {p x : List A} {r : R}
     (ok : q.instant p x=some r) : q.now p=some r := by
   have h : ∃ r, ∃ x, q.instant p x=some r := ⟨r,x,ok⟩
-  rw [now,dif_pos h]
+  rw [now,dite_eq_left h]
   obtain ⟨y,e⟩ := h.choose_spec
   rw [t.unique e ok]
 
 theorem Tests.now (t : q.Tests) : Observable q.now := by
-  simpa only [Inquiry.now] using
+  unfold Inquiry.now
+  exact
     t.instant.pending.map (fun k => if h : ∃ r, ∃ x, k x=some r then some h.choose else none)
 
 variable (q)

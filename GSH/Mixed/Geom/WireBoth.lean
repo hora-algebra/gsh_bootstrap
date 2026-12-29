@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WireLanding
-import GSH.Mixed.Geom.WindowNew
+module
+
+public import GSH.Mixed.Geom.WireLanding
+public import GSH.Mixed.Geom.WindowNew
+
+@[expose] public section
 
 /-! Assigned donor to either of two actual starts. The second
 arm may have a new origin replacing a hard declaration, even

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LabelSupplied
+module
+
+public import GSH.Mixed.Geom.LabelSupplied
+
+@[expose] public section
 
 /-! A cursor beginning after an arbitrary prior and before a fixed
 cut on the wire. The new history reads the same first episode

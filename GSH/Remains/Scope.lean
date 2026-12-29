@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Plan
+module
+
+public import GSH.Mixed.Geom.Plan
+
+@[expose] public section
 
 /-!
 A comparison lemma for the genuine shortening rule of

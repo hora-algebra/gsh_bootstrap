@@ -1,4 +1,8 @@
-import GSH.Survey.FixedGrid
+module
+
+public import GSH.Survey.FixedGrid
+
+@[expose] public section
 
 /-! Bare right distance to the last letter of the unextended
 period. It also determines the angular distance used on the
@@ -27,7 +31,7 @@ def selector (t : Tape A M Y g.d) (x : Int) := corrected F.P.D (bare F t x)
 
 theorem actual (t : Tape A M Y g.d) (h : x≤headAt t) :
     selector F t x=Mix.Tiles.distance F.P.D (F.P.N*F.P.D) (F.grid t) x := by
-  simp only [selector,corrected,bare,if_pos h,Mix.Tiles.distance,mode]
+  simp only [selector,corrected,bare,ite_eq_left h,Mix.Tiles.distance,mode]
   split <;> split <;> omega
 
 theorem natural (t : Tape A M Y g.d) (h : i≤headAt t) :
@@ -46,7 +50,7 @@ theorem negative (x : Int) (nx : x≤0) : Observable (fun t => bare F t x) := by
       (fun t _ _ a b => Sweep.spacing T R s C F.ha F.hm t a b)
   apply a.by_equal
   intro t u e
-  simp only [bare,if_pos (show x≤headAt t by omega),if_pos (show x≤headAt u by omega),top,e]
+  simp only [bare,ite_eq_left (show x≤headAt t by omega),ite_eq_left (show x≤headAt u by omega),top,e]
 
 theorem clipped (k : Nat) :
     Marked (fun _ : Tape A M Y d => fun i => min k i) :=
@@ -72,18 +76,18 @@ theorem marked (x : Int) : Marked (fun t i => bare F t (i+x)) := by
   unfold Marked.relative at p
   unfold bare
   by_cases a : (i:Int)+x≤headAt t
-  · rw [if_pos (by omega)] at p
+  · rw [ite_eq_left (by omega)] at p
     split at p
     next w =>
-      rw [if_pos a,if_pos w.2]
+      rw [ite_eq_left a,ite_eq_left w.2]
       have := Option.some.inj p
       unfold Almanac.seam at this
       rwa [Int.toNat_of_nonneg (by omega),Int.toNat_of_nonneg c] at this
     contradiction
-  rw [if_neg (by omega)] at p
+  rw [ite_eq_right (by omega)] at p
   split at p
   · contradiction
-  next w => rw [if_neg a,if_neg (by omega)]
+  next w => rw [ite_eq_right a,ite_eq_right (by omega)]
 
 end
 end GSH.Survey

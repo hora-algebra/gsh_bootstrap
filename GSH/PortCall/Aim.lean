@@ -1,4 +1,8 @@
-import GSH.PortCall.Observer
+module
+
+public import GSH.PortCall.Observer
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

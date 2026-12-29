@@ -1,4 +1,8 @@
-import GSH.Service.Closed
+module
+
+public import GSH.Service.Closed
+
+@[expose] public section
 
 /-! The U proposal is settled by its own first visible site.
 Neither future letters nor additional null symbols there can
@@ -55,9 +59,9 @@ theorem same : F.uData S t i=F.uData S t' i := by
     have := k.early
     omega
   rw [uData,uData,←cut,←k.shift]
-  simp only [if_pos px.1]
-  rw [Marked.relative,Marked.relative,if_pos px.2,
-    if_pos ⟨px.2.1,later⟩,e]
+  simp only [ite_eq_left px.1]
+  rw [Marked.relative,Marked.relative,ite_eq_left px.2,
+    ite_eq_left ⟨px.2.1,later⟩,e]
 
 theorem first : F.uFirst S t i=F.uFirst S t' i := by
   have same : F.uSkip S t i=F.uSkip S t' i := by simp only [uSkip,uBit,k.same,k.shift]

@@ -1,4 +1,8 @@
-import GSH.Cyclic
+module
+
+public import GSH.Cyclic
+
+@[expose] public section
 
 /-!
 Elementary counting for finite samples with repetition. A weighted sum

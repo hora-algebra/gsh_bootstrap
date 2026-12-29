@@ -1,4 +1,8 @@
-import GSH.Counter.Colors
+module
+
+public import GSH.Counter.Colors
+
+@[expose] public section
 
 /-!
 A chosen long bottom digit contracts to the prescribed

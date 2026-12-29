@@ -1,4 +1,8 @@
-import GSH.HighGate.Scene
+module
+
+public import GSH.HighGate.Scene
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ShortCost
+module
+
+public import GSH.Mixed.Geom.ShortCost
+
+@[expose] public section
 
 /-! The side of a complete support agrees with the side of
 its slot. A central slot is later than the nominal visit, and

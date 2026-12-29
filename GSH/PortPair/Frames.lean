@@ -1,4 +1,8 @@
-import GSH.PortPair.Translate
+module
+
+public import GSH.PortPair.Translate
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,5 +1,9 @@
-import GSH.PortSignal.Visits
-import GSH.PortInk.Lookup
+module
+
+public import GSH.PortSignal.Visits
+public import GSH.PortInk.Lookup
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,5 +1,9 @@
-import GSH.Meetings.Roles
-import GSH.Mixed.Taken
+module
+
+public import GSH.Meetings.Roles
+public import GSH.Mixed.Taken
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

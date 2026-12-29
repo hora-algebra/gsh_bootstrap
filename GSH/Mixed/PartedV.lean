@@ -1,4 +1,9 @@
-import GSH.Mixed.PartedU
+module
+
+public import GSH.Mixed.PartedU
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -80,8 +85,8 @@ theorem calls (ok : Equipped J E) (pos : r≤i) (le : i≤j)
   by_cases b : Attend (F.changed w) i
   · rw [J.high_visit h.ok b,J.high_visit h.valid ((h.attend pos e).mp b)]
     exact h.high ok pos (Nat.le_trans pos le) e d
-  rw [Dispatching.all,Dispatching.all,if_neg (fun a => b a.2),
-    if_neg (fun a => b ((h.attend pos e).mpr a.2))]
+  rw [Dispatching.all,Dispatching.all,ite_eq_right (fun a => b a.2),
+    ite_eq_right (fun a => b ((h.attend pos e).mpr a.2))]
   apply option_eq
   intro o
   exact ⟨h.low J ok.size pos le e d,

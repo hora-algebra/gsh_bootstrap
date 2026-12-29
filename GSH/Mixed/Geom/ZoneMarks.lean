@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.OwnedBreak
+module
+
+public import GSH.Mixed.Geom.OwnedBreak
+
+@[expose] public section
 
 /-! Both microscopic references exist throughout the zone
 of angular observations. They are forced by the two sides

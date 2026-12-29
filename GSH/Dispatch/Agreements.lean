@@ -1,4 +1,8 @@
-import GSH.Dispatch.Direct
+module
+
+public import GSH.Dispatch.Direct
+
+@[expose] public section
 
 /-!
 Replay predicate for the right side. The first argument of

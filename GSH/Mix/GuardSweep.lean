@@ -1,4 +1,8 @@
-import GSH.Mix.Orient
+module
+
+public import GSH.Mix.Orient
+
+@[expose] public section
 
 /-!
 Cost on the intended diagonal (§§16.6,16.7). The earlier extra

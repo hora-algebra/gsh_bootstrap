@@ -1,4 +1,9 @@
-import GSH.Mixed.Journey
+module
+
+public import GSH.Mixed.Journey
+
+@[expose] public section
+
 /-!
 The synthetic window still has room for the next general receipt
 after arbitrarily many default visits or on-orbit payments.

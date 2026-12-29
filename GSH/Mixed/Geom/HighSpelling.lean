@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Direct
+module
+
+public import GSH.Mixed.Geom.Direct
+
+@[expose] public section
 
 /-!
 The two-arm literal projection theorem. The assumptions concern

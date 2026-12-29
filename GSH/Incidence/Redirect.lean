@@ -1,4 +1,8 @@
-import GSH.Incidence.Named
+module
+
+public import GSH.Incidence.Named
+
+@[expose] public section
 
 /-!
 Commutation of the high computation, including the stamp

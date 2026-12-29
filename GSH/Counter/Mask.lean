@@ -1,4 +1,8 @@
-import GSH.Counter.Bases
+module
+
+public import GSH.Counter.Bases
+
+@[expose] public section
 
 /-!
 The numerical shift in letters can include an arbitrary

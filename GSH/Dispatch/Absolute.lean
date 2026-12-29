@@ -1,4 +1,8 @@
-import GSH.Dispatch.Periodic
+module
+
+public import GSH.Dispatch.Periodic
+
+@[expose] public section
 
 /-!
 The common future marker may be only a formal reference, when

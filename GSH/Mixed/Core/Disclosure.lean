@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Orders
+module
+
+public import GSH.Mixed.Core.Orders
+
+@[expose] public section
 
 /-!
 Prefix causality of the activation comparisons, Sections 21.5, 22.3–4

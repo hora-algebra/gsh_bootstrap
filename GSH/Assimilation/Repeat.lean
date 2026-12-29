@@ -1,5 +1,9 @@
-import GSH.Incidence.Redirect
-import GSH.Dispatch.Far
+module
+
+public import GSH.Incidence.Redirect
+public import GSH.Dispatch.Far
+
+@[expose] public section
 
 /-! On an agreement, compare an intended computation to the
 one obtained on an arbitrary splice. The direction of the map

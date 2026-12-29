@@ -1,5 +1,10 @@
-import GSH.Mixed.Chart
-import GSH.Mixed.BookletShared
+module
+
+public import GSH.Mixed.Chart
+public import GSH.Mixed.BookletShared
+
+@[expose] public section
+
 /-!
 All required notices through a possible application.
 The cut must be canonical, with a live site in the present
@@ -85,10 +90,10 @@ theorem same_column (lo : i<x.length)
   have a := Nat.le_of_lt lo
   simp only [signal,FirstGap.crossing a y z] at seen ⊢
   by_cases k : FirstGap (x++z) i
-  · rw [if_pos k,E.beat_ok h.first,E.beat_ok h.first,cut] at seen
-    rw [if_pos k,if_pos k,point_common w a z y]
+  · rw [ite_eq_left k,E.beat_ok h.first,E.beat_ok h.first,cut] at seen
+    rw [ite_eq_left k,ite_eq_left k,point_common w a z y]
     exact E.agree_column h (bounds w _ _).1 (strict_point d₀ w y lo) seen
-  simp only [k,if_false,and_self]
+  simp only [k,ite_false,and_self]
 
 
 theorem announcement {K Y : Type} (o : Message.Old p)

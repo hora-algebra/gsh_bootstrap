@@ -1,4 +1,8 @@
-import GSH.PortRight.Extend
+module
+
+public import GSH.PortRight.Extend
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

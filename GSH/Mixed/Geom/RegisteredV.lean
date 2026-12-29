@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.GapV
+module
+
+public import GSH.Mixed.Geom.GapV
+
+@[expose] public section
+
 /-! The geometric and recorded forms of the V nonintervention
 conclusion for the actual high-left witness. -/
 set_option autoImplicit false

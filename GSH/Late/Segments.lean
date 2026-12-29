@@ -1,5 +1,9 @@
-import GSH.High.Fixed
-import GSH.RowBounds.Windows
+module
+
+public import GSH.High.Fixed
+public import GSH.RowBounds.Windows
+
+@[expose] public section
 
 /-!
 Products of clipped intervals, and purity when the first answer

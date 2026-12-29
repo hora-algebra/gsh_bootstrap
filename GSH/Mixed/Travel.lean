@@ -1,5 +1,10 @@
-import GSH.Mixed.Ticket
-import GSH.Mixed.Bridge
+module
+
+public import GSH.Mixed.Ticket
+public import GSH.Mixed.Bridge
+
+@[expose] public section
+
 /-!
 A request contributes one bounded numerical value when its
 name points to a marked target. A terminal uses the whole tape,
@@ -62,7 +67,7 @@ theorem travels (o : Ticket p M V) :
     Span (fun x a j => F.Travel w x a j o) := by
   have room (w : Journal α M D g.d) (ok : permitted L w) :
       (F.changed w).bound≤headAt w+1 := by
-    simpa only [changed,route,Journal.erase_head] using F.within _ ok
+    simpa only [changed,route,Journal.erase_head] using! F.within _ ok
   have n := ((F.recorded.go o.plan.aim).onSuffix w).two
     ((F.recorded.attended.onSuffix w).left.two FirstGap.regular.right And) And
   have e := ((F.recorded.stop o.plan.aim room).onSuffix w).left.two

@@ -1,4 +1,8 @@
-import GSH.PortLook.Delay
+module
+
+public import GSH.PortLook.Delay
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

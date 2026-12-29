@@ -1,4 +1,8 @@
-import GSH.Bidding.Excluded
+module
+
+public import GSH.Bidding.Excluded
+
+@[expose] public section
 
 /-! Quantitative bounds on the visible portion. The chosen
 sender can always be used for an arbitrary family of known

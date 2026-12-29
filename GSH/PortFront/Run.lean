@@ -1,6 +1,10 @@
-import GSH.PortBasis.Send
-import GSH.Cove.Close
-import GSH.Mixed.Geom.Front
+module
+
+public import GSH.PortBasis.Send
+public import GSH.Cove.Close
+public import GSH.Mixed.Geom.Front
+
+@[expose] public section
 
 /-! A finite initial piece common to every active spelling of
 a candidate run. Its end precedes any outstanding disclosure. -/

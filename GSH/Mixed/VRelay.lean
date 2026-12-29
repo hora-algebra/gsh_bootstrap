@@ -1,4 +1,9 @@
-import GSH.Mixed.Review
+module
+
+public import GSH.Mixed.Review
+
+@[expose] public section
+
 /-! Transport of an already successful forecast. At resumption
 the transferred row is unconditional. Every relevant column is
 still tested, including at a terminal, without assumptions about

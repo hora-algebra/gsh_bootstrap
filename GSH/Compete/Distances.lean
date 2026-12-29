@@ -1,4 +1,8 @@
-import GSH.Correspond.Fast
+module
+
+public import GSH.Correspond.Fast
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

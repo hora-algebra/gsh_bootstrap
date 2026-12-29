@@ -1,4 +1,8 @@
-import GSH.PortRun.Growth
+module
+
+public import GSH.PortRun.Growth
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

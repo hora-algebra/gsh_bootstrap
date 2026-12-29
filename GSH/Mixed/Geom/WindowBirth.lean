@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.WindowRank
-import GSH.EqualEnd.Panel
+module
+
+public import GSH.Mixed.Geom.WindowRank
+public import GSH.EqualEnd.Panel
+
+@[expose] public section
 
 /-! A synthetic U keeps the counting table of the physical U.
 First change the preceding history at a compressed, nonnegative

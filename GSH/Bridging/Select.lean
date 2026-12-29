@@ -1,4 +1,9 @@
-import GSH.Bridging.Booking
+module
+
+public import GSH.Bridging.Booking
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

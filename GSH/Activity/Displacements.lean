@@ -1,4 +1,8 @@
-import GSH.Activity.West
+module
+
+public import GSH.Activity.West
+
+@[expose] public section
 
 /-! Regular tests of a displaced left endpoint and of a
 difference of coordinates in a cyclic channel. -/

@@ -1,4 +1,8 @@
-import GSH.Delivery.Accepted
+module
+
+public import GSH.Delivery.Accepted
+
+@[expose] public section
 
 /-! Record the optional finite field supplied at the lower clock.
 On a static high there is no counter arm to carry it. -/

@@ -1,4 +1,8 @@
-import GSH.Arrivals.Actual
+module
+
+public import GSH.Arrivals.Actual
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

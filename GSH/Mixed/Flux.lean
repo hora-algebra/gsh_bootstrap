@@ -1,4 +1,9 @@
-import GSH.Mixed.Search
+module
+
+public import GSH.Mixed.Search
+
+@[expose] public section
+
 /-!
 Regularity of an unbounded sequence of consecutive tests.
 Each block can use a regular property of *both* outer

@@ -1,4 +1,8 @@
-import GSH.Coarse.Weights
+module
+
+public import GSH.Coarse.Weights
+
+@[expose] public section
 
 /-!
 A lower auxiliary block may use any preassigned two-sided digit

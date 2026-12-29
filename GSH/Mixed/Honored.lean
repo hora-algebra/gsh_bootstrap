@@ -1,4 +1,9 @@
-import GSH.Mixed.Endorsed
+module
+
+public import GSH.Mixed.Endorsed
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -69,7 +74,7 @@ theorem honor (z : Endorsed S age price z₀)
 
   refine ⟨z.ready pos ?_,?_,?_⟩
   · have read := PreparedV (z₀:=z₀) e
-    rw [Pay.Tape.lookup,if_pos ⟨read.1,read.2.1⟩,read.2.2.1];rfl
+    rw [Pay.Tape.lookup,ite_eq_left ⟨read.1,read.2.1⟩,read.2.2.1];rfl
   · change S.start=z₀.next (S₁.place t' j) (S₁.install F t' j z₀)
     rw [e,Transport.next a]
     exact u.symm

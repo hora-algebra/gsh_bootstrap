@@ -1,5 +1,9 @@
-import GSH.High.Words
-import GSH.Mix.Markers
+module
+
+public import GSH.High.Words
+public import GSH.Mix.Markers
+
+@[expose] public section
 
 /-!
 A rotation-invariant representative for every two-sided string.

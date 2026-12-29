@@ -1,4 +1,8 @@
-import GSH.Counter.Modes
+module
+
+public import GSH.Counter.Modes
+
+@[expose] public section
 
 /-!
 Order of the independent data in an intended placement. The

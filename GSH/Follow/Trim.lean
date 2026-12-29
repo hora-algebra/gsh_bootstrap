@@ -1,4 +1,8 @@
-import GSH.Follow.Predecessor
+module
+
+public import GSH.Follow.Predecessor
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Follow

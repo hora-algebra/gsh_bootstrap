@@ -1,4 +1,8 @@
-import GSH.Mix.Coarse
+module
+
+public import GSH.Mix.Coarse
+
+@[expose] public section
 
 /-!
 Priority between equal-coarse and equal-fine contacts. The premises

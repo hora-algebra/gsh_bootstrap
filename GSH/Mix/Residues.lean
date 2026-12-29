@@ -1,4 +1,8 @@
-import GSH.Mix.Cyclic
+module
+
+public import GSH.Mix.Cyclic
+
+@[expose] public section
 
 /-!
 Euclidean and CRT facts required for the phase calculations. No

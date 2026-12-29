@@ -1,4 +1,9 @@
-import GSH.Mixed.VIdentify
+module
+
+public import GSH.Mixed.VIdentify
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -66,8 +71,8 @@ theorem Phase.coded
   have first : j<S.first := Nat.lt_of_le_of_ne le (by intro z;rw [z] at age₂;omega)
   have now := (ph.present Quiet.initial (Nat.le_refl _) (Nat.le_add_right _ _)).mp seat.visits
   have same : j=r := AtAge.unique (j:=S.first) (m:=age.val)
-    (.inr ⟨first,aj,by rw [elapsed,if_pos now];omega⟩)
-    (.inr ⟨seat.earlier,ar,by rw [elapsed,if_pos now];omega⟩)
+    (.inr ⟨first,aj,by rw [elapsed,ite_eq_left now];omega⟩)
+    (.inr ⟨seat.earlier,ar,by rw [elapsed,ite_eq_left now];omega⟩)
   subst j
   exact ⟨_,_,_,seat,ph.word ▸ visible,code⟩
 

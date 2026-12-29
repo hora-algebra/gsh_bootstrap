@@ -1,4 +1,8 @@
-import GSH.FineSignal.Supply
+module
+
+public import GSH.FineSignal.Supply
+
+@[expose] public section
 
 /-!
 Pass from the fine scale to a physical stride. In an active

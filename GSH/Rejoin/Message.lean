@@ -1,4 +1,8 @@
-import GSH.Rejoin.First
+module
+
+public import GSH.Rejoin.First
+
+@[expose] public section
 
 /-! The menu can be set before naming the actual angles. Only
 the break detected from the known initial gap is used. -/
@@ -54,7 +58,7 @@ theorem message (a₁ : Finding F B t i r q f c) :
     packet F B t i=some (reply F B t i r c) := by
   have h : ∃ v, Message F B t i v := ⟨_,_,_,_,_,a₁,rfl⟩
   unfold packet
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨r',q',f',c',a₂,eq⟩ := Classical.choose_spec h
   have hc := Option.some.inj (a₂.chosen.symm.trans a₁.chosen)
   subst c'

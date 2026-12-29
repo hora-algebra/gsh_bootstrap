@@ -1,4 +1,9 @@
-import GSH.Mixed.Rival
+module
+
+public import GSH.Mixed.Rival
+
+@[expose] public section
+
 /-!
 At a common proper prefix a seal cannot be visible on just
 one of the possible words. A bare end has no correction in an

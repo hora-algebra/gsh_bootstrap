@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ReceivingRamp
+module
+
+public import GSH.Mixed.Geom.ReceivingRamp
+
+@[expose] public section
 
 /-! Signed ages at a high seam. A non-long left exposure is
 bounded by twice the allocated prefix, including the partial

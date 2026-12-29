@@ -1,4 +1,9 @@
-import GSH.Mixed.Owner
+module
+
+public import GSH.Mixed.Owner
+
+@[expose] public section
+
 /-!
 Ordered marked-interval tests for the mate rule. The test for
 a later end uses the beginning of the same later frame, not

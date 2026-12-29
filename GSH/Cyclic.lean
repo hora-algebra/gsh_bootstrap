@@ -1,4 +1,8 @@
-import GSH.Language
+module
+
+public import GSH.Language
+
+@[expose] public section
 
 /-!
 A cyclic coordinate distinguishing *all* off-diagonal pairs, with any

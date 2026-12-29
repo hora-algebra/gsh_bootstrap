@@ -1,6 +1,11 @@
-import GSH.HighGate.Adjust
-import GSH.HighGate.Paid
-import GSH.HighGate.Supply
+module
+
+public import GSH.HighGate.Adjust
+public import GSH.HighGate.Paid
+public import GSH.HighGate.Supply
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

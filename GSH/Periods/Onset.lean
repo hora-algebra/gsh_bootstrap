@@ -1,5 +1,9 @@
-import GSH.Periods.Initial
-import GSH.Strip.Observe
+module
+
+public import GSH.Periods.Initial
+public import GSH.Strip.Observe
+
+@[expose] public section
 
 /-! In the small terminal branch the two near tests have
 their literal meanings all the way up to the first break. -/

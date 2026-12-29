@@ -1,4 +1,9 @@
-import GSH.Mixed.Pushed
+module
+
+public import GSH.Mixed.Pushed
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -74,7 +79,7 @@ theorem closes :
   split
   · next c =>
     have e : ¬Through t := fun h => Nat.noConfusion (c.symm.trans h.count)
-    rw [Dispatching.balance,if_neg e]
+    rw [Dispatching.balance,ite_eq_right e]
   rfl
 end Covered
 end

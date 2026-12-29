@@ -1,4 +1,8 @@
-import GSH.GuardScale.Physical
+module
+
+public import GSH.GuardScale.Physical
+
+@[expose] public section
 
 /-!
 Opening a chosen position at its actual high angular name.

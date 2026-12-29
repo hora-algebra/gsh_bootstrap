@@ -1,4 +1,8 @@
-import GSH.CountClock.Machine
+module
+
+public import GSH.CountClock.Machine
+
+@[expose] public section
 
 /-!
 The hypotheses of the two unilateral tests. The only shared

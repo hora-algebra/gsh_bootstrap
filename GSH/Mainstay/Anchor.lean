@@ -1,4 +1,8 @@
-import GSH.Mainstay.Short
+module
+
+public import GSH.Mainstay.Short
+
+@[expose] public section
 
 /-!
 The anchor is the sole aligned meeting with a long successor.

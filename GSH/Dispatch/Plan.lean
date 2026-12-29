@@ -1,4 +1,8 @@
-import GSH.Dispatch.Spares
+module
+
+public import GSH.Dispatch.Spares
+
+@[expose] public section
 
 /-!
 Apply the detector budget to actual spares. The observations

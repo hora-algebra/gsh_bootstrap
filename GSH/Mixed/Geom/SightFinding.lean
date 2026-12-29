@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.VisibleSight
+module
+
+public import GSH.Mixed.Geom.VisibleSight
+
+@[expose] public section
 
 /-! The actual relation selected by the finite desk is exactly
 the signed look relation at this angular origin. -/

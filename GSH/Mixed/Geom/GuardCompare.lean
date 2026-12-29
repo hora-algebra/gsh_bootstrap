@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.GuardPast
+module
+
+public import GSH.Mixed.Geom.GuardPast
+
+@[expose] public section
 
 /-! Recovery of the whole common ordered prefix through the
 half guard, including coincident hard packets. -/

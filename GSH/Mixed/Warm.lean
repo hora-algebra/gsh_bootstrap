@@ -1,4 +1,9 @@
-import GSH.Mixed.Coupled
+module
+
+public import GSH.Mixed.Coupled
+
+@[expose] public section
+
 /-!
 A common operative window ending at a potential checkpoint.
 Block depth suffices for the raw weak tests. Cost depth ensures

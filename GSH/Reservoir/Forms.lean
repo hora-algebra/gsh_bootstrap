@@ -1,4 +1,8 @@
-import GSH.Reservoir.Radix
+module
+
+public import GSH.Reservoir.Radix
+
+@[expose] public section
 
 /-!
 Six blocks of the physical count core. The lower addresses

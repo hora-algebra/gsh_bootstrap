@@ -1,4 +1,9 @@
-import GSH.Mixed.SoundArrival
+module
+
+public import GSH.Mixed.SoundArrival
+
+@[expose] public section
+
 /-! Passage of the unpaid interval through a spelling change. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,7 +1,11 @@
-import GSH.Avoider.Graph
-import GSH.Avoider.Powers
-import GSH.Avoider.Push
-import GSH.Reduction
+module
+
+public import GSH.Avoider.Graph
+public import GSH.Avoider.Powers
+public import GSH.Avoider.Push
+public import GSH.Reduction
+
+@[expose] public section
 
 /-!
 Conditional Theorem 6.1 for a finite-state machine. The bound on

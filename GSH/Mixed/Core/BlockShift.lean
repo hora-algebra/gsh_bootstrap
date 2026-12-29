@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Appointment
+module
+
+public import GSH.Mixed.Core.Appointment
+
+@[expose] public section
 
 /-!
 At a handover the two block origins can differ by an arbitrary

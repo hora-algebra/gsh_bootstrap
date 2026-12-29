@@ -1,5 +1,9 @@
-import GSH.Avoider.Words
-import GSH.Counting
+module
+
+public import GSH.Avoider.Words
+public import GSH.Counting
+
+@[expose] public section
 
 /-!
 The test C against the history of 120 forecasts, the deterministic

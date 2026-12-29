@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.OriginPair
+module
+
+public import GSH.Mixed.Geom.OriginPair
+
+@[expose] public section
 
 /-! Independence of the visible raw supports from the chosen
 ordinary candidate. No assumption of a fixed finite distance

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Pending
+module
+
+public import GSH.Mixed.Geom.Pending
+
+@[expose] public section
 
 /-!
 The physical prospective post. No site is added to a hypothetical

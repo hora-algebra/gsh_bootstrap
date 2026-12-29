@@ -1,4 +1,8 @@
-import GSH.CodeBounds
+module
+
+public import GSH.CodeBounds
+
+@[expose] public section
 
 /-!
 Cylinder events under finite independent sampling. Swapping two samples

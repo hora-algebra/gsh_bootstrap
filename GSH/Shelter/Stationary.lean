@@ -1,4 +1,8 @@
-import GSH.Shelter.Backup
+module
+
+public import GSH.Shelter.Backup
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

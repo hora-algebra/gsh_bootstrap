@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelClass
+module
+
+public import GSH.Mixed.Geom.PanelClass
+
+@[expose] public section
 
 /-! High receipts and departures carry the same unilateral
 count observations to every raw splice. -/

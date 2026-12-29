@@ -1,4 +1,8 @@
-import GSH.Pinning.Protection
+module
+
+public import GSH.Pinning.Protection
+
+@[expose] public section
 
 /-!
 Consequences for the intended family selected before actual

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SightTrigger
+module
+
+public import GSH.Mixed.Geom.SightTrigger
+
+@[expose] public section
 
 /-! Converting the literal vetoes into genuine phases on
 the projected lane. No arithmetical threshold is used in the

@@ -1,4 +1,8 @@
-import GSH.Mixed.Activation
+module
+
+public import GSH.Mixed.Activation
+
+@[expose] public section
 
 /-!
 An opposed hard or a coupled closing hard. The proof needs

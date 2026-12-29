@@ -1,4 +1,9 @@
-import GSH.Mixed.Around
+module
+
+public import GSH.Mixed.Around
+
+@[expose] public section
+
 /-!
 Reading a value associated with a uniquely marked earlier
 position. No bound on the distance and no bound on the

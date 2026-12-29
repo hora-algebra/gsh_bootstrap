@@ -1,5 +1,9 @@
-import GSH.Mixed.Transparent
-import GSH.Mixed.Script
+module
+
+public import GSH.Mixed.Transparent
+public import GSH.Mixed.Script
+
+@[expose] public section
 
 /-!
 A bounded interrogation up to a position can include multiple
@@ -56,8 +60,8 @@ theorem edge.localStep (h : E.edge T P Q) : E.LocalStep T P Q := by
 
 inductive LocalTrace (E : Engine I K S M V) (T : Action α M V) :
     Mark K S V → Mark K S V → Prop
-  | nil (P) : LocalTrace E T P P
-  | step {P Q R} : E.LocalStep T P Q → E.LocalTrace T Q R → E.LocalTrace T P R
+  | nil (P : Mark K S V) : LocalTrace E T P P
+  | step {P Q R : Mark K S V} : E.LocalStep T P Q → LocalTrace E T Q R → LocalTrace E T P R
 
 theorem LocalTrace.path (h : E.LocalTrace T P Q) : E.Path T P Q := by
   induction h with

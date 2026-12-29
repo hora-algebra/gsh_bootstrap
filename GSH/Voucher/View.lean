@@ -1,4 +1,8 @@
-import GSH.Voucher.Projection
+module
+
+public import GSH.Voucher.Projection
+
+@[expose] public section
 
 /-!
 The low output answer can be computed on the original
@@ -84,7 +88,7 @@ theorem measured_frame (fits : Fits k s) (prepared : Hot.Prepared Y₀ T reader)
   obtain ⟨Z,lead,step⟩ := prepared.late
   have actual := t.initial.joined t.final t.same
   rw [Agreed.measure,←actual.payload fits f b,Y₀.lookup_correct door T prepared.stable
-    lead step _ _ actual.ok actual.large]
+    lead step _ _ actual.ok actual.large] <;> rfl
 
 end Ticket
 end

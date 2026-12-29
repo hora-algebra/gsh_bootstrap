@@ -1,4 +1,8 @@
-import GSH.Ledger.Proof
+module
+
+public import GSH.Ledger.Proof
+
+@[expose] public section
 
 /-!
 For a disagreement only signed bounds are used. In particular

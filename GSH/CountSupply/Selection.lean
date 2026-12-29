@@ -1,4 +1,8 @@
-import GSH.CountSupply.Script
+module
+
+public import GSH.CountSupply.Script
+
+@[expose] public section
 
 /-!
 Selection from an arbitrary complete supply. Charge by

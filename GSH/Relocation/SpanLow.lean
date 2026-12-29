@@ -1,5 +1,10 @@
-import GSH.Relocation.Span
-import GSH.Relocation.Directs
+module
+
+public import GSH.Relocation.Span
+public import GSH.Relocation.Directs
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

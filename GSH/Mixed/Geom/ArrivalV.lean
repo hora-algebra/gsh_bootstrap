@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalEnd
+module
+
+public import GSH.Mixed.Geom.ArrivalEnd
+
+@[expose] public section
 
 /-! The arrival at a lone physical V is captured by its actual record
 and the divided interval before the corresponding halt. -/

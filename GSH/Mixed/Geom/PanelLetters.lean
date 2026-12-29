@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Witness
+module
+
+public import GSH.Mixed.Geom.Witness
+
+@[expose] public section
 
 /-! Every retained panel spells the true raw phased line.
 The spelling result includes the first letter even if there is

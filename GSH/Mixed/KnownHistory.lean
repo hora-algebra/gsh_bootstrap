@@ -1,5 +1,10 @@
-import GSH.Mixed.FreshHistory
-import GSH.Mixed.WarmHistory
+module
+
+public import GSH.Mixed.FreshHistory
+public import GSH.Mixed.WarmHistory
+
+@[expose] public section
+
 /-!
 Attained register states suffice for reconstructing an exact
 operative trajectory. No agreement with the earlier tags in
@@ -54,7 +59,7 @@ theorem Arrived.history (h : Arrived J E S t)
       rw [advance_first] at y
       omega
     have same : (S.advance F t j d.plan).script (t.drop j)=S.script t := by
-      simp only [script,advance,Mandate.entered,if_neg gen,attach,
+      simp only [script,advance,Mandate.entered,ite_eq_right gen,attach,
         List.append_assoc,←plain_add,List.take_append_drop]
     rw [same] at live ⊢
     exact ih (Nat.le_trans (Nat.le_of_lt (z.1.ordinary o).2.1) later) live

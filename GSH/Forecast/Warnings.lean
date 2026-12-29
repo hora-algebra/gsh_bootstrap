@@ -1,4 +1,8 @@
-import GSH.Arrivals.Pay
+module
+
+public import GSH.Arrivals.Pay
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

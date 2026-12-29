@@ -1,4 +1,8 @@
-import GSH.Bridging.Filed
+module
+
+public import GSH.Bridging.Filed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Vetting
@@ -50,7 +54,7 @@ theorem checked (large : 3*g.d<L) :
         (Nat.le_of_not_gt (by intro le;have := mate.first large k le;omega))
       have same := mate.1.same k (by omega) eq
       subst w
-      rw [PortRef.item,if_neg (Nat.ne_of_lt (mate.order (by omega)))]
+      rw [PortRef.item,ite_eq_right (Nat.ne_of_lt (mate.order (by omega)))]
       simp [Record.pair,PortRef.back,Record.back,mate.roles.2.1,Tables.past]
     rintro _ ⟨w,k,h,rfl⟩
     have late := r₀.new _ k h
@@ -61,7 +65,7 @@ theorem checked (large : 3*g.d<L) :
     have eq : z.output=w.output := Nat.le_antisymm (mate.first large k (by omega)) (by omega)
     have same := mate.2.1.same k (by omega) eq
     subst w
-    rw [PortRef.item,if_neg (Nat.ne_of_lt (mate.order (by omega)))]
+    rw [PortRef.item,ite_eq_right (Nat.ne_of_lt (mate.order (by omega)))]
     simp [Record.pair,PortRef.ahead,Record.ahead,mate.roles.2.2.1,Tables.tests]
   intro ok w k part
   rcases part with old|lat

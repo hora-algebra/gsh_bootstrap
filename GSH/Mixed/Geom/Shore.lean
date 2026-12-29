@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.MatchedLinks
-import GSH.Mixed.HHInput
-import GSH.Later.Signs
+module
+
+public import GSH.Mixed.Geom.MatchedLinks
+public import GSH.Mixed.HHInput
+public import GSH.Later.Signs
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

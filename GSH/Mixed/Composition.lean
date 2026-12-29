@@ -1,4 +1,9 @@
-import GSH.Mixed.Together
+module
+
+public import GSH.Mixed.Together
+
+@[expose] public section
+
 /-!
 Continuation after a common issue. Rewriting both ordinary histories
 at the same places preserves the earlier passage. In particular we
@@ -70,7 +75,7 @@ theorem entered_warm (warm : Warm E S₁.first (S.script (x++t)) (S₁.script t)
     rw [erase_add,z,returns,List.take_append_drop]
   simp only [script,k,l,attach,List.append_assoc]
   have h₁ := (w₀.patch len live plain₀).shift (by rw [←len];exact (bounds S₁.past t j).1)
-  simpa only [attach,List.append_assoc] using h₁
+  simpa only [position,attach,List.append_assoc] using h₁
 
 theorem resumed (typed : Archive.Typed E) (pilot : Calibrated E)
     (warm : Warm E S₁.first (S.script (x++t)) (S₁.script t))

@@ -1,4 +1,8 @@
-import GSH.Survivors.Future
+module
+
+public import GSH.Survivors.Future
+
+@[expose] public section
 
 /-! The entire projected suffix, including later control resets. -/
 set_option autoImplicit false

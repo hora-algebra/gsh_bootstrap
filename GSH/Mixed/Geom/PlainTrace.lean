@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Trace
+module
+
+public import GSH.Mixed.Geom.Trace
+
+@[expose] public section
 
 /-! Literal gaps just before, between or after supports. -/
 set_option autoImplicit false

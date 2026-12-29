@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TapePast
+module
+
+public import GSH.Mixed.Geom.TapePast
+
+@[expose] public section
 
 /-! Transport a true periodic break through a shared local
 window. Indexing observations backwards avoids referring to an

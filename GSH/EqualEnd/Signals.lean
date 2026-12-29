@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Literal
+module
+
+public import GSH.EqualEnd.Literal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

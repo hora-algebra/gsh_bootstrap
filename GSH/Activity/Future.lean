@@ -1,4 +1,8 @@
-import GSH.Activity.Illumination
+module
+
+public import GSH.Activity.Illumination
+
+@[expose] public section
 
 /-! At a real high right opposed to a single U the physical
 prediction implies the mathematical pilot, including all
@@ -62,9 +66,9 @@ theorem end_pilot (ok : permitted L w) (future : F.UsesEast h c₀ o.1 w m.outpu
     F.EndOK (B:=B) Z h w m := by
   obtain ⟨x,ref⟩ := e.compressed l.toSufficient
   have eq := m.right_bias
-  rw [PortRef.dest,if_neg (by rw [e.angle.2];decide),ref.1] at eq
+  rw [PortRef.dest,ite_eq_right (by rw [e.angle.2];decide),ref.1] at eq
   refine ⟨ok,?_⟩
-  rw [PortRef.east,if_neg (by rw [e.angle.2];decide),e.stored,←eq]
+  rw [PortRef.east,ite_eq_right (by rw [e.angle.2];decide),e.stored,←eq]
   have dt := e.day l wf period nx addr visit seen ref
   have late : (x:Int)≤j := by
     obtain ⟨_,n,g,_⟩ := dt

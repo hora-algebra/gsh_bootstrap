@@ -1,5 +1,9 @@
-import GSH.Dispatch.Absolute
-import GSH.Pinning.Batch
+module
+
+public import GSH.Dispatch.Absolute
+public import GSH.Pinning.Batch
+
+@[expose] public section
 
 /-!
 Functional choice of all the spares. The bound is on a
@@ -71,14 +75,14 @@ theorem together (h : 0≤k) {Q : Fin n → Int → Prop}
     · intro j w
       rcases List.mem_cons.mp w with rfl|m
       · simpa
-      · simpa only [if_neg (ne j m)] using v _ m
+      · simpa only [ite_eq_right (ne j m)] using v _ m
     intro y z l' r' diff
     rcases List.mem_cons.mp l' with eq|g <;> rcases List.mem_cons.mp r' with f|b
     · exact (diff (eq.trans f.symm)).elim
-    · simpa only [if_pos eq,if_neg (ne _ b)] using away _ b
-    · simp only [if_pos f,if_neg (ne _ g)]
+    · simpa only [ite_eq_left eq,ite_eq_right (ne _ b)] using away _ b
+    · simp only [ite_eq_left f,ite_eq_right (ne _ g)]
       exact Or.symm (away _ g)
-    simp only [if_neg (ne _ g),if_neg (ne _ b)]
+    simp only [ite_eq_right (ne _ g),ite_eq_right (ne _ b)]
     exact u _ _ g b diff
 
 end

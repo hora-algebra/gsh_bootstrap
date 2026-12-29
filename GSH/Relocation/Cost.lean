@@ -1,5 +1,10 @@
-import GSH.Relocation.Link
-import GSH.Mixed.Geom.ThroughPoint
+module
+
+public import GSH.Relocation.Link
+public import GSH.Mixed.Geom.ThroughPoint
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

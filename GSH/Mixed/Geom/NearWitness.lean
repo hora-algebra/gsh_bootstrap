@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SeamRun
+module
+
+public import GSH.Mixed.Geom.SeamRun
+
+@[expose] public section
 
 /-! In the presence of an earlier, different true support through
 the physical gap, the preceding-alignment field must be set. -/

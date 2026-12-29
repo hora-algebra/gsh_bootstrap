@@ -1,4 +1,8 @@
-import GSH.Late.Phases
+module
+
+public import GSH.Late.Phases
+
+@[expose] public section
 
 /-!
 The two fields that can be chosen before selecting a displacement

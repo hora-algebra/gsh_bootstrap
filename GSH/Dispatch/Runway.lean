@@ -1,5 +1,9 @@
-import GSH.Dispatch.Small
-import GSH.Pilot.Positive
+module
+
+public import GSH.Dispatch.Small
+public import GSH.Pilot.Positive
+
+@[expose] public section
 
 /-!
 Wide periodic interval. Every class admits a representative

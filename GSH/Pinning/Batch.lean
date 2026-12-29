@@ -1,5 +1,9 @@
-import GSH.Pinning.Build
-import GSH.Mix.Spares
+module
+
+public import GSH.Pinning.Build
+public import GSH.Mix.Spares
+
+@[expose] public section
 
 /-!
 Physical separation across independent requests. For each index

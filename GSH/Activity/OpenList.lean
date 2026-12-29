@@ -1,4 +1,8 @@
-import GSH.Activity.West
+module
+
+public import GSH.Activity.West
+
+@[expose] public section
 
 /-! The opening check is independent of the choice of lift
 for the input residue. -/

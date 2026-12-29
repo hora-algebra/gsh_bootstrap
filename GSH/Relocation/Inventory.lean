@@ -1,4 +1,8 @@
-import GSH.Relocation.Permits
+module
+
+public import GSH.Relocation.Permits
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

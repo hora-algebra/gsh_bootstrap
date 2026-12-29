@@ -1,4 +1,8 @@
-import GSH.Survivors.Halves
+module
+
+public import GSH.Survivors.Halves
+
+@[expose] public section
 
 /-! Transport the arithmetic halves through the literal raw views. -/
 set_option autoImplicit false

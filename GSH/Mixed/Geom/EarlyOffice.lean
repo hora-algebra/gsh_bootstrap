@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EarlyRange
-import GSH.Calibration.Order
+module
+
+public import GSH.Mixed.Geom.EarlyRange
+public import GSH.Calibration.Order
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.PortCall.Post
+module
+
+public import GSH.PortCall.Post
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
@@ -40,14 +44,14 @@ variable (e : Settled J E S t i q j m₀ v₀ v₁)
 include e
 
 theorem terminal (term : m₀.mode=Pay.Mode.terminalV) :
-    S.value J E t v₀=v₁ := by rw [e.event.issued,if_pos term]
+    S.value J E t v₀=v₁ := by rw [e.event.issued,ite_eq_left term]
 
 theorem ordinary (ord : m₀.mode≠Pay.Mode.terminalV) :
     FirstGap t j ∧ Alive (F.changed (S.script t)) q ∧
       Arrived J E (S.advance F t j m₀) (t.drop j) ∧
       S.value J E t v₀=(S.advance F t j m₀).value J E (t.drop j) v₁ := by
   have u := e.event.1.ordinary ord
-  exact ⟨u.1,e.place ▸ u.2.2,e.live.paid e.event ord,by rw [e.event.issued,if_neg ord]⟩
+  exact ⟨u.1,e.place ▸ u.2.2,e.live.paid e.event ord,by rw [e.event.issued,ite_eq_right ord]⟩
 
 end Settled
 

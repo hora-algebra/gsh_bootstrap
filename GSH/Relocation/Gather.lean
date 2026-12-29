@@ -1,4 +1,8 @@
-import GSH.Relocation.Posts
+module
+
+public import GSH.Relocation.Posts
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Relocation

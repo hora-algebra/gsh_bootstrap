@@ -1,4 +1,9 @@
-import GSH.Mixed.ChooseCheckpoint
+module
+
+public import GSH.Mixed.ChooseCheckpoint
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -46,6 +51,7 @@ variable {r₁ r₂ : Award}
 
 open GSH.Control GSH.Opportunity
 
+set_option maxRecDepth 4096 in
 /-- Numerical bookkeeping. The K of this auxiliary selection index is
 a small part of the physical reserve p.L.k. The latter need not coincide
 with this K since the index only accounts for losses of availability. -/
@@ -58,8 +64,14 @@ theorem scales (p : Param) (K Θ η : Nat)
     omega
   let s₀ : Scales :=
     ⟨100000*(Θ+1),2*Θ+421,2*Θ+401,1,by decide,by omega,by omega⟩
-  exact ⟨s₀,⟨Nat.le_refl _,show 5*(100000*(Θ+1))+2*Θ+η+1<p.L.k by omega⟩,
-    by dsimp only [s₀];omega,by dsimp only [s₀];omega⟩
+  refine ⟨s₀,⟨Nat.le_refl _,show 5*(100000*(Θ+1))+2*Θ+η+1<p.L.k by omega⟩,
+    by dsimp only [s₀];omega,?_⟩
+  have bound : p.L.k ≤ p.L.H := by omega
+  change 100 * (100000 * (Θ + 1)) ≤ 10 * p.L.H
+  calc
+    100 * (100000 * (Θ + 1)) = 10 * (1000000 * (Θ + 1)) := by
+      rw [← Nat.mul_assoc, ← Nat.mul_assoc]
+    _ ≤ 10 * p.L.H := Nat.mul_le_mul_left 10 (Nat.le_trans old bound)
 
 end Dossier
 end

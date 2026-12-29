@@ -1,5 +1,9 @@
-import GSH.PortBridge.HingeV
-import GSH.PortPair.Link
+module
+
+public import GSH.PortBridge.HingeV
+public import GSH.PortPair.Link
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

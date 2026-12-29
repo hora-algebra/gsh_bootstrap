@@ -1,4 +1,8 @@
-import GSH.Ages.Window
+module
+
+public import GSH.Ages.Window
+
+@[expose] public section
 
 /-!
 A quotient presentation of the information needed on the

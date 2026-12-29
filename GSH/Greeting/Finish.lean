@@ -1,4 +1,8 @@
-import GSH.Greeting.Arbiters
+module
+
+public import GSH.Greeting.Arbiters
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

@@ -1,4 +1,9 @@
-import GSH.Mixed.WatchSmooth
+module
+
+public import GSH.Mixed.WatchSmooth
+
+@[expose] public section
+
 /-! Check a conservative issue directly on the finite episode. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

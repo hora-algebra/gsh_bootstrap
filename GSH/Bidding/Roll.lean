@@ -1,4 +1,8 @@
-import GSH.Bidding.Fields
+module
+
+public import GSH.Bidding.Fields
+
+@[expose] public section
 
 /-! Tests on both arms work in local coordinates. The
 geometric hypotheses give inclusion of every needed projection
@@ -66,14 +70,14 @@ theorem low_left {t : Past p} (opening : a.kind.left)
     (y : S.Wants (a.left-δ) a.saved.left) (old : S.Old U δ t) :
     ¬Beacon.Signed U t a.column := by
   obtain ⟨f,g,k⟩ := old
-  rw [PortRef.column,Record.column,if_pos opening]
+  rw [PortRef.column,Record.column,ite_eq_left opening]
   exact fun h => y.ordinary _ g ((same_signed k ((fix U δ a.left).column _)).mpr h)
 
 theorem low_right {t : Future p} (finish : c.kind.right)
     (y : S.Gives (c.right-δ) c.saved.right) (later : S.New U δ t) :
     Beacon.Signed U c.row t := by
   obtain ⟨f,g,k⟩ := later
-  rw [PortRef.row,Record.row,if_pos finish]
+  rw [PortRef.row,Record.row,ite_eq_left finish]
   exact (same_signed ((fix U δ c.right).row _) k).mp (y.ordinary _ g)
 
 end Solicits

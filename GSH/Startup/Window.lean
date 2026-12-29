@@ -1,5 +1,9 @@
-import GSH.Startup.Status
-import GSH.Correspond.Fast
+module
+
+public import GSH.Startup.Status
+public import GSH.Correspond.Fast
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Startup
@@ -35,7 +39,7 @@ theorem valid (t : Tape A M Y g.d) : Valid S.F.N F.P.B (F.grid t) := by
   exact F.P.valid _ _
 
 theorem bare (ok : x≤headAt t) : Survey.bare F t x=Circuit.raw S (F.grid t) x := by
-  rw [Survey.bare,if_pos ok,fit.grid]
+  rw [Survey.bare,ite_eq_left ok,fit.grid]
   rfl
 
 theorem selector (ok : x≤headAt t) :

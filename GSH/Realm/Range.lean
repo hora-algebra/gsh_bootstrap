@@ -1,7 +1,11 @@
-import GSH.Optics.Delivery
-import GSH.Counter.Control
-import GSH.Mixed.Geom.Ordinary
-import GSH.Mixed.Geom.SignedQuiet
+module
+
+public import GSH.Optics.Delivery
+public import GSH.Counter.Control
+public import GSH.Mixed.Geom.Ordinary
+public import GSH.Mixed.Geom.SignedQuiet
+
+@[expose] public section
 
 /-!
 Calibrate the actual raw projection, with phase covariance,

@@ -1,5 +1,9 @@
-import GSH.Mixed.PacketSpec
-import GSH.Stages.Finite
+module
+
+public import GSH.Mixed.PacketSpec
+public import GSH.Stages.Finite
+
+@[expose] public section
 
 /-!
 Finite packet alphabets, independent of the coarse clock, the
@@ -87,14 +91,14 @@ theorem vName : Listed (VName p) := by
 variable (hm : Listed M) (hv : Listed V)
 include hm hv
 
-theorem recall : Listed (Recall p M V) := by
+theorem recall_listed : Listed (Recall p M V) := by
   apply listed_inj ((Listed.fin _).prod ((bools).prod (listed_pi hm (fun _ => hv))))
     (fun x => (x.age,x.install,x.b))
   rintro ⟨_,_,_⟩ ⟨_,_,_⟩
   simp
 
 theorem hAction : Listed (HAction p M V) := by
-  apply listed_inj ((replacement p).prod (recall p hm hv))
+  apply listed_inj ((replacement p).prod (recall_listed p hm hv))
     (fun x => (x.history,x.post))
   rintro ⟨_,_⟩ ⟨_,_⟩
   simp
@@ -118,7 +122,7 @@ theorem explicit : Listed (Explicit p M V) := by
   simp
 
 theorem install : Listed (Install p M V) :=
-  sum_listed (recall p hm hv) (explicit p hm hv)
+  sum_listed (recall_listed p hm hv) (explicit p hm hv)
 
 theorem lowPlan : Listed (LowPlan p M V) := by
   apply listed_inj (((vName p).opt).prod ((replacement p).prod ((install p hm hv).opt)))

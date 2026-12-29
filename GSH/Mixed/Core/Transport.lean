@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Path
+module
+
+public import GSH.Mixed.Core.Path
+
+@[expose] public section
 
 /-!
 Transport along the two ordinary suffixes after a common compulsory
@@ -79,7 +83,7 @@ theorem lookup {M : Type} {left right : Nat → Option M}
     have before := P.order (i:=i) (j:=j-k) (by omega) (by omega)
     exact immutable _ (Nat.lt_of_lt_of_le a.past before) (P.live _ (by omega))
   · unfold peek
-    rw [if_neg (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem truncated {k : Nat} (t : i ≤ k) (w : k ≤ j) :
     Aligned P Q s i k u (u+(k-i)) := by

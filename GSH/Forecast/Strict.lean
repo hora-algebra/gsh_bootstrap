@@ -1,4 +1,8 @@
-import GSH.Forecast.Broad
+module
+
+public import GSH.Forecast.Broad
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

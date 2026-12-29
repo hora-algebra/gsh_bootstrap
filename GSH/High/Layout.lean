@@ -1,4 +1,8 @@
-import GSH.Language
+module
+
+public import GSH.Language
+
+@[expose] public section
 
 /-!
 The staged integer order needed for unit-scale local trials.

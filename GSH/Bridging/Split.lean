@@ -1,4 +1,8 @@
-import GSH.Bridging.Filed
+module
+
+public import GSH.Bridging.Filed
+
+@[expose] public section
 
 /-! Equality of the split flag, including a central closing port.
 The raw projected offset is recovered from the common lower tag only

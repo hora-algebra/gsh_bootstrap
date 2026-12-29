@@ -1,5 +1,9 @@
-import GSH.PortCharts.Offset
-import GSH.Mixed.Geom.GapV
+module
+
+public import GSH.PortCharts.Offset
+public import GSH.Mixed.Geom.GapV
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,5 +1,10 @@
-import GSH.Mixed.Geom.HorizonVisits
-import GSH.Mixed.RearLow
+module
+
+public import GSH.Mixed.Geom.HorizonVisits
+public import GSH.Mixed.RearLow
+
+@[expose] public section
+
 /-! Opening reports at later low slots and transfer of the
 west-facing comparisons. Those comparisons can include ports
 strictly preceding the high visit. -/

@@ -1,4 +1,8 @@
-import GSH.Later.After
+module
+
+public import GSH.Later.After
+
+@[expose] public section
 
 /-! Translation of literal and delayed angular windows, including their
 extension past the right endpoint. -/

@@ -1,5 +1,9 @@
-import GSH.PortBridge.Quay
-import GSH.PortBridge.Placed
+module
+
+public import GSH.PortBridge.Quay
+public import GSH.PortBridge.Placed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

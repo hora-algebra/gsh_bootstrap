@@ -1,4 +1,8 @@
-import GSH.Bidding.Roll
+module
+
+public import GSH.Bidding.Roll
+
+@[expose] public section
 
 /-! The unilateral weak comparisons suffice simultaneously
 for the paired and unpaired possibilities. -/
@@ -25,7 +29,7 @@ theorem Before.weak (seen : S.Before F δ h m w a)
     F.Previous m w a c := by
   intro z t p n
   obtain ⟨s,r,l⟩ := seen.covers _ t p n
-  rw [k.blend F.outset,PortRef.blend,if_pos opening]
+  rw [k.blend F.outset,PortRef.blend,ite_eq_left opening]
   split
   · exact (ItemAt.past (.pair (fix U δ _) (fix U δ _) _ _ _) l).mp
       ((y.weak _ r).2 _ _ _)
@@ -38,7 +42,7 @@ theorem After.weak (seen : S.After F δ h m w c)
     F.Following m w a c := by
   intro z t p n
   obtain ⟨s,r,l⟩ := seen.covers _ t p n
-  rw [k.blend F.outset,PortRef.blend,if_pos finish]
+  rw [k.blend F.outset,PortRef.blend,ite_eq_left finish]
   split
   · exact (ItemAt.tests (.pair (fix U δ _) (fix U δ _) _ _ _) l).mp
       ((y.weak _ r).2 _ _)

@@ -1,4 +1,8 @@
-import GSH.Avoider.Expansion
+module
+
+public import GSH.Avoider.Expansion
+
+@[expose] public section
 
 /-!
 A single earlier proposal survives up to, but excluding, the current

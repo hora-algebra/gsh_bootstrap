@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Aperture
+module
+
+public import GSH.Mixed.Geom.Aperture
+
+@[expose] public section
 
 /-! All requests on a common sweep carry the same fixed
 comparison lists. The chosen spare comes with the complete

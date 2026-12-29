@@ -1,4 +1,8 @@
-import GSH.Late.Continuation
+module
+
+public import GSH.Late.Continuation
+
+@[expose] public section
 
 /-!
 Coordinate agreement for every endpoint on the right, including

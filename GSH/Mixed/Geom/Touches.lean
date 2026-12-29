@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelLetters
+module
+
+public import GSH.Mixed.Geom.PanelLetters
+
+@[expose] public section
 
 /-! Exact explicit presence even when arbitrarily many port
 operations are co-located or a stamp is the unit product. -/
@@ -28,7 +32,7 @@ theorem touches_append (u v : Tape α M D d) (x : Nat) :
   | nil => simp [Touches,headAt,letters]
   | cons s u ih =>
     cases s <;> cases x <;>
-      simp [Touches,headAt,letters,Symbol.literal,Nat.succ_add] at * <;>
+      simp [Touches,headAt,letters,List.filterMap_cons,Symbol.literal,Nat.succ_add] at * <;>
       simp [ih,Symbol.literal]
 
 theorem Touches.left (h : Touches u x) (v : Tape α M D d) : Touches (u++v) x :=
@@ -54,7 +58,7 @@ theorem scan_clear (T : Action α M V) (a : α) (z : Option M)
   | nil => simp [scan,headAt,letters]
   | cons s t ih =>
     cases s <;> cases x <;>
-      simp [scan,Touches,ih,headAt,letters,Symbol.literal,Gap.empty_iff] at *
+      simp [scan,Touches,ih,headAt,letters,List.filterMap_cons,Symbol.literal,Gap.empty_iff] at *
 
 theorem base_clear (T : Action α M V) (a : α) (t : Tape α M D d) (x : Nat) :
     (base T a t x).2=none ↔ x<headAt t ∧ ¬Touches t x := by

@@ -1,5 +1,10 @@
-import GSH.Mixed.SoundPaid
-import GSH.Mixed.Geom.SmoothAdvance
+module
+
+public import GSH.Mixed.SoundPaid
+public import GSH.Mixed.Geom.SmoothAdvance
+
+@[expose] public section
+
 /-! Paired chronological runs at word boundaries with identical
 retained appointments but possibly different administrative symbols. -/
 set_option autoImplicit false

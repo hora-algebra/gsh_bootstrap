@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PersistentView
+module
+
+public import GSH.Mixed.Geom.PersistentView
+
+@[expose] public section
 
 /-! A common site seen through a literal prefix survives cropping
 at the first seal, unless that entire segment already agrees. -/

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Touches
+module
+
+public import GSH.Mixed.Geom.Touches
+
+@[expose] public section
 
 /-! Classification of explicit product and extra marks in a
 single emitted frame. -/

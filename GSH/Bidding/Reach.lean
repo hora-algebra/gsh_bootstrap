@@ -1,5 +1,9 @@
-import GSH.Bidding.Speed
-import GSH.Mixed.Geom.MateSlot
+module
+
+public import GSH.Bidding.Speed
+public import GSH.Mixed.Geom.MateSlot
+
+@[expose] public section
 
 /-! Cost of a pair of low incidences and cost of all positions
 within a given number of blocks of either incidence. All

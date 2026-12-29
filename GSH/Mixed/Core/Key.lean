@@ -1,4 +1,8 @@
-import GSH.Mixed.Core.Sites
+module
+
+public import GSH.Mixed.Core.Sites
+
+@[expose] public section
 
 /-!
 Ch. 13.1. Real breaks of long low intervals and the delayed chart.

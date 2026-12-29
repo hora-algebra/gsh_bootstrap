@@ -1,4 +1,8 @@
-import GSH.EqualEnd.Receipt
+module
+
+public import GSH.EqualEnd.Receipt
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

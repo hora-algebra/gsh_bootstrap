@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LongPreview
+module
+
+public import GSH.Mixed.Geom.LongPreview
+
+@[expose] public section
 
 /-! Internal and right-facing groups give the same cap estimate.
 A large-period terminal stamp is exactly at the joined seam. -/
@@ -27,8 +31,8 @@ theorem stamped (good : U.Good K) (e : U.stamp K=true) :
   have low := good.del_ends
   have := stamp.2
   unfold Plan.m at this
-  rw [good.v_default silent,Plan.chosen,if_neg (Nat.ne_of_gt stamp.1),
-    if_neg (Nat.not_le_of_gt stamp.2)]
+  rw [good.v_default silent,Plan.chosen,ite_eq_right (Nat.ne_of_gt stamp.1),
+    ite_eq_right (Nat.not_le_of_gt stamp.2)]
   omega
 
 end Plan.Good

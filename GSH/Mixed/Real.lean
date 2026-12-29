@@ -1,4 +1,9 @@
-import GSH.Mixed.Graft
+module
+
+public import GSH.Mixed.Graft
+
+@[expose] public section
+
 /-!
 Receipts choose ordinary origins with actual cache. A hard
 assignment chooses a witness of the incoming finite port state.

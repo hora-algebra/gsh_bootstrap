@@ -1,4 +1,9 @@
-import GSH.Mixed.Command
+module
+
+public import GSH.Mixed.Command
+
+@[expose] public section
+
 /-!
 A previous site has a bounded reverse ordinal among all sites
 before the landing. This ordinal uniquely identifies it,
@@ -27,13 +32,13 @@ theorem rank_backwards (old : Alive P i) (before : i<j) (live : j<P.bound)
       earlier_rank (k:=0) (Nat.le_of_lt live) (Nat.le_refl _)
     rw [z]
     have e := P.rank_mono δ (P.clock δ i) before
-    rw [Line.rank_succ,if_pos ⟨old.2,Nat.le_refl _⟩] at e
+    rw [Line.rank_succ,ite_eq_left ⟨old.2,Nat.le_refl _⟩] at e
     omega
   | @step q l ih =>
     rw [Line.rank_succ,Line.rank_succ]
     split
     · next y =>
-      rw [if_pos ⟨y.1,Nat.le_trans (P.ordered δ (Nat.le_of_lt before)) y.2⟩];omega
+      rw [ite_eq_left ⟨y.1,Nat.le_trans (P.ordered δ (Nat.le_of_lt before)) y.2⟩];omega
     omega
 
 def NamedPast (P : Line) (δ i q : Nat) (a : Rank p) :=

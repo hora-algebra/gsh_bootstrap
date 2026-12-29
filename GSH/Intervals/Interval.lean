@@ -1,5 +1,9 @@
-import GSH.Intervals.Pick
-import GSH.Mixed.Geom.Records
+module
+
+public import GSH.Intervals.Pick
+public import GSH.Mixed.Geom.Records
+
+@[expose] public section
 
 /-! Read from the true single occurrence when one is
 present, even at a passive or shortened interval. -/

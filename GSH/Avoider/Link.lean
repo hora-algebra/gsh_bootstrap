@@ -1,4 +1,8 @@
-import GSH.Avoider.Find
+module
+
+public import GSH.Avoider.Find
+
+@[expose] public section
 
 /-!
 A common observation on two charts. Coordinates of the second chart

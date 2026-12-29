@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialLink
+module
+
+public import GSH.Mixed.Geom.TrialLink
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Whole

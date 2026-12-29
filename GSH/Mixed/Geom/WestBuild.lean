@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.WestSight
+module
+
+public import GSH.Mixed.Geom.WestSight
+
+@[expose] public section
 
 /-! The unilateral construction is independent of every
 unknown future declaration. In particular it may use a

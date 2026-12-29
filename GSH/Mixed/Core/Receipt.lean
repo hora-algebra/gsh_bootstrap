@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 A finite-history receipt model for Sections 21.2–4, 24.1, 26.4–5.
@@ -245,7 +249,7 @@ theorem failed_child {L : Limits} {r : Receipt α S} {T : Tape α} {m : Nat}
 
 theorem regardless {L : Limits} {r : Receipt α S} {T : Tape α} {m : Nat}
     (ok : r.mode.ready L m T) : ∃ a, r.act L m T = some a := by
-  simp only [act,ok, if_true]
+  simp only [act,ok, ite_true]
   split <;> exact ⟨_,rfl⟩
 
 theorem offered {L : Limits} {r : Receipt α S} {T : Tape α} {m : Nat}
@@ -288,7 +292,7 @@ theorem mandatory {L : Limits} {e : Offer α S} {A : Tape α} {a : Nat}
     obtain ⟨l,r,record⟩ := Tape.lookup_pos avail
     have young := Tape.lookup_below (A:=Tape.advance e.span e.newer A) avail
     unfold incoming Tape.cut at record
-    rw [if_pos young] at record
+    rw [ite_eq_left young] at record
     exact ⟨p,l,r,record⟩
 
 /-- A V really cannot recover its own packet on the next call, even
@@ -306,7 +310,7 @@ theorem later {L : Limits} {e : Offer α S} {A : Tape α} {p : Packet α} {g : G
       cases allowed : Goal.explicitOK L packet.target with
       | false => simp [allowed] at ok
       | true =>
-        simp only [allowed,if_true] at ok
+        simp only [allowed,ite_true] at ok
         split at ok <;> cases ok
     | recallV age =>
       rw [action] at ok

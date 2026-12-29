@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Straddle
+module
+
+public import GSH.Mixed.Geom.Straddle
+
+@[expose] public section
 
 /-! A literal continuation with unmarked seam identifies one
 actual source. Membership in a common low tag is not assumed. -/

@@ -1,4 +1,8 @@
-import GSH.Rejoin.Reserve
+module
+
+public import GSH.Rejoin.Reserve
+
+@[expose] public section
 
 /-! In an unshifted short-power agreement the short period carried
 by an arbitrary left arm can be recognized in the actual right tape. -/

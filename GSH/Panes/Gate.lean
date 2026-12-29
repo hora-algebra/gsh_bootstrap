@@ -1,4 +1,8 @@
-import GSH.Panes.Front
+module
+
+public import GSH.Panes.Front
+
+@[expose] public section
 
 /-!
 A group can make a nonzero left contribution in a tested slot
@@ -130,7 +134,7 @@ theorem positive_loss (l : p.book.L i x) (d : p.book.tag i=.inr g)
     rw [zero]
     exact p.zero_when l d c away
   have v := lost s c
-  rw [allowance,if_neg away] at v
+  rw [allowance,ite_eq_right away] at v
   exact Mix.Gates.Gate.positive_backup (slide a) (p.digit s) h ok v
 
 theorem backup (t : ∀ s, checked s → p.test s ((slide a).R n) 19)

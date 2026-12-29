@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Smooth
+module
+
+public import GSH.Mixed.Geom.Smooth
+
+@[expose] public section
 
 /-! Varying the saved alphabet, for example erasing the
 parallel hard assignment track. -/

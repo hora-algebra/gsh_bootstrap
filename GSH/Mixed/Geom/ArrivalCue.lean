@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalV
+module
+
+public import GSH.Mixed.Geom.ArrivalV
+
+@[expose] public section
 
 /-! The spelling through the V and the open approach both occur
 on the prefix retained at the first new hard event. -/

@@ -1,4 +1,8 @@
-import GSH.Counting
+module
+
+public import GSH.Counting
+
+@[expose] public section
 
 /-!
 Finite cover bounds on arbitrary relations. The lists serve as witnesses,

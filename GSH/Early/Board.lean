@@ -1,4 +1,8 @@
-import GSH.Early.Promises
+module
+
+public import GSH.Early.Promises
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -52,11 +56,11 @@ theorem no_sample (entry : Docket S)
     (send : TPoint W.Ys → B) (mark : Option (Pulse.Directed (Call p M V) V B)) (z : Int) :
     W.early.calls entry send mark z none=W.calls send mark z none := by
   have p : W.early.selected entry none z=none := by
-    apply dif_neg; rintro ⟨v,h,e,_⟩;contradiction
+    apply dite_eq_right; rintro ⟨v,h,e,_⟩;contradiction
   have q : W.selected none z=none := by
-    apply dif_neg; rintro ⟨v,h,e,_⟩;contradiction
-  rw [Early.calls,Circuit.calls,Early.terminal,p,Circuit.terminal,q]
-  rfl
+    apply dite_eq_right; rintro ⟨v,h,e,_⟩;contradiction
+  unfold Early.calls Circuit.calls Early.terminal Circuit.terminal
+  erw [p,q] <;> rfl
 
 def masked (j : Pitch π) (v : Int) (first last : Bool) : Docket S :=
   (if first then (W.record j v).1 else (quietDocket S).1,

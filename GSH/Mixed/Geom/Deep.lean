@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Across
+module
+
+public import GSH.Mixed.Geom.Across
+
+@[expose] public section
 
 /-! The deep case of (13.9) from an actual shifted left and
 a first break read through the protected right prefix. -/

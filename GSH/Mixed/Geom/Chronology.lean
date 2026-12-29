@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Chain
+module
+
+public import GSH.Mixed.Geom.Chain
+
+@[expose] public section
 
 /-!
 Chronology at actual physical junctions. Locate the complete

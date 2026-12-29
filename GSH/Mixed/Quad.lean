@@ -1,4 +1,9 @@
-import GSH.Mixed.Many
+module
+
+public import GSH.Mixed.Many
+
+@[expose] public section
+
 /-!
 Project a fourth mark from any of the three consecutive
 pieces of the tape. The additional mark can denote an older

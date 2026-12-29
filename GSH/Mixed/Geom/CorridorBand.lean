@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CostStrip
+module
+
+public import GSH.Mixed.Geom.CostStrip
+
+@[expose] public section
 
 /-! All visits in a checkpoint search near the center of the
 raw window, and all their possible senders, have genuine raw

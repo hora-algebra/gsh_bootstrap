@@ -1,4 +1,8 @@
-import GSH.PortPier.Front
+module
+
+public import GSH.PortPier.Front
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

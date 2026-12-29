@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Classify
+module
+
+public import GSH.Mixed.Geom.Classify
+
+@[expose] public section
 
 /-! On a complete arm the displacement relative to the
 projected seam has its actual sign. Beyond the exterior guard

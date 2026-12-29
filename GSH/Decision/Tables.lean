@@ -1,5 +1,10 @@
-import GSH.Counting
-import GSH.Reduction
+module
+
+public import GSH.Counting
+public import GSH.Reduction
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Decision
 variable {A Q : Type} {states : List Q} {alphabet : List A}

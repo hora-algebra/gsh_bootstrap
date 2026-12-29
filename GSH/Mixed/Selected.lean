@@ -1,4 +1,8 @@
-import GSH.Mixed.Program
+module
+
+public import GSH.Mixed.Program
+
+@[expose] public section
 
 /-!
 Mark the nth genuine destination in a fixed look-ahead test. A

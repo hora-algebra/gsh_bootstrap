@@ -1,5 +1,9 @@
-import GSH.PortPair.Low
-import GSH.PortRoot.Request
+module
+
+public import GSH.PortPair.Low
+public import GSH.PortRoot.Request
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SoftSingle
+module
+
+public import GSH.Mixed.Geom.SoftSingle
+
+@[expose] public section
 
 /-! The first future seal cannot truncate a canonical flight
 at a physical splice, including one after a previous hard U. -/

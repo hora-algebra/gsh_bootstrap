@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Mutual
+module
+
+public import GSH.Mixed.Geom.Mutual
+
+@[expose] public section
 
 /-! An episode view at a surviving coordinate. Its initial
 history may be replaced arbitrarily before the surviving

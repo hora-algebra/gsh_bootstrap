@@ -1,5 +1,9 @@
-import GSH.Mixed.Contacts
-import GSH.Avoider.DFirst
+module
+
+public import GSH.Mixed.Contacts
+public import GSH.Avoider.DFirst
+
+@[expose] public section
 
 /-!
 Uniform target and the reduction from it to regular languages.

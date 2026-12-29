@@ -1,5 +1,9 @@
-import GSH.Survey.Certify
-import GSH.Mixed.Geom.CleanRun
+module
+
+public import GSH.Survey.Certify
+public import GSH.Mixed.Geom.CleanRun
+
+@[expose] public section
 
 /-! A genuine primitive phase ending in its first mismatch. -/
 set_option autoImplicit false

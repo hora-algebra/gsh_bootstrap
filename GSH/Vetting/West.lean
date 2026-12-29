@@ -1,5 +1,10 @@
-import GSH.Vetting.East
-import GSH.Mixed.Geom.RoleSigns
+module
+
+public import GSH.Vetting.East
+public import GSH.Mixed.Geom.RoleSigns
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Vetting
 open Mixed Mixed.Cold Mixed.Geom Mixed.Geom.Tape Mixed.PacketSpec Avoider Recall Incidence Beacon
@@ -32,7 +37,7 @@ variable (old : HighOrigin pin word o (F.actual t pt) start a b₀ finish i)
 
 theorem solo (move : MiddleShift e e' i j) :
     ItemAt U ((j:Int)-i) (e.item e).goal (e'.item e').goal := by
-  simp only [PortRef.item,if_true]
+  simp only [PortRef.item,ite_true]
   rw [←move.kind,←show {e.saved with extra:=e'.saved.extra}=e'.saved from move.data]
   exact move.left.item move.right_eq e.saved _
 
@@ -43,7 +48,7 @@ theorem double (one : l.Mate z L t) (two : l'.Mate z' L u)
     (w : l.saved.left.weak=l'.saved.left.weak)
     (e : z.saved.right=z'.saved.right) :
     ItemAt U δ (l.item z).goal (l'.item z').goal := by
-  simp only [PortRef.item,if_neg (Nat.ne_of_lt (one.order pos)),if_neg (Nat.ne_of_lt (two.order pos)),Record.pair]
+  simp only [PortRef.item,ite_eq_right (Nat.ne_of_lt (one.order pos)),ite_eq_right (Nat.ne_of_lt (two.order pos)),Record.pair]
   rw [w,e]
   exact .pair left right _ _ _
 

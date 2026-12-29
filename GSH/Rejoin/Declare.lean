@@ -1,5 +1,9 @@
-import GSH.Rejoin.Fixed
-import GSH.Rejoin.Standby
+module
+
+public import GSH.Rejoin.Fixed
+public import GSH.Rejoin.Standby
+
+@[expose] public section
 
 /-! One bit is prescribed before choosing a backup position.
 An inner label need not by itself force the earlier onset. -/

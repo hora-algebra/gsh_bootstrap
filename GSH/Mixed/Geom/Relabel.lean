@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Projection
+module
+
+public import GSH.Mixed.Geom.Projection
+
+@[expose] public section
 
 /-! Changing a payload commutes with the real projection.
 In particular the external control may be carried in a second

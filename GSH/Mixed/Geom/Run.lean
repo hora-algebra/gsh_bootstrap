@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Control
+module
+
+public import GSH.Mixed.Geom.Control
+
+@[expose] public section
 
 /-! The ambient raw line uses natural indices at gaps. A Run is
 an unverified tuple, identified uniquely by a sufficiently long

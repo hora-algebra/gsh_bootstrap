@@ -1,4 +1,8 @@
-import GSH.Vantage.Slot
+module
+
+public import GSH.Vantage.Slot
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

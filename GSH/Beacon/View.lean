@@ -1,5 +1,9 @@
-import GSH.Beacon.Names
-import GSH.Mix.Microscopic
+module
+
+public import GSH.Beacon.Names
+public import GSH.Mix.Microscopic
+
+@[expose] public section
 
 /-!
 Position predictions are small sets of residues. A pilot carries

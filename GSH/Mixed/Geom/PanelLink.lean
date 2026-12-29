@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PanelAdjoining
+module
+
+public import GSH.Mixed.Geom.PanelAdjoining
+
+@[expose] public section
 
 /-! Typed incidence claims for the actual splice theorem.
 These claims use the raw left and right values of the

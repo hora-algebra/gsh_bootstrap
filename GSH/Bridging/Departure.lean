@@ -1,5 +1,10 @@
-import GSH.Bridging.Compare
-import GSH.Mixed.Geom.SmoothTrans
+module
+
+public import GSH.Bridging.Compare
+public import GSH.Mixed.Geom.SmoothTrans
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

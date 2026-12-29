@@ -1,4 +1,8 @@
-import GSH.PortPack.Windows
+module
+
+public import GSH.PortPack.Windows
+
+@[expose] public section
 
 /-! Lists offered to the signed table in any local coordinate system. -/
 set_option autoImplicit false

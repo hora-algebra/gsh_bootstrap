@@ -1,4 +1,9 @@
-import GSH.Mixed.Traverse
+module
+
+public import GSH.Mixed.Traverse
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -85,7 +90,7 @@ theorem take (op : Operating J E) (reach : Traverse F v q S₁ y l l')
     S₁.value J E (y++rest v q) a'=S.value J E (x++rest v q) a := by
   have ord : d₀.plan.mode≠Pay.Mode.terminalV := by
     rw [cmd];cases goal <;> simp [Mandate.mode]
-  rw [paid.value,if_neg ord,List.take_left,List.drop_left,claim,cmd]
+  rw [paid.value,ite_eq_right ord,List.take_left,List.drop_left,claim,cmd]
   exact ((h.transfer op reach target).2 a).symm
 
 

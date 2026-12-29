@@ -1,4 +1,8 @@
-import GSH.GuardBook.Targets
+module
+
+public import GSH.GuardBook.Targets
+
+@[expose] public section
 
 /-!
 Tests at an actual terminal. Foreign rights recover a unique
@@ -63,7 +67,7 @@ theorem foreign_ok (v : TrueSum s g l r) (u : n.Right s r) (e : ¬n.native a) :
     Foreign s a (diff g l) n.right := by
   refine ⟨?_,?_,?_,?_⟩
   · have h := v.minus (.turn a)
-    rwa [Key.right_turn u,rad,if_neg e] at h
+    rwa [Key.right_turn u,rad,ite_eq_right e] at h
   · intro t
     have h := v.minus (.compare a n.right t)
     rwa [Key.right_pair u e _] at h
@@ -76,7 +80,7 @@ theorem foreign_ok (v : TrueSum s g l r) (u : n.Right s r) (e : ¬n.native a) :
 theorem native_turn (v : TrueSum s g l r) (u : n.Right s r) (e : n.native a) :
     Mix.Carry.Close s.b (diff g l (.turn a)) 0 s.r := by
   have h := v.minus (.turn a)
-  rwa [Key.right_turn u,rad,if_pos e] at h
+  rwa [Key.right_turn u,rad,ite_eq_left e] at h
 
 theorem native_ok (v : TrueSum s g l r) (u : n.Right s r) (e : n.native a)
     (off : ¬n.atPhase a p) : Native s a p (diff g l) := by

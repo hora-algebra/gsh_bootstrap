@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Quiet
+module
+
+public import GSH.Mixed.Geom.Quiet
+
+@[expose] public section
 
 /-! Any intervening pad in a low-left/high-right contact is
 passive by a tiny opposite or the receiving arithmetic. A

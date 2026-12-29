@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RememberHigh
-import GSH.Rejoin.Declare
+module
+
+public import GSH.Mixed.Geom.RememberHigh
+public import GSH.Rejoin.Declare
+
+@[expose] public section
 
 /-! Local onset, the external bit and the complete
 maximal-break reading depend only on these ordered prefixes. -/

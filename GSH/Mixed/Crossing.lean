@@ -1,4 +1,9 @@
-import GSH.Mixed.Realizes
+module
+
+public import GSH.Mixed.Realizes
+
+@[expose] public section
+
 /-!
 An agreeing low need transmit the finite state, observer
 and endpoint reports. It does not have to send the old

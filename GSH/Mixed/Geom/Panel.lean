@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.EndAnswer
-import GSH.Mixed.Geom.Coordinates
+module
+
+public import GSH.Mixed.Geom.EndAnswer
+public import GSH.Mixed.Geom.Coordinates
+
+@[expose] public section
 
 /-!
 A support and its actual emission, carrying both raw and

@@ -1,4 +1,8 @@
-import GSH.Rejoin.Chosen
+module
+
+public import GSH.Rejoin.Chosen
+
+@[expose] public section
 
 /-! A terminal start is placed near the observed end. -/
 set_option autoImplicit false

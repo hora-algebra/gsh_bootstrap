@@ -1,4 +1,9 @@
-import GSH.Mixed.Causal
+module
+
+public import GSH.Mixed.Causal
+
+@[expose] public section
+
 /-!
 Installing a completed port state can reopen the middle of an
 older episode. Its actual cache is then read from the restored

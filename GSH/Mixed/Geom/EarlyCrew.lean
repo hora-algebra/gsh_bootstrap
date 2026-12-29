@@ -1,7 +1,11 @@
-import GSH.Mixed.Geom.EarlyOffice
-import GSH.Later.Agreement
-import GSH.Later.Signs
-import GSH.Bridging.Settings
+module
+
+public import GSH.Mixed.Geom.EarlyOffice
+public import GSH.Later.Agreement
+public import GSH.Later.Signs
+public import GSH.Bridging.Settings
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

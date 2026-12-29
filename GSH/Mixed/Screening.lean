@@ -1,4 +1,9 @@
-import GSH.Mixed.Fallback
+module
+
+public import GSH.Mixed.Fallback
+
+@[expose] public section
+
 /-!
 A supplementary signed test can reject new launches without
 altering the clock, the installed request or any pre-existing
@@ -51,7 +56,11 @@ theorem test_eq :
 def filter : Shots (Symbol α M D g.d) p M V where
   draw := s₀.test w A
   fresh := (s₀.pos w).left.two A.fresh (fun e v => if e then v else none)
-  installed := by simpa only [test,passAt,if_true] using A.installed
+  installed := by
+    apply A.installed.congr
+    intro t a _
+    unfold test
+    exact (ite_eq_left (show s₀.passAt w t 0 from True.intro)).symm
   order h := A.order ((s₀.test_eq w A).mp h).2
   unique h k := A.unique ((s₀.test_eq w A).mp h).2 ((s₀.test_eq w A).mp k).2
 

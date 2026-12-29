@@ -1,5 +1,9 @@
-import GSH.PortPair.Frames
-import GSH.Cinder.Actual
+module
+
+public import GSH.PortPair.Frames
+public import GSH.Cinder.Actual
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

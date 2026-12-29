@@ -1,7 +1,12 @@
-import GSH.HighGate.Available
-import GSH.Mixed.Geom.SectorElect
-import GSH.Relocation.Chosen
-import GSH.Bridging.Select
+module
+
+public import GSH.HighGate.Available
+public import GSH.Mixed.Geom.SectorElect
+public import GSH.Relocation.Chosen
+public import GSH.Bridging.Select
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.HighGate
 open GSH.Delivery

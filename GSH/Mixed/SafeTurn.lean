@@ -1,4 +1,9 @@
-import GSH.Mixed.Reserve
+module
+
+public import GSH.Mixed.Reserve
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

@@ -1,4 +1,8 @@
-import GSH.Orbit.Canonical
+module
+
+public import GSH.Orbit.Canonical
+
+@[expose] public section
 
 /-!
 The microscopic marker rule, with the forward orientation a

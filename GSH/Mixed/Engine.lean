@@ -1,8 +1,12 @@
-import GSH.Mixed.Core.Instant
-import GSH.Mixed.Core.Interior
-import GSH.Mixed.Core.Ordinary
-import GSH.Mixed.Core.Veto
-import GSH.Avoider.Local
+module
+
+public import GSH.Mixed.Core.Instant
+public import GSH.Mixed.Core.Interior
+public import GSH.Mixed.Core.Ordinary
+public import GSH.Mixed.Core.Veto
+public import GSH.Avoider.Local
+
+@[expose] public section
 
 /-!
 A fixed-word interpretation by chronological episodes (Chapters
@@ -133,9 +137,9 @@ def edge (T : Action α M V) (P Q : Mark K S V) :=
   (E.turn P.toCursor).after=some Q.toCursor ∧
     Q.value=(E.turn P.toCursor).effect.read T P.value
 
-inductive Path (T : Action α M V) : Mark K S V → Mark K S V → Prop
-  | base (P) : Path T P P
-  | more {P Q R} : E.edge T P Q → Path T Q R → Path T P R
+inductive Path (E : Engine I K S M V) (T : Action α M V) : Mark K S V → Mark K S V → Prop
+  | base (P : Mark K S V) : Path E T P P
+  | more {P Q R : Mark K S V} : E.edge T P Q → Path E T Q R → Path E T P R
 
 variable {E}
 theorem Path.trans (h : E.Path T P Q) (k : E.Path T Q R) : E.Path T P R := by
@@ -169,8 +173,7 @@ theorem advance (next : (E.turn c).after=some d) :
 theorem later (next : (E.turn c).after=some d) (x : V) :
     E.result T c x=E.result T d ((E.turn c).effect.read T x) := by
   rw [result]
-  rw [next]
-  simp only [(ok.advance next).1,if_true]
+  simp only [next,(ok.advance next).1,ite_true]
 
 theorem before (step : E.edge T P Q) : E.answer T P=E.answer T Q := by
   unfold answer
@@ -189,7 +192,7 @@ theorem affine (c : Cursor K S) (x y : V) :
     unfold Proper at last
     rw [onward] at last
     rw [result,result.eq_1 E T c y]
-    rw [onward]
+    simp only [onward]
     exact last ▸ (E.turn c).effect.shift T x y
   | some d =>
     have eq := ok.advance onward
@@ -207,7 +210,7 @@ theorem same_turn {d : Cursor K S} (same : (E.turn c).after=(E.turn d).after)
   cases out : (E.turn d).after with
   | none =>
     rw [result,result.eq_1 E T d y]
-    rw [same,out]
+    simp only [same,out]
     exact effect
   | some a =>
     rw [ok.later (same.trans out),ok.later out,effect]

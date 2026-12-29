@@ -1,4 +1,8 @@
-import GSH.Observatory.Docket
+module
+
+public import GSH.Observatory.Docket
+
+@[expose] public section
 
 /-!
 The tape alphabet and the type of the closing-data map
@@ -49,7 +53,7 @@ def exposed (q m : Int) : Intervals.Table s S :=
 
 theorem valid (ρ : Pitch r.plan) (m : Int) :
     exposed s N ρ.q m=Intervals.put s (r.circuit N) ρ m := by
-  rw [exposed,dif_pos ⟨ρ.pos,ρ.size⟩]
+  rw [exposed,dite_eq_left ⟨ρ.pos,ρ.size⟩]
 
 variable (f : Defaults D M V) (b : Nat)
 

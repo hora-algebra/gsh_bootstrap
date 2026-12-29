@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.NoSupplement
+module
+
+public import GSH.Mixed.Geom.NoSupplement
+
+@[expose] public section
 
 /-! The high-high confinement theorem (12.6) for the actual
 projected tape, including every explicit and derived mark in

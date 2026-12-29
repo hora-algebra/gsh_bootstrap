@@ -1,5 +1,9 @@
-import GSH.Mixed.Core.Replay
-import GSH.Mixed.Core.Orders
+module
+
+public import GSH.Mixed.Core.Replay
+public import GSH.Mixed.Core.Orders
+
+@[expose] public section
 
 /-!
 Transfer of a winning request as an installed owner, Sections 26.4–5.
@@ -146,7 +150,7 @@ theorem paid {L : Limits} {A : Tape α} {i : I} {r : Answer α S}
     have remaining := (List.mem_cons.mp present).resolve_left same
     have no : ¬ (D.E.Wins j ∧ D.valid j) := fun h =>
       same (firstPay.2 _ h.1 (before i remaining)).symm
-    rw [pending, if_neg no]
+    rw [pending, ite_eq_right no]
     exact ih remaining rest
 
 end Board

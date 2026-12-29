@@ -1,4 +1,8 @@
-import GSH.Correspond.Replay
+module
+
+public import GSH.Correspond.Replay
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

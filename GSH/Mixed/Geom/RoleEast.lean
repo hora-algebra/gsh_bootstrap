@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleDebit
+module
+
+public import GSH.Mixed.Geom.RoleDebit
+
+@[expose] public section
 
 /-! The representative used by an entire later U lies within
 the common suffix even when its finite offset is much larger than
@@ -43,8 +47,8 @@ theorem relative (eq : i+y=i'+x) {m : Int} (lo : (x:Int)≤i+m) :
   unfold Marked.relative
   split
   next a =>
-    rw [if_pos (by omega),h.seam (i':=((i':Int)+m).toNat) (by omega) (by omega)]
-  rw [if_neg (by omega)]
+    rw [ite_eq_left (by omega),h.seam (i':=((i':Int)+m).toNat) (by omega) (by omega)]
+  rw [ite_eq_right (by omega)]
 
 variable (S : Station K P) (size : b≤L) (old : a.Known L t) (new : a'.Known L u)
     (e : a.Shift a' x y) (pos : x<a.output)

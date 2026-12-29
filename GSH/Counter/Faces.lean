@@ -1,4 +1,8 @@
-import GSH.Counter.Control
+module
+
+public import GSH.Counter.Control
+
+@[expose] public section
 
 /-!
 Physical ages in signed coordinates. Both sides of every role

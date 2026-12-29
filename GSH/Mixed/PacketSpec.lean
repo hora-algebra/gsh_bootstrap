@@ -1,6 +1,10 @@
-import GSH.Mixed.Core.Receipt
-import GSH.Mixed.Core.SignedTable
-import GSH.Small
+module
+
+public import GSH.Mixed.Core.Receipt
+public import GSH.Mixed.Core.SignedTable
+public import GSH.Small
+
+@[expose] public section
 
 /-!
 The early packet types of §§19.1–19.3 and 21.3–21.6. They

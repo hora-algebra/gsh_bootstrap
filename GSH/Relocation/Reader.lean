@@ -1,6 +1,11 @@
-import GSH.Relocation.Carries
-import GSH.Mixed.Geom.SignedPorts
-import GSH.Bidding.Excluded
+module
+
+public import GSH.Relocation.Carries
+public import GSH.Mixed.Geom.SignedPorts
+public import GSH.Bidding.Excluded
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Relocation
 open GSH.Avoider GSH.Recall GSH.Mixed GSH.Mixed.Geom Geom.Tape GSH.Mixed.Cold

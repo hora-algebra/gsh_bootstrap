@@ -1,4 +1,8 @@
-import GSH.Intervals.Table
+module
+
+public import GSH.Intervals.Table
+
+@[expose] public section
 
 /-! Whole pad deletions preserve every actual entry at a
 fixed pair of bounded offsets. -/

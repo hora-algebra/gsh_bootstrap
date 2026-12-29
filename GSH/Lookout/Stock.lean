@@ -1,4 +1,8 @@
-import GSH.Lookout.Seats
+module
+
+public import GSH.Lookout.Seats
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

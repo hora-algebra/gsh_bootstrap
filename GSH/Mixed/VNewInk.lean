@@ -1,4 +1,9 @@
-import GSH.Mixed.VOldInk
+module
+
+public import GSH.Mixed.VOldInk
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -40,7 +45,7 @@ variable {l left right t₀ x₀ y₀ u₀ : Incidence.Program α M V D₀ b Aux
 variable {v' w' : Journal α M (Record D₀ M V b Aux) g.d}
     {cap j' l' m' r' q' a₀ l₀ : Nat}
 variable {slot : Nat} {explicit : Explicit p M V} {Δ : Int} {goal : Pay.Goal}
-    {recent : Recent p} {m₀ m₁ : Message p} {recall : PacketSpec.Recall p M V}
+    {recent : Recent p} {m₀ m₁ : Message p} {«recall» : PacketSpec.Recall p M V}
     {row : Row p} {src : Beacon.Past p} {f : Residual p M V}
     {packet : Pay.Packet (Content p M V)}
     {key key' dest key₀ N : Nat}
@@ -56,7 +61,7 @@ theorem fresh_lowV
   rw [←c.cache_norm]
   unfold PortRef.row Record.row
   dsimp only
-  rw [if_pos (show c.norm.kind.right=true from opens)]
+  rw [ite_eq_left (show c.norm.kind.right=true from opens)]
   rfl
 
 theorem identify_new (typed : Archive.Typed E) (ok : Almanac.permitted L w)
@@ -91,7 +96,7 @@ theorem identify_new (typed : Archive.Typed E) (ok : Almanac.permitted L w)
       have y : c.output≤q := Nat.le_trans (Nat.le_trans (le_portPost _ _) (Nat.le_of_eq eq)) old
       have live : P.pick c.output<P.bound := Nat.lt_of_le_of_lt
         ((search P.site P.bound c.output).least q y alive.1 alive.2) alive.1
-      rw [portPost,if_pos live] at eq
+      rw [portPost,ite_eq_left live] at eq
       have written := Almanac.post_exact (F:=F) ok owns.end_known
         ⟨opens,Bool.eq_false_iff.mpr soft⟩ live
       rw [eq] at written
@@ -104,7 +109,7 @@ theorem identify_new (typed : Archive.Typed E) (ok : Almanac.permitted L w)
       have sign : (vMark c.norm.row q).isH := by
         unfold PortRef.row Record.row
         dsimp only
-        rw [if_neg (show ¬c.norm.kind.right=true from single)]
+        rw [ite_eq_right (show ¬c.norm.kind.right=true from single)]
         rfl
       rw [Almanac.askU] at ticket
       split at ticket

@@ -1,4 +1,8 @@
-import GSH.Early.Seam
+module
+
+public import GSH.Early.Seam
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal
@@ -78,14 +82,14 @@ theorem early_inquiry (B : Type) (region : Digit S.F.N z) :
   · have rep : (o₀.use v).represent N j v := ⟨R.count,rfl⟩
     rw [stated C₀ B z rep e]
     have h : o₀.informed=true ∧ 0≤z ∧ z≤S.F.N := ⟨e,region.1,Int.le_of_lt region.2⟩
-    simp only [Early.inquiry,Option.bind_some,dif_pos h,R.active e,record,stored]
+    simp only [Early.inquiry,Option.bind_some,dite_eq_left h,R.active e,record,stored]
     rfl
 
 theorem calls (send : TPoint W.Ys → B) (mark : Option (Pulse.Directed (Call p M V) V B))
     (region : Digit S.F.N z) :
     W.early.calls entry send mark z (some o₀)=W.calls send mark z (some (o₀.use v)) := by
-  rw [Early.calls,Circuit.calls,R.early_inquiry B region,Early.terminal,R.choose]
-  rfl
+  unfold Early.calls Circuit.calls Early.terminal
+  erw [R.early_inquiry B region,R.choose] <;> rfl
 
 end Accuracy
 end Circuit

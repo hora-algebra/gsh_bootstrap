@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.LabelReceive
-import GSH.Mixed.Geom.Relabel
+module
+
+public import GSH.Mixed.Geom.LabelReceive
+public import GSH.Mixed.Geom.Relabel
+
+@[expose] public section
 
 /-! Restore external assignments on a true pair of projected
 words. No agreement of assignments in the forgotten initial

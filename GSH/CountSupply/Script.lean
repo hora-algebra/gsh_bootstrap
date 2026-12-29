@@ -1,4 +1,8 @@
-import GSH.CountClock.Silent
+module
+
+public import GSH.CountClock.Silent
+
+@[expose] public section
 
 /-!
 All auxiliary fields can be assigned before selecting names.

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.LaterSites
-import GSH.Mixed.Geom.SignedPorts
-import GSH.Mixed.CountU
+module
+
+public import GSH.Mixed.Geom.LaterSites
+public import GSH.Mixed.Geom.SignedPorts
+public import GSH.Mixed.CountU
+
+@[expose] public section
 
 /-! Alignment of complete, active port records in different
 letter coordinates. The input and output offsets need not be

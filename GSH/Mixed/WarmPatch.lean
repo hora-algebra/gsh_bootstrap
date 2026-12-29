@@ -1,4 +1,9 @@
-import GSH.Mixed.StampShift
+module
+
+public import GSH.Mixed.StampShift
+
+@[expose] public section
+
 /-!
 Appending the same new paid tags after a warm aperture keeps
 the aperture valid. A paid tag on a zero step is never used as

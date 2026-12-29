@@ -1,5 +1,10 @@
-import GSH.WideRows.Extras
-import GSH.Physical.LateProof
+module
+
+public import GSH.WideRows.Extras
+public import GSH.Physical.LateProof
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Physical
 open GSH.Scan GSH.Avoider

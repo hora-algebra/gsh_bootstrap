@@ -1,5 +1,9 @@
-import GSH.High.Clock
-import GSH.High.Layout
+module
+
+public import GSH.High.Clock
+public import GSH.High.Layout
+
+@[expose] public section
 
 /-!
 The scalar at unit scale. The mode is data common to both sides
@@ -63,10 +67,10 @@ theorem scalar_agree (valid : Valid P (10000000*P) w)
     rw [copy]
     unfold Tile.contains Tile.finish
     simp only [Tile.move]
-    cases tail <;> simp only [summand,Bool.false_eq_true,if_false,if_true] at right <;> omega
+    cases tail <;> simp only [summand,Bool.false_eq_true,ite_false,ite_true] at right <;> omega
   rw [same]
   simp only [scalar,Tile.move,Tile.finish,true_and]
-  cases tail <;> simp only [summand,Bool.false_eq_true,if_false,if_true] at right <;>
+  cases tail <;> simp only [summand,Bool.false_eq_true,ite_false,ite_true] at right <;>
     simp only [Bool.false_eq_true,true_implies] at zero <;> omega
 
 theorem scalar_supply (valid : Valid P (10000000*P) w)
@@ -76,8 +80,31 @@ theorem scalar_supply (valid : Valid P (10000000*P) w)
   have bit := valid.bit 0
   have bound := valid.inside 0
   rw [copy] at choice target bit bound
-  simp [mode,Tile.move,scalar,Tile.contains,Tile.finish] at choice target bit bound
-  cases tail <;> simp [summand] at choice ⊢ <;> omega
+  simp only [mode, Tile.move, scalar, Tile.contains, Tile.finish] at choice target bit bound
+  cases tail with
+  | false =>
+    have decision : ¬ T.start + a + P ≤ 0 := by
+      intro h
+      simp [h] at choice
+    have nonneg : 0 ≤ T.start + a + P - 1 := by omega
+    rw [Int.max_eq_right nonneg] at target
+    constructor
+    · simp [summand]
+      omega
+    · intro impossible
+      cases impossible
+  | true =>
+    have decision : T.start + a + P ≤ 0 := by
+      by_cases h : T.start + a + P ≤ 0
+      · exact h
+      · simp [h] at choice
+    have nonpos : T.start + a + P - 1 ≤ 0 := by omega
+    rw [Int.max_eq_left nonpos] at target
+    constructor
+    · simp [summand]
+      omega
+    · intro _
+      exact target
 
 
 namespace Layout

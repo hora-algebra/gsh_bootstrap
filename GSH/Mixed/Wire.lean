@@ -1,4 +1,9 @@
-import GSH.Mixed.Admission
+module
+
+public import GSH.Mixed.Admission
+
+@[expose] public section
+
 /-!
 External controls are read only at a seal, after the numerical
 step of the seal itself. This works also for immediately adjacent

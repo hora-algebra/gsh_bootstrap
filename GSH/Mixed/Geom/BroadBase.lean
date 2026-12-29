@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.BroadJoin
+module
+
+public import GSH.Mixed.Geom.BroadJoin
+
+@[expose] public section
 
 /-! The base is the empty start or the final seal preceding the source.
 A quiet prefix up to the source is enough, with open endpoints. -/

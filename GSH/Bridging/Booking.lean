@@ -1,7 +1,11 @@
-import GSH.Bridging.Stored
-import GSH.Bridging.Split
-import GSH.Mixed.Geom.SoftRenew
-import GSH.Settling.Authorize
+module
+
+public import GSH.Bridging.Stored
+public import GSH.Bridging.Split
+public import GSH.Mixed.Geom.SoftRenew
+public import GSH.Settling.Authorize
+
+@[expose] public section
 
 /-! A high order after the actual selection on the original tape.
 All fields of the lower assignment are chosen before the order is issued. -/

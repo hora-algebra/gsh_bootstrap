@@ -1,4 +1,8 @@
-import GSH.Correspond.Rebase
+module
+
+public import GSH.Correspond.Rebase
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

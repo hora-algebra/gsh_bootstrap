@@ -1,4 +1,8 @@
-import GSH.Mixed.PartedPost
+module
+
+public import GSH.Mixed.PartedPost
+
+@[expose] public section
 
 /-! Post contents from the very first visits beyond arbitrary
 histories. A port before the history boundary cannot log later

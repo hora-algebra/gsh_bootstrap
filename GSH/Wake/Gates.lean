@@ -1,5 +1,9 @@
-import GSH.Voucher.Armed
-import GSH.Mixed.Delays
+module
+
+public import GSH.Voucher.Armed
+public import GSH.Mixed.Delays
+
+@[expose] public section
 
 /-!
 Reset by an external prescription on the right when its

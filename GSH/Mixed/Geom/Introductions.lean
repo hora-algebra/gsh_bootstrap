@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Slots
+module
+
+public import GSH.Mixed.Geom.Slots
+
+@[expose] public section
 
 /-! Starting indices for the four high introductions and the U
 slot. Positions are absolute in the projected word. All ranks are

@@ -1,4 +1,8 @@
-import GSH.Periods.Probe
+module
+
+public import GSH.Periods.Probe
+
+@[expose] public section
 
 /-! No arbitrariness in the chosen break. If a sufficiently
 long primitive phase is present, it is selected. -/
@@ -55,7 +59,7 @@ theorem Match.selected (u : Match T R t i b len q r f) (long : 2*g.d≤len)
   have k : Eligible (J.input n cap m t i) b len v := e.choose_spec
   obtain ⟨r',f',p,h,l⟩ := detected k fit
   obtain ⟨rfl,rfl,rfl⟩ := u.unique p long
-  exact ⟨v,by rw [select,dif_pos e],k.start,rfl,h,l⟩
+  exact ⟨v,by rw [select,dite_eq_left e],k.start,rfl,h,l⟩
 
 theorem absent (fit : g.d≤n) (no : ∀ q r f, ¬Match T R t i b len q r f) :
     select (J.input n cap m t i) b len=none := by

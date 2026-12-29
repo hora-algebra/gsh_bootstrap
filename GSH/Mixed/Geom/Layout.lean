@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.Run
-import GSH.Mixed.Census
+module
+
+public import GSH.Mixed.Geom.Run
+public import GSH.Mixed.Census
+
+@[expose] public section
 
 /-! Intrinsic enumeration, including passive supports. -/
 set_option autoImplicit false

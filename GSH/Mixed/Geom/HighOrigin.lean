@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Nominal
+module
+
+public import GSH.Mixed.Geom.Nominal
+
+@[expose] public section
 
 /-! A high contact with the origin of the physical sender
 identified on the structural line. All lengths are in letters.

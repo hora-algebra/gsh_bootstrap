@@ -1,5 +1,10 @@
-import GSH.Bridging.Votes
-import GSH.Relocation.SpanHigh
+module
+
+public import GSH.Bridging.Votes
+public import GSH.Relocation.SpanHigh
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery

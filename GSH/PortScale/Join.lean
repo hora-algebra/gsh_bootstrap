@@ -1,4 +1,8 @@
-import GSH.PortScale.Page
+module
+
+public import GSH.PortScale.Page
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

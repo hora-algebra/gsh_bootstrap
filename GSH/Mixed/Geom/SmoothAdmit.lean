@@ -1,4 +1,9 @@
-import GSH.Mixed.Geom.SmoothCache
+module
+
+public import GSH.Mixed.Geom.SmoothCache
+
+@[expose] public section
+
 /-! Time span, uncut cache and admission at any matching point,
 independently of its choice of canonical cut. -/
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem span (base : S.first=S₁.first)
     (eq : S.position t i=S₁.position t' i₁) (le : S.position t i≤q) :
     S.span F t i=S₁.span F t' i₁ := by
   have lo : S.first≤S.position t i := (Journal.bounds ..).1
-  rw [Dossier.span,Dossier.span,capElapsed,capElapsed,if_pos h.first,if_pos h.second,
+  rw [Dossier.span,Dossier.span,capElapsed,capElapsed,ite_eq_left h.first,ite_eq_left h.second,
     ←base,←eq,h.same_elapsed lo le]
 
 theorem uncut (base : S.first=S₁.first) (cache : S.cache=S₁.cache)

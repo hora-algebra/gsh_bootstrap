@@ -1,4 +1,9 @@
-import GSH.Mixed.Entries
+module
+
+public import GSH.Mixed.Entries
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -34,7 +39,7 @@ theorem Currency.of_entries
     (e : Entries F (S.script t) (S₁.script t) S.first S₁.first)
     (cache : S₁.table=Transport.tape (S.shift S₁) S.table) : Currency F S S₁ t := by
   have time (j : Nat) : S₁.span F t j=S.span F t j := by
-    rw [span,span,capElapsed,capElapsed,if_pos e.first,if_pos e.second]
+    rw [span,span,capElapsed,capElapsed,ite_eq_left e.first,ite_eq_left e.second]
     exact congrArg (min p.L.d) (e.amount (gap t j)).symm
   refine ⟨time,?_⟩
   intro j
@@ -43,7 +48,7 @@ theorem Currency.of_entries
   simp only [Transport.tape,Pay.Tape.advance]
   split
   · next low =>
-    rw [span,capElapsed,if_pos e.first] at low
+    rw [span,capElapsed,ite_eq_left e.first] at low
     exact e.internal (j:=gap t j) (Nat.lt_of_lt_of_le low (Nat.min_le_right ..))
   rfl
 

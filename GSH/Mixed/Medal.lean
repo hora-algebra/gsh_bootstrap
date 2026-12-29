@@ -1,5 +1,10 @@
-import GSH.Mixed.ClaimedPost
-import GSH.Mixed.Core.Selection
+module
+
+public import GSH.Mixed.ClaimedPost
+public import GSH.Mixed.Core.Selection
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

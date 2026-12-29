@@ -1,4 +1,8 @@
-import GSH.Whole.Reduction
+module
+
+public import GSH.Whole.Reduction
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Whole

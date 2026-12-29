@@ -1,4 +1,8 @@
-import GSH.Compare.Patterns
+module
+
+public import GSH.Compare.Patterns
+
+@[expose] public section
 
 /-! Each incompatibility follows by evaluating one fixed recipe. -/
 set_option autoImplicit false

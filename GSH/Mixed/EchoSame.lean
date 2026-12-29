@@ -1,4 +1,9 @@
-import GSH.Mixed.EchoUses
+module
+
+public import GSH.Mixed.EchoUses
+
+@[expose] public section
+
 /-!
 At an earlier slot outside the protected band, every necessary
 later pilot test and its morning marker is complete. At the

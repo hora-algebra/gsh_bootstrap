@@ -1,6 +1,10 @@
-import GSH.Settling.Submit
-import GSH.PortCall.Price
-import GSH.Mixed.Superseded
+module
+
+public import GSH.Settling.Submit
+public import GSH.PortCall.Price
+public import GSH.Mixed.Superseded
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

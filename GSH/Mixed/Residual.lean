@@ -1,4 +1,9 @@
-import GSH.Mixed.Compare
+module
+
+public import GSH.Mixed.Compare
+
+@[expose] public section
+
 /-!
 Residue of a long retained power and product of a stamped
 deletion. Only true positive multiples of the full period can

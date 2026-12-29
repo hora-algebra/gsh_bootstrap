@@ -1,4 +1,9 @@
-import GSH.Mixed.RearRay
+module
+
+public import GSH.Mixed.RearRay
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall

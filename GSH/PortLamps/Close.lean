@@ -1,5 +1,9 @@
-import GSH.PortLamps.Rotate
-import GSH.PortLamps.Clip
+module
+
+public import GSH.PortLamps.Rotate
+public import GSH.PortLamps.Clip
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

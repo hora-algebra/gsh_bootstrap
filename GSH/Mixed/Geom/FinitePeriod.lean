@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Breaks
+module
+
+public import GSH.Mixed.Geom.Breaks
+
+@[expose] public section
 
 /-! Reading a primitive two-sided line from a finite suffix.
 The right end is the origin, so this information is invariant

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FirstDistance
+module
+
+public import GSH.Mixed.Geom.FirstDistance
+
+@[expose] public section
 
 /-! The ordinary and standby seats each come with the exact
 preconditions of the spatial screening theorem. -/

@@ -1,4 +1,9 @@
-import GSH.Bridging.Donor
+module
+
+public import GSH.Bridging.Donor
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Bridging
 open GSH.Delivery
@@ -113,7 +118,7 @@ theorem direct (cfg : Scheme F₀ B W slack) (small : slack≤s.R)
   refine ⟨yes,?_⟩
   obtain ⟨_,order,_⟩ := yes.rank
   have ok := (rank_valid.mp order).1
-  rw [Almanac.anchor,if_pos ok]
+  rw [Almanac.anchor,ite_eq_left ok]
   exact paid.pick trans.clear
 
 end Donor

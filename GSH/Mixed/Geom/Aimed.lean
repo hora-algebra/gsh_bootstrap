@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ZoneMarks
+module
+
+public import GSH.Mixed.Geom.ZoneMarks
+
+@[expose] public section
 
 /-! Geometric preconditions for the two-sided angular offer.
 The service zone and all observation widths are those of the

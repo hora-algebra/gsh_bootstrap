@@ -1,4 +1,8 @@
-import GSH.HighGate.Shift
+module
+
+public import GSH.HighGate.Shift
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.HighGate

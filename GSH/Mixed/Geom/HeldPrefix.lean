@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.PowerBound
+module
+
+public import GSH.Mixed.Geom.PowerBound
+
+@[expose] public section
 
 /-! A common literal prefix with an explicitly long final section.
 It is closed under replacing any earlier epoch prefix by a common tape,

@@ -1,4 +1,8 @@
-import GSH.Settling.Signed
+module
+
+public import GSH.Settling.Signed
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Settling

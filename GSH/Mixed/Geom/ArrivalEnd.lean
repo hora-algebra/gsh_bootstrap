@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.BroadWire
-import GSH.Mixed.Geom.RegisteredV
-import GSH.Mixed.Geom.RoleDebit
+module
+
+public import GSH.Mixed.Geom.BroadWire
+public import GSH.Mixed.Geom.RegisteredV
+public import GSH.Mixed.Geom.RoleDebit
+
+@[expose] public section
 
 /-! An actually completed record survives prefix shortening at its
 own output, including the case when that output is the last seal. -/

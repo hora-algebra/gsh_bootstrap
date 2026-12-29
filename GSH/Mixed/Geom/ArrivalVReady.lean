@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.ArrivalReserve
+module
+
+public import GSH.Mixed.Geom.ArrivalReserve
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

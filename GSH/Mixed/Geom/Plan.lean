@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Entry
+module
+
+public import GSH.Mixed.Geom.Entry
+
+@[expose] public section
 
 /-! The deterministic per-run shortening, in copy coordinates.
 The test b<e protects a deletion when the longer preview lies
@@ -174,7 +178,7 @@ theorem Good.v_trim (a : p.Good K) : (p.n-p.v K)*p.q ≤ 3*g.d := by
 
 theorem Good.v_default (_a : p.Good K) (t : (K.kind p.n).right = false) :
     p.v K = p.chosen K := by
-  simp only [v,t,Bool.false_eq_true,false_and,if_false]
+  simp only [v,t,Bool.false_eq_true,false_and,ite_false]
 
 theorem Good.v_cap (a : p.Good K) (t : (K.kind p.n).right = false) :
     p.v K ≤ p.cap K :=

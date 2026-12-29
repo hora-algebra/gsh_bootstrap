@@ -1,4 +1,9 @@
-import GSH.Mixed.MirrorReplay
+module
+
+public import GSH.Mixed.MirrorReplay
+
+@[expose] public section
+
 /-! Induction over all payments up to a prescribed endpoint. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

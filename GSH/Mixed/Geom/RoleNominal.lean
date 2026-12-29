@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RoleBrief
+module
+
+public import GSH.Mixed.Geom.RoleBrief
+
+@[expose] public section
 
 /-! The signed long source is validated at its lower bound.
 Thus every successful short or long reading at a late role
@@ -66,14 +70,14 @@ theorem v_send {v : V} (ready : West.Ready S s step)
     dsimp only at yes ⊢
     split at yes
     next small =>
-      rw [if_pos small]
+      rw [ite_eq_left small]
       exact h.short ready far e yes
     next large =>
-      rw [if_neg large]
+      rw [ite_eq_right large]
       cases hv : a.saved.source <;> simp only [hv,Option.bind_none,Option.bind_some] at yes ⊢
       · contradiction
       split at yes
-      next near => rw [if_pos near];exact h.long far e near yes
+      next near => rw [ite_eq_left near];exact h.long far e near yes
       contradiction
 
 end Late

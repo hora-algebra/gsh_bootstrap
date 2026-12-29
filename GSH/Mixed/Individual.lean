@@ -1,4 +1,9 @@
-import GSH.Mixed.Ballot
+module
+
+public import GSH.Mixed.Ballot
+
+@[expose] public section
+
 /-!
 The individual proposal and the elementary rejections from a
 second record. A rejection does not require the obstructing

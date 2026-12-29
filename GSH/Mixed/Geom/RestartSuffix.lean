@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LaterSuffix
+module
+
+public import GSH.Mixed.Geom.LaterSuffix
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

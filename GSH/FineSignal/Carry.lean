@@ -1,4 +1,8 @@
-import GSH.FineSignal.Decode
+module
+
+public import GSH.FineSignal.Decode
+
+@[expose] public section
 
 /-!
 An integer arm of a contact is represented either by a signed

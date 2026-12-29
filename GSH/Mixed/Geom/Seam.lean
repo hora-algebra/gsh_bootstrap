@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.RightTrace
+module
+
+public import GSH.Mixed.Geom.RightTrace
+
+@[expose] public section
 
 /-! The receiving coordinate is canonical, independent of the
 step witnesses used in locating an arbitrary physical pad list. -/

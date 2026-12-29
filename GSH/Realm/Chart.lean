@@ -1,4 +1,8 @@
-import GSH.Realm.Ground
+module
+
+public import GSH.Realm.Ground
+
+@[expose] public section
 
 /-!
 A single bundle builds the natural raw chart and its

@@ -1,4 +1,8 @@
-import GSH.Delivery.Backup
+module
+
+public import GSH.Delivery.Backup
+
+@[expose] public section
 
 /-! Real receipts before a change of continuation, for the two
 cases with a short left displacement. -/

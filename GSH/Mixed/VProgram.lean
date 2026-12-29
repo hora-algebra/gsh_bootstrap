@@ -1,6 +1,11 @@
-import GSH.Mixed.WatchFree
-import GSH.Mixed.Geom.RangeSelect
-import GSH.PortBasis.Send
+module
+
+public import GSH.Mixed.WatchFree
+public import GSH.Mixed.Geom.RangeSelect
+public import GSH.PortBasis.Send
+
+@[expose] public section
+
 /-! Uniform alternative service at a small right port. A fixed donor
 and scalar determine the target, installation and new scalar before
 the receiving history or the far continuation is specified. -/

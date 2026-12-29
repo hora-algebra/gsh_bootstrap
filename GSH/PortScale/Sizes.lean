@@ -1,4 +1,8 @@
-import GSH.PortScale.Early
+module
+
+public import GSH.PortScale.Early
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding

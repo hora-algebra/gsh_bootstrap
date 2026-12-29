@@ -1,4 +1,9 @@
-import GSH.Mixed.Voices
+module
+
+public import GSH.Mixed.Voices
+
+@[expose] public section
+
 /-!
 The regular content of every opening in an actual segment.
 Unoccupied gaps including extra zero positions carry a fixed
@@ -96,14 +101,14 @@ theorem marked : Marked E.announce := by
   by_cases w0 : permitted L w
   · have v0 : permitted L v := ok ▸ w0
     simp only [w0,v0,true_and] at live
-    simp only [announce,w0,v0,if_true,look,q,live,left,right]
+    simp only [announce,w0,v0,ite_true,look,q,live,left,right]
   · have v0 : ¬permitted L v := ok ▸ w0
-    simp only [announce,w0,v0,if_false]
+    simp only [announce,w0,v0,ite_false]
 
 theorem low_at (ok : permitted L w) (h : a.Own c L (Journal.erase w)) :
     E.announce w a.output = Message.low (E.pilot.Qualified E.radius w a.output) a.norm c.norm ∧
       E.closeAt w a.output=c.output := by
-  simp only [announce,closeAt,ok,if_true,h.folded F.opening_size,h.slot F.opening_size]
+  simp only [announce,closeAt,ok,ite_true,h.folded F.opening_size,h.slot F.opening_size]
   exact ⟨trivial,rfl⟩
 
 theorem folded_none (ok : permitted L w) (live : Attend (F.changed w) i) :
@@ -120,7 +125,7 @@ theorem folded_none (ok : permitted L w) (live : Attend (F.changed w) i) :
 theorem high_at (ok : permitted L w) (live : Attend (F.changed w) i) :
     E.announce w i=Message.high (E.voice.row (Journal.erase w) i)
       (E.voice.column (Journal.erase w) i) := by
-  simp only [announce,ok,if_true,folded_none ok live,live]
+  simp only [announce,ok,ite_true,folded_none ok live,live]
 
 theorem slot : (E.announce w i).isSlot ↔
     permitted L w ∧ ∃j, PortRef.Owned L (Journal.erase w) i j := by
@@ -133,9 +138,9 @@ theorem slot : (E.announce w i).isSlot ↔
       | none =>
         rw [e] at h
         by_cases b : Attend (F.changed w) i
-        · simp only [b,if_true] at h
+        · simp only [b,ite_true] at h
           exact False.elim h
-        · simp only [b,if_false] at h
+        · simp only [b,ite_false] at h
           exact False.elim h
       | some pair =>
         obtain ⟨x,y⟩ := pair

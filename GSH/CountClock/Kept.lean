@@ -1,4 +1,8 @@
-import GSH.CountClock.Contact
+module
+
+public import GSH.CountClock.Contact
+
+@[expose] public section
 
 /-! Upper-stage filtering preserves all real nonempty decisions. -/
 set_option autoImplicit false

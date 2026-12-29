@@ -1,4 +1,9 @@
-import GSH.Mixed.HHMotion
+module
+
+public import GSH.Mixed.HHMotion
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -63,7 +68,7 @@ theorem fresh (ok : Equipped J E) (e : PairAt q q' j j' i i')
     have lt : q<k := by omega
     exact ⟨lt,(h.highCall ok e visit (follow.later lt).2).symm.trans use⟩
   have slot : (E.announce w i).isSlot := by
-    rw [Dispatching.all,if_neg (fun z => visit z.2)] at use
+    rw [Dispatching.all,ite_eq_right (fun z => visit z.2)] at use
     obtain ⟨a,c,n,rfl⟩ := Dispatching.low_valid use
     exact E.slot.mpr ⟨h.horizon.old.ok,_,n.owned⟩
   have late := (h.distant_slot e.left slot (pass slot)).2
@@ -96,7 +101,7 @@ theorem announce (ok : Equipped J E)
     rw [show (j':Int)-j=x₁-x₀ by have := (g.later late).2;omega]
     exact DisclosureAt.initial U _ _ _
   have act : (E.announce w i).present := by
-    rwa [Notice.sender,if_neg (kind_fresh _)] at source
+    rwa [Notice.sender,ite_eq_right (kind_fresh _)] at source
   obtain ⟨first,entry⟩ := h.disclose ok now act
   have same : Queue.kind (E.announce v i')=Queue.kind (E.announce w i) := by
     rw [Queue.kind,Queue.kind,entry.slot]
@@ -104,7 +109,7 @@ theorem announce (ok : Equipped J E)
   have passes (a : (E.announce w i).isSlot) := pass ((slot_kind _).mpr a)
   obtain ⟨late,new⟩ := h.fresh ok now follow before passes pay
   refine ⟨_,_,first,follow,late,.inr ⟨same,rfl,h.allows ok now shared act allows,new⟩,?_,?_⟩
-  · simpa only [Notice.sender,kind_fresh,if_false] using entry.toDisclosureAt
+  · simpa only [Notice.sender,kind_fresh,ite_false] using entry.toDisclosureAt
   intro yes
   exact (h.qualify now ((slot_kind _).mp yes)).mp (pass yes)
 

@@ -1,4 +1,9 @@
-import GSH.Mixed.HHUnpack
+module
+
+public import GSH.Mixed.HHUnpack
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -69,7 +74,7 @@ theorem earlier (now : Frontier E w q) (ready : Pending w x₀)
     exact ⟨.inl (by rw [←eq];exact yes.order),
       Nat.le_of_lt (CommonSite.is_after (w:=w) (F:=F) (by omega))⟩
   have active := call.source
-  rw [Notice.sender,if_neg fresh] at active
+  rw [Notice.sender,ite_eq_right fresh] at active
   have seat := ((E.visit slot).mp active).2
   rw [J.high_visit now.ok seat] at claim
   have next : (F.changed w).next i=k :=

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.LedgerReady
+module
+
+public import GSH.Mixed.Geom.LedgerReady
+
+@[expose] public section
 
 /-! Simultaneous realization of the ledger and thinning bounds.
 The orders named single, opposite and binary are left entirely free

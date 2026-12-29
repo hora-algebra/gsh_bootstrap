@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.West
+module
+
+public import GSH.Mixed.Geom.West
+
+@[expose] public section
 
 /-! All contenders lie in a common two-delay collar. This
 already forces the same shift exponent. At exponent zero
@@ -67,7 +71,7 @@ theorem exact (ready : Ready S s step) (metric : A.Measured s.δ s.g)
     claim S reg step s A c=some (i,(S.read l).1.claim) := by
   have h : ∃ j l, Names S reg step s A c j l := ⟨i,l,a⟩
   have := unique ready metric h.choose_spec.choose_spec a
-  rw [claim,dif_pos h,this.2,this.1]
+  rw [claim,dite_eq_left h,this.2,this.1]
 
 end
 end GSH.Mixed.Geom.West

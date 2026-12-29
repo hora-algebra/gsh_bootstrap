@@ -1,4 +1,8 @@
-import GSH.Service.Earlier
+module
+
+public import GSH.Service.Earlier
+
+@[expose] public section
 
 /-!
 The short-age branch of the right-only lookup. The known

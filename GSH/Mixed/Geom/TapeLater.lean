@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.RightList
-import GSH.Mixed.Geom.BreakMove
+module
+
+public import GSH.Mixed.Geom.RightList
+public import GSH.Mixed.Geom.BreakMove
+
+@[expose] public section
 
 /-! Sharing an exact suffix, after two prefixes of possibly
 different lengths. Absolute letter gaps are related by matching

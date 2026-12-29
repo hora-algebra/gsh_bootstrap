@@ -1,5 +1,9 @@
-import GSH.Service.Entry
-import GSH.Incidence.Compare
+module
+
+public import GSH.Service.Entry
+public import GSH.Incidence.Compare
+
+@[expose] public section
 
 /-! Chapter 18. The default at a high with a missing anchor is
 its own letter coordinate, including on a translated history. -/

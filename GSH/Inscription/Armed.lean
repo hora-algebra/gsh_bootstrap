@@ -1,4 +1,8 @@
-import GSH.Inscription.Peace
+module
+
+public import GSH.Inscription.Peace
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Delivery

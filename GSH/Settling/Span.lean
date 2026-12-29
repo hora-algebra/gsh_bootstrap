@@ -1,4 +1,8 @@
-import GSH.Settling.Result
+module
+
+public import GSH.Settling.Result
+
+@[expose] public section
 
 /-! Uniform bounds on either target offered by a high packet. -/
 set_option autoImplicit false

@@ -1,6 +1,10 @@
-import GSH.Mixed.Geom.EarlyLight
-import GSH.Mixed.Geom.Reservation
-import GSH.Inscription.Signal
+module
+
+public import GSH.Mixed.Geom.EarlyLight
+public import GSH.Mixed.Geom.Reservation
+public import GSH.Inscription.Signal
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Fixture

@@ -1,5 +1,9 @@
-import GSH.FineSignal.Signal
-import GSH.Ordinary.Blocks
+module
+
+public import GSH.FineSignal.Signal
+public import GSH.Ordinary.Blocks
+
+@[expose] public section
 
 /-!
 The selected phase lies in the least digit. The selected band

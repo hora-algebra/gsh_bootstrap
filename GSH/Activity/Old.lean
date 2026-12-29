@@ -1,5 +1,9 @@
-import GSH.Activity.Finish
-import GSH.Mixed.Disclosed
+module
+
+public import GSH.Activity.Finish
+public import GSH.Mixed.Disclosed
+
+@[expose] public section
 
 /-! Every retrospective pilot is determined on the recorded
 past of the actual visit. -/

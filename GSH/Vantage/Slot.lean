@@ -1,4 +1,8 @@
-import GSH.Vantage.Mode
+module
+
+public import GSH.Vantage.Mode
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Terminal

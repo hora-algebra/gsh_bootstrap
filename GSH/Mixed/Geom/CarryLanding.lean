@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.CarrySight
+module
+
+public import GSH.Mixed.Geom.CarrySight
+
+@[expose] public section
 
 /-! Transfer to a continued east on the genuine end of the
 periodic spell. The natural end lies strictly before the

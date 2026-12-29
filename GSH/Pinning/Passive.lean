@@ -1,4 +1,8 @@
-import GSH.Pinning.Assembly
+module
+
+public import GSH.Pinning.Assembly
+
+@[expose] public section
 
 /-!
 The phase at every passive tag is a literal fixed remainder.

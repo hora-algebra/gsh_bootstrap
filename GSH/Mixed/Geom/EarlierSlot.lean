@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.DirectRamp
+module
+
+public import GSH.Mixed.Geom.DirectRamp
+
+@[expose] public section
 
 /-! Exterior active supports near a shifted left. Any such
 earlier support beyond the starting margin would coincide

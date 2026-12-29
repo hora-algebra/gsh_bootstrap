@@ -1,6 +1,10 @@
-import GSH.Mix.Fine
-import GSH.Mix.Sectors
-import GSH.Mix.Tally
+module
+
+public import GSH.Mix.Fine
+public import GSH.Mix.Sectors
+public import GSH.Mix.Tally
+
+@[expose] public section
 
 /-!
 The two extra layers, the fine signal and the four forbidden-label tests.

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.FrameTail
+module
+
+public import GSH.Mixed.Geom.FrameTail
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

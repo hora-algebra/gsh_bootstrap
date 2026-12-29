@@ -1,4 +1,8 @@
-import GSH.Mix.Angular
+module
+
+public import GSH.Mix.Angular
+
+@[expose] public section
 
 /-!
 Arithmetic used for the fine labels (§§7.4–7.7). The ordinary product

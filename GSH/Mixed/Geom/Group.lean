@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Guarded
+module
+
+public import GSH.Mixed.Geom.Guarded
+
+@[expose] public section
 
 /-!
 Consecutive physical pads on one aligned template. The boundary
@@ -118,8 +122,8 @@ theorem delete (small : B.Small g) (arrives : p.out≤B.first R) :
   unfold Control.attempt
   rw [q.1,stage]
   by_cases full : 1≤B.z
-  · rw [if_pos ⟨⟨full,low⟩,by omega⟩]
-  · rw [if_neg (fun a => full a.1.1),Nat.eq_zero_of_le_zero (show B.z≤0 by omega),Nat.zero_mul]
+  · rw [ite_eq_left ⟨⟨full,low⟩,by omega⟩]
+  · rw [ite_eq_right (fun a => full a.1.1),Nat.eq_zero_of_le_zero (show B.z≤0 by omega),Nat.zero_mul]
 
 theorem before (short : B.x+B.y<g.period) (arrives : p.out≤B.first R) :
     B.run.input R p ≤ B.first R ∧ B.run.eraseEnd K w p≤B.last R := by

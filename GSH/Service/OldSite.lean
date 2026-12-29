@@ -1,4 +1,8 @@
-import GSH.Service.Outer
+module
+
+public import GSH.Service.Outer
+
+@[expose] public section
 
 /-!
 The earlier visit of a short single V is recovered through

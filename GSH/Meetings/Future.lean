@@ -1,5 +1,9 @@
-import GSH.Meetings.Judge
-import GSH.Follow.Later
+module
+
+public import GSH.Meetings.Judge
+public import GSH.Follow.Later
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Meetings

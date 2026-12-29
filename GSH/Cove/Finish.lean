@@ -1,4 +1,8 @@
-import GSH.Cove.Isolation
+module
+
+public import GSH.Cove.Isolation
+
+@[expose] public section
 
 /-!
 The preceding mate test needs only the active closing

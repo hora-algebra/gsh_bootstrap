@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Singles
+module
+
+public import GSH.Mixed.Geom.Singles
+
+@[expose] public section
 
 /-!
 An intervening chain with a following low receiver. The receiver

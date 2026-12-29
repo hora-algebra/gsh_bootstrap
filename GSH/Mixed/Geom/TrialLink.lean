@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.TrialJoin
+module
+
+public import GSH.Mixed.Geom.TrialJoin
+
+@[expose] public section
 
 /-! The only arbitrary juxtaposition still to check is a
 pair of views agreeing in literal prefix and suffix geometry.

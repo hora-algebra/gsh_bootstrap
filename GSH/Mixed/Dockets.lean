@@ -1,4 +1,9 @@
-import GSH.Mixed.Individual
+module
+
+public import GSH.Mixed.Individual
+
+@[expose] public section
+
 /-!
 Realization of a ballot on the represented histories. It is
 enough to certify the individual raw offers and whether another
@@ -58,7 +63,7 @@ theorem same : (S.round B.init).step q x y=B.site T m x.length (decide (y=[])) :
       obtain ⟨_,_,b,_⟩ := (h.agreement _).mp p
       rw [win] at b
       contradiction
-    simp only [Ballot.round,Ballot.choose,dif_neg no,h.fields,h.fallback]
+    simp only [Ballot.round,Ballot.choose,dite_eq_right no,h.fields,h.fallback]
     simp [Desk.event]
   | some z =>
     obtain ⟨i,v⟩ := z
@@ -69,7 +74,7 @@ theorem same : (S.round B.init).step q x y=B.site T m x.length (decide (y=[])) :
       rw [win] at b
       cases b
       exact e
-    simp only [Ballot.round,Ballot.choose,dif_pos ok,←eq,h.fields]
+    simp only [Ballot.round,Ballot.choose,dite_eq_left ok,←eq,h.fields]
     rfl
 
 end Accurate

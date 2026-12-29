@@ -1,4 +1,8 @@
-import GSH.Dispatch.Clearance
+module
+
+public import GSH.Dispatch.Clearance
+
+@[expose] public section
 
 /-!
 The high-only part of the data in §§19.6, 21 and 24.3.

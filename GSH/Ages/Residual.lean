@@ -1,4 +1,8 @@
-import GSH.Ages.Offset
+module
+
+public import GSH.Ages.Offset
+
+@[expose] public section
 
 /-!
 Small residual tests from one value of the bottom modulus,
@@ -70,7 +74,7 @@ theorem Match.passive (h : Match s m₀ f g) (l : f.HighL s m₀) (u : g.HighR s
   have := s.zp
   have j := h.stage z
   rw [l.zero,Int.zero_add,Int.emod_eq_of_lt k.1 (by omega)] at j
-  rw [Table.read,if_neg]
+  rw [Table.read,ite_eq_right]
   unfold Table.openAt
   split at j <;> omega
 

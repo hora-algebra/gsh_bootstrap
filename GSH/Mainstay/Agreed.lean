@@ -1,4 +1,8 @@
-import GSH.Mainstay.Pairing
+module
+
+public import GSH.Mainstay.Pairing
+
+@[expose] public section
 
 /-!
 The only early data in addition to a common receiver are

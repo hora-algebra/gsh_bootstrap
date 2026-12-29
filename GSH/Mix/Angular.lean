@@ -1,4 +1,8 @@
-import GSH.Mix.Cyclic
+module
+
+public import GSH.Mix.Cyclic
+
+@[expose] public section
 
 /-!
 The angular calculation at a physical cut (§§7.2,7.3,7.5,7.11).
@@ -23,7 +27,6 @@ theorem Ordinary.unique {t' r' : Int} (u : Ordinary D r) (v : Ordinary D r')
   obtain ⟨lo',hi'⟩ := v
   have p : D ≠ 0 := by omega
   have dd := congrArg (fun x => x / D) eq
-  dsimp only at dd
   rw [Int.add_comm,Int.add_mul_ediv_right _ _ p,Int.ediv_eq_zero_of_lt lo hi,
       Int.add_comm (t' * D),Int.add_mul_ediv_right _ _ p,
       Int.ediv_eq_zero_of_lt lo' hi'] at dd

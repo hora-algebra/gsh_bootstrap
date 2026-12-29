@@ -1,4 +1,8 @@
-import GSH.Founding.Neutral
+module
+
+public import GSH.Founding.Neutral
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Founding
@@ -30,7 +34,8 @@ theorem same_far (x : Int) :
     rw [far_at (departure.mpr k),far_at k]
   have no : ¬∃ r, Departure T (model R) t i b q r :=
     fun ⟨r,h⟩ => ok ⟨r,departure.mp h⟩
-  rw [far,far,dif_neg ok,dif_neg no]
+  unfold far
+  simp only [dite_eq_right ok, dite_eq_right no]
 
 theorem same_report (F : Almanac T R s code length Y) :
     (Startup.Reading (reset F)).report m cap z b q t i =
@@ -41,7 +46,8 @@ theorem same_report (F : Almanac T R s code length Y) :
     rfl
   have no : ¬∃ r, Departure T (model R) t i b q r :=
     fun ⟨r,h⟩ => ok ⟨r,departure.mp h⟩
-  rw [Reading.report,Reading.report,dif_neg ok,dif_neg no]
+  unfold Reading.report
+  simp only [dite_eq_right ok, dite_eq_right no]
 
 def convertInput (v : Input A M X s g) : Input A M X s (basic g.d g.positive) :=
   ⟨v.initial,v.all⟩

@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.SightSides
+module
+
+public import GSH.Mixed.Geom.SightSides
+
+@[expose] public section
 
 /-! Transfer the ordinary agreement readings and the veto at
 the prescribed short offset, including their actual terminal

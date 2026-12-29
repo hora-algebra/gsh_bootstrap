@@ -1,5 +1,9 @@
-import GSH.Mixed.Geom.FixedRead
-import GSH.Mixed.Geom.SmoothMap
+module
+
+public import GSH.Mixed.Geom.FixedRead
+public import GSH.Mixed.Geom.SmoothMap
+
+@[expose] public section
 
 /-! Forgetting auxiliary alphabet components leaves the delayed
 letter observation, active status and port placement unchanged. -/
@@ -54,7 +58,9 @@ theorem sight (h : D → D') (t : Geom.Tape α M D g.d) (T : Action α M V) (R :
     observed T R (mapPayload h t)=observed T R t := by
   funext i
   simp only [observed,signal,bridge,active,base_eq]
-  split <;> rfl
+  by_cases clean : t.Active (i:Int) ∧
+      ∃ p, 0<p ∧ p≤g.d ∧ Clean (base T R.letter t) (i-3*g.d) (i+10*g.d+1) p <;>
+    simp only [clean,ite_true,ite_false]
 
 
 theorem port (h : D → D') (p : Port t i) :

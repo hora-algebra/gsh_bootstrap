@@ -1,6 +1,10 @@
-import GSH.PortStop.Receipt
-import GSH.Bidding.Range
-import GSH.Mixed.Live
+module
+
+public import GSH.PortStop.Receipt
+public import GSH.Bidding.Range
+public import GSH.Mixed.Live
+
+@[expose] public section
 
 /-! At most the final low declaration can fall outside the site-chart clock. -/
 set_option autoImplicit false

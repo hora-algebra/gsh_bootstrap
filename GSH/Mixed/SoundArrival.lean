@@ -1,5 +1,10 @@
-import GSH.Mixed.SoundPrefix
-import GSH.Bidding.Range
+module
+
+public import GSH.Mixed.SoundPrefix
+public import GSH.Bidding.Range
+
+@[expose] public section
+
 /-! The unshortened predecessor and the unpaid window at a selected visit. -/
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

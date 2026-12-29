@@ -1,4 +1,8 @@
-import GSH.Survey.LeftEdge
+module
+
+public import GSH.Survey.LeftEdge
+
+@[expose] public section
 
 /-! A fixed signed argument needs just a bounded displacement
 and at most two subsequent reset signals. -/
@@ -54,9 +58,9 @@ theorem sample (x : Int) (nx : x≤0) :
   rw [trace,trace]
   split
   next w =>
-    rw [if_pos ⟨w.1,(Iff.of_eq p).mp w.2⟩]
+    rw [ite_eq_left ⟨w.1,(Iff.of_eq p).mp w.2⟩]
     simp only [Sample.sample,f]
-  next w => rw [if_neg (fun k => w ⟨k.1,(Iff.of_eq p).mpr k.2⟩)];exact h
+  next w => rw [ite_eq_right (fun k => w ⟨k.1,(Iff.of_eq p).mpr k.2⟩)];exact h
 
 theorem angle (x : Int) (nx : x≤0)
     (spread : ∀ t a b, a∈W.points t → b∈W.points t → a<b → a+(s.g:Int)≤b) :

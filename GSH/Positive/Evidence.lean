@@ -1,6 +1,10 @@
-import GSH.Rejoin.Idle
-import GSH.Greeting.Current
-import GSH.Correspond.Relative
+module
+
+public import GSH.Rejoin.Idle
+public import GSH.Greeting.Current
+public import GSH.Correspond.Relative
+
+@[expose] public section
 
 /-! Actual readings on positive shifts, before comparing two tapes. -/
 set_option autoImplicit false

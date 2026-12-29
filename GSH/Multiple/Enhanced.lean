@@ -1,4 +1,8 @@
-import GSH.Multiple.Tables
+module
+
+public import GSH.Multiple.Tables
+
+@[expose] public section
 
 /-!
 An ordinary preliminary layout with simultaneous proposal and table

@@ -1,4 +1,9 @@
-import GSH.Mixed.RunNow
+module
+
+public import GSH.Mixed.RunNow
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
 open Geom Geom.Tape Avoider GSH.Recall
@@ -49,7 +54,7 @@ theorem independent (i : Nat) :
     rw [Dispatching.charge k,Dispatching.charge k]
     exact ⟨rfl,rfl,rfl⟩
   dsimp only [sample,Dispatching.record,Ledger.book]
-  rw [Shots.request,dif_neg k,Shots.request,dif_neg k]
+  rw [Shots.request,dite_eq_right k,Shots.request,dite_eq_right k]
   exact ⟨rfl,rfl,rfl⟩
 
 theorem poll_eq :

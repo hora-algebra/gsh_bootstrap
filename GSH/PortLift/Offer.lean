@@ -1,4 +1,8 @@
-import GSH.PortLift.Guard
+module
+
+public import GSH.PortLift.Guard
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold

@@ -1,4 +1,8 @@
-import GSH.CountSupply.LowNames
+module
+
+public import GSH.CountSupply.LowNames
+
+@[expose] public section
 
 /-!
 Availability of high agreements. The true stage determines whether

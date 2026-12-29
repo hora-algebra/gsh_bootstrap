@@ -1,4 +1,8 @@
-import GSH.Mixed.Geom.Plan
+module
+
+public import GSH.Mixed.Geom.Plan
+
+@[expose] public section
 
 /-! Port selection and disjoint raw intervals. -/
 set_option autoImplicit false

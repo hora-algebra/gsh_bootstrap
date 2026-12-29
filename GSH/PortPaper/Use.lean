@@ -1,4 +1,8 @@
-import GSH.PortPaper.High
+module
+
+public import GSH.PortPaper.High
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace GSH.Mixed.Cold
