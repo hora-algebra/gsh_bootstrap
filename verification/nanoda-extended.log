@@ -1,0 +1,387 @@
+Mon Dec 28 12:45:24 UTC 2026
+f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd
+7aa17cf6d5aca6a298db935f5a317076db2d1e25
++ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
++ sha256sum --quiet -c SHA256SUMS
++ lake build GSH GSH.PositiveForm.Occurrences GSH.Synthesis.Minimum GSH.Examples.TwoParses
+Build completed successfully (2795 jobs).
++ lake env lean4export GSH GSH.PositiveForm.Occurrences GSH.Synthesis.Minimum GSH.Examples.TwoParses -- GSH.generalized_star_height GSH.height_one GSH.optimal_bound GSH.exact_height GSH.height_realized GSH.normal_form GSH.starFree_iff_aperiodic GSH.uniform_construction GSH.sharp GSH.PositiveForm.bits GSH.PositiveForm.cover GSH.single_intersection GSH.xor_form GSH.two_stars GSH.regular_iff_intersection GSH.regular_iff_one GSH.regular_iff_two_sides GSH.optimal_width GSH.PositiveForm.ordinary_two GSH.PositiveForm.no_single_side GSH.Synthesis.synthesize GSH.Synthesis.normalize GSH.Synthesis.compile_correct GSH.Synthesis.DFA.equivalent_iff GSH.Synthesis.findLeast GSH.Examples.TwoParses.identity GSH.Examples.TwoParses.ababa GSH.Examples.TwoParses.gaps GSH.Examples.TwoParses.counts GSH.Examples.TwoParses.generalized_one GSH.Examples.TwoParses.sample_spec GSH.Examples.TwoParses.ordinary_two
+39054dad78ef1e3a569f019a53612ba712715c462d418fb06164a1bb68000b6f extended.ndjson 717035856 bytes
++ nanoda_bin check.json
+theorem GSH.generalized_star_height :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → GSH.AtMost (OfNat.ofNat 1) L) :=
+  _
+
+theorem GSH.height_one :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → Exists
+    (fun (e : GSH.Expr A) => And (LE.le (GSH.Expr.height e) (OfNat.ofNat 1)) (Eq (GSH.Expr.eval e) L))) :=
+  _
+
+theorem GSH.optimal_bound (n : Nat) :
+  Iff (forall {A : Type 0}, GSH.Listed A → (forall (L : GSH.Lang A), GSH.Regular L → GSH.AtMost n L))
+    (LE.le (OfNat.ofNat 1) n) :=
+  _
+
+theorem GSH.exact_height :
+  forall {A Q : Type 0} (C : GSH.Machine A Q)
+    [inst._@.GSH.Solution.1817285199._hygCtx._hyg.7 : DecidablePred (GSH.Machine.accepts C)]
+    [inst._@.GSH.Solution.1817285199._hygCtx._hyg.10 : DecidableEq Q] {alphabet : List A} {states : List Q},
+  (forall (q : A), Membership.mem alphabet q) → (forall (q : Q), Membership.mem states q) → (forall (n : Nat),
+  Iff (GSH.AtMost n (GSH.Machine.lang C)) (LE.le (GSH.Decision.height C alphabet states) n)) :=
+  _
+
+theorem GSH.height_realized :
+  forall {A Q : Type 0} (C : GSH.Machine A Q)
+    [inst._@.GSH.Solution.2215789901._hygCtx._hyg.7 : DecidablePred (GSH.Machine.accepts C)]
+    [inst._@.GSH.Solution.2215789901._hygCtx._hyg.10 : DecidableEq Q] {alphabet : List A} {states : List Q},
+  (forall (q : A), Membership.mem alphabet q) → (forall (q : Q), Membership.mem states q) → And
+    (Exists
+      (fun (e : GSH.Expr A) =>
+      And (Eq (GSH.Expr.eval e) (GSH.Machine.lang C))
+        (Eq (GSH.Expr.height e) (GSH.Decision.height C alphabet states))))
+    (forall (e : GSH.Expr A),
+    Eq (GSH.Expr.eval e) (GSH.Machine.lang C) → LE.le (GSH.Decision.height C alphabet states)
+      (GSH.Expr.height e)) :=
+  _
+
+theorem GSH.normal_form :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → Exists
+    (fun (D : List (GSH.Word A)) =>
+    Exists
+      (fun (P : List (GSH.PositiveForm.Pair A)) =>
+      forall (w : GSH.Word A),
+      Iff (L w)
+        (Exists
+          (fun (p : GSH.PositiveForm.Pair A) =>
+          And (Membership.mem P p)
+            (And (GSH.PositiveForm.side D (GSH.PositiveForm.Pair.first p) w)
+              (GSH.PositiveForm.side D (GSH.PositiveForm.Pair.second p) w))))))) :=
+  _
+
+theorem GSH.starFree_iff_aperiodic :
+  forall {A : Type 0} {L : GSH.Lang A},
+  GSH.Listed A → GSH.Regular L → Iff (GSH.AtMost (OfNat.ofNat 0) L) (GSH.Aperiodic L) :=
+  _
+
+theorem GSH.uniform_construction : GSH.Whole.Universal := _
+
+theorem GSH.sharp :
+  forall {α : Type 0} (a : α),
+  And (GSH.AtMost (OfNat.ofNat 1) (GSH.pairs a)) (Not (GSH.AtMost (OfNat.ofNat 0) (GSH.pairs a))) :=
+  _
+
+theorem GSH.PositiveForm.bits :
+  forall {A Q : Type 0},
+  GSH.Listed A → GSH.Listed Q → (forall (C : GSH.Machine A Q),
+  Exists
+    (fun (D : List (GSH.Word A)) =>
+    Exists
+      (fun (P : Bool → List (GSH.Word A)) =>
+      forall (f : Q → Bool),
+      Exists
+        (fun (E : Bool → Bool → List (GSH.Word A)) =>
+        Exists
+          (fun (B : Bool → List (GSH.Word A)) =>
+          Exists
+            (fun (u : GSH.Word A → Bool) =>
+            forall (w : GSH.Word A) (i b : Bool),
+            Iff (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E i b) (P i) (B b)) w)
+              (Eq (Bool.xor (u w) (Bool.and i (f (GSH.Machine.run C w)))) b))))))) :=
+  _
+
+theorem GSH.PositiveForm.cover :
+  forall {A Q : Type 0},
+  GSH.Listed A → GSH.Listed Q → (forall (C : GSH.Machine A Q),
+  Exists
+    (fun (D : List (GSH.Word A)) =>
+    Exists
+      (fun (P : List (GSH.Word A)) =>
+      forall (f : Q → Bool),
+      Exists
+        (fun (E : Bool → List (GSH.Word A)) =>
+        Exists
+          (fun (B : Bool → List (GSH.Word A)) =>
+          forall (w : GSH.Word A),
+          And
+            (Or (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.false) P (B Bool.false)) w)
+              (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.true) P (B Bool.true)) w))
+            (Iff (Eq (f (GSH.Machine.run C w)) Bool.true)
+              (And (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.false) P (B Bool.false)) w)
+                (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.true) P (B Bool.true)) w)))))))) :=
+  _
+
+theorem GSH.single_intersection :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → Exists
+    (fun (D : List (GSH.Word A)) =>
+    Exists
+      (fun (P : List (GSH.Word A)) =>
+      Exists
+        (fun (E : Bool → List (GSH.Word A)) =>
+        Exists
+          (fun (B : Bool → List (GSH.Word A)) =>
+          forall (w : GSH.Word A),
+          And
+            (Or (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.false) P (B Bool.false)) w)
+              (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.true) P (B Bool.true)) w))
+            (Iff (L w)
+              (And (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.false) P (B Bool.false)) w)
+                (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.true) P (B Bool.true)) w)))))))) :=
+  _
+
+theorem GSH.xor_form :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → Exists
+    (fun (D : List (GSH.Word A)) =>
+    Exists
+      (fun (P : Bool → List (GSH.Word A)) =>
+      Exists
+        (fun (B : Bool → List (GSH.Word A)) =>
+        Exists
+          (fun (E : Bool → Bool → List (GSH.Word A)) =>
+          forall (w : GSH.Word A),
+          And
+            (forall (i : Bool),
+            Iff (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E i Bool.false) (P i) (B Bool.false)) w)
+              (Not (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E i Bool.true) (P i) (B Bool.true)) w)))
+            (Iff (L w)
+              (Not
+                (Iff
+                  (GSH.PositiveForm.side D
+                    (GSH.PositiveForm.Side.mk (E Bool.false Bool.true) (P Bool.false) (B Bool.true)) w)
+                  (GSH.PositiveForm.side D
+                    (GSH.PositiveForm.Side.mk (E Bool.true Bool.true) (P Bool.true) (B Bool.true)) w))))))))) :=
+  _
+
+theorem GSH.two_stars :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  GSH.Regular L → Exists
+    (fun (e : GSH.Expr A) =>
+    And (Eq (GSH.Expr.eval e) L)
+      (And (Eq (GSH.Expr.height e) (OfNat.ofNat 1))
+        (And (Eq (GSH.Expr.starCount e) (OfNat.ofNat 2))
+          (And (Eq (GSH.Expr.complementCount e) (OfNat.ofNat 2))
+            (Eq (GSH.Expr.complementHeight e) (OfNat.ofNat 1))))))) :=
+  _
+
+theorem GSH.regular_iff_intersection :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  Iff (GSH.Regular L)
+    (Exists
+      (fun (D : List (GSH.Word A)) =>
+      Exists
+        (fun (P : List (GSH.Word A)) =>
+        Exists
+          (fun (E : Bool → List (GSH.Word A)) =>
+          Exists
+            (fun (B : Bool → List (GSH.Word A)) =>
+            forall (w : GSH.Word A),
+            Iff (L w)
+              (And (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.false) P (B Bool.false)) w)
+                (GSH.PositiveForm.side D (GSH.PositiveForm.Side.mk (E Bool.true) P (B Bool.true)) w)))))))) :=
+  _
+
+theorem GSH.regular_iff_one :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  Iff (GSH.Regular L) (GSH.AtMost (OfNat.ofNat 1) L)) :=
+  _
+
+theorem GSH.regular_iff_two_sides :
+  forall {A : Type 0},
+  GSH.Listed A → (forall (L : GSH.Lang A),
+  Iff (GSH.Regular L) (GSH.PositiveForm.AtWidth (OfNat.ofNat 2) L)) :=
+  _
+
+theorem GSH.optimal_width (k : Nat) :
+  Iff
+    (forall {A : Type 0},
+    GSH.Listed A → (forall (L : GSH.Lang A),
+    GSH.Regular L → GSH.PositiveForm.AtWidth k L)) (LE.le (OfNat.ofNat 2) k) :=
+  _
+
+theorem GSH.PositiveForm.ordinary_two :
+  And
+    (Exists
+      (fun (e : GSH.Expr Bool) =>
+      And (GSH.Expr.ComplementFree e)
+        (And (Eq (GSH.Expr.height e) (OfNat.ofNat 2)) (Eq (GSH.Expr.eval e) GSH.PositiveForm.evenMarked))))
+    (forall (e : GSH.Expr Bool),
+    GSH.Expr.ComplementFree e → Eq (GSH.Expr.eval e) GSH.PositiveForm.evenMarked → LE.le (OfNat.ofNat 2)
+      (GSH.Expr.height e)) :=
+  _
+
+theorem GSH.PositiveForm.no_single_side :
+  Not
+    (Exists
+      (fun (P : List (Prod (List (GSH.Word Bool)) (GSH.PositiveForm.Side Bool))) =>
+      forall (w : GSH.Word Bool),
+      Iff (GSH.PositiveForm.evenMarked w)
+        (Exists
+          (fun (p : Prod (List (GSH.Word Bool)) (GSH.PositiveForm.Side Bool)) =>
+          And (Membership.mem P p) (GSH.PositiveForm.side (Prod.fst p) (Prod.snd p) w))))) :=
+  _
+
+def GSH.Synthesis.synthesize :
+  forall {A Q : Type 0} [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.4 : DecidableEq A]
+    (C : GSH.Machine A Q)
+    [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.10 : DecidablePred (GSH.Machine.accepts C)]
+    [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.13 : DecidableEq Q] (alphabet : List A)
+    (states : List Q),
+  (forall (a : A), Membership.mem alphabet a) → (forall (a : Q), Membership.mem states a) → Subtype
+    (fun (e : GSH.Expr A) =>
+    And (GSH.Synthesis.Optimal (GSH.Machine.lang C) e)
+      (Eq (GSH.Expr.height e) (GSH.Decision.height C alphabet states))) :=
+  fun {A Q : Type 0} [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.4 : DecidableEq A] (C : GSH.Machine A Q)
+    [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.10 : DecidablePred (GSH.Machine.accepts C)]
+    [inst._@.GSH.Synthesis.Minimum.272391529._hygCtx._hyg.13 : DecidableEq Q] (alphabet : List A) (states : List Q)
+    (ha : (forall (a : A), Membership.mem alphabet a)) (hq : (forall (a : Q), Membership.mem states a)) =>
+  let D : GSH.Synthesis.DFA A := GSH.Synthesis.DFA.ofMachine C states _;
+  let eq : Eq (GSH.Synthesis.DFA.lang D) (GSH.Machine.lang C) := _;
+  let best :
+    And
+      (Exists
+        (fun (e : GSH.Expr A) =>
+        And (Eq (GSH.Expr.eval e) (GSH.Machine.lang C))
+          (Eq (GSH.Expr.height e) (GSH.Decision.height C alphabet states))))
+      (forall (e : GSH.Expr A),
+      Eq (GSH.Expr.eval e) (GSH.Machine.lang C) → LE.le (GSH.Decision.height C alphabet states)
+        (GSH.Expr.height e)) :=
+    _;
+  let answer :
+    Subtype
+      (fun (e : GSH.Expr A) =>
+      And (Eq (GSH.Expr.eval e) (GSH.Synthesis.DFA.lang D))
+        (And (Eq (GSH.Expr.height e) (GSH.Decision.height C alphabet states))
+          (forall (f : GSH.Expr A),
+          Eq (GSH.Expr.eval f) (GSH.Synthesis.DFA.lang D) → Eq (GSH.Expr.height f)
+              (GSH.Decision.height C alphabet states) →
+          LE.le (GSH.Synthesis.operators e) (GSH.Synthesis.operators f)))) :=
+    GSH.Synthesis.atHeight alphabet _ D (GSH.Decision.height C alphabet states) _;
+  Subtype.mk (Subtype.val answer) _
+
+def GSH.Synthesis.normalize :
+  forall {A : Type 0} [inst._@.GSH.Synthesis.Minimum.277644297._hygCtx._hyg.4 : DecidableEq A] (alphabet : List A),
+  (forall (a : A), Membership.mem alphabet a) → (forall (e : GSH.Expr A),
+  Subtype (fun (f : GSH.Expr A) => GSH.Synthesis.Optimal (GSH.Expr.eval e) f)) :=
+  fun {A : Type 0} [inst._@.GSH.Synthesis.Minimum.277644297._hygCtx._hyg.4 : DecidableEq A] (alphabet : List A)
+    (ha : (forall (a : A), Membership.mem alphabet a)) (e : GSH.Expr A) =>
+  let D : GSH.Synthesis.DFA A := GSH.Synthesis.compileOver alphabet _ e;
+  let result :
+    Subtype
+      (fun (e : GSH.Expr A) =>
+      And (GSH.Synthesis.Optimal (GSH.Machine.lang (GSH.Synthesis.DFA.machine D)) e)
+        (Eq (GSH.Expr.height e)
+          (GSH.Decision.height (GSH.Synthesis.DFA.machine D) alphabet (GSH.Synthesis.DFA.states D)))) :=
+    GSH.Synthesis.synthesize (GSH.Synthesis.DFA.machine D) alphabet (GSH.Synthesis.DFA.states D) _ _;
+  Subtype.mk (Subtype.val result) _
+
+theorem GSH.Synthesis.compile_correct :
+  forall {A : Type 0} [inst._@.GSH.Synthesis.Compiler.825700265._hygCtx._hyg.3 : DecidableEq A] (e : GSH.Expr A),
+  Eq (GSH.Synthesis.DFA.lang (GSH.Synthesis.compile e)) (GSH.Expr.eval e) :=
+  _
+
+theorem GSH.Synthesis.DFA.equivalent_iff :
+  forall {A : Type 0} (letters : List A) (ha : (forall (z : A), Membership.mem letters z))
+    (D E : GSH.Synthesis.DFA A),
+  Iff (Eq (GSH.Synthesis.DFA.equivalent letters _ D E) Bool.true)
+    (Eq (GSH.Synthesis.DFA.lang D) (GSH.Synthesis.DFA.lang E)) :=
+  _
+
+def GSH.Synthesis.findLeast :
+  forall {A : Type 0} (letters : List A),
+  (forall (z : A), Membership.mem letters z) → (forall (test : GSH.Expr A → Bool),
+  Exists (fun (e : GSH.Expr A) => Eq (test e) Bool.true) → Subtype
+    (fun (e : GSH.Expr A) =>
+    And (Eq (test e) Bool.true)
+      (forall (f : GSH.Expr A),
+      Eq (test f) Bool.true → LE.le (GSH.Synthesis.operators e) (GSH.Synthesis.operators f)))) :=
+  fun {A : Type 0} (letters : List A) (ha : (forall (z : A), Membership.mem letters z))
+    (test : GSH.Expr A → Bool) (witness : Exists (fun (e : GSH.Expr A) => Eq (test e) Bool.true)) =>
+  let run : Nat → Option (GSH.Expr A) := fun (n : Nat) => List.find? test (GSH.Synthesis.candidates letters n);
+  let hit : Exists (fun (k : Nat) => Eq (Option.isSome (run k)) Bool.true) := _;
+  let answer :
+    Subtype
+      (fun (b : GSH.Expr A) =>
+      Exists
+        (fun (k : Nat) =>
+        And (Eq (run k) (Option.some b)) (forall (j : Nat), LT.lt j k → Eq (run j) Option.none))) :=
+    _private.GSH.Synthesis.Search.0.GSH.Synthesis.seek run _ (OfNat.ofNat 0) _ _;
+  Subtype.mk (Subtype.val answer) _
+
+theorem GSH.Examples.TwoParses.identity : Eq GSH.Examples.TwoParses.readings GSH.Examples.TwoParses.paired := _
+
+theorem GSH.Examples.TwoParses.ababa :
+  GSH.Examples.TwoParses.readings
+    (List.cons GSH.Examples.TwoParses.a
+      (List.cons GSH.Examples.TwoParses.b
+        (List.cons GSH.Examples.TwoParses.a
+          (List.cons GSH.Examples.TwoParses.b (List.cons GSH.Examples.TwoParses.a List.nil))))) :=
+  _
+
+theorem GSH.Examples.TwoParses.gaps (n : Nat) (ns : List Nat) :
+  Iff (GSH.Examples.TwoParses.readings (GSH.Examples.TwoParses.runs n ns))
+    (And (Eq (HMod.hMod (List.length ns) (OfNat.ofNat 2)) (OfNat.ofNat 0))
+      (And (Eq (HMod.hMod n (OfNat.ofNat 3)) (OfNat.ofNat 1))
+        (forall (m : Nat), Membership.mem ns m → Eq (HMod.hMod m (OfNat.ofNat 3)) (OfNat.ofNat 1)))) :=
+  _
+
+theorem GSH.Examples.TwoParses.counts :
+  forall {w : GSH.Word Bool},
+  GSH.Examples.TwoParses.readings w → And
+    (Eq (HMod.hMod (List.count GSH.Examples.TwoParses.b w) (OfNat.ofNat 2)) (OfNat.ofNat 0))
+    (Eq (List.count GSH.Examples.TwoParses.b w) (OfNat.ofNat 0) → Eq (HMod.hMod (List.length w) (OfNat.ofNat 3))
+      (OfNat.ofNat 1)) :=
+  _
+
+theorem GSH.Examples.TwoParses.generalized_one :
+  And (GSH.AtMost (OfNat.ofNat 1) GSH.Examples.TwoParses.readings)
+    (Not (GSH.AtMost (OfNat.ofNat 0) GSH.Examples.TwoParses.readings)) :=
+  _
+
+theorem GSH.Examples.TwoParses.sample_spec (u v : Nat) :
+  And (GSH.Examples.TwoParses.readings (GSH.Examples.TwoParses.sample u v))
+    (And
+      (GSH.PositiveForm.Sparse (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) u) (OfNat.ofNat 1))
+        (GSH.Examples.TwoParses.sample u v))
+      (Eq (List.count GSH.Examples.TwoParses.b (GSH.Examples.TwoParses.sample u v))
+        (HMul.hMul (OfNat.ofNat 2) v))) :=
+  _
+
+theorem GSH.Examples.TwoParses.ordinary_two :
+  And
+    (Exists
+      (fun (e : GSH.Expr Bool) =>
+      And (GSH.Expr.ComplementFree e)
+        (And (Eq (GSH.Expr.height e) (OfNat.ofNat 2)) (Eq (GSH.Expr.eval e) GSH.Examples.TwoParses.readings))))
+    (forall (e : GSH.Expr Bool),
+    GSH.Expr.ComplementFree e → Eq (GSH.Expr.eval e) GSH.Examples.TwoParses.readings → LE.le (OfNat.ofNat 2)
+      (GSH.Expr.height e)) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 42410 declarations with no errors
+
+All 32 roots present. Elapsed 943.8 s.
+
+real	15m44.297s
+user	16m59.210s
+sys	0m45.701s
+Check exit 0
+Mon Dec 28 13:01:08 UTC 2026

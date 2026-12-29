@@ -1,0 +1,31 @@
+{
+  "export_file_path": "solution.ndjson",
+  "use_stdin": false,
+  "num_threads": 1,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "GSH.generalized_star_height",
+    "GSH.height_one",
+    "GSH.optimal_bound",
+    "GSH.exact_height",
+    "GSH.height_realized",
+    "GSH.normal_form",
+    "GSH.starFree_iff_aperiodic",
+    "GSH.uniform_construction",
+    "GSH.sharp"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 115
+  },
+  "print_success_message": true
+}

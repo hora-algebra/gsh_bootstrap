@@ -1,0 +1,80 @@
+@[reducible] def GSH.Word : Type → Type :=
+fun α => List α
+@[reducible] def GSH.Lang : Type → Type :=
+fun α => GSH.Word α → Prop
+def GSH.Listed : Type → Prop :=
+fun β => ∃ b, ∀ (z : β), z ∈ b
+structure GSH.Machine (α Q : Type) : Type
+number of parameters: 2
+fields:
+  GSH.Machine.update : Q → α → Q
+  GSH.Machine.start : Q
+  GSH.Machine.accepts : Q → Prop
+constructor:
+  GSH.Machine.mk {α Q : Type} (update : Q → α → Q) (start : Q) (accepts : Q → Prop) : GSH.Machine α Q
+def GSH.Machine.run : {α Q : Type} → GSH.Machine α Q → GSH.Word α → Q :=
+fun {α Q} C w => List.foldl C.update C.start w
+def GSH.Machine.lang : {α Q : Type} → GSH.Machine α Q → GSH.Lang α :=
+fun {α Q} C w => C.accepts (C.run w)
+def GSH.Regular : {α : Type} → GSH.Lang α → Prop :=
+fun {α} L => ∃ Q C, GSH.Listed Q ∧ L = C.lang
+inductive GSH.Expr : Type → Type
+number of parameters: 1
+constructors:
+GSH.Expr.empty : {α : Type} → GSH.Expr α
+GSH.Expr.eps : {α : Type} → GSH.Expr α
+GSH.Expr.atom : {α : Type} → α → GSH.Expr α
+GSH.Expr.sum : {α : Type} → GSH.Expr α → GSH.Expr α → GSH.Expr α
+GSH.Expr.cat : {α : Type} → GSH.Expr α → GSH.Expr α → GSH.Expr α
+GSH.Expr.compl : {α : Type} → GSH.Expr α → GSH.Expr α
+GSH.Expr.star : {α : Type} → GSH.Expr α → GSH.Expr α
+def GSH.Expr.eval : {α : Type} → GSH.Expr α → GSH.Lang α :=
+fun {α} x =>
+  GSH.Expr.brecOn x fun x f =>
+    (match (motive := (x : GSH.Expr α) → GSH.Expr.below x → GSH.Lang α) x with
+      | GSH.Expr.empty => fun x x => False
+      | GSH.Expr.eps => fun x w => w = []
+      | GSH.Expr.atom a => fun x w => w = [a]
+      | e.sum f => fun x => GSH.either x.1.1 x.2.1
+      | e.cat f => fun x => GSH.join x.1.1 x.2.1
+      | e.compl => fun x => GSH.neg x.1
+      | e.star => fun x => GSH.Iter x.1)
+      f
+def GSH.Expr.height : {α : Type} → GSH.Expr α → Nat :=
+fun {α} x =>
+  GSH.Expr.brecOn x fun x f =>
+    (match (motive := (x : GSH.Expr α) → GSH.Expr.below x → Nat) x with
+      | GSH.Expr.empty => fun x => 0
+      | GSH.Expr.eps => fun x => 0
+      | GSH.Expr.atom a => fun x => 0
+      | e.sum f => fun x => max x.1.1 x.2.1
+      | e.cat f => fun x => max x.1.1 x.2.1
+      | e.compl => fun x => x.1
+      | e.star => fun x => x.1 + 1)
+      f
+inductive GSH.Iter : {α : Type} → GSH.Lang α → GSH.Lang α
+number of parameters: 2
+constructors:
+GSH.Iter.nil : ∀ {α : Type} {L : GSH.Lang α}, GSH.Iter L []
+GSH.Iter.cons : ∀ {α : Type} {L : GSH.Lang α} {p w : GSH.Word α}, L p → GSH.Iter L w → GSH.Iter L (p ++ w)
+def GSH.AtMost : {α : Type} → Nat → GSH.Lang α → Prop :=
+fun {α} n L => ∃ E, E.height ≤ n ∧ E.eval = L
+GSH.generalized_star_height {A : Type} (ha : GSH.Listed A) (L : GSH.Lang A) (regular : GSH.Regular L) : GSH.AtMost 1 L
+GSH.height_one {A : Type} (ha : GSH.Listed A) (L : GSH.Lang A) (regular : GSH.Regular L) :
+  ∃ e, e.height ≤ 1 ∧ e.eval = L
+GSH.normal_form {A : Type} (ha : GSH.Listed A) (L : GSH.Lang A) (regular : GSH.Regular L) :
+  ∃ D P, ∀ (w : GSH.Word A), L w ↔ ∃ p, p ∈ P ∧ GSH.PositiveForm.side D p.first w ∧ GSH.PositiveForm.side D p.second w
+GSH.optimal_bound (n : Nat) : (∀ {A : Type}, GSH.Listed A → ∀ (L : GSH.Lang A), GSH.Regular L → GSH.AtMost n L) ↔ 1 ≤ n
+GSH.exact_height {A Q : Type} (C : GSH.Machine A Q) [DecidablePred C.accepts] [DecidableEq Q] {alphabet : List A}
+  {states : List Q} (ha : ∀ (a : A), a ∈ alphabet) (hq : ∀ (q : Q), q ∈ states) (n : Nat) :
+  GSH.AtMost n C.lang ↔ GSH.Decision.height C alphabet states ≤ n
+GSH.height_realized {A Q : Type} (C : GSH.Machine A Q) [DecidablePred C.accepts] [DecidableEq Q] {alphabet : List A}
+  {states : List Q} (ha : ∀ (a : A), a ∈ alphabet) (hq : ∀ (q : Q), q ∈ states) :
+  (∃ e, e.eval = C.lang ∧ e.height = GSH.Decision.height C alphabet states) ∧
+    ∀ (e : GSH.Expr A), e.eval = C.lang → GSH.Decision.height C alphabet states ≤ e.height
+'GSH.generalized_star_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSH.height_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSH.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSH.optimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSH.exact_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GSH.height_realized' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,100 @@
+import GSH.Inscription.Reserve
+import GSH.Lookout.Stock
+
+/-! The ordinary angular call with its prescribed label. -/
+set_option autoImplicit false
+namespace GSH.Terminal
+noncomputable section
+open Classical Mixed Mixed.PacketSpec Setup Dispatch Necklaces CountClock Wiring
+variable {A M V P I J H E X Y : Type} {T : Avoider.Action A M V} {p : Param}
+    {U : Beacon.Tables p} {n : Nat} {D : Beacon.Ports U n}
+    {K : Service T p} {c : Nat}
+variable {G : Pinning.Config E K.n K.τ} {S : Station K G}
+    {f g : High.Line A} {q v x y z Q d u r δ m ℓ : Int}
+
+variable {C : Equipment S D Q} {π : Plan J H S.tag}
+    {L : Orbit.Lamp A} {a₀ : Orbit.Factors L} {clock : Clock D a₀}
+    {J₀ : Instructions D M V} {role : Physical.Role K.n}
+    {veto : Int → Prop} {Δ : Int → Prop}
+variable {h : H} {k left α Z e num step : Int} {t : S.tag}
+
+variable {C₀ : Equipment S D L.Q}
+    {N : CountClock.Machine π I Y c} {j : Pitch π} {R₀ : Pilot.Registry S.tag num S.F.N}
+    {C₁ : Harness C₀ π} {s t₀ : Screen} {aux : Y}
+    {a₁ w₁ : N.Arm} {k₀ : Nat} {H₀ : Header D M V}
+
+variable {name : Call p M V}
+    {φ : Option (Necklaces.Name L.Q A × Stamp L.Q)} {o : Option (Stamp L.Q)}
+    {C₂ : Field N j L num x z left ℓ r m}
+
+variable {assign : S.tag → Int → Int → Y} {schedule : S.tag → Int → S.tag → Int}
+    {w : Int}
+
+open Mix Mix.Rounding
+variable {y₀ p₀ j₀ c₀ v₀ ρ κ w₀ l₀ d₀ : Int}
+    {t' : S.tag} {b₀ : Bool} {Y₀ : S.tag → Prop}
+
+variable {h' : H} {i : S.tag} {pad drop tail : Int}
+
+variable {Ys reach : Int}
+
+variable {B : Type} {o₀ : Survey A} {u₀ : Option (Survey A)}
+
+variable {k' v' δ' : Int}
+
+namespace Circuit
+variable (W : Circuit L C₀ N)
+    {b' : Int} {i' : S.tag}
+
+variable {src : Inlet C₁ N W.reg j g W.step x left c₀ t u e α h a₁}
+    {vid : TPoint W.Ys → B} {α₀ α₁ : Out p M V} {val : M}
+
+variable {r₁ d₁ x₁ v₁ y₁ u₁ : Int} {trace : Int → Int} {opt : Option S.tag}
+   {o₁ : Survey A} {j₁ : S.tag}
+
+variable {z' : Int} {mark : Stamp L.Q} {χ : Block S L.Q}
+  {s₀ : Short L.Q o₀.q o₀.phase} {s₁ : Short L.Q o₁.q o₁.phase}
+
+open Mix.Tiles
+variable {screen : Grid} {span : Int} {ζ : Int → Int} {c₁ x₂ : Int}
+
+variable {good : Int → Prop} {f' g' : High.Line A} {pitch : Pitch π}
+    {len len' dist mark₀ mark₁ : Int} {family : High.Family K.n}
+
+open Mix.Period
+
+variable {cmd : Station.Calls p M V B K.n}
+   {display : Int → Prop}
+
+
+
+variable (μ : Inscription.Labels C₀ X) (ξ : X)
+
+def ordinaryAt (cmd : Station.Calls p M V B K.n) (name : Call p M V)
+    (f : High.Line A) (good : Int → Prop) (screen : Grid) (x z : Int)
+    (family : High.Family K.n) (display : Int → Prop) (_slot : Fin n) (c₀ : Int) :=
+  ∃ t y veto, μ.stamp t=ξ ∧ S.Real cmd name (High.shift f x) z family veto display t (c₀-x) y ∧
+    W.exam f good screen c₀ t
+
+
+theorem ordinaryAtSupply
+    (limit : Budget G L n) (size : S.F.N≤π.Z)
+    (cal : Digit S.F.N z) (clean : cmd.mark=none)
+    (clock : Clock D a₀) (tune : Pilot.Tune G a₀)
+    (room : S.Room L f x d δ) (J₀ : Instructions D M V)
+    (good : Int → Prop) (screen : Grid) (O : Option (Survey A)) :
+    ∃ family : High.Family K.n, Nonempty
+      (clock.Spares J₀.requests f δ d L.m
+        (W.ordinaryAt μ ξ cmd J₀.call f good screen x z family (W.display O z))) := by
+  obtain ⟨guard,_⟩ := C₀.rich ⟨none,false,0,0⟩
+  obtain ⟨h₀,veto,call,small,run⟩ := W.enough limit.list size J₀.call f good screen x cal
+  obtain ⟨family,⟨seats⟩⟩ :=
+    S.trialsMarked cmd C₀ h₀ μ ξ clean clock tune room J₀ call (.ofDigit cal)
+      small (W.budget O z) limit.digit limit.early guard 0
+  refine ⟨family,⟨seats.weaken ?_⟩⟩
+  rintro s c₀ ⟨t,y,d,k,known⟩
+  exact ⟨t,y,veto,known,d,run t c₀ d.2.2.2.2.2.1.1 k d.2.2.1⟩
+
+end Circuit
+end
+end GSH.Terminal

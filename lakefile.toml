@@ -1,0 +1,8 @@
+name = "gsh-kernel"
+version = "0.1.0"
+defaultTargets = ["GSH"]
+
+[[lean_lib]]
+name = "GSH"
+
+moreLeanArgs = ["-DwarningAsError=true"]
